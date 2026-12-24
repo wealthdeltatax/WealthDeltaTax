@@ -17,8 +17,8 @@ jobs:
     with:
       brief: 424c
       role: ${{ inputs.by || 'code' }}
-      driver: results/threshold-index/run.py --workers {nproc} --out out
-      tables: results/threshold-index/tables.py out
+      driver: results/424c-threshold-index/run.py --workers {nproc} --out out
+      tables: results/424c-threshold-index/tables.py out
       out_dir: out
       artifact: 424c-results
       print: cells.csv meta.json

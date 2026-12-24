@@ -1,4 +1,4 @@
-# 265c: a council that trims the rate only once replacement is complete (results/rate-trim/trim.py, importing the 256c and 253c drivers): rules T1 (2% and 5%), T2, T3 (2% and 5%) on P0 and G1 at the corrected shares, x of 2 and 3 at 1.1% and 3, 4, 5 at 2.1%, scenarios none, A1L and A2L (late stalls), 200 paths.
+# 265c: a council that trims the rate only once replacement is complete (results/265c-rate-trim/trim.py, importing the 256c and 253c drivers): rules T1 (2% and 5%), T2, T3 (2% and 5%) on P0 and G1 at the corrected shares, x of 2 and 3 at 1.1% and 3, 4, 5 at 2.1%, scenarios none, A1L and A2L (late stalls), 200 paths.
 # A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main. Expected 1 to 3 hours on a hosted 4-core runner; the jobs are saved as they end. The outputs are uploaded as one artifact.
 name: 265c rate-trim study
 run-name: 265c ${{ inputs.by || 'code' }} rate-trim study
@@ -6,7 +6,7 @@ run-name: 265c ${{ inputs.by || 'code' }} rate-trim study
 on:
   push:
     branches: ['brief/265-trim-rates-after-replacement']
-    paths: ['results/rate-trim/trim.py', 'results/rate-trim/tables.py', 'results/headline-corrected/corr.py', 'results/council-stall/stall.py']     # only a change of the driver, the shared module or the tables starts a run; the report, the brief and this file do not
+    paths: ['results/265c-rate-trim/trim.py', 'results/265c-rate-trim/tables.py', 'results/255c-headline-corrected/corr.py', 'results/256c-council-stall/stall.py']     # only a change of the driver, the shared module or the tables starts a run; the report, the brief and this file do not
   workflow_dispatch:
     inputs:
       by:
@@ -54,10 +54,10 @@ jobs:
       - name: The study (checks first, then the runs; each run is saved when it ends)
         run: |
           mkdir -p rate-trim-out
-          python -I results/rate-trim/trim.py --workers "$(nproc)" --out rate-trim-out 2>&1 | tee rate-trim-out/run.log
+          python -I results/265c-rate-trim/trim.py --workers "$(nproc)" --out rate-trim-out 2>&1 | tee rate-trim-out/run.log
 
       - name: Tables
-        run: python -I results/rate-trim/tables.py rate-trim-out
+        run: python -I results/265c-rate-trim/tables.py rate-trim-out
 
       - name: Summary
         if: always()

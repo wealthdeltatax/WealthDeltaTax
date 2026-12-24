@@ -286,9 +286,9 @@ def recipes_jst():
 
 def recipes_pack():
     import csv
-    rows = {r["id"]: r for r in csv.DictReader(open(ROOT / "results/current-system-comparator/inputs-real.csv"))}
+    rows = {r["id"]: r for r in csv.DictReader(open(ROOT / "results/308c-current-system-comparator/inputs-real.csv"))}
     gdp = float(rows["gdp"]["real_central"])
-    f = "results/current-system-comparator/inputs-real.csv"
+    f = "results/308c-current-system-comparator/inputs-real.csv"
     out = []
     out.append(("I-T3b", 100 * float(rows["it_paye"]["gbp_bn"]) / gdp, 3, "it_paye gbp_bn 280.5 over gdp 3,070 x 100", ["ST12"], True, ""))
     out.append(("I-T3c", 100 * float(rows["it_sa"]["gbp_bn"]) / gdp, 3, "it_sa gbp_bn 54.1 over gdp 3,070 x 100", ["ST12"], True, ""))
@@ -370,7 +370,7 @@ def apply():
                 continue
             f = files.get(sid) or r["held_file"].split(" (")[0].strip()
             if rid.startswith(("I-T3",)):
-                f = "results/current-system-comparator/inputs-real.csv"
+                f = "results/308c-current-system-comparator/inputs-real.csv"
             if rid.startswith(("I-W6", "I-W5", "I-D4h", "I-D9", "I-T2", "I-T4", "I-T5", "I-T6", "I-H4", "I-M6")) and sid in ("S1", "SW7", "ST10", "SN1", "S2"):
                 f = WEALTH
             if rid == "I-D4a":

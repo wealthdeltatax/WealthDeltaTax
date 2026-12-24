@@ -1,6 +1,6 @@
 # Promise regimes: a standing rule, a government backstop, a qualified promise (339c)
 
-Brief 339c; the author's ruling of 2026-12-08 (`project/decisions.md`): 313c found no coverage floor `promise_cover` holds the refund promise where today's rule fails, so 288c reports three labelled regimes. All are levers, **off by default**, none a recommendation; `promise_regime = rule` is today's rule, byte for byte. The study (`results/promise-regimes/`) measures them side by side on 313c's 72 cells.
+Brief 339c; the author's ruling of 2026-12-08 (`project/decisions.md`): 313c found no coverage floor `promise_cover` holds the refund promise where today's rule fails, so 288c reports three labelled regimes. All are levers, **off by default**, none a recommendation; `promise_regime = rule` is today's rule, byte for byte. The study (`results/339c-promise-regimes/`) measures them side by side on 313c's 72 cells.
 
 ## 1. `rule`: the strongest feasible standing rule
 The 313c gate with a multi-year liability: `promise_k` k (default 1, needs `promise_cover` c > 0 when over 1). A planned step opens only if S + L after it is at least c times `Lambda_t(k)`, the sum of the reference falls' claims of years t to t + k - 1 (`replacement.ahead`; cut at the horizon). k = 1 is 313c's gate; c = 0 is today's rule. The claim series comes from the walk, which does not depend on the fund, so it is known ahead: **foresight, labelled** (a real rule would need a forecast). A rule change, flagged as such. Study: (k, c) = (3, 1), (5, 1), against today's rule.

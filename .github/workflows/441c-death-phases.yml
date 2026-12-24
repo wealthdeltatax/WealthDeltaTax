@@ -1,4 +1,4 @@
-# 441c S3: the death phases side by side (results/death-phases/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size only; [run] runs it and then, if it passes, the four parts and the merge. Or dispatch.
+# 441c S3: the death phases side by side (results/140c-death-phases/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size only; [run] runs it and then, if it passes, the four parts and the merge. Or dispatch.
 name: 441c death phases
 run-name: 441c ${{ inputs.by || 'code' }} death phases ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || 'run' }}
 on:
@@ -18,7 +18,7 @@ jobs:
     with:
       brief: 441c
       role: ${{ inputs.by || 'code' }}
-      driver: results/death-phases/run.py --dry --workers 1 --out out
+      driver: results/140c-death-phases/run.py --dry --workers 1 --out out
       out_dir: out
       artifact: death-phases-dry
       timeout: 60
@@ -38,7 +38,7 @@ jobs:
     with:
       brief: 441c
       role: ${{ inputs.by || 'code' }}
-      driver: results/death-phases/run.py ${{ matrix.args }} --out out
+      driver: results/140c-death-phases/run.py ${{ matrix.args }} --out out
       out_dir: out
       artifact: death-phases-${{ matrix.name }}
       timeout: ${{ matrix.timeout }}
@@ -48,8 +48,8 @@ jobs:
     with:
       brief: 441c
       role: ${{ inputs.by || 'code' }}
-      driver: results/death-phases/run.py --merge fetched --out out
-      tables: results/death-phases/tables.py out
+      driver: results/140c-death-phases/run.py --merge fetched --out out
+      tables: results/140c-death-phases/tables.py out
       out_dir: out
       artifact: death-phases-results
       fetch_pattern: death-phases-[pb]*

@@ -1,4 +1,4 @@
-# 304c: government funds the fund's running cost (results/fund-cost-government/). A study run: starts by dispatch or a [run] commit.
+# 304c: government funds the fund's running cost (results/304c-fund-cost-government/). A study run: starts by dispatch or a [run] commit.
 name: 304c fund-cost-government study
 run-name: 304c ${{ inputs.by || 'code' }} fund-cost-government study
 on:
@@ -19,8 +19,8 @@ jobs:
     with:
       brief: 304c
       role: ${{ inputs.by || 'code' }}
-      driver: results/fund-cost-government/run.py --workers {nproc} --paths ${{ inputs.paths || '200' }} --out out
-      tables: results/fund-cost-government/tables.py out
+      driver: results/304c-fund-cost-government/run.py --workers {nproc} --paths ${{ inputs.paths || '200' }} --out out
+      tables: results/304c-fund-cost-government/tables.py out
       out_dir: out
       artifact: fund-cost-government-results
       timeout: 120

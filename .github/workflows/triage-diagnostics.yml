@@ -1,4 +1,4 @@
-# 353c: reproduce-first diagnostics from the 345c triage (results/triage-diagnostics/). A study run, read-only: starts by dispatch or a push whose head commit message contains [run] (or [smoke] for a tiny check of the driver).
+# 353c: reproduce-first diagnostics from the 345c triage (results/353c-triage-diagnostics/). A study run, read-only: starts by dispatch or a push whose head commit message contains [run] (or [smoke] for a tiny check of the driver).
 name: 353c triage-diagnostics study
 run-name: 353c ${{ inputs.by || 'code' }} triage-diagnostics
 on:
@@ -17,7 +17,7 @@ jobs:
     with:
       brief: 353c
       role: ${{ inputs.by || 'code' }}
-      driver: results/triage-diagnostics/run.py --out out ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }}
+      driver: results/353c-triage-diagnostics/run.py --out out ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }}
       out_dir: out
       artifact: triage-diagnostics-results
       timeout: 120

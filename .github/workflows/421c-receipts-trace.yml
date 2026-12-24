@@ -17,8 +17,8 @@ jobs:
     with:
       brief: 421c
       role: ${{ inputs.by || 'code' }}
-      driver: results/receipts-trace/run.py --workers {nproc} --out out
-      tables: results/receipts-trace/tables.py out
+      driver: results/421c-receipts-trace/run.py --workers {nproc} --out out
+      tables: results/421c-receipts-trace/tables.py out
       out_dir: out
       artifact: 421c-results
       print: factors.csv meta.json

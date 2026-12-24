@@ -5,7 +5,7 @@ question: What do the latest model results and newly commissioned or updated bri
 in-reply-to: none
 supersedes: none
 repo-commit: 6650a8d
-sources: project/STATUS.md (Where the project; Recently done); results/442c-run11/report.md (Verdict by headline; Addenda 466c, 472c, 473c); results/442c-run11/tables.md (sections 2 to 4); results/beneficiary-envelope/report.md (sections 1 to 9); results/478c-tolerant-zone-repinned/s2-zone.md; project/progress/473c.md; project/briefs/open/461c-run-12-the-conformed-sources-run.md; project/briefs/open/464c-the-3d-explorer-the-extent-of-the-wdt.md; project/briefs/open/473c-run-11-the-top-lines-paying-160-percent-a-denominator-check.md; project/briefs/open/475c-run-13-behavioural-responses-and-growth-feedback-the-design.md; project/briefs/open/478c-the-tolerant-zone-and-declaration-revenue-repinned-to-the-model-of-record.md
+sources: project/STATUS.md (Where the project; Recently done); results/442c-run11/report.md (Verdict by headline; Addenda 466c, 472c, 473c); results/442c-run11/tables.md (sections 2 to 4); results/443c-beneficiary-envelope/report.md (sections 1 to 9); results/478c-tolerant-zone-repinned/s2-zone.md; project/progress/473c.md; project/briefs/open/461c-run-12-the-conformed-sources-run.md; project/briefs/open/464c-the-3d-explorer-the-extent-of-the-wdt.md; project/briefs/open/473c-run-11-the-top-lines-paying-160-percent-a-denominator-check.md; project/briefs/open/475c-run-13-behavioural-responses-and-growth-feedback-the-design.md; project/briefs/open/478c-the-tolerant-zone-and-declaration-revenue-repinned-to-the-model-of-record.md
 verified: read-only
 confidence: medium
 status: new
@@ -37,7 +37,7 @@ There are important qualifications. Situation b has 23 cells below 0.5 at year 1
 
 The report also says the block counts refunds before the relief necessarily exists in the early years: at year 10 it is 1.3% against 3.8% under the headline definition. The headline is therefore not a pure cash-in-hand measure in the transition.
 
-Source: `results/beneficiary-envelope/report.md`, “The answer”, “The block, benefit size and the materiality cut”, and “The 14 predictions scored”.
+Source: `results/443c-beneficiary-envelope/report.md`, “The answer”, “The block, benefit size and the materiality cut”, and “The 14 predictions scored”.
 
 ### 3. The 160% burden issue was a denominator problem, but the new extraction reveals a more complicated lifetime picture
 
@@ -69,7 +69,7 @@ I would not treat this as proof that the WDT fails: it is a warning that gross f
 
 This deserves a clear, governable rule rather than being left as a future council detail without a boundary condition. The model should distinguish the fund's accounting stock from its economically necessary reserve and from the public-sector net position.
 
-Source: `results/442c-run11/report.md`, “Fund size (R3)”; `results/442c-run11/tables.md`, section 2; `results/beneficiary-envelope/report.md`, “The retired part and the combined-funding condition”.
+Source: `results/442c-run11/report.md`, “Fund size (R3)”; `results/442c-run11/tables.md`, section 2; `results/443c-beneficiary-envelope/report.md`, “The retired part and the combined-funding condition”.
 
 ### 6. The new briefs are sequenced sensibly
 

@@ -1,4 +1,4 @@
-# 448c: the nine taxes one by one and the corporation-tax incidence range (results/nine-taxes/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with a tag in the head commit message: [dry] (one seed, 20 paths, all post-processing, checks), [run] (every cell, three seeds). Reading the finished run needs no workflow of yours: dispatch .github/workflows/read.yml (291c).
+# 448c: the nine taxes one by one and the corporation-tax incidence range (results/260c-nine-taxes/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with a tag in the head commit message: [dry] (one seed, 20 paths, all post-processing, checks), [run] (every cell, three seeds). Reading the finished run needs no workflow of yours: dispatch .github/workflows/read.yml (291c).
 name: 448c nine taxes
 run-name: ${{ inputs.by || 'code' }} 448c nine taxes ${{ inputs.mode || (contains(github.event.head_commit.message, '[dry]') && 'dry') || (contains(github.event.head_commit.message, '[run]') && 'run') || '' }}
 on:
@@ -19,7 +19,7 @@ jobs:
     with:
       brief: 448c
       role: ${{ inputs.by || 'code' }}
-      driver: results/nine-taxes/run_448c.py --dry --workers {nproc} --out out
+      driver: results/260c-nine-taxes/run_448c.py --dry --workers {nproc} --out out
       out_dir: out
       artifact: nine-taxes-dry
       timeout: 30
@@ -31,7 +31,7 @@ jobs:
     with:
       brief: 448c
       role: ${{ inputs.by || 'code' }}
-      driver: results/nine-taxes/run_448c.py --workers {nproc} --out out
+      driver: results/260c-nine-taxes/run_448c.py --workers {nproc} --out out
       out_dir: out
       artifact: ${{ format('nine-taxes-{0}', github.run_id) }}
       timeout: 90

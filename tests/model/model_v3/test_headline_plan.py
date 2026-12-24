@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-RUN = ROOT / 'results' / 'headline' / 'run.py'
+RUN = ROOT / 'results' / '292c-headline' / 'run.py'
 
 
 def _plan(*extra):

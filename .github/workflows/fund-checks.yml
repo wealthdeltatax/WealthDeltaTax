@@ -1,4 +1,4 @@
-# 351c: the 339c share_paid restated net of the fund failure (results/fund-checks/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# 351c: the 339c share_paid restated net of the fund failure (results/351c-fund-checks/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 name: 351c fund-checks study
 run-name: 351c ${{ inputs.by || 'code' }} fund-checks study
 on:
@@ -18,7 +18,7 @@ jobs:
     with:
       brief: 351c
       role: ${{ inputs.by || 'code' }}
-      driver: results/fund-checks/run.py --workers {nproc} --out out
+      driver: results/351c-fund-checks/run.py --workers {nproc} --out out
       out_dir: out
       artifact: fund-checks-results
       timeout: 120

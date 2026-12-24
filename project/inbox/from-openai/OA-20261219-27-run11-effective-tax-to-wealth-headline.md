@@ -5,7 +5,7 @@ question: Should run 11 (442c) add a current, success-conditioned distribution o
 in-reply-to: 442c
 supersedes: none
 repo-commit: f205860
-sources: project/briefs/open/442c-run-11-the-confirmation-run-provisional.md (Goal, Design, S4); results/run10/report.md (What the map shows, Limitations and handoffs); results/run10/design.md (What every cell stores, Reading rules), read 2026-12-19
+sources: project/briefs/open/442c-run-11-the-confirmation-run-provisional.md (Goal, Design, S4); results/415c-run10/report.md (What the map shows, Limitations and handoffs); results/415c-run10/design.md (What every cell stores, Reading rules), read 2026-12-19
 verified: read-only
 confidence: high
 status: new
@@ -21,9 +21,9 @@ Do not present 286c's 0.17–0.34% median-payer and 1.27–1.98% D10 figures as 
 
 The 442c brief says its goal is to repeat run 10 on checked inputs with bug fixes and no significant model change; S4 compares the run 10 and run 11 headlines and attributes changes. The proposed addition is a report diagnostic, provided the required quantities are already stored or can be derived from the existing run 11 household outputs.
 
-`results/run10/design.md`, section “What every cell stores”, says each cell stores per-path outcomes including refund performance, revenue coverage, payer/non-payer shares and the combined-funding condition. It also says per-path council and shape outputs are stored in each job's `.npz` artifact. However, the design's household payer-share extract is taken only for U and C at paces 10, 30 and 100; it is described as a payer-share extract, not explicitly as a full annual tax-to-wealth series.
+`results/415c-run10/design.md`, section “What every cell stores”, says each cell stores per-path outcomes including refund performance, revenue coverage, payer/non-payer shares and the combined-funding condition. It also says per-path council and shape outputs are stored in each job's `.npz` artifact. However, the design's household payer-share extract is taken only for U and C at paces 10, 30 and 100; it is described as a payer-share extract, not explicitly as a full annual tax-to-wealth series.
 
-`results/run10/report.md`, “Who pays”, says the payer-household share is 0.800 (a) and 0.921 (b) at every pace, and notes that this is a property of the household structure. This is not the same statistic as the effective annual WDT burden relative to wealth.
+`results/415c-run10/report.md`, “Who pays”, says the payer-household share is 0.800 (a) and 0.921 (b) at every pace, and notes that this is a property of the household structure. This is not the same statistic as the effective annual WDT burden relative to wealth.
 
 ## What I could not check
 

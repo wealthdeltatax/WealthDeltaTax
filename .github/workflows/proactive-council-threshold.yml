@@ -1,4 +1,4 @@
-# 386c: the threshold as a second control for the proactive council on 385c reference cells (results/proactive-council-threshold/). A study run: starts by dispatch or a [run] commit.
+# 386c: the threshold as a second control for the proactive council on 385c reference cells (results/386c-proactive-council-threshold/). A study run: starts by dispatch or a [run] commit.
 # Stages: core (unreactive, pace-only, threshold-only, both) and variants (the threshold control one change at a time). A head commit with [smoke] (and not [run]) runs both at smoke size.
 name: 386c proactive council threshold
 run-name: 386c ${{ inputs.by || 'code' }} proactive council threshold ${{ inputs.stage || 'core and variants' }}
@@ -24,7 +24,7 @@ jobs:
     with:
       brief: 386c
       role: ${{ inputs.by || 'code' }}
-      driver: results/proactive-council-threshold/run.py --stage ${{ matrix.stage }} --workers -1 ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
+      driver: results/386c-proactive-council-threshold/run.py --stage ${{ matrix.stage }} --workers -1 ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
       out_dir: out
       artifact: ${{ format('proactive-council-threshold-{0}-{1}', matrix.stage, github.run_id) }}
       timeout: 355

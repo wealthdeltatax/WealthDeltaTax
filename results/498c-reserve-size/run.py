@@ -1,7 +1,7 @@
 """498c: the size of the short reserve S (brief 498c). ANALYSIS ONLY. The recommended policy (Fast T2, band 40 to 80) on 489c's six scenarios and the two centrals, three seeds of 1,000 paths.
 Arms of S, ADDED to today's reserve (L's target unchanged): s6 (today: S* = 6 A, the control, 488c's cells), s9, s12, s18, s24, and sb1.5 (S* = 1.5 x the largest refund of the last 10 years, row I-D8g).
 Arms MOVED from L (the same total target): m9, m12, m18, m24, s as above with the lever `l_target_less` = s - 6 (L* less k A, floored at 0; the guru's ruling). s_b has no k, so it is added only.
-s and s_b are set through the fund rows of the headline design (results/headline/run.py `_Rows`), so nothing under model/ changes. The L draws are read from each walk (`dL_refund`).
+s and s_b are set through the fund rows of the headline design (results/292c-headline/run.py `_Rows`), so nothing under model/ changes. The L draws are read from each walk (`dL_refund`).
   NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/498c-reserve-size/run.py --groups 240 --group K --workers 1 --fresh --out out      (--plan: counts and hours; --paths, --horizon, --only: smoke)"""
 import importlib.util
 import sys

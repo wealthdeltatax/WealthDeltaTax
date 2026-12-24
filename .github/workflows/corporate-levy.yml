@@ -1,4 +1,4 @@
-# 270c: the corporate levy as a lever (results/corporate-levy/levy.py): yield sweep (0 to 5.0% of GDP), timing (constant, phased with the retirement of corporation tax, GDP^eps), incidence (share borne by shareholders), at 1.1% and 2.1% growth.
+# 270c: the corporate levy as a lever (results/270c-corporate-levy/levy.py): yield sweep (0 to 5.0% of GDP), timing (constant, phased with the retirement of corporation tax, GDP^eps), incidence (share borne by shareholders), at 1.1% and 2.1% growth.
 # 200 paths at x 2 to 8 (stage 1), then 1,000 paths at the three x nearest each boundary (stage 2). A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main.
 name: 270c corporate-levy study
 run-name: 270c ${{ inputs.by || 'code' }} corporate-levy study
@@ -6,7 +6,7 @@ run-name: 270c ${{ inputs.by || 'code' }} corporate-levy study
 on:
   push:
     branches: ['brief/270-corporate-levy']
-    paths: ['results/corporate-levy/levy.py', 'results/corporate-levy/tables.py']
+    paths: ['results/270c-corporate-levy/levy.py', 'results/270c-corporate-levy/tables.py']
   workflow_dispatch:
     inputs:
       by:
@@ -54,10 +54,10 @@ jobs:
       - name: The study (checks first, then the runs; each run is saved when it ends)
         run: |
           mkdir -p levy-out
-          python -I results/corporate-levy/levy.py --workers "$(nproc)" --out levy-out 2>&1 | tee levy-out/run.log
+          python -I results/270c-corporate-levy/levy.py --workers "$(nproc)" --out levy-out 2>&1 | tee levy-out/run.log
 
       - name: Tables
-        run: python -I results/corporate-levy/tables.py levy-out
+        run: python -I results/270c-corporate-levy/tables.py levy-out
 
       - name: Summary
         if: always()

@@ -1,4 +1,4 @@
-"""292c guards: (a) no tracked file under results/final-run/ is empty (friction 212c: run 2's validation.md was 0 bytes); (b) project/decisions.md keeps every `##` heading listed in decisions_headings.txt (friction 188g: 551 lines cut to 14 passed every check).
+"""292c guards: (a) no tracked file under results/181c-final-run/ is empty (friction 212c: run 2's validation.md was 0 bytes); (b) project/decisions.md keeps every `##` heading listed in decisions_headings.txt (friction 188g: 551 lines cut to 14 passed every check).
 The guru appends a line to the list when adding a heading to decisions.md. Both rules are functions of a root or a text, so a fixture can break them."""
 import subprocess
 from pathlib import Path
@@ -8,7 +8,7 @@ LIST = Path(__file__).with_name('decisions_headings.txt')
 
 
 def empty_tracked(root, files):
-    return [f for f in files if f.startswith('results/final-run/') and (Path(root) / f).is_file() and (Path(root) / f).stat().st_size == 0]
+    return [f for f in files if f.startswith('results/181c-final-run/') and (Path(root) / f).is_file() and (Path(root) / f).stat().st_size == 0]
 
 
 def missing_headings(text, listed):
@@ -21,17 +21,17 @@ def listed():
 
 
 def test_no_tracked_file_under_final_run_is_empty():
-    files = subprocess.run(['git', 'ls-files', 'results/final-run'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    files = subprocess.run(['git', 'ls-files', 'results/181c-final-run'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
     assert files, 'git ls-files listed nothing'
     assert empty_tracked(ROOT, files) == []
 
 
 def test_the_empty_file_rule_fails_on_an_empty_file(tmp_path):
-    (tmp_path / 'results/final-run/r').mkdir(parents=True)
-    (tmp_path / 'results/final-run/r/validation.md').write_text('')
-    (tmp_path / 'results/final-run/r/run-record.md').write_text('x')
-    files = ['results/final-run/r/validation.md', 'results/final-run/r/run-record.md']
-    assert empty_tracked(tmp_path, files) == ['results/final-run/r/validation.md']
+    (tmp_path / 'results/181c-final-run/r').mkdir(parents=True)
+    (tmp_path / 'results/181c-final-run/r/validation.md').write_text('')
+    (tmp_path / 'results/181c-final-run/r/run-record.md').write_text('x')
+    files = ['results/181c-final-run/r/validation.md', 'results/181c-final-run/r/run-record.md']
+    assert empty_tracked(tmp_path, files) == ['results/181c-final-run/r/validation.md']
 
 
 def test_decisions_keeps_every_listed_heading():

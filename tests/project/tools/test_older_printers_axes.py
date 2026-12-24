@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
-PRINTERS = ["pace-of-replacement", "effects-stage-one", "threshold-map", "threshold-growth", "fund-calibration", "promise-floor", "promise-regimes", "line-anchor", "fund-cap", "effects-spending", "ledger-sizes",
-            "transition-burden", "corporate-levy", "corporate-levy-tranche", "corporate-levy-credited", "council-scenario/pace_map"]
+PRINTERS = ["306c-pace-of-replacement", "311c-effects-stage-one", "319c-threshold-map", "335c-threshold-growth", "349c-fund-calibration", "313c-promise-floor", "339c-promise-regimes", "341c-line-anchor", "207c-fund-cap", "321c-effects-spending", "362c-ledger-sizes",
+            "300c-transition-burden", "270c-corporate-levy", "293c-corporate-levy-tranche", "285c-corporate-levy-credited", "268c-council-scenario/pace_map"]
 BARE = re.compile(r"\|\s*(political failure|political fail|fund failure|fund fail|political 0 / c|political %)\s*(%\s*)?\|")
 
 
@@ -26,15 +26,15 @@ def test_a_printer_says_no_axes_and_labels_the_flags(name):
     assert "never\\\" means not by the horizon" in s or "transition-burden" in name
 
 
-@pytest.mark.parametrize("name", ["corporate-levy", "corporate-levy-tranche", "corporate-levy-credited"])
+@pytest.mark.parametrize("name", ["270c-corporate-levy", "293c-corporate-levy-tranche", "285c-corporate-levy-credited"])
 def test_the_75_percent_share_is_a_screening_share(name):
     s = src(name)
     assert "screening share" in s and "not a verdict" in s
 
 
 def test_ledger_sizes_runs_on_its_committed_data_with_no_old_flag_as_a_verdict(tmp_path):
-    (tmp_path / "sizes.json").write_text((ROOT / "results" / "ledger-sizes" / "sizes.json").read_text(encoding="utf-8"), encoding="utf-8")
-    r = subprocess.run([sys.executable, "-I", str(ROOT / "results" / "ledger-sizes" / "tables.py"), str(tmp_path)], capture_output=True, text=True, cwd=ROOT)
+    (tmp_path / "sizes.json").write_text((ROOT / "results" / "362c-ledger-sizes" / "sizes.json").read_text(encoding="utf-8"), encoding="utf-8")
+    r = subprocess.run([sys.executable, "-I", str(ROOT / "results" / "362c-ledger-sizes" / "tables.py"), str(tmp_path)], capture_output=True, text=True, cwd=ROOT)
     assert r.returncode == 0, r.stderr[-500:]
     t = (tmp_path / "tables.md").read_text(encoding="utf-8")
     assert "no axes in this study" in t and "political failure (diagnostic)" in t and "| political failure |" not in t

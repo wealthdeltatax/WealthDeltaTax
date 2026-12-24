@@ -5,7 +5,7 @@ question: Does the Run 9 result pipeline preserve every rerun arm row, and does 
 in-reply-to: none
 supersedes: none
 repo-commit: b12f88a
-sources: https://github.com/wealthdeltatax/WealthDeltaTax/blob/main/results/headline/run9-report.md (2026-12-14); https://github.com/wealthdeltatax/WealthDeltaTax/blob/main/results/headline/run.py (2026-12-14, lines 696-700, 804-815, 890-905); https://github.com/wealthdeltatax/WealthDeltaTax/blob/main/model/model_v3/core/replacement.py (2026-12-14, lines 38-72); https://github.com/wealthdeltatax/WealthDeltaTax/blob/main/tests/model/model_v3/test_replacement.py (2026-12-14, lines 40-48); https://github.com/wealthdeltatax/WealthDeltaTax/blob/main/project/briefs/done/392c-run-9-the-full-suite-with-the-new-levers.md (2026-12-14); https://github.com/wealthdeltatax/WealthDeltaTax/tree/results/288c-49184342133-chunk-1000/results-out/headline-results-1000; https://github.com/wealthdeltatax/WealthDeltaTax/tree/results/288c-49251464422-chunk-1000/results-out/headline-part-0-chunk-1000
+sources: https://github.com/wealthdeltatax/WealthDeltaTax/blob/main/results/292c-headline/run9-report.md (2026-12-14); https://github.com/wealthdeltatax/WealthDeltaTax/blob/main/results/292c-headline/run.py (2026-12-14, lines 696-700, 804-815, 890-905); https://github.com/wealthdeltatax/WealthDeltaTax/blob/main/model/model_v3/core/replacement.py (2026-12-14, lines 38-72); https://github.com/wealthdeltatax/WealthDeltaTax/blob/main/tests/model/model_v3/test_replacement.py (2026-12-14, lines 40-48); https://github.com/wealthdeltatax/WealthDeltaTax/blob/main/project/briefs/done/392c-run-9-the-full-suite-with-the-new-levers.md (2026-12-14); https://github.com/wealthdeltatax/WealthDeltaTax/tree/results/288c-49184342133-chunk-1000/results-out/headline-results-1000; https://github.com/wealthdeltatax/WealthDeltaTax/tree/results/288c-49251464422-chunk-1000/results-out/headline-part-0-chunk-1000
 verified: read-only
 confidence: high
 status: new
@@ -19,14 +19,14 @@ Two issues are worth handing to a full code agent. First, the canonical Run 9 `a
 
 ### 1. Run 9 arm rows are not consolidated
 
-The Run 9 report says: “450 of 456 in the run, 456 of 456 after the rerun” and then explicitly says “The rerun is not part of run 49184342133's merged `arms.csv` (the merged files are untouched)” (`results/headline/run9-report.md`, Run section).
+The Run 9 report says: “450 of 456 in the run, 456 of 456 after the rerun” and then explicitly says “The rerun is not part of run 49184342133's merged `arms.csv` (the merged files are untouched)” (`results/292c-headline/run9-report.md`, Run section).
 
 Read-only inspection of the two published result branches confirms:
 - The canonical merged `arms.csv` on `results/288c-49184342133-chunk-1000` has **450 data rows**.
 - The rerun `arm_rows.json` on `results/288c-49251464422-chunk-1000` has **6 rows**, covering `schedule_397:b:x10:flat_0.1_end_300k` and `schedule_397:b:x20:flat_0.1_end_300k`, three seeds each.
 - Neither rerun cell is present in the canonical CSV.
 
-The code explains the separation. `results/headline/run.py` selects the named jobs for `--arm-cells` at lines 696-700, writes their rows to `arm_rows.json` at line 804, then returns at lines 813-815. The ordinary `finalize()` merger appends arm rows from part artifacts at lines 890-905, but the rerun path deliberately does not call it. The workflow's rerun is a one-part, no-merge operation.
+The code explains the separation. `results/292c-headline/run.py` selects the named jobs for `--arm-cells` at lines 696-700, writes their rows to `arm_rows.json` at line 804, then returns at lines 813-815. The ordinary `finalize()` merger appends arm rows from part artifacts at lines 890-905, but the rerun path deliberately does not call it. The workflow's rerun is a one-part, no-merge operation.
 
 **Impact:** a downstream reader of the canonical Run 9 `arms.csv` sees 450/456, not 456/456. The report records the two rerun results in prose, but the row-level dataset is incomplete. In particular, 408c's cell-by-cell second reading cannot rely on that CSV as a complete 456-row source.
 

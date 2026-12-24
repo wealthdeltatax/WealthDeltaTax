@@ -1,4 +1,4 @@
-# 262c: settle the pension-secured lien in cash each year (results/settlement/run.py): stage A the lien measured and the f = 1 counterfactual (200 paths), stage B the boundary at f of 0 and 1 (1,000 paths, three seeds, the 251c x grid),
+# 262c: settle the pension-secured lien in cash each year (results/262c-settlement/run.py): stage A the lien measured and the f = 1 counterfactual (200 paths), stage B the boundary at f of 0 and 1 (1,000 paths, three seeds, the 251c x grid),
 # stage C the middle designs only if the f = 1 boundary clears the f = 0 interval. A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main.
 # About 20 to 40 minutes on a hosted 4-core runner. The outputs are uploaded as one artifact (the per-path file is large and is not committed).
 name: 262c settlement study
@@ -7,7 +7,7 @@ run-name: 262c ${{ inputs.by || 'code' }} settlement study
 on:
   push:
     branches: ['brief/262-settle-gains-in-cash']
-    paths: ['results/settlement/run.py', 'results/settlement/tables.py']
+    paths: ['results/262c-settlement/run.py', 'results/262c-settlement/tables.py']
   workflow_dispatch:
     inputs:
       by:
@@ -54,10 +54,10 @@ jobs:
       - name: The study (each stage prints when it ends)
         run: |
           mkdir -p settle-out
-          python -I results/settlement/run.py --paths 1000 --lien-paths 200 --workers "$(nproc)" --out settle-out 2>&1 | tee settle-out/run.log
+          python -I results/262c-settlement/run.py --paths 1000 --lien-paths 200 --workers "$(nproc)" --out settle-out 2>&1 | tee settle-out/run.log
 
       - name: Tables
-        run: python -I results/settlement/tables.py settle-out 2>&1 | tee settle-out/tables.log | tail -3
+        run: python -I results/262c-settlement/tables.py settle-out 2>&1 | tee settle-out/tables.log | tail -3
 
       - name: Summary
         if: always()

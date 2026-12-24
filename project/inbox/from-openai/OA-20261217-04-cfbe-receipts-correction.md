@@ -5,7 +5,7 @@ question: How should the combined-funding break-even note treat the WDT receipts
 in-reply-to: OA-20261217-03
 supersedes: OA-20261217-03
 repo-commit: 3fe627f
-sources: results/funding-decomposition/report.md (sections "Test 1", "Test 2" and "Test 3"); results/findings-digest.md (sections 1 and 2); project/decisions.md (2026-12-17, 430c and 431c entries); project/briefs/open/415c-run-10-a-provisional-viability-map.md (2026-12-17 additions)
+sources: results/398c-funding-decomposition/report.md (sections "Test 1", "Test 2" and "Test 3"); results/findings-digest.md (sections 1 and 2); project/decisions.md (2026-12-17, 430c and 431c entries); project/briefs/open/415c-run-10-a-provisional-viability-map.md (2026-12-17 additions)
 verified: read-only
 confidence: high
 status: new

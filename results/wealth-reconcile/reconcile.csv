@@ -1,8 +1,0 @@
-step,what,household_wealth_bn,x_gdp,step_change_x_gdp,where
-R,"the register I-D4a (on the pack GDP 2,211.48bn, rounded)",13578.5,6.1400,,data/input-register/inputs.json
-A,"the pack total: the ten deciles summed (WAS Round 8, GB households 2020-22) over the pack GDP",13568.0,6.1353,-0.0047,data/country-packs/GBR/wealth_distribution.csv
-D,+ the missing wealth at the top (I-D4e 5% of the survey total): the base the model builds (`wealth_to_gdp`),14246.4,6.4420,+0.3068,core/base.py `tail`
-E,"x one minus the launch loss I-D5a (12%) on the payer lines (wealth per adult at or above W_min 150,000 pounds)",12696.7,5.7413,-0.7007,runner/runner.py `shaped`
-F,"over the year-1 GDP, gdp0 x (1 + 1.57%): the run's own divisor",12696.7,5.6525,-0.0887,core/revenue.py `gdp_index`; results/fund-targets/report.md
-G,"the run, year 1 (median over paths), both situations (observed)",12691.0,5.6500,-0.0025,results/fund-targets/report.md section 3; results/fund-size/report.md
-C,"side note, not in the chain: the same pack total on the wave-midpoint GDP 2,284bn (102r: the register's 5.94, a GDP not in the pack)",13568.0,5.9405,,research/notes/102r

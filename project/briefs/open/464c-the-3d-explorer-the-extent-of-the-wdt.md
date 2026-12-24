@@ -6,8 +6,8 @@
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-20
-- **Depends on:** 442c (the grid and export); 463c (the data layer and house style); `results/dashboard/explorer-design.md` (parallel coordinates: the existing way to read many levers at once)
-- **Read:** `results/dashboard/explorer.py`; `project/briefs/open/442c-*.md` R2 R5; `project/negative-impact-register.md`
+- **Depends on:** 442c (the grid and export); 463c (the data layer and house style); `results/230c-dashboard/explorer-design.md` (parallel coordinates: the existing way to read many levers at once)
+- **Read:** `results/230c-dashboard/explorer.py`; `project/briefs/open/442c-*.md` R2 R5; `project/negative-impact-register.md`
 
 ## Goal
 An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches. **The axes are interchangeable** (the author, 2026-12-20: still to explore): any three of the lever and outcome columns can be put on x, y, z and colour, and the viewer can swap them. The chart is for exploring and presenting; papers use 2D slices of the same data (463c).

@@ -650,7 +650,7 @@ One line per row, by part and brief. Each row in its findings file says what was
 | 200-299 | 237c | Boundary figure in the status line | `findings-200-299.md:271` |
 | 200-299 | 238c | No-rule point equals 217c | `findings-200-299.md:278` |
 | 200-299 | 239c | Series kept under 10 MB | `findings-200-299.md:286` |
-| 200-299 | 240c | Append to `results/speedup/ledger.md` | `findings-200-299.md:293` |
+| 200-299 | 240c | Append to `results/192c-speedup/ledger.md` | `findings-200-299.md:293` |
 | 200-299 | 240c | 0 differences against 217c, 231c, 233c at 448 points | `findings-200-299.md:294` |
 | 200-299 | 241c | Run 5 shows all five points | `findings-200-299.md:300` |
 | 200-299 | 243c | Revisit after 238c and 239c | `findings-200-299.md:314` |
@@ -698,7 +698,7 @@ One line per row, by part and brief. Each row in its findings file says what was
 | 300-399 | 338c | Default leaves every output unchanged | `findings-300-399.md:199` |
 | 300-399 | 341c | Wealth growth anchored to the evidence rate | `findings-300-399.md:218` |
 | 300-399 | 350c | Fund cap with L bounded, S on A2 at s 6 | `findings-300-399.md:268` |
-| 300-399 | 352c | Small defects from the triage (groups B and C) in `core/`, `tests/`, `levers.json`, the dashboard, `results/screening/`, `agent-code.md` and the trip… | `findings-300-399.md:281` |
+| 300-399 | 352c | Small defects from the triage (groups B and C) in `core/`, `tests/`, `levers.json`, the dashboard, `results/217c-screening/`, `agent-code.md` and the trip… | `findings-300-399.md:281` |
 | 300-399 | 355c | `model-specs/inputs.md`, `project/judgement-decisions.md`, `model-specs/stock-floor-hypothesis.md` | `findings-300-399.md:298` |
 | 300-399 | 361c | Release X = min(L - c L*, (L - n D) / (1 + n)) | `findings-300-399.md:332` |
 | 300-399 | 367c | Labels only in the ledger | `findings-300-399.md:368` |

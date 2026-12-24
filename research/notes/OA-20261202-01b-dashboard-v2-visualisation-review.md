@@ -6,7 +6,7 @@ question: How should the dashboard v2 views draw on the old papers' visualisatio
 in-reply-to: 230c-dashboard-v2-glossary-fund-and-revenue-views.md
 supersedes: none
 repo-commit: 72b4706
-sources: papers/legacy/5_Valuing_Wealth.md §§5.2, 7.1–7.3; papers/legacy/8_Rates_and_Revenue.md §§2, 4, 7; papers/legacy/9_Parameter_Sweeps.md §§3–8; papers/legacy/9a_Parameter_Sweeps_Appendix.md §B; papers/legacy/19_Taxpayer_Welfare.md §§3–4; results/dashboard/report.md; results/dashboard/build.py; results/screening/report.md; model-specs/metrics.md; model-specs/swf-redesign.md
+sources: papers/legacy/5_Valuing_Wealth.md §§5.2, 7.1–7.3; papers/legacy/8_Rates_and_Revenue.md §§2, 4, 7; papers/legacy/9_Parameter_Sweeps.md §§3–8; papers/legacy/9a_Parameter_Sweeps_Appendix.md §B; papers/legacy/19_Taxpayer_Welfare.md §§3–4; results/230c-dashboard/report.md; results/230c-dashboard/build.py; results/217c-screening/report.md; model-specs/metrics.md; model-specs/swf-redesign.md
 verified: read-only
 confidence: high
 status: new
@@ -42,7 +42,7 @@ The old papers repeatedly used visualisations as tests: heatmaps to locate regio
 
 ### 2. What 228c already gets right, and what v2 improves
 
-results/dashboard/report.md says 228c had boundary, replacement-time, fund-health, fill-year, setting-effect and point-table views, plus selected-point yearly fans. It also records three relevant shortcomings: total tax/GDP was a placeholder; series were thinned to alternate years; and the selected point was needed to see the yearly paths. The page held 896 points across two arms and was 9.5 MB.
+results/230c-dashboard/report.md says 228c had boundary, replacement-time, fund-health, fill-year, setting-effect and point-table views, plus selected-point yearly fans. It also records three relevant shortcomings: total tax/GDP was a placeholder; series were thinned to alternate years; and the selected point was needed to see the yearly paths. The page held 896 points across two arms and was 9.5 MB.
 
 230c addresses the most consequential gaps:
 - Removing the legacy arm avoids presenting an obsolete comparator as if it were an equally valid current model. The required header caveat is important: the household arm is still approximate because class returns are replaced by the fund's asset return (216c).
@@ -84,7 +84,7 @@ The brief asks for a p10–p90 band on M1 but not on its components. That is a r
 The toggle in 230c is correct. Percent of GDP is useful for fiscal scale and comparison across time; real pounds are needed to judge cash liquidity and whether reserves can pay refunds. Do not let the pounds view be a decorative secondary unit. Default fund balances to real pounds if the user is investigating refund capacity, or remember the selected unit independently per tab.
 
 **E. Percentile bands can conceal path sequencing.**
-The old papers often paired distribution summaries with individual historical paths or explicit event markers. A p10–p90 band is useful but does not show whether the low-reserve years and refund spikes occur on the same paths. Keep the five full-path traces where available, and add markers/readouts for the first S-empty year, first L-below-target year, first unpaid refund, first political shortfall and the L backstop. Make clear that the five full paths are illustrative paths, not a tail sample. The 200-path screening run is explicitly exploratory, not a tail-probability estimate (results/screening/report.md).
+The old papers often paired distribution summaries with individual historical paths or explicit event markers. A p10–p90 band is useful but does not show whether the low-reserve years and refund spikes occur on the same paths. Keep the five full-path traces where available, and add markers/readouts for the first S-empty year, first L-below-target year, first unpaid refund, first political shortfall and the L backstop. Make clear that the five full paths are illustrative paths, not a tail sample. The 200-path screening run is explicitly exploratory, not a tail-probability estimate (results/217c-screening/report.md).
 
 **F. The four milestone years need a minimum/trough statistic.**
 The requested years 10, 25, 50 and 100 are useful for long-run direction and align with P6. They are insufficient as the only diagnostic. A reserve could hit zero in year 18, recover by year 25 and appear fine in the milestone table. Pair them with minimum cover, first below-target year and years below target (P7b/P13), plus failure timing and amount (P10/P11).
@@ -106,7 +106,7 @@ The glossary should be global and searchable, but tooltips should explain the me
 
 - I read the canonical Markdown papers and their figure captions/prose, not the underlying historical image files or the original plotting scripts. The comments above concern the intended diagnostic role of each figure, not a pixel-level review.
 - I read the 230c/231c/232c briefs and the current data/report/specification, but could not inspect an in-progress 230c implementation because the brief is still marked ready at the main commit read.
-- The current results/dashboard page is the 228c version. No headless browser or model run was available to me, so I make no claim that any proposed display has been implemented or tested.
+- The current results/230c-dashboard page is the 228c version. No headless browser or model run was available to me, so I make no claim that any proposed display has been implemented or tested.
 - inbox/openai is substantially divergent from current main (compare reports 201 commits ahead and 34 behind, with a merge base well before the current dashboard work). This note is written against main commit 72b4706; the guru should copy the note onto main rather than merge the branch.
 
 ## Suggested next step

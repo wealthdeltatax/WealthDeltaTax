@@ -1,4 +1,4 @@
-# 361c S2: the fund cap with the release `replace_safe` against `replace` and `rebate` (results/fund-cap-fix/). A study run: starts by dispatch or a [run] commit; [smoke] (and not [run]) runs one job at smoke size (50 paths, one seed, 30 years, three cells).
+# 361c S2: the fund cap with the release `replace_safe` against `replace` and `rebate` (results/361c-fund-cap-fix/). A study run: starts by dispatch or a [run] commit; [smoke] (and not [run]) runs one job at smoke size (50 paths, one seed, 30 years, three cells).
 # A push runs net N 1 and 3 x situations a and b x pace x 10 and 20 (8 jobs); a dispatch takes one of each.
 name: 361c fund-cap-fix study
 run-name: 361c ${{ inputs.by || 'code' }} fund-cap-fix N ${{ inputs.net || '1 and 3' }} ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || '10 and 20' }}
@@ -27,8 +27,8 @@ jobs:
     with:
       brief: 361c
       role: ${{ inputs.by || 'code' }}
-      driver: results/fund-cap-fix/run.py --workers {nproc} --stage ${{ matrix.stage }} --x ${{ matrix.x }} --net ${{ matrix.net }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
-      tables: results/fund-cap-fix/tables.py out
+      driver: results/361c-fund-cap-fix/run.py --workers {nproc} --stage ${{ matrix.stage }} --x ${{ matrix.x }} --net ${{ matrix.net }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
+      tables: results/361c-fund-cap-fix/tables.py out
       out_dir: out
       artifact: ${{ format('fund-cap-fix-{0}-x{1}-N{2}-{3}', matrix.stage, matrix.x, matrix.net, github.run_id) }}
       print: tables_fix.md meta.json

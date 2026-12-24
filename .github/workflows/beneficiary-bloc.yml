@@ -1,4 +1,4 @@
-# 296c: the beneficiary bloc of 268c's council case (results/beneficiary-bloc/). A study run: starts by dispatch or a [run] commit.
+# 296c: the beneficiary bloc of 268c's council case (results/296c-beneficiary-bloc/). A study run: starts by dispatch or a [run] commit.
 name: 296c beneficiary-bloc study
 run-name: 296c ${{ inputs.by || 'code' }} beneficiary-bloc study
 on:
@@ -20,7 +20,7 @@ jobs:
     with:
       brief: 296c
       role: ${{ inputs.by || 'code' }}
-      driver: results/beneficiary-bloc/run.py --workers {nproc} --paths ${{ inputs.paths || '1000' }} --seeds ${{ inputs.seeds || '20261118,20261119,20261120' }} --out out
-      tables: results/beneficiary-bloc/tables.py out
+      driver: results/296c-beneficiary-bloc/run.py --workers {nproc} --paths ${{ inputs.paths || '1000' }} --seeds ${{ inputs.seeds || '20261118,20261119,20261120' }} --out out
+      tables: results/296c-beneficiary-bloc/tables.py out
       out_dir: out
       artifact: beneficiary-bloc-results

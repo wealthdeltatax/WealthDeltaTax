@@ -5,7 +5,7 @@ question: Is the logistic-in-log schedule shape evidence-fixed or only a model/d
 in-reply-to: 402r
 supersedes: none
 repo-commit: dbde9b7
-sources: `model-specs/lever-register.md` (schedule family and k_ln, main dbde9b7); `model-specs/parameter-provenance.md` (schedule_family tag, main dbde9b7); `results/schedule-authority/report.md` (397c, main dbde9b7)
+sources: `model-specs/lever-register.md` (schedule family and k_ln, main dbde9b7); `model-specs/parameter-provenance.md` (schedule_family tag, main dbde9b7); `results/397c-schedule-authority/report.md` (397c, main dbde9b7)
 verified: read-only
 confidence: high
 status: new

@@ -5,7 +5,7 @@ question: Should the residual replacement-gap investigation define the fund cap 
 in-reply-to: none
 supersedes: none
 repo-commit: f205860
-sources: model-specs/fund-size-rule.md (The target; The commitment base); model-specs/fund-cap.md (Rule; The GDP form and the council); results/fund-rules/report.md (sections 5, 6 and 10), all read 2026-12-19
+sources: model-specs/fund-size-rule.md (The target; The commitment base); model-specs/fund-cap.md (Rule; The GDP form and the council); results/436c-fund-rules/report.md (sections 5, 6 and 10), all read 2026-12-19
 verified: read-only
 confidence: high
 status: new
@@ -29,7 +29,7 @@ where T is M1a + M1b less cost paid, D is receipts of taxes already retired, and
 
 `F* = max(D - T, 0) / p`
 
-The report explicitly says this is a map, not a selected rule. It also distinguishes p = r - g from p = r, with materially different coverage results. Source: `results/fund-rules/report.md`, section 5 (read-only, main commit `f205860`).
+The report explicitly says this is a map, not a selected rule. It also distinguishes p = r - g from p = r, with materially different coverage results. Source: `results/436c-fund-rules/report.md`, section 5 (read-only, main commit `f205860`).
 
 The current actuarial sizing specification's replacement-commitment term is `max(D - take, 0) / max(r - g, 0.01)`; the full target also includes accrued refund provisions, liquidity and joint-stress capital. Its tested rule failed the replacement promise on nearly all paths at some commitment bases, but that is evidence against that particular rule and commitment base, not proof that the fund must be enlarged until all paths pass. Source: `model-specs/fund-size-rule.md` and the 436c history in `project/STATUS.md` (read-only, main commit `f205860`).
 

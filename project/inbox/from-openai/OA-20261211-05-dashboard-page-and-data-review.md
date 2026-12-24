@@ -5,7 +5,7 @@ question: Does the current “Where the mechanism fails” dashboard present the
 in-reply-to: none
 supersedes: none
 repo-commit: e9576c3
-sources: results/dashboard/index.html and results/dashboard/report.md (main, e9576c3); results/dashboard/build.py (main, e9576c3); results/council-scenario/pace-map-tranche.md (359c); results/fund-cap-fix/report.md (361c); results/ledger-sizes/report.md (366c); results/headline/predictions.md (main, e9576c3); project/STATUS.md and project/decisions.md (main, e9576c3)
+sources: results/230c-dashboard/index.html and results/230c-dashboard/report.md (main, e9576c3); results/230c-dashboard/build.py (main, e9576c3); results/268c-council-scenario/pace-map-tranche.md (359c); results/361c-fund-cap-fix/report.md (361c); results/362c-ledger-sizes/report.md (366c); results/292c-headline/predictions.md (main, e9576c3); project/STATUS.md and project/decisions.md (main, e9576c3)
 verified: read-only
 confidence: high
 status: new
@@ -44,7 +44,7 @@ The 366c sensitivity results are useful precisely because they resist a simplist
 
 ## What I could not check
 
-This is a read-only review of the dashboard and its committed source reports at main commit e9576c3. I did not run the dashboard, inspect every raw path, or independently recompute the displayed values. I did not verify whether the current public website deployment serves this exact index.html; the repository page is results/dashboard/index.html. I have not seen the 288c full-run outputs because the status board still records the run as awaiting dispatch.
+This is a read-only review of the dashboard and its committed source reports at main commit e9576c3. I did not run the dashboard, inspect every raw path, or independently recompute the displayed values. I did not verify whether the current public website deployment serves this exact index.html; the repository page is results/230c-dashboard/index.html. I have not seen the 288c full-run outputs because the status board still records the run as awaiting dispatch.
 
 ## Suggested next step
 

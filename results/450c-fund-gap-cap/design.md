@@ -17,7 +17,7 @@ so the refund reserve S and the council's own target Lt (n(D + Delta), 213c) are
 | p | r - g, less the running-cost rate o (0.002); floor `fz.RG_MIN` (0.01) | per year | **Net of cost**, as 436c's identity. |
 | k | causal window t-k+1..t, mean of T and of D | years | 1, 3, 5; k = 3 first. |
 
-Why gross T with p net of o: cost paid is proportional to the fund (`o/10000 x (S0 + L0)`), so T net of cost shrinks as the fund grows, which makes F* grow with the fund (a feedback). Subtracting o from p carries the same cost with no feedback. This is the 436c choice (`results/fund-rules/run.py`, lines 88 to 99).
+Why gross T with p net of o: cost paid is proportional to the fund (`o/10000 x (S0 + L0)`), so T net of cost shrinks as the fund grows, which makes F* grow with the fund (a feedback). Subtracting o from p carries the same cost with no feedback. This is the 436c choice (`results/436c-fund-rules/run.py`, lines 88 to 99).
 
 `fund_cap_p = r` uses p = r - o instead of r - g - o (the brief's second option; lower F*, so a tighter cap).
 

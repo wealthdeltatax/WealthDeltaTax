@@ -13,11 +13,11 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 400c Searching the council rule parameters
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Search the 399c council parameters (space-filling design, then local refinement) | S1 to S3 merged (PRs 182, 204, 220) | `results/council-search/run.py`, `select.py`, `data/design_cells.csv`, `refine_cells.csv`, `screen_cells.csv`, `screen_scores.csv` | matches |
-| Report the front on fresh seeds beside the search front | stated in report | `results/council-search/data/fresh_cells.csv`, `fresh_rules.csv`; `report.md` mentions fresh 7 times; `front.png` | matches |
+| Search the 399c council parameters (space-filling design, then local refinement) | S1 to S3 merged (PRs 182, 204, 220) | `results/400c-council-search/run.py`, `select.py`, `data/design_cells.csv`, `refine_cells.csv`, `screen_cells.csv`, `screen_scores.csv` | matches |
+| Report the front on fresh seeds beside the search front | stated in report | `results/400c-council-search/data/fresh_cells.csv`, `fresh_rules.csv`; `report.md` mentions fresh 7 times; `front.png` | matches |
 | Pace-only council and unreactive baseline are points on the same plot | stated | `report.md` names both; the plot is `front.png` (image; whether both points are drawn was not inspected) | cannot tell |
 | No rule is chosen | stated | `report.md` (not re-read for a recommendation) | cannot tell |
-| Touches `results/council-search/` and a caller workflow; no model file | stated | `.github/workflows/council-search.yml` | matches |
+| Touches `results/400c-council-search/` and a caller workflow; no model file | stated | `.github/workflows/council-search.yml` | matches |
 
 ### 401c A fund return that falls with the fund's size
 | Instruction | Reported | Code side | Status |
@@ -31,7 +31,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 402r The ONS Round 8 correction and the open source questions
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Four questions (Round 8 correction, ST5 vintage, return gradient, 95 sourceless rows) each get a note with figure, source, date, difference | delivered as OA-20261213-07 to 16 and OA-20261214-01 to 10 | notes live on branch `origin/inbox/openai`, not on main; `results/wealth-reconcile/report.md` cites 402r | cannot tell (the notes were not read; the branch holds them) |
+| Four questions (Round 8 correction, ST5 vintage, return gradient, 95 sourceless rows) each get a note with figure, source, date, difference | delivered as OA-20261213-07 to 16 and OA-20261214-01 to 10 | notes live on branch `origin/inbox/openai`, not on main; `results/390c-wealth-reconcile/report.md` cites 402r | cannot tell (the notes were not read; the branch holds them) |
 | Touches notes on `inbox/openai` only | stated | branch exists | matches |
 
 ### 403c The older study printers and the metrics rows on the three axes
@@ -53,8 +53,8 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 405c The exact cell map of the Round 8 workbook and a comparer
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Exact cell map for every exposed row | PR 201 merged | `results/round8-correction/map.md` | matches |
-| `compare.py`: zero on the January 2025 workbook against itself; finds a one-cell edit | stated | `results/round8-correction/compare.py`, `tests/project/test_round8_compare.py` | matches |
+| Exact cell map for every exposed row | PR 201 merged | `results/405c-round8-correction/map.md` | matches |
+| `compare.py`: zero on the January 2025 workbook against itself; finds a one-cell edit | stated | `results/405c-round8-correction/compare.py`, `tests/project/test_round8_compare.py` | matches |
 | Disagreements with OA notes 03 and 04 listed | stated | listed in `map.md` | matches |
 | Corrected workbook not yet published, so the comparer waits | stated | nothing to check | cannot tell (not the brief's output) |
 
@@ -78,14 +78,14 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 408c A second reading of run 9
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Five questions each answered or given a reason | PR 234 merged | `results/headline-second-reading/report.md`: sections 1 to 5, "What it implies for run 10's axes", "Not answered, and why" | matches |
+| Five questions each answered or given a reason | PR 234 merged | `results/408c-headline-second-reading/report.md`: sections 1 to 5, "What it implies for run 10's axes", "Not answered, and why" | matches |
 | No model run, no model code, no new levers | stated | folder holds scripts and `INPUTS.sha256`; no model file | matches |
 | Read stored run data | stated | `results-out/headline-results-1000/arms.csv` (named in the brief) is not tracked in the repo | cannot tell (inputs are pinned by `INPUTS.sha256`; the data is not on main) |
 
 ### 409c What limits the nine and a two-phase council
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| S1 names the binding constraint by decade | the pace x, not the runway | `results/limits-of-the-nine/report.md`, `data/s1-tables.md` | matches |
+| S1 names the binding constraint by decade | the pace x, not the runway | `results/409c-limits-of-the-nine/report.md`, `data/s1-tables.md` | matches |
 | Two-phase council as a swept lever, year or fund-to-GDP switch, off by default | `phase2_f` with `phase2_year` or `phase2_cover` in `council_control` | `core/council.py` lines 11 to 37: `phase2_f=None` is off; `phase2_year` or `phase2_cover` without `phase2_f` raises | matches |
 | S3 says whether it shortens the nine with breach at most 5% | breach at most 0.2% at x 34; not against a plain x 70 council | `data/s3-tables.md`; `tests/model/model_v3/test_council_phases.py`; smoke `409c-two-phase-council-cover-3-then-half-pace.json` | matches |
 | One lever or key, not a new top-level lever | stated | levers.json has no `phase2_*` top-level key (inside the dict) | matches |
@@ -93,7 +93,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 410c Required taxes that fall as a share of GDP
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Sweep R 0 to 10% by N 10, 20, 30, per channel and combined | S1 to S3 merged (PR 231); later extended to R 0 to 75% by 415c | `results/required-tax-sweep/{run,tables,report}.py/md`, `.github/workflows/410c-required-tax-sweep.yml` | matches |
+| Sweep R 0 to 10% by N 10, 20, 30, per channel and combined | S1 to S3 merged (PR 231); later extended to R 0 to 75% by 415c | `results/410c-required-tax-sweep/{run,tables,report}.py/md`, `.github/workflows/410c-required-tax-sweep.yml` | matches |
 | Endogenous interest: paydown share 0 to 50%, off by default | stated | `levers.json`: `debt_paydown_share` 0, `debt_paydown_fund` moved; note says 0 to 0.5; `tests/model/model_v3/test_debt_paydown.py` | matches |
 | No free scalar beyond the paydown share | stated | two further levers exist: `debt_real_rate_pct` 1.75 and `debt_stock_gdp_pct` 85.2 (chain: no brief names them by key) | in code, not instructed (two sourced inputs of the one mechanism; the note cites JST R6) |
 | Every size labelled assumed | stated | `model-specs/effects.md` channel rules; lever note says "An ASSUMED effect" | matches |
@@ -105,7 +105,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 | `levy_phase: with_retirement`, off by default, `fixed` bit for bit | PR 229 merged | `levers.json` `levy_phase` fixed; `core/levy.py` lines 21 and 27 `PHASES = ('fixed','ramp','with_retirement')` | matches |
 | Phase scale is the share of corporation tax and business rates retired, read year by year in the waterfall | stated | `levy.py` header; `levy_phase_lines` lever (corporation_tax, business_rates); `core/waterfall.py` | matches |
 | Design written before code | stated | `model-specs/corporate-levy.md` line 59 "Coupled to retirement" | matches |
-| Burden table for native shares 41.2 and 46.3% and 100% native as a limit case | stated | `results/corporate-burden/report.md`, `tables.py`; text names 41.2, 46.3 and a 100 native share | matches |
+| Burden table for native shares 41.2 and 46.3% and 100% native as a limit case | stated | `results/411c-corporate-burden/report.md`, `tables.py`; text names 41.2, 46.3 and a 100 native share | matches |
 | Effects layer on companies whose bill falls | productivity effect did not help the failure axes; the cause was not traced | `effect_productivity_pct` lever exists | matches (and 419c was written for the untraced cause) |
 | `with_retirement` with `effect_debt_pct` | not in the brief | `levy.py` line 36 raises | in code, not instructed |
 
@@ -116,7 +116,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 |---|---|---|---|
 | New instrument: after a shortfall year above a trigger raise `tau_h` (and `tau_f`) by a step up to the `tau_m` ceiling, return it after a dwell | merged (PR 232, rebuilt from PR 230) | `levers.json` `levy_top_up` off, note lists trigger, step 0.1, ceiling 0.9, dwell; `core/levy.py`, `core/revenue.py`, `core/waterfall.py`; `tests/model/model_v3/test_levy_top_up.py` | matches |
 | Off by default, every number as before; smoke file | stated | `lever_smoke/412c-levy-top-up.json` | matches |
-| Report the receipt in shortfall years against the loan alternative | stated | `results/levy-top-up/report.md` (4 files in the folder; mentions the loan alternative twice) | matches |
+| Report the receipt in shortfall years against the loan alternative | stated | `results/412c-levy-top-up/report.md` (4 files in the folder; mentions the loan alternative twice) | matches |
 | Brief names the instrument as part of the 399c menu | n/a | a separate lever `levy_top_up`, not a key of `rate_control` (399c) | differs (shape: its own lever, not a menu entry) |
 | Parked afterwards | `project/parked-levers.md` row: none in any setting helped | parked row exists | matches |
 
@@ -125,7 +125,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 |---|---|---|---|
 | Write first how large a fund is against the asset base, then a lever on top of 401c with the fund's share of an external base, off by default | S1 to S3 merged (PR 228) | `model-specs/returns-method.md` section 12; `levers.json` `return_size_effect` share form with `fund_base_gdp` (off), note says "2025 readings: listed equity 40, equity and bonds 81, household wealth 145"; `core/asset_base.py`; smoke `413c-fund-share-of-an-asset-base-of-2-x-gdp.json` | matches |
 | Parameters `fund_base_growth`, `fund_base_elasticity` | stated | both exist (off); no brief names them by key (chain: orphan candidates; 413c names the concepts) | differs (names only) |
-| Sweep the fund-return axis 2.5 to 5.5% and the wealth-growth axis 0.5 to 3% | stated | `results/fund-return-asset-base/{report,map,run}` | matches |
+| Sweep the fund-return axis 2.5 to 5.5% and the wealth-growth axis 0.5 to 3% | stated | `results/413c-fund-return-asset-base/{report,map,run}` | matches |
 | Map of break points against the return and the base with the share at each | break below about 4% | `map.md`; `report.md` line 24 | matches |
 | The base sizes (40 and 81 UK GDPs) | 413c's own figures | 422r and `decisions.md` (2026-12-15) say these look like global equity and equity plus bonds, not UK; the UK household total is about 3.7 GDPs | contradicts (413c's "asset base" and the later reading of the same numbers disagree; 422r closed on the OpenAI note, the lever note still prints the 40 and 81 readings) |
 
@@ -139,11 +139,11 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 415c Run 10, a provisional viability map
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Pace to 100 with a few cells to about 150; wealth-growth 0.5 to 3% and return 2.5 to 5.5%; proactive council lag 1; rate only rises | PR 251 merged | `results/run10/{design,predictions,report,tables}.md`, `run.py`, `.github/workflows/415c-run10.yml` | matches (the design file was not compared cell by cell) |
-| Every arm has its prediction scored | "Predictions scored (24)" | `results/run10/report.md` line 33 | matches |
+| Pace to 100 with a few cells to about 150; wealth-growth 0.5 to 3% and return 2.5 to 5.5%; proactive council lag 1; rate only rises | PR 251 merged | `results/415c-run10/{design,predictions,report,tables}.md`, `run.py`, `.github/workflows/415c-run10.yml` | matches (the design file was not compared cell by cell) |
+| Every arm has its prediction scored | "Predictions scored (24)" | `results/415c-run10/report.md` line 33 | matches |
 | Pension lien in every arm, on by default since 2026-12-17; `lien_netting` net default, gross as an arm | stated | `levers.json` `pension_gain_lien` on, `lien_netting` net; `lever_smoke/433c-lien-netting-gross.json` | matches |
 | 412c top-up, cover switch, productivity effect parked | stated | `project/parked-levers.md` rows for 412c, 409c `phase2_cover`, productivity | matches |
-| Folder `results/run10/` | stated | exists, 11 files | matches |
+| Folder `results/415c-run10/` | stated | exists, 11 files | matches |
 
 ### 416r Source confirmation: every cited fact checked against its source
 | Instruction | Reported | Code side | Status |
@@ -161,7 +161,7 @@ Listed, not audited (they audit the audit).
 ### 419c Why an assumed productivity gain lowers the fund
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Trace one 411c cell (a, levy coupled, productivity none against 10%), one seed, 1,000 paths | PR 236 merged | `results/productivity-trace/{run.py,report.md}`, `.github/workflows/419c-productivity-trace.yml` | matches |
+| Trace one 411c cell (a, levy coupled, productivity none against 10%), one seed, 1,000 paths | PR 236 merged | `results/419c-productivity-trace/{run.py,report.md}`, `.github/workflows/419c-productivity-trace.yml` | matches |
 | Components sum to totals within 1e-8 | the first run stopped on a too-strict gate (4.6e-8 % of GDP float rounding); gate changed to year 100 and relative | `run.py` line 122 to 123: the gate is 1e-8 on `resid_rel_max` and on year-100 residual in % of GDP | differs (the gate was redefined during the run; the report says so) |
 | Name one mechanism; say if the sign is a fault | stated | `report.md` section "The mechanism" | matches |
 | No model change unless a fault | stated | `tests/model/model_v3/test_productivity_trace.py` exists; no lever added | matches |
@@ -177,7 +177,7 @@ Listed, not audited (they audit the audit).
 ### 421c Why the receipts barely follow the asset index
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Decompose the p10 over none receipts ratio into base growth, payer share and rate per payer | PR 239 merged | `results/receipts-trace/{run,report}`, `421c-receipts-trace.yml`, `tests/model/model_v3/test_receipts_trace.py` | matches |
+| Decompose the p10 over none receipts ratio into base growth, payer share and rate per payer | PR 239 merged | `results/421c-receipts-trace/{run,report}`, `421c-receipts-trace.yml`, `tests/model/model_v3/test_receipts_trace.py` | matches |
 | Name one mechanism with the carrying factor; fault or property | stated | `report.md` has the section "Fault or property" and states "A fault candidate, reported and not fixed" about the pension lien | matches |
 | The lien is the carrying factor | the report | 425c then built the lien; 433c made it default | superseded (425c, 433c) |
 
@@ -192,7 +192,7 @@ Listed, not audited (they audit the audit).
 ### 423c Where the fixed-return cell moved between 401c and 413c
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Bisect the first-parent commits of main from 8a6abaab; name the first moving commit with its before and after values; verdict intended or not | PR 240 merged; 389c (`5100f443`, PR 178) moved it, intended; 15.8% at every commit before it, 15.1% from it; 7 paths leave the breach set | `results/return-size-drift/report.md` "Verdict" names `5100f443` and "intended"; `.github/workflows/423c-drift-bisect.yml`; `tests/project/test_return_size_drift.py` | matches |
+| Bisect the first-parent commits of main from 8a6abaab; name the first moving commit with its before and after values; verdict intended or not | PR 240 merged; 389c (`5100f443`, PR 178) moved it, intended; 15.8% at every commit before it, 15.1% from it; 7 paths leave the breach set | `results/423c-return-size-drift/report.md` "Verdict" names `5100f443` and "intended"; `.github/workflows/423c-drift-bisect.yml`; `tests/project/test_return_size_drift.py` | matches |
 | Suspects listed in order (404c, 392c, 399c, 396c, 407c) | stated | the cause was none of them: it is 389c, which the brief's list did not name | differs (the brief's suspect list missed the real cause; the brief says "the neutral counts have not moved since 389c", but 401c was rebased onto a main that already had 389c) |
 | No model change | stated | none | matches |
 
@@ -201,7 +201,7 @@ Listed, not audited (they audit the audit).
 |---|---|---|---|
 | New value `asset` of the threshold `index`; `gdp_pc` stays default; default runs byte-identical | PR 238 merged | `core/threshold.py` line 28 `INDEXES = ('gdp_pc','asset','none')`; `levers.json` `threshold_path.index` is `gdp_pc` | matches |
 | W_min(t) = end threshold x A(t)/A(0), A the lines' aggregate wealth per adult | stated | `threshold.py` line 41 docstring: 'asset' with the lines' mean wealth per adult | matches |
-| Smoke entry, test, report with three indexes side by side labelled scenarios | stated | `lever_smoke/424c-threshold-index-asset.json` and `-asset-descending.json`; `tests/model/model_v3/test_threshold_index.py`; `results/threshold-index/report.md` | matches |
+| Smoke entry, test, report with three indexes side by side labelled scenarios | stated | `lever_smoke/424c-threshold-index-asset.json` and `-asset-descending.json`; `tests/model/model_v3/test_threshold_index.py`; `results/424c-threshold-index/report.md` | matches |
 | Provenance row unranked, not evidenced | stated | `model-specs/parameter-provenance-ranking.csv` names 424c | matches |
 | Which index is right is the council's decision | ruling | `project/parked-levers.md`: the productivity effect row names 424c | matches |
 
@@ -216,23 +216,23 @@ Listed, not audited (they audit the audit).
 ### 426c The fund's size from standard actuarial and solvency rules
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| S1: find where 18 to 31 times GDP comes from; four terms (a) to (d) as % of GDP by decade | PRs 242 and 247 merged | `results/fund-size-rule/report.md` line 37: by decade the binding term is c (the stress capital) first, then d; (a) and (b) under 3% of GDP | matches |
+| S1: find where 18 to 31 times GDP comes from; four terms (a) to (d) as % of GDP by decade | PRs 242 and 247 merged | `results/426c-fund-size-rule/report.md` line 37: by decade the binding term is c (the stress capital) first, then d; (a) and (b) under 3% of GDP | matches |
 | The rule as a hook in its own module with one line in `year_hooks` and `ORDER` | stated | `core/fund_size.py`; `core/waterfall.py` line 33 `ORDER = ('couple','return_size','paydown','fund_size','fund_gap','fund_cap')` | matches |
 | Lever off by default; smoke file; test; provenance row | stated | `fund_size_rule` off, `commit_basis` off, `commit_share` off; `lever_smoke/426c-fund-size-rule-1-in-20-1-year.json`; `tests/model/model_v3/test_fund_size.py` | matches |
 | `fund_size_confidence`, `fund_size_horizon` (confidence and horizon of the stress) | stated | exist (off); no brief names the keys (chain: orphan candidates) | differs (names only) |
-| Included in run 10 as an arm beside the unconstrained fund | stated | the digest block 10 and `results/run10/design.md` | cannot tell (design file not read) |
+| Included in run 10 as an arm beside the unconstrained fund | stated | the digest block 10 and `results/415c-run10/design.md` | cannot tell (design file not read) |
 | Architecture question deferred | "the architecture question is 431c" | 431c exists | matches |
 
 ### 427c The base and the pins before run 10
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| 1. The base reproduces itself (212 and 2, 184 and 0 with the lien off; lien-on cells as reference; 423c cells reproduce) | "reproduces to 1e-9, pins fresh" | `results/pre-run-10/report.md` line 72; `repro_run9.py`, `stored_run9_rows.json` | matches |
+| 1. The base reproduces itself (212 and 2, 184 and 0 with the lien off; lien-on cells as reference; 423c cells reproduce) | "reproduces to 1e-9, pins fresh" | `results/427c-pre-run-10/report.md` line 72; `repro_run9.py`, `stored_run9_rows.json` | matches |
 | 2. Pins and tests fresh: smoke, tripwire, equality, budgets, 20-path numbers | stated | report line 72 | matches |
 | 3. Remove `schedule_family` and `threshold_basis` from `levers.json` with their register rows | stated | neither is in `levers.json`; `lever-register.md` keeps one sentence saying they "had no reader and were deleted" | matches |
 | 3. Range check on `n_one` in `replacement.check()` | stated | `core/replacement.py` lines 63 to 65 raise unless `n_one` is a whole number from 1 to the number of taxes | matches |
-| 4. One-page table of every switch run 10 reads | stated | `results/pre-run-10/switches.md` | matches |
-| 5. Run 10 plan sized: fits the limits with a stated margin | "2.3 times under, 1.7 GB a worker; 2,730 cell-seeds" | `results/pre-run-10/plan.md`, `cost.json` | matches |
-| 6. CGT basis identity test for phi in {0, 0.25, 0.5, 1} | passes | `tests/project/test_basis_identity.py`; `results/pre-run-10/basis_identity.py` | matches |
+| 4. One-page table of every switch run 10 reads | stated | `results/427c-pre-run-10/switches.md` | matches |
+| 5. Run 10 plan sized: fits the limits with a stated margin | "2.3 times under, 1.7 GB a worker; 2,730 cell-seeds" | `results/427c-pre-run-10/plan.md`, `cost.json` | matches |
+| 6. CGT basis identity test for phi in {0, 0.25, 0.5, 1} | passes | `tests/project/test_basis_identity.py`; `results/427c-pre-run-10/basis_identity.py` | matches |
 | "ready for run 10: yes or no, and why" | "yes, with three conditions" | `report.md` line 72 | matches |
 | Item 4 lists 428c's switch if merged; rerun `switches.md` if 428c or 434c merges first | condition 3 | 428c and 434c merged after; no rerun of `switches.md` is recorded | cannot tell |
 
@@ -241,31 +241,31 @@ Listed, not audited (they audit the audit).
 |---|---|---|---|
 | S1: what the code can carry; the smallest change, a switch off by default with a neutral test | PR 250 merged | `levers.json` `declaration` off, note: "off (default: everyone declares true values, every number as before, byte for byte)"; `core/declare.py`, `core/revenue.py`; smoke `428c-declaration.json` | matches |
 | Household arm only | stated | lever note says "Household arm only" | matches |
-| S2 measures on a fine grid of alpha 0.1 to 3 and beyond, nominal, discounted and utility | stated | `results/declaration-thorough/` (24 files), workflow `428c-declaration-thorough.yml` | matches (grid not re-read) |
+| S2 measures on a fine grid of alpha 0.1 to 3 and beyond, nominal, discounted and utility | stated | `results/428c-declaration-thorough/` (24 files), workflow `428c-declaration-thorough.yml` | matches (grid not re-read) |
 | Every claim (i) to (v) has a verdict | stated | report (not re-read claim by claim) | cannot tell |
 | The old zone 0.10 to 1.85 ignored | author | nothing to check | matches |
 
 ### 429c The taxpayer welfare comparison (WFR)
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Re-derive one cell of each table; stored against recomputed within 1e-6 | stored WFR re-derived: 15 cells within 0.01 bp | `results/welfare-fair/check.py` line 133 exits above 1e-6 (0.01 bp); `checks.md` | matches |
-| Equal-robustness chart across theta and h; one-page headline | "headline at equal robustness across theta and h" | `results/welfare-fair/report.md`, `findings-s1.md` | matches |
-| No change to `model/` or the earlier drivers | stated | `results/pre-run-10/basis_identity.py` shows the welfare scripts' basis fault is real and "kept out of the model"; `ext.uplift` and `burden.m12` flagged | matches |
+| Re-derive one cell of each table; stored against recomputed within 1e-6 | stored WFR re-derived: 15 cells within 0.01 bp | `results/429c-welfare-fair/check.py` line 133 exits above 1e-6 (0.01 bp); `checks.md` | matches |
+| Equal-robustness chart across theta and h; one-page headline | "headline at equal robustness across theta and h" | `results/429c-welfare-fair/report.md`, `findings-s1.md` | matches |
+| No change to `model/` or the earlier drivers | stated | `results/427c-pre-run-10/basis_identity.py` shows the welfare scripts' basis fault is real and "kept out of the model"; `ext.uplift` and `burden.m12` flagged | matches |
 | Fault in the welfare scripts (CGT basis) found by 429c S1 | OA-20261216-03 | not fixed ("flagged, not fixed" in `report.md` of 427c) | cannot tell (open fault, outside this brief) |
 
 ### 430c LDW: the majority block
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| S1: a one-page definition (net tax after below net tax before, all nine retired, fund in balance, threshold zero) | PR 245 merged | `results/ldw-majority/` (7 files); `results/beneficiary-envelope/definition.md` repeats it | matches |
-| Block share and saving with the sources of every input named | 85 to 100% of households pay less | `results/ldw-majority/report.md`; `tests/project/test_ldw_majority.py` | matches |
+| S1: a one-page definition (net tax after below net tax before, all nine retired, fund in balance, threshold zero) | PR 245 merged | `results/430c-ldw-majority/` (7 files); `results/443c-beneficiary-envelope/definition.md` repeats it | matches |
+| Block share and saving with the sources of every input named | 85 to 100% of households pay less | `results/430c-ldw-majority/report.md`; `tests/project/test_ldw_majority.py` | matches |
 | Use the nine's rescale | "0.9381 and 98.3%" | `report.md` line 59 "the one rescale (0.9381, was 0.927)"; 354c's 0.927 stale | matches |
-| Hook for a fund file left for 426c | stated | `results/ldw-majority/run.py` reads a fund file (a `--fund-file` option exists in the folder) | matches |
+| Hook for a fund file left for 426c | stated | `results/430c-ldw-majority/run.py` reads a fund file (a `--fund-file` option exists in the folder) | matches |
 | No default change | stated | none | matches |
 
 ### 431c The refund and replacement architecture
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| S1 inventory then S2 arms A, B, C and two references on the same paths | PR 246 merged | `results/architecture/` (8 files), workflow `431c-architecture.yml` | matches |
+| S1 inventory then S2 arms A, B, C and two references on the same paths | PR 246 merged | `results/431c-architecture/` (8 files), workflow `431c-architecture.yml` | matches |
 | Switches off by default and byte neutral; a new small module, not `waterfall.py` (328 lines) | stated | `core/architecture.py` (108 lines); levers `ringfence`, `sustain_gate`, `repay_share` etc. all off; smoke `431c-ringfence-gate.json` | matches |
 | The government's peak and unrepaid claim stated for every arm with a backstop; no default chosen | stated | `report.md` (not re-read per arm) | cannot tell |
 | Result: "a 4 to 16 times GDP year-100 median, the gate not the architecture decides" | 432c text | consistent with `decisions.md`; not recomputed | cannot tell |
@@ -274,12 +274,12 @@ Listed, not audited (they audit the audit).
 ### 432c The majority block on the calibrated fund and the final shape
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Rerun the block once on the calibrated fund and the final shape; sensitivities to return and fund size | retired 2026-12-18 without a run, absorbed into 434c S5a | no 432c folder; `results/beneficiary-envelope/grid.md`, `report.md` cite it | superseded (434c S5a) |
+| Rerun the block once on the calibrated fund and the final shape; sensitivities to return and fund size | retired 2026-12-18 without a run, absorbed into 434c S5a | no 432c folder; `results/443c-beneficiary-envelope/grid.md`, `report.md` cite it | superseded (434c S5a) |
 
 ### 433c The pension-gain lien on by default
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| S1 trace the assessed-tax drop with one table | PR 248 merged | `results/pension-lien-default/report.md`, `tables.md` section 6 reconciliation (run 49889501130) | matches |
+| S1 trace the assessed-tax drop with one table | PR 248 merged | `results/433c-pension-lien-default/report.md`, `tables.md` section 6 reconciliation (run 49889501130) | matches |
 | Default on in code, register and docs | stated | `levers.json` `pension_gain_lien` on; `lever-register.md` line 48 "on (since 433c)"; `lien_netting` net | matches |
 | Off arm still reproduces 421c; smoke file | stated | `lever_smoke/433c-pension-gain-lien-off.json`, `433c-lien-netting-gross.json` | matches |
 | Only the moved pins recaptured, none other | stated | not re-checked | cannot tell |
@@ -291,7 +291,7 @@ Listed, not audited (they audit the audit).
 ### 434c The majority block rebuilt on the household arm
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| S1 definition on the household arm; run above 100% of the year's gain, labelled; sweep tau_0 and k | PR 253 merged | `results/ldw-household/{definition,report,tables}.md`, `run.py`; `report.md` line 32 labels D10b and the Rich List at 195 to 287% of the year's gain | matches |
+| S1 definition on the household arm; run above 100% of the year's gain, labelled; sweep tau_0 and k | PR 253 merged | `results/434c-ldw-household/{definition,report,tables}.md`, `run.py`; `report.md` line 32 labels D10b and the Rich List at 195 to 287% of the year's gain | matches |
 | Cap lift is a driver setting only; no model change | stated | `data/uk-wealth-tables/434c/README.md` and `core/support.py` name 434c (support.py header: 443c G2); no lever added by 434c | matches |
 | Target grid to 31.13% of GDP; the 50% block found or its floor explained | stated | `report.md` (not re-read cell by cell) | cannot tell |
 | S5 and S5a (rerun on run 10's final shape and the calibrated fund) | S5 superseded: 443c merged, 444c holds the block's report of record | 432c also absorbed into 434c S5a, then 434c S5 is itself superseded by 443c and 444c | superseded (443c, 444c); the chain 432c to 434c to 444c is correct but the brief text of 432c still points at 434c S5a |
@@ -300,16 +300,16 @@ Listed, not audited (they audit the audit).
 ### 435c What carries the nine: the two reverse hypotheses
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Wealth-growth axis extended to about 6%; a fund-free cell with r equal to GDP growth; R to 0, 5, 10, 25, 50, 75% | PR 252 merged; "fund-free, the WDT alone covers the nine only by year 300" | `results/carries-the-nine/report.md` lines 13 to 25: W 0.5 to 6, fund-free L 223 to 3,669% of GDP | matches |
+| Wealth-growth axis extended to about 6%; a fund-free cell with r equal to GDP growth; R to 0, 5, 10, 25, 50, 75% | PR 252 merged; "fund-free, the WDT alone covers the nine only by year 300" | `results/435c-carries-the-nine/report.md` lines 13 to 25: W 0.5 to 6, fund-free L 223 to 3,669% of GDP | matches |
 | No model change unless S1 finds R needs one (then stop and ask) | author 2026-12-17 ruled the `raise` case | `levers.json` `line_anchor` has the value `raise`; `runner/line_anchor.py`; smoke `435c-line-anchor-raise.json`; `model-specs/line-anchor.md` section "`raise` (435c)" | differs (a model change was made under a Touches line that said none; the spec cites the author's word, the brief text does not) |
 | Required growth from the identity reported beside every cell | stated | `cells.csv`, `coarse-cells.csv`; `tests/project/test_carries_the_nine.py` | matches |
 | Replace the guru's rough figures (2.3, 4.2, 9.3, 17% growth) by the model's own | stated | report quotes the model's own | cannot tell (not compared figure by figure) |
-| S5: trace the two unexplained cells | decisions line 65 | `435c-trace.yml`; `results/carries-the-nine/s5-report.md` | matches |
+| S5: trace the two unexplained cells | decisions line 65 | `435c-trace.yml`; `results/435c-carries-the-nine/s5-report.md` | matches |
 
 ### 436c The fund's size and the rule that limits it
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Every rule on the same paths, fund as a multiple of GDP, the asset base and the identity | PR 254 merged; "1,248 runs finished" | `results/fund-rules/{inventory,report,tables}.md`, `runs.csv`; `tests/project/test_fund_rules.py`; workflow `436c-fund-rules.yml` | matches |
+| Every rule on the same paths, fund as a multiple of GDP, the asset base and the identity | PR 254 merged; "1,248 runs finished" | `results/436c-fund-rules/{inventory,report,tables}.md`, `runs.csv`; `tests/project/test_fund_rules.py`; workflow `436c-fund-rules.yml` | matches |
 | Premise: the year-100 median is 4 to 16 times GDP at x 10 to 70 | stated in the brief | `report.md` line 9: at x 34 and 70 uncapped the fund is already at the identity, 2.2 to 4.1 x GDP; the report says the brief's "4 to 16 x" does not hold there | contradicts (the brief's premise and the report disagree; the report gives its reason; neither is superseded) |
 | Levers `fund_cap_gdp`, `commit_basis`, `fund_size_rule`, release modes `replace`, `replace_safe`, `rebate` | stated | `levers.json` has `fund_cap_gdp`, `cap_release` (replace default), `commit_basis` off | matches |
 | No model change, no default chosen | stated | none; `core/fund_gap.py` and `fund_cap_gap*` belong to 450c | matches |
@@ -317,7 +317,7 @@ Listed, not audited (they audit the audit).
 ### 437w The feasibility statement
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| `results/feasibility/{statement,claims-ledger,consistency}.md/csv` | PR 258 merged | the four files exist; the ledger has 54 rows; `check_ledger.py` | matches |
+| `results/437w-feasibility/{statement,claims-ledger,consistency}.md/csv` | PR 258 merged | the four files exist; the ledger has 54 rows; `check_ledger.py` | matches |
 | Answers the forgiving-region question with conditions | "supported, with three conditions and one place where it does not hold" | `statement.md` line 7 | matches |
 | Every claim in the ledger with a source and a base | stated | ledger columns include study, run id, pack, lien, seeds, confidence, file | matches (the ledger holds 54 claims; whether the statement has more claims was not counted) |
 | No number is new | stated | not compared | cannot tell |
@@ -339,7 +339,7 @@ Listed, not audited (they audit the audit).
 ### 440c The route split as a range
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| A range on each of the four headlines across the register mix and four UK mixes | PR 255 merged; five statements approved, the register split stays | `results/route-split/report.md` "The headlines as ranges"; `tests/project/test_route_split.py`; workflow `440c-route-split.yml` | matches |
+| A range on each of the four headlines across the register mix and four UK mixes | PR 255 merged; five statements approved, the register split stays | `results/440c-route-split/report.md` "The headlines as ranges"; `tests/project/test_route_split.py`; workflow `440c-route-split.yml` | matches |
 | The register mix cell reproduces the base | stated | `report.md` line 3: run 50272352774, rerun of 50267378004 whose merge step refused a row count, "the parts' numbers are the same" | matches |
 | No model change; the register not edited | stated | none | matches |
 | Self-declaration shares swept | stated | `honest.csv` and the zone files | matches |
@@ -347,7 +347,7 @@ Listed, not audited (they audit the audit).
 ### 441c The death-phase timing sensitivity
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Six phases against 10, 15 and 30, on situations a and b, x 10 and 34, lien on | PR 259 merged | `results/death-phases/` (block.csv, death-phases.md, checks, f1_phases_15) | matches |
+| Six phases against 10, 15 and 30, on situations a and b, x 10 and 34, lien on | PR 259 merged | `results/140c-death-phases/` (block.csv, death-phases.md, checks, f1_phases_15) | matches |
 | The six-phase cell reproduces run 10's base to the digit | stated | `death-phases-checks.md` (not read for the digit) | cannot tell |
 | A verdict by a stated rule (range across counts within 1.5 times the seed range at the 10-phase cell) | "stands except the M1a swing" | `report.md` "Verdict by the rule" and item 9 "wrong in detail" | matches |
 | Phase count already a setting, else a labelled switch | stated | `core/support.py` and `core/burden.py` read a phase count (`n_phase`); no new lever | matches |
@@ -370,14 +370,14 @@ Listed, not audited (they audit the audit).
 |---|---|---|---|
 | rho (the retired share of the last three taxes) as a council parameter; the six stay retired | PR 256 merged | `levers.json` `retired_share` off (a number rho in [0,1] or a dict per tax); `core/replacement.py` (`retired`, `retired_cap`), `runner/fund_switches.py` | matches |
 | Every model change a labelled switch with the default unchanged (the equalities exact) | stated | `lever_smoke/443c-retired-share-0-5.json`; `tests/model/model_v3/test_retired_share.py`, `test_retired_tax_switch.py`, `test_beneficiary_block.py` | matches |
-| The four time measures of the block, labelled, not a pass mark | stated | `results/beneficiary-envelope/definition.md`; `tests/project/test_beneficiary_envelope.py` | matches |
+| The four time measures of the block, labelled, not a pass mark | stated | `results/443c-beneficiary-envelope/definition.md`; `tests/project/test_beneficiary_envelope.py` | matches |
 | rho = 1 reproduces 434c | stated | `test_retired_share.py` (not read for the 434c equality) | cannot tell |
-| Cost plan for 444c | stated | `results/beneficiary-envelope/` cost note and grid | matches |
+| Cost plan for 444c | stated | `results/443c-beneficiary-envelope/` cost note and grid | matches |
 
 ### 444c The beneficiary envelope, part 2
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Viable region and the block's time measures with seeds and ranges | PR 260 merged | `results/beneficiary-envelope/{grid,report,checks,sweep.py,run.py}` | matches |
+| Viable region and the block's time measures with seeds and ranges | PR 260 merged | `results/443c-beneficiary-envelope/{grid,report,checks,sweep.py,run.py}` | matches |
 | G12: headline block counts refunds; the refunds-floored block as a labelled variant; state the 3.82% with no relief | stated | `report.md` and `definition.md` (not read for the 3.82% sentence) | cannot tell |
 | rho = 1 at base reproduces 443c's check; predictions scored | stated | `checks.md` | matches |
 | 54 cell-seeds fail I1 and are labelled "two seeds" | stated | repaired by 449c; `.github/workflows/449c-i1-rerun.yml` reruns them | superseded (449c) |
@@ -386,7 +386,7 @@ Listed, not audited (they audit the audit).
 ### 445c Governing Council chambers
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| DR pool and TP bond measures with seeds and ranges; bond size, floor and b swept, no default | PR 257 merged | `results/chambers/{design,predictions,report}.md`; `tests/project/test_chambers.py`; workflow `445c-chambers.yml` | matches |
+| DR pool and TP bond measures with seeds and ranges; bond size, floor and b swept, no default | PR 257 merged | `results/445c-chambers/{design,predictions,report}.md`; `tests/project/test_chambers.py`; workflow `445c-chambers.yml` | matches |
 | No model change | stated | none | matches |
 | Predictions scored; unknowns named | stated | `report.md` (not re-read) | cannot tell |
 
@@ -409,7 +409,7 @@ Listed, not audited (they audit the audit).
 ### 448c The nine taxes one by one
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Per-tax table; leave-one-tax-out and order-averaged (Shapley) decomposition; case A reproduces 444c | PR 261 merged | `results/nine-taxes/{report,tables,design,predictions,assumptions}.md`, `run.py`, `tables.py`, `report_448c.md`; `tests/project/test_nine_taxes.py`; workflow `448c-nine-taxes.yml` | matches |
+| Per-tax table; leave-one-tax-out and order-averaged (Shapley) decomposition; case A reproduces 444c | PR 261 merged | `results/260c-nine-taxes/{report,tables,design,predictions,assumptions}.md`, `run.py`, `tables.py`, `report_448c.md`; `tests/project/test_nine_taxes.py`; workflow `448c-nine-taxes.yml` | matches |
 | No central incidence chosen; fallback labelled "fallback" | stated | `assumptions.md` | matches |
 | Do not say a tax is the largest household burden | stated | `report.md` (not searched for the phrase) | cannot tell |
 | No model change | stated | none | matches |

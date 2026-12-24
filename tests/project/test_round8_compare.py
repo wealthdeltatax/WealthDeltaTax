@@ -4,7 +4,7 @@ import openpyxl
 import pytest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-spec = importlib.util.spec_from_file_location('r8compare', os.path.join(ROOT, 'results/round8-correction/compare.py'))
+spec = importlib.util.spec_from_file_location('r8compare', os.path.join(ROOT, 'results/405c-round8-correction/compare.py'))
 C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 
 

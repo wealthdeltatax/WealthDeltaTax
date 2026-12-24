@@ -1,6 +1,6 @@
 # 478c S1: assumptions diff, 428c and 440c against the model of record
 
-Read only. No run, no number recomputed. Sources: the 428c brief amendment rulings 1-9 and `results/declaration-thorough/`; `results/route-split/report.md` (440c); `results/tolerant-zone/report.md` (267c, 274c); the 461c brief, runs 10 and 11, `levers.json`, `runner/switches.py`. Direction of effect is my reading of the mechanism, not a measurement. "Rerun" means S2 should carry it as a cell; the author decides.
+Read only. No run, no number recomputed. Sources: the 428c brief amendment rulings 1-9 and `results/428c-declaration-thorough/`; `results/440c-route-split/report.md` (440c); `results/267c-tolerant-zone/report.md` (267c, 274c); the 461c brief, runs 10 and 11, `levers.json`, `runner/switches.py`. Direction of effect is my reading of the mechanism, not a measurement. "Rerun" means S2 should carry it as a cell; the author decides.
 
 Model of record: arm C, proactive council at lag 1, tranche levy N1, pension-gain lien on, `lien_netting` net, fund return 4.74 (3.5 and 5.5 labelled), 300 years, seeds 20261118, 20261125, 20261201, 1,000 paths, 30 death phases in run 12 (code default `N_PHASE = 10`, changes only at the 438c freeze). 460r moved one input, `I-T1d` 19.4 to 19.66. H3f is held (476r).
 

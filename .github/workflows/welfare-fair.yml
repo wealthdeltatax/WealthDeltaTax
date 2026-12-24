@@ -1,4 +1,4 @@
-# 429c: the WFR under equal robustness (results/welfare-fair/run.py). Copy of project/github/study-caller.yml.template.
+# 429c: the WFR under equal robustness (results/429c-welfare-fair/run.py). Copy of project/github/study-caller.yml.template.
 name: 429c welfare fair study
 run-name: 429c ${{ inputs.by || 'code' }} welfare fair study
 on:
@@ -18,8 +18,8 @@ jobs:
     with:
       brief: 429c
       role: ${{ inputs.by || 'code' }}
-      driver: results/welfare-fair/run.py --workers {nproc} --out out
-      tables: results/welfare-fair/tables.py out
+      driver: results/429c-welfare-fair/run.py --workers {nproc} --out out
+      tables: results/429c-welfare-fair/tables.py out
       out_dir: out
       artifact: welfare-fair-results
       pins: 'numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'

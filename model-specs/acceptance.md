@@ -26,7 +26,7 @@ It never passes `--final`. The final run is the author's act (G2); acceptance pr
 
 **Numerics path.** Every digest and pin in this plan (the legacy digest of section 3, the `test_groups` pin, the tripwire baseline) is held on one numpy code path: `NPY_DISABLE_CPU_FEATURES=X86_V4`, which switches off numpy's AVX512 `exp`, `log` and `pow`; the AVX512 and AVX2 results differ in the last bits and, through values that are zero in theory, in some counts (`results/169c-numerics/difference-report.md`). `run.py` (via `model_v3/numerics.py`), the model conftest, the tripwire and the Actions workflow set the variable; on the author's machine it must be set in the shell for anything else that computes a number the pins cover. The acceptance command itself needs nothing extra.
 
-**Split runs (183c).** A run may be made of units that each write a partial file and a merge that writes the one `outputs.json` (`run.py --unit ...`, `--merge DIR`; design `results/split-run/design.md`). The merged file must equal the unsplit run's file byte for byte at the same size, seed, parts and run date; `tests/model/model_v3/test_split_proof.py` (`-m split`) shows it at smoke size, and the merge refuses a mismatched header. The acceptance command above does not run it.
+**Split runs (183c).** A run may be made of units that each write a partial file and a merge that writes the one `outputs.json` (`run.py --unit ...`, `--merge DIR`; design `results/182c-split-run/design.md`). The merged file must equal the unsplit run's file byte for byte at the same size, seed, parts and run date; `tests/model/model_v3/test_split_proof.py` (`-m split`) shows it at smoke size, and the merge refuses a mismatched header. The acceptance command above does not run it.
 
 ## 2. Policies
 
@@ -84,7 +84,7 @@ Tests P8 and P9 (listed under `pack` in `architecture.md` 6.2) are assigned to V
 
 | # | Test | Passes when |
 |---|---|---|
-| C1 | five seeds (the master and four more) at `N1` = 10,000 | the spread (max minus min) of the mean, P10 and P90 of O1, O2, O3 and O4a is at most the limit for that output and statistic in `tests/model/model_v3/c1_limits.json`, in the output's unit; the limits are measured seed noise (`model/tools/c1_noise.py`, `results/converge/c1-noise.md`, brief 187c): q times the standard deviation across seeds at `N1`, q the 99th percentile of the range of five draws; the test lists every output and statistic that fails |
+| C1 | five seeds (the master and four more) at `N1` = 10,000 | the spread (max minus min) of the mean, P10 and P90 of O1, O2, O3 and O4a is at most the limit for that output and statistic in `tests/model/model_v3/c1_limits.json`, in the output's unit; the limits are measured seed noise (`model/tools/c1_noise.py`, `results/187c-converge/c1-noise.md`, brief 187c): q times the standard deviation across seeds at `N1`, q the 99th percentile of the range of five draws; the test lists every output and statistic that fails |
 | C2 | the master seed at `N1` = 20,000 against 10,000 | the mean of each of the four moves by at most 0.05 |
 | C3 | level 2 at `N2` = 400 against 200 (the master seed) | P10 and P90 of the level 1 mean of O1 move by at most 0.10 |
 | C4 | tornado at two seeds | the top three inputs for M1 are the same, in the same order |

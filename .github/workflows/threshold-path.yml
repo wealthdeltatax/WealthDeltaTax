@@ -1,4 +1,4 @@
-# 298c: a threshold that descends over time (results/threshold-path/). A study run: starts by dispatch or a [run] commit.
+# 298c: a threshold that descends over time (results/298c-threshold-path/). A study run: starts by dispatch or a [run] commit.
 name: 298c threshold-path study
 run-name: 298c ${{ inputs.by || 'code' }} threshold-path study
 on:
@@ -19,7 +19,7 @@ jobs:
     with:
       brief: 298c
       role: ${{ inputs.by || 'code' }}
-      driver: results/threshold-path/run.py --workers {nproc} --paths ${{ inputs.paths || '200' }} --out out
-      tables: results/threshold-path/tables.py out
+      driver: results/298c-threshold-path/run.py --workers {nproc} --paths ${{ inputs.paths || '200' }} --out out
+      tables: results/298c-threshold-path/tables.py out
       out_dir: out
       artifact: threshold-path-results

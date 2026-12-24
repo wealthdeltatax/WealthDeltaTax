@@ -329,7 +329,7 @@ Runs, speed-up, checks and outputs (CI, tolerances, dashboard, tables).
 - L590 2026-11-25: Author: if it can be done safely, skip the stage briefs 162c, 163c and 164c
 - L592 2026-11-25: Author: 167c dropped before it started
 - L620 2026-11-26: Author: speed-up goals and order (planning, no brief yet)
-- L628 2026-11-27: Author: 182c design merged (`results/split-run/design.md`)
+- L628 2026-11-27: Author: 182c design merged (`results/182c-split-run/design.md`)
 - L632 2026-11-27: Author: an OpenAI agent joins as a notes-only collaborator
 - L641 2026-11-27: Guru: 183c stage A merged (`model/model_v3/out/split.py` 133 lines and `test_split.py` 17 tests
 - L651 2026-11-28: Guru: 171c merged (zero tolerance, absolute 1e-9, `kernel.neg`, `kernel.pos`, `ZERO_TOL`

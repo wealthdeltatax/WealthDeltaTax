@@ -1,4 +1,4 @@
-# 305c: the end state for stylised households (results/stylised-households/). A study run: starts by dispatch or a [run] commit; a plain push starts nothing.
+# 305c: the end state for stylised households (results/305c-stylised-households/). A study run: starts by dispatch or a [run] commit; a plain push starts nothing.
 name: 305c stylised-households study
 run-name: 305c ${{ inputs.by || 'code' }} stylised-households
 on:
@@ -19,8 +19,8 @@ jobs:
     with:
       brief: 305c
       role: ${{ inputs.by || 'code' }}
-      driver: results/stylised-households/run.py --workers {nproc} --stage core --paths ${{ inputs.paths || '200' }} --horizon 200 --out out
-      tables: results/stylised-households/tables.py out
+      driver: results/305c-stylised-households/run.py --workers {nproc} --stage core --paths ${{ inputs.paths || '200' }} --horizon 200 --out out
+      tables: results/305c-stylised-households/tables.py out
       out_dir: out
       artifact: ${{ format('stylised-households-{0}', github.run_id) }}
       print: meta.json

@@ -50,5 +50,5 @@ G1 default scenario x 30 from the export, other paces by the scenario job. G2 `[
 ## Open for the author or guru
 - `breakeven_fund_Fstar` is as noisy in the figure as in the table; the note says so.
 - Size: `series.csv.gz` is 38.6 MB and streamed (about 5 seconds a figure; `--all` about a minute).
-- The HTML page is the figure's own SVG with a tab per axis mode, a checkbox per drawn series and the plotted numbers in a table; no library, no network. The dashboard's new Charts tab is an iframe of `../463c-charts/charts.html`: it works where `results/` is published beside `results/dashboard/` (opened from the repository, or a site that serves both). The dashboard's data block and `build.py` are untouched.
+- The HTML page is the figure's own SVG with a tab per axis mode, a checkbox per drawn series and the plotted numbers in a table; no library, no network. The dashboard's new Charts tab is an iframe of `../463c-charts/charts.html`: it works where `results/` is published beside `results/230c-dashboard/` (opened from the repository, or a site that serves both). The dashboard's data block and `build.py` are untouched.
 - Tests: `tests/project/tools/test_chart_build.py` (about 60 seconds: it renders all twelve specs). `matplotlib==3.11.2` is in `PIP_PINS` of `model-checks.yml`.

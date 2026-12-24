@@ -1,4 +1,4 @@
-# 307c: the pace-rule jump and two 298c anomalies (results/pace-rule-anomalies/). A study run: starts by dispatch or a [run] commit.
+# 307c: the pace-rule jump and two 298c anomalies (results/307c-pace-rule-anomalies/). A study run: starts by dispatch or a [run] commit.
 # A push runs the four stages in parallel; a dispatch takes one stage.
 name: 307c pace-rule-anomalies study
 run-name: 307c ${{ inputs.by || 'code' }} pace-rule-anomalies ${{ inputs.stage || 'jump trace payers n60' }}
@@ -24,8 +24,8 @@ jobs:
     with:
       brief: 307c
       role: ${{ inputs.by || 'code' }}
-      driver: results/pace-rule-anomalies/run.py --workers {nproc} --stage ${{ matrix.stage }} --out out
-      tables: results/pace-rule-anomalies/tables.py out
+      driver: results/307c-pace-rule-anomalies/run.py --workers {nproc} --stage ${{ matrix.stage }} --out out
+      tables: results/307c-pace-rule-anomalies/tables.py out
       out_dir: out
       artifact: ${{ format('pace-rule-anomalies-{0}-{1}', matrix.stage, github.run_id) }}
       print: tables.md meta_jump.json meta_trace.json meta_payers.json meta_n60.json

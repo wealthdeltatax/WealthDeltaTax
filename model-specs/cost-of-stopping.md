@@ -1,6 +1,6 @@
 # The cost of stopping (309c)
 
-Definitions for `results/cost-of-stopping/`. Analysis only: nothing under `model/` changes. If the WDT halts at the end of year N, what does it still owe, and what has to be put back? Every quantity is per path, in per cent of that year's GDP unless said, read at year N (1, 2, 3, 5, 10, 20, 30, 50, 100), under the 268c council at the scenario `none`, the tranche levy at net 1% of GDP and the paces of 299c (`cell()` of `results/phased-design/run.py`), situations a and b, 200 paths, for `fixed` and the descending paths of 299c (log-linear: GBP 10m over 100 years, 1m over 20, 2m over 100).
+Definitions for `results/309c-cost-of-stopping/`. Analysis only: nothing under `model/` changes. If the WDT halts at the end of year N, what does it still owe, and what has to be put back? Every quantity is per path, in per cent of that year's GDP unless said, read at year N (1, 2, 3, 5, 10, 20, 30, 50, 100), under the 268c council at the scenario `none`, the tranche levy at net 1% of GDP and the paces of 299c (`cell()` of `results/299c-phased-design/run.py`), situations a and b, 200 paths, for `fixed` and the descending paths of 299c (log-linear: GBP 10m over 100 years, 1m over 20, 2m over 100).
 
 ## No refund stock exists in the code; what is read instead
 

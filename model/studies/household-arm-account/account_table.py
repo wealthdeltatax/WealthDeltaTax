@@ -17,7 +17,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'model'))
 HERE = Path(__file__).resolve().parent
-DATA = ROOT / 'results' / 'household-arm-account'   # outputs and stored tables stay here until 163c
+DATA = ROOT / 'results' / '118c-household-arm-account'   # outputs and stored tables stay here until 163c
 
 from model_v3.core import kernel as K, pack as pk, schedule as sc  # noqa: E402
 from model_v3.runner import arm, runner as R  # noqa: E402

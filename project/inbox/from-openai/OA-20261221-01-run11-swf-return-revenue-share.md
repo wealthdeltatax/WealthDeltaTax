@@ -5,7 +5,7 @@ question: Can Run 11 report the share of SWF funding/revenue supplied by investm
 in-reply-to: none
 supersedes: none
 repo-commit: main
-sources: `results/442c-run11/`, especially `report.md`, `tables.md`, run outputs and code; earlier `results/funding-decomposition/report.md` (398c) as a precedent; `project/agents/agent-openai.md`, `project/agents/openai-session-start.md`
+sources: `results/442c-run11/`, especially `report.md`, `tables.md`, run outputs and code; earlier `results/398c-funding-decomposition/report.md` (398c) as a precedent; `project/agents/agent-openai.md`, `project/agents/openai-session-start.md`
 verified: read-only
 confidence: high
 status: new

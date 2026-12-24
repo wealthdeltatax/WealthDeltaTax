@@ -1,10 +1,10 @@
-"""421c: the receipts chain of results/receipts-trace/chain.py multiplies back to the cash receipts exactly, and a wrong factor is caught."""
+"""421c: the receipts chain of results/421c-receipts-trace/chain.py multiplies back to the cash receipts exactly, and a wrong factor is caught."""
 import sys
 from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'results' / 'receipts-trace'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'results' / '421c-receipts-trace'))
 import chain as ch
 
 

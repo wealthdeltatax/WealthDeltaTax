@@ -1,4 +1,4 @@
-# 317c: coupled retirement, the triggered threshold (results/coupled-retirement/). A study run: starts by dispatch or a [run] commit.
+# 317c: coupled retirement, the triggered threshold (results/317c-coupled-retirement/). A study run: starts by dispatch or a [run] commit.
 # A push runs the four stages (situation a or b, GDP constant or history) in parallel; a dispatch takes one stage.
 name: 317c coupled-retirement study
 run-name: 317c ${{ inputs.by || 'code' }} coupled-retirement ${{ inputs.stage || 'a_constant a_history b_constant b_history' }}
@@ -24,8 +24,8 @@ jobs:
     with:
       brief: 317c
       role: ${{ inputs.by || 'code' }}
-      driver: results/coupled-retirement/run.py --workers {nproc} --stage ${{ matrix.stage }} --out out
-      tables: results/coupled-retirement/tables.py out
+      driver: results/317c-coupled-retirement/run.py --workers {nproc} --stage ${{ matrix.stage }} --out out
+      tables: results/317c-coupled-retirement/tables.py out
       out_dir: out
       artifact: ${{ format('coupled-retirement-{0}-{1}', matrix.stage, github.run_id) }}
       print: tables.md meta.json

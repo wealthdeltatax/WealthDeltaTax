@@ -36,4 +36,4 @@ alternatives = [
 ]
 
 [fan]                               # the 342c fan used in S1 to show the house style on existing data
-file = "results/final-run/2026-12-12-selected-bracket/selected_up/fan.csv"
+file = "results/181c-final-run/2026-12-12-selected-bracket/selected_up/fan.csv"

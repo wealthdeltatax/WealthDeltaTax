@@ -1,5 +1,5 @@
-# 423c: where the fixed-return cell moved between 401c and 413c (results/return-size-drift/). A study run: starts by dispatch or a [run] commit; a plain push starts nothing.
-# One job: the cell is checked out commit by commit (git worktree) and run in each tree; about 40 s a cell, 3 cells a commit. `refs` (comma-separated commits) replaces the default list (the base, every first-parent commit touching model/ data/ results/headline/, the head).
+# 423c: where the fixed-return cell moved between 401c and 413c (results/423c-return-size-drift/). A study run: starts by dispatch or a [run] commit; a plain push starts nothing.
+# One job: the cell is checked out commit by commit (git worktree) and run in each tree; about 40 s a cell, 3 cells a commit. `refs` (comma-separated commits) replaces the default list (the base, every first-parent commit touching model/ data/ results/292c-headline/, the head).
 name: 423c drift bisect
 run-name: 423c ${{ inputs.by || 'code' }} drift bisect ${{ inputs.refs || 'scan' }}
 on:
@@ -21,8 +21,8 @@ jobs:
     with:
       brief: 423c
       role: ${{ inputs.by || 'code' }}
-      driver: results/return-size-drift/run.py --base ${{ inputs.base || '180d1f0b5843bb7cd8cf0ea715258d4e885daa35' }} --head ${{ inputs.head || '8a6abaab' }} --refs=${{ inputs.refs }} --out out
-      tables: results/return-size-drift/tables.py out
+      driver: results/423c-return-size-drift/run.py --base ${{ inputs.base || '180d1f0b5843bb7cd8cf0ea715258d4e885daa35' }} --head ${{ inputs.head || '8a6abaab' }} --refs=${{ inputs.refs }} --out out
+      tables: results/423c-return-size-drift/tables.py out
       out_dir: out
       artifact: ${{ format('drift-bisect-{0}', github.run_id) }}
       print: summary.json

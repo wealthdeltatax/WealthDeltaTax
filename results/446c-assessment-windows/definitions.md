@@ -1,6 +1,6 @@
 # 446c S1: assessment windows, definitions and predictions (read only; nothing run)
 
-Sources read: VAL §3.1, §3.2, §8 and the RATES exclusion (`papers/legacy/5_Valuing_Wealth.md`); VAL.A variable table and §E route tables, limitations note (`5a`); `5b` (windows appear only as a proxy); the OpenAI note OA-20261218-10; `model/model_v3/core/burden.py`, `core/revenue.py`, `core/waterfall.py`; `model-specs/comparator.md`, `limitations.md`, `assumptions-ledger.md`; the 440c and fund-rules reports (`results/route-split`, `results/fund-rules`).
+Sources read: VAL §3.1, §3.2, §8 and the RATES exclusion (`papers/legacy/5_Valuing_Wealth.md`); VAL.A variable table and §E route tables, limitations note (`5a`); `5b` (windows appear only as a proxy); the OpenAI note OA-20261218-10; `model/model_v3/core/burden.py`, `core/revenue.py`, `core/waterfall.py`; `model-specs/comparator.md`, `limitations.md`, `assumptions-ledger.md`; the 440c and fund-rules reports (`results/440c-route-split`, `results/436c-fund-rules`).
 
 ## 1. The settlement equations the papers give, and where they are silent
 
@@ -62,7 +62,7 @@ The premium is not calibrated. It is a labelled switch with a range and no defau
 
 ## 5. Measures (all per situation, pace and seed; a and b never pooled)
 
-(a) cash refunds due by year; (b) the accrued but unpaid refund liability by year (the sum over lines of net window balances below zero); (c) tax receipts delayed (the window balances above zero); (d) the reserve the fund needs (the identity as `results/fund-rules` reads it, from the fund's own `S*` and `L*`; I have not re-derived the 436c statement of it, and S2 starts by checking it); (e) breach and its duration (breach is unmet replacement above 0.01% of GDP in some year; reported by year 100 beside any year, as in 435c); (f) premium income and the refund adjustment; (g) election composition (shares by length, and the A3 loading).
+(a) cash refunds due by year; (b) the accrued but unpaid refund liability by year (the sum over lines of net window balances below zero); (c) tax receipts delayed (the window balances above zero); (d) the reserve the fund needs (the identity as `results/436c-fund-rules` reads it, from the fund's own `S*` and `L*`; I have not re-derived the 436c statement of it, and S2 starts by checking it); (e) breach and its duration (breach is unmet replacement above 0.01% of GDP in some year; reported by year 100 beside any year, as in 435c); (f) premium income and the refund adjustment; (g) election composition (shares by length, and the A3 loading).
 
 **The separating diagnostic** (every table): the present value, at the safe rate (0, 1, 2%), of the fund's receipts less refunds to year 300 and to year 100, against the annual arm's (A0), with the difference as a share of the annual PV. A fall in the annual refund cash that is matched by a delayed receipt shows as no difference in PV; a breach that only moves past the horizon shows as the same PV gap at year 300 and a different one at year 100. The tables also carry the in-flight balance at the horizon (the unsettled net window balances), so a year-300 reading is not read as a saving.
 

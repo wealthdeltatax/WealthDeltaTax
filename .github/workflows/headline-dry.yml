@@ -17,8 +17,8 @@ jobs:
     with:
       brief: 288c
       role: ${{ inputs.by || 'code' }}
-      driver: results/headline/run.py --mode dry --workers {nproc} --out out
-      tables: results/headline/dry_tables.py out
+      driver: results/292c-headline/run.py --mode dry --workers {nproc} --out out
+      tables: results/292c-headline/dry_tables.py out
       out_dir: out
       artifact: headline-dry-results
       timeout: 90
@@ -31,7 +31,7 @@ jobs:
     with:
       brief: 288c
       role: ${{ inputs.by || 'code' }}
-      driver: results/headline/run.py --mode dry --chunk 10 --workers {nproc} --out out
+      driver: results/292c-headline/run.py --mode dry --chunk 10 --workers {nproc} --out out
       out_dir: out
       artifact: headline-dry-chunk10
       timeout: 90
@@ -43,7 +43,7 @@ jobs:
     with:
       brief: 342c
       role: ${{ inputs.by || 'code' }}
-      driver: results/headline/run.py --mode dry --workers {nproc} --selected results/headline/dry_selected_test.json --tree selected_test --grounded results/final-run/2026-12-11-run8/headline.json --grounded-axes results/failure-archetypes/tables --out out
+      driver: results/292c-headline/run.py --mode dry --workers {nproc} --selected results/292c-headline/dry_selected_test.json --tree selected_test --grounded results/181c-final-run/2026-12-11-run8/headline.json --grounded-axes results/382c-failure-archetypes/tables --out out
       out_dir: out
       artifact: headline-dry-selected
       timeout: 90
@@ -59,7 +59,7 @@ jobs:
     with:
       brief: 288c
       role: ${{ inputs.by || 'code' }}
-      driver: results/headline/run.py --mode dry --parts 2 --part ${{ matrix.part }} --workers -1 --out out
+      driver: results/292c-headline/run.py --mode dry --parts 2 --part ${{ matrix.part }} --workers -1 --out out
       out_dir: out
       artifact: headline-dry-part-${{ matrix.part }}
       timeout: 90
@@ -71,8 +71,8 @@ jobs:
     with:
       brief: 288c
       role: ${{ inputs.by || 'code' }}
-      driver: results/headline/run.py --mode dry --parts 2 --merge parts --out out
-      tables: results/headline/dry_tables.py out
+      driver: results/292c-headline/run.py --mode dry --parts 2 --merge parts --out out
+      tables: results/292c-headline/dry_tables.py out
       out_dir: out
       artifact: headline-dry-split
       fetch_pattern: headline-dry-part-*

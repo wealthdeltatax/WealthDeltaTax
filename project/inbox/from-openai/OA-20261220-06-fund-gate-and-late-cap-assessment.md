@@ -5,7 +5,7 @@ question: What do 436c and 450c establish, and what is the value and risk of the
 in-reply-to: project/briefs/open/456c-the-gate-steered-by-the-break-even-fund-and-a-late-cap.md
 supersedes: none
 repo-commit: e3ced17
-sources: project/briefs/open/456c-the-gate-steered-by-the-break-even-fund-and-a-late-cap.md; results/450c-fund-gap-cap/design.md; results/450c-fund-gap-cap/report.md; results/450c-fund-gap-cap/verdict.md; results/fund-rules/report.md; model-specs/refund-architecture.md; results/architecture/report.md
+sources: project/briefs/open/456c-the-gate-steered-by-the-break-even-fund-and-a-late-cap.md; results/450c-fund-gap-cap/design.md; results/450c-fund-gap-cap/report.md; results/450c-fund-gap-cap/verdict.md; results/436c-fund-rules/report.md; model-specs/refund-architecture.md; results/431c-architecture/report.md
 verified: read-only
 confidence: high
 status: new
@@ -24,7 +24,7 @@ The completed evidence supports three conclusions:
 
 ### 436c: the control trade-off
 
-results/fund-rules/report.md, section 1, says caps 3 and 5 reduce the fund to 1.7–3.5 times GDP but bring breach in some cells; cap 10 is often nearly inert. The prospective step gate has 0.0% breach in all 18 cells, but at the a x 34 reference cell its median fund is 527% of GDP at year 100 and 14,820% at year 300. Section 3 says no tested arm limits the x 10 fund without a material breach.
+results/436c-fund-rules/report.md, section 1, says caps 3 and 5 reduce the fund to 1.7–3.5 times GDP but bring breach in some cells; cap 10 is often nearly inert. The prospective step gate has 0.0% breach in all 18 cells, but at the a x 34 reference cell its median fund is 527% of GDP at year 100 and 14,820% at year 300. Section 3 says no tested arm limits the x 10 fund without a material breach.
 
 This is conditional model evidence, not a practical fund forecast: the report explicitly says there is no shock scenario, the asset base is held constant, and the huge-fund cost term dominates at extreme sizes.
 
@@ -49,7 +49,7 @@ G2 is worth testing because its trigger avoids the early transition period that 
 
 ### Architecture context
 
-results/architecture/report.md found that the refund architecture variants gave nearly identical results; the gate, rather than the placement of refund risk, determined the replacement trade-off. This reinforces the value of testing the gate/cap interaction rather than reopening the fund-only versus backstop architecture question.
+results/431c-architecture/report.md found that the refund architecture variants gave nearly identical results; the gate, rather than the placement of refund risk, determined the replacement trade-off. This reinforces the value of testing the gate/cap interaction rather than reopening the fund-only versus backstop architecture question.
 
 ## What I could not check
 

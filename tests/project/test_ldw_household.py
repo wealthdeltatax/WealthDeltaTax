@@ -1,4 +1,4 @@
-"""434c: the arithmetic of results/ldw-household/run.py (the joint weights, the block, the scale solver, the heir's cap). The walks of the arm are checked by `run.py --checks`, not here."""
+"""434c: the arithmetic of results/434c-ldw-household/run.py (the joint weights, the block, the scale solver, the heir's cap). The walks of the arm are checked by `run.py --checks`, not here."""
 import importlib.util
 import pathlib
 import sys
@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 ROOT = pathlib.Path(__file__).parents[2]
-SPEC = importlib.util.spec_from_file_location('ldw_household_run', ROOT / 'results' / 'ldw-household' / 'run.py')
+SPEC = importlib.util.spec_from_file_location('ldw_household_run', ROOT / 'results' / '434c-ldw-household' / 'run.py')
 M = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(M)
 

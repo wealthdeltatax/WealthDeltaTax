@@ -1,4 +1,4 @@
-# 315c: decile-specific incidence of income tax, NICs and VAT, and the visible-majority benchmark (results/decile-incidence/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# 315c: decile-specific incidence of income tax, NICs and VAT, and the visible-majority benchmark (results/315c-decile-incidence/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 # A head commit message with [smoke] as well runs the driver on two cells and 20 paths (a check that it runs; not the study). Read a finished run with .github/workflows/read.yml (291c) or the log (decode_read.py).
 name: 315c decile incidence study
 run-name: 315c ${{ inputs.by || 'code' }} decile incidence study
@@ -19,8 +19,8 @@ jobs:
     with:
       brief: 315c
       role: ${{ inputs.by || 'code' }}
-      driver: results/decile-incidence/run.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[smoke]') && '--smoke' || '' }}
-      tables: results/decile-incidence/tables.py out
+      driver: results/315c-decile-incidence/run.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[smoke]') && '--smoke' || '' }}
+      tables: results/315c-decile-incidence/tables.py out
       out_dir: out
       artifact: decile-incidence-results
       timeout: 240

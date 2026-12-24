@@ -1,6 +1,6 @@
 # 288c pre-release audit (guru, started 2026-12-10)
 
-Group 1 of the plan (read-only, no author input), against main after 350c merged. Verdict so far: **no-go for dispatch; S1 has to be built first.** S0's driver predates every ruling since 2026-12-08. Sources: `results/headline/run.py`, `layout.md`, `model/model_v3/levers.json` (66 keys), `model-specs/lever-register.md`, `hand-picked-point-draft.md`, the 356c and 350c drivers and reports, OpenAI notes OA-20261210-05 and -06 (recorded, not rulings).
+Group 1 of the plan (read-only, no author input), against main after 350c merged. Verdict so far: **no-go for dispatch; S1 has to be built first.** S0's driver predates every ruling since 2026-12-08. Sources: `results/292c-headline/run.py`, `layout.md`, `model/model_v3/levers.json` (66 keys), `model-specs/lever-register.md`, `hand-picked-point-draft.md`, the 356c and 350c drivers and reports, OpenAI notes OA-20261210-05 and -06 (recorded, not rulings).
 
 ## Findings
 

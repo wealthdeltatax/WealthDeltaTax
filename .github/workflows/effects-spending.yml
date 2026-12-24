@@ -1,4 +1,4 @@
-# 321c: government spending that does not grow with GDP (results/effects-spending/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# 321c: government spending that does not grow with GDP (results/321c-effects-spending/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 name: 321c effects-spending study
 run-name: 321c ${{ inputs.by || 'code' }} effects-spending study
 on:
@@ -18,8 +18,8 @@ jobs:
     with:
       brief: 321c
       role: ${{ inputs.by || 'code' }}
-      driver: results/effects-spending/run.py --workers {nproc} --out out
-      tables: results/effects-spending/tables.py out
+      driver: results/321c-effects-spending/run.py --workers {nproc} --out out
+      tables: results/321c-effects-spending/tables.py out
       out_dir: out
       artifact: effects-spending-results
       timeout: 300

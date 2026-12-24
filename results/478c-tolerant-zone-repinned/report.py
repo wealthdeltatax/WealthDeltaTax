@@ -16,7 +16,7 @@ def load(p):
     return rows
 
 
-NEW, OLD = load(SRC), load('results/declaration-thorough/measure.csv')
+NEW, OLD = load(SRC), load('results/428c-declaration-thorough/measure.csv')
 OPEN = dict(alpha='grandfathered', honest='honest open')
 
 

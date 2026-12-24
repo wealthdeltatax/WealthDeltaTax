@@ -1,4 +1,4 @@
-# 308c: the current tax system under the same draws and shocks (results/current-system-comparator/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# 308c: the current tax system under the same draws and shocks (results/308c-current-system-comparator/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 # Read a finished run with .github/workflows/read.yml (291c); no read workflow is written for this brief.
 name: 308c current-system comparator study
 run-name: 308c ${{ inputs.by || 'code' }} current-system comparator study
@@ -19,8 +19,8 @@ jobs:
     with:
       brief: 308c
       role: ${{ inputs.by || 'code' }}
-      driver: results/current-system-comparator/run.py --workers {nproc} --out out --ranges real --vintage real
-      tables: results/current-system-comparator/tables.py out
+      driver: results/308c-current-system-comparator/run.py --workers {nproc} --out out --ranges real --vintage real
+      tables: results/308c-current-system-comparator/tables.py out
       out_dir: out
       artifact: current-system-comparator-results
       timeout: 200

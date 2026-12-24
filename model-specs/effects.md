@@ -61,7 +61,7 @@ Behaviour simulated, political durability, institutional stress, a coupled retir
 
 (The model applies F to the six and the nine taxes' receipts, not to total spending; the table reads e as the drift of the whole of spending, to compare with evidence.)
 
-**Zero equals today.** e = 1 is the default and `setting` returns None when every other lever is 0 as well; a run with e = 1 and another lever on changes only the other lever's effect. Break-evens, the gap (payers' wealth growth against the growth of the replaced revenue) and the package are the study's (`results/effects-spending/`).
+**Zero equals today.** e = 1 is the default and `setting` returns None when every other lever is 0 as well; a run with e = 1 and another lever on changes only the other lever's effect. Break-evens, the gap (payers' wealth growth against the growth of the replaced revenue) and the package are the study's (`results/321c-effects-spending/`).
 
 
 ## Required-tax sweep (brief 410c): the channel rules

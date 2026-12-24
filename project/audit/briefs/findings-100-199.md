@@ -395,7 +395,7 @@ Location `done/`. Status: ready
 | Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
 | Goal | Compare what the household arm implies, untaxed and taxed, with the observed moments the research phase held (099r), so the author can see where the… | ready | 3 acceptance criteria rowed below. | cannot tell |
 | AC1 | `test_legacy_digest` and all suites pass; no model file changed. | test_legacy_digest and all suites pass: met (10 of 10; model_v3 314 passed); no model file changed: met; every row of moments.csv in moments_map.csv… | no def of test_legacy_digest | not in code |
-| AC2 | Every row of `moments.csv` is in `moments_map.csv` with a status; every comparison row names its observed value's source and the definitional differe… | test_legacy_digest and all suites pass: met (10 of 10; model_v3 314 passed); no model file changed: met; every row of moments.csv in moments_map.csv… | moved: moments.csv -> research/tables/099r-held-research-moments/moments.csv, moments_map.csv -> results/household-arm-validation/moments_map.csv | matches |
+| AC2 | Every row of `moments.csv` is in `moments_map.csv` with a status; every comparison row names its observed value's source and the definitional differe… | test_legacy_digest and all suites pass: met (10 of 10; model_v3 314 passed); no model file changed: met; every row of moments.csv in moments_map.csv… | moved: moments.csv -> research/tables/099r-held-research-moments/moments.csv, moments_map.csv -> results/125c-household-arm-validation/moments_map.csv | matches |
 | AC3 | No parameter, register row or label is changed; any suggestion is written as a suggestion in the note. | test_legacy_digest and all suites pass: met (10 of 10; model_v3 314 passed); no model file changed: met; every row of moments.csv in moments_map.csv… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
 | Files named in Touches and Design | 4 paths | — | 4 named paths: 3 moved, 1 missing. Absent e.g. docs/model-v3/household-arm-validation/. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
 
@@ -687,7 +687,7 @@ Location `done/`. Status: ready (after 057c block 3; can start the timing block 
 | Status vs location | file is in done/ | Status line: "ready (after 057c block 3; can start the timing block now)" | Status field was not updated when the brief moved to done/ | differs |
 | Goal | One household evaluation at 20 paths takes 4.9 s (legacy 1.8 s); O1e (break-even return) costs three schedules x (1 + N2) roots x about 13 evaluation… | ready (after 057c block 3; can start the timing block now) | 2 acceptance criteria rowed below. | cannot tell |
 | AC1 | Serial and parallel results byte-identical (checked by the test); all suites pass; `test_legacy_digest` unchanged. | no change report line | no def of test_legacy_digest | not in code |
-| AC2 | `run-cost.md` has the timing tables and the projection. | no change report line | moved: run-cost.md -> results/run-cost/run-cost.md | matches |
+| AC2 | `run-cost.md` has the timing tables and the projection. | no change report line | moved: run-cost.md -> results/150c-run-cost/run-cost.md | matches |
 | Files named in Touches and Design | 7 paths | — | 7 named paths: 7 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
 
 ### 151c-headline-only-evaluation
@@ -1004,11 +1004,11 @@ Location `done/`. Status: done, merged 2026-11-28 (provisional baseline, not the
 
 ### 182c-split-final-run-design
 
-Location `done/`. Status: done, merged 2026-11-27 (design in `results/split-run/design.md`; open questions answered, see decisions)
+Location `done/`. Status: done, merged 2026-11-27 (design in `results/182c-split-run/design.md`; open questions answered, see decisions)
 
 | Item | Instructed | Reported done | Code or artifact at main | Status |
 |---|---|---|---|---|
-| Goal | A final-size run is hours to days of serial work (level 1 and tornado about 79 min per grid point at 1,000 paths on this machine, plus 603 O1e roots… | done, merged 2026-11-27 (design in `results/split-run/design.md`; open questions answered, see decisions) | 3 acceptance criteria rowed below. | matches |
+| Goal | A final-size run is hours to days of serial work (level 1 and tornado about 79 min per grid point at 1,000 paths on this machine, plus 603 O1e roots… | done, merged 2026-11-27 (design in `results/182c-split-run/design.md`; open questions answered, see decisions) | 3 acceptance criteria rowed below. | matches |
 | AC1 | Items 1 to 7 each answered with a decision and the evidence (file and line for the seams; numbers for the unit costs). | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
 | AC2 | A sentence on what could still make the merge differ from the unsplit file (float summation order across batches is the main one) and how the design… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
 | AC3 | Open questions listed for the author, each with a proposal. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
@@ -1166,7 +1166,7 @@ Location `done/`. Status: done, merged 2026-11-29
 | Item | Instructed | Reported done | Code or artifact at main | Status |
 |---|---|---|---|---|
 | Goal | O1e draw units are 80% of the first full run (34,228 of 43,054 job seconds; 603 roots, 200 draws of 1,000 paths, 13 evaluations per root). | done, merged 2026-11-29 | 2 acceptance criteria rowed below. | matches |
-| AC1 | A report `results/speedup/195c-o1e-draws.md` with the profile, the three estimates and the prototype's measured saving. | report with profile, three estimates and measured saving: met. Lever adopted: byte-identical: met (per-path M1 bit-equal in 186 cases, quick O1e outp… | present: results/speedup/195c-o1e-draws.md | matches |
+| AC1 | A report `results/192c-speedup/195c-o1e-draws.md` with the profile, the three estimates and the prototype's measured saving. | report with profile, three estimates and measured saving: met. Lever adopted: byte-identical: met (per-path M1 bit-equal in 186 cases, quick O1e outp… | present: results/192c-speedup/195c-o1e-draws.md | matches |
 | AC2 | If a lever is adopted: byte-identical (or tolerance rule), unit list unchanged, ledger row, final-size projection of the saving. | report with profile, three estimates and measured saving: met. Lever adopted: byte-identical: met (per-path M1 bit-equal in 186 cases, quick O1e outp… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
 | Deviations | as instructed | reported: the adopted lever (e) is not among the brief's (a) to (c); it is the cheapest cut the profile showed. architecture.md edited for the budget… | Reported by the agent; not independently re-derived. | differs |
 
@@ -1177,7 +1177,7 @@ Location `done/`. Status: done, merged 2026-11-29
 | Item | Instructed | Reported done | Code or artifact at main | Status |
 |---|---|---|---|---|
 | Goal | After 193c the support group is most of level 1 (about 31.6 s of about 62 s per 1,000-path unit at final size; about 45 s per `quick` point at 200 pa… | done, merged 2026-11-29 | 2 acceptance criteria rowed below. | matches |
-| AC1 | A report `results/speedup/196c-support-noise.md` with the table by count, seed and output, the recommendation and the time saving. | no change report line | present: results/speedup/196c-support-noise.md | matches |
+| AC1 | A report `results/192c-speedup/196c-support-noise.md` with the table by count, seed and output, the recommendation and the time saving. | no change report line | present: results/192c-speedup/196c-support-noise.md | matches |
 | AC2 | No change to `main` outside the report and the study script under `model/studies/run-cost/`. | no change report line | present: model/studies/run-cost/ | matches |
 
 ### 197c-feasibility-map-fixed-cost
@@ -1187,7 +1187,7 @@ Location `done/`. Status: done, merged 2026-11-29
 | Item | Instructed | Reported done | Code or artifact at main | Status |
 |---|---|---|---|---|
 | Goal | The map is now a large share of a rough run (about 52 s of 52 s) and a fixed cost of every size. | done, merged 2026-11-29 | 1 acceptance criteria rowed below. | matches |
-| AC1 | A report `results/speedup/197c-map.md` with the profile, the estimates and the measurement; if adopted: map points byte-identical, named schedules un… | report written with profile, estimates and measurement: met. Map points byte-identical: met (4,212 leaves at each of 3 sizes, none differing). Named… | present: results/speedup/197c-map.md; moved: named_specs.py -> model/studies/run-cost/named_specs.py | matches |
+| AC1 | A report `results/192c-speedup/197c-map.md` with the profile, the estimates and the measurement; if adopted: map points byte-identical, named schedules un… | report written with profile, estimates and measurement: met. Map points byte-identical: met (4,212 leaves at each of 3 sizes, none differing). Named… | present: results/192c-speedup/197c-map.md; moved: named_specs.py -> model/studies/run-cost/named_specs.py | matches |
 | Deviations | as instructed | reported: the brief said the map is nearly path-independent; that holds to quick (50 paths) only. At final (1,000 paths) a point costs 17 s against 1… | Reported by the agent; not independently re-derived. | differs |
 
 ### 198c-tornado-call-count
@@ -1197,7 +1197,7 @@ Location `done/`. Status: done, merged 2026-11-29
 | Item | Instructed | Reported done | Code or artifact at main | Status |
 |---|---|---|---|---|
 | Goal | The tornado is 352 of 1,942 s at the 179c profile (18%) and it makes 11 headline evaluations per schedule, each rebuilding the whole household loop. | done, merged 2026-11-29 | 1 acceptance criteria rowed below. | matches |
-| AC1 | A report `results/speedup/198c-tornado.md`; if adopted: the tornado ids byte-identical or within the 171c rule, the unit list unchanged, ledger row. | report `results/speedup/198c-tornado.md`: met. Adopted: tornado ids byte-identical: met (rows byte-identical at 50 and 1,000 paths; `quick` outputs.j… | present: results/speedup/198c-tornado.md | matches |
+| AC1 | A report `results/192c-speedup/198c-tornado.md`; if adopted: the tornado ids byte-identical or within the 171c rule, the unit list unchanged, ledger row. | report `results/192c-speedup/198c-tornado.md`: met. Adopted: tornado ids byte-identical: met (rows byte-identical at 50 and 1,000 paths; `quick` outputs.j… | present: results/192c-speedup/198c-tornado.md | matches |
 | Deviations | as instructed | reported: the brief's routes (a) batching, (b) caching, (c) a lighter evaluation were all set aside: (b) and (c) have no candidate (every read input… | Reported by the agent; not independently re-derived. | differs |
 
 ### 199c-hosted-runner-cpu-spread
@@ -1207,7 +1207,7 @@ Location `done/`. Status: done, merged 2026-11-29
 | Item | Instructed | Reported done | Code or artifact at main | Status |
 |---|---|---|---|---|
 | Goal | The same `quick` job took 975 s on one chip and 1,335 s on another (EPYC 7763 is 1.8 to 2.5x slower than the newer chips on some jobs); a final-size… | done, merged 2026-11-29 | 1 acceptance criteria rowed below. | matches |
-| AC1 | A report `results/speedup/199c-runners.md` with the table by CPU, the options with cost and saving, and a recommendation. No change to the workflow i… | report with the table by CPU, options with cost and saving, recommendation: met. No change to the workflow: met. | present: results/speedup/199c-runners.md | matches |
+| AC1 | A report `results/192c-speedup/199c-runners.md` with the table by CPU, the options with cost and saving, and a recommendation. No change to the workflow i… | report with the table by CPU, options with cost and saving, recommendation: met. No change to the workflow: met. | present: results/192c-speedup/199c-runners.md | matches |
 | Deviations | as instructed | reported: no Actions test run (the session cannot dispatch workflows); the one new measurement is (d) on a local Xeon; a same-commit pair for EPYC 9V… | Reported by the agent; not independently re-derived. | differs |
 
 ## Summary

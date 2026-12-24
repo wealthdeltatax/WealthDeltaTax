@@ -1,4 +1,4 @@
-# 426c: the fund's size from actuarial and solvency rules (results/fund-size-rule/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the S1 smoke size; [run] runs S1 (the decomposition); [dry3] and [run3] the S3 sweep (run3 only after 425c is merged); or dispatch.
+# 426c: the fund's size from actuarial and solvency rules (results/426c-fund-size-rule/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the S1 smoke size; [run] runs S1 (the decomposition); [dry3] and [run3] the S3 sweep (run3 only after 425c is merged); or dispatch.
 name: 426c fund size rule
 run-name: 426c ${{ inputs.by || 'code' }} fund size rule ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry')) && 'dry' || 'run' }}
 on:
@@ -19,8 +19,8 @@ jobs:
     with:
       brief: 426c
       role: ${{ inputs.by || 'code' }}
-      driver: results/fund-size-rule/run.py --smoke --workers {nproc} --out out
-      tables: results/fund-size-rule/tables.py out
+      driver: results/426c-fund-size-rule/run.py --smoke --workers {nproc} --out out
+      tables: results/426c-fund-size-rule/tables.py out
       out_dir: out
       artifact: fund-size-rule-dry
       timeout: 60
@@ -31,8 +31,8 @@ jobs:
     with:
       brief: 426c
       role: ${{ inputs.by || 'code' }}
-      driver: results/fund-size-rule/run.py --workers {nproc} --out out
-      tables: results/fund-size-rule/tables.py out
+      driver: results/426c-fund-size-rule/run.py --workers {nproc} --out out
+      tables: results/426c-fund-size-rule/tables.py out
       out_dir: out
       artifact: fund-size-rule-s1
       timeout: 350
@@ -44,8 +44,8 @@ jobs:
     with:
       brief: 426c
       role: ${{ inputs.by || 'code' }}
-      driver: results/fund-size-rule/sweep.py --smoke --workers {nproc} --out out
-      tables: results/fund-size-rule/tables_sweep.py out
+      driver: results/426c-fund-size-rule/sweep.py --smoke --workers {nproc} --out out
+      tables: results/426c-fund-size-rule/tables_sweep.py out
       out_dir: out
       artifact: fund-size-rule-s3-dry
       timeout: 90
@@ -56,8 +56,8 @@ jobs:
     with:
       brief: 426c
       role: ${{ inputs.by || 'code' }}
-      driver: results/fund-size-rule/sweep.py --workers {nproc} --out out
-      tables: results/fund-size-rule/tables_sweep.py out
+      driver: results/426c-fund-size-rule/sweep.py --workers {nproc} --out out
+      tables: results/426c-fund-size-rule/tables_sweep.py out
       out_dir: out
       artifact: fund-size-rule-s3
       timeout: 350

@@ -5,7 +5,7 @@ question: What are the likely answers to briefs 305c and 308c–311c, and what c
 in-reply-to: none
 supersedes: none
 repo-commit: 60a549a
-sources: `results/pace-of-replacement/report.md`; `results/beneficiary-bloc/report.md`; `results/transition-burden/report.md`; `results/corporate-levy-credited/report.md`; `results/levy-baseline/report.md`; `results/fund-cost-government/report.md`; `results/phased-design/report.md`; `project/briefs/open/305c-the-end-state-for-stylised-households.md`; `project/briefs/open/308c-the-current-system-under-the-same-shocks.md`; `project/briefs/open/309c-the-cost-of-stopping.md`; `project/briefs/open/310c-severity-on-the-marks-and-the-promise-as-a-constraint.md`; `project/briefs/open/311c-economic-effect-scenarios-stage-one.md`; `model-specs/coarse-effects-plan.md`
+sources: `results/306c-pace-of-replacement/report.md`; `results/296c-beneficiary-bloc/report.md`; `results/300c-transition-burden/report.md`; `results/285c-corporate-levy-credited/report.md`; `results/301c-levy-baseline/report.md`; `results/304c-fund-cost-government/report.md`; `results/299c-phased-design/report.md`; `project/briefs/open/305c-the-end-state-for-stylised-households.md`; `project/briefs/open/308c-the-current-system-under-the-same-shocks.md`; `project/briefs/open/309c-the-cost-of-stopping.md`; `project/briefs/open/310c-severity-on-the-marks-and-the-promise-as-a-constraint.md`; `project/briefs/open/311c-economic-effect-scenarios-stage-one.md`; `model-specs/coarse-effects-plan.md`
 verified: read-only
 confidence: medium
 status: new

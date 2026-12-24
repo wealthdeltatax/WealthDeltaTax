@@ -63,11 +63,11 @@ def load():
     sys.path.insert(0, 'model')
     old, sys.argv = sys.argv, ['x', '--stage', 'screen']
     try:
-        s = importlib.util.spec_from_file_location('cs400', 'results/council-search/run.py')
+        s = importlib.util.spec_from_file_location('cs400', 'results/400c-council-search/run.py')
         CS = importlib.util.module_from_spec(s)
         sys.modules['cs400'] = CS
         s.loader.exec_module(CS)
-        s = importlib.util.spec_from_file_location('ar431', 'results/architecture/run.py')
+        s = importlib.util.spec_from_file_location('ar431', 'results/431c-architecture/run.py')
         sys.argv = ['x']
         AR = importlib.util.module_from_spec(s)
         sys.modules['ar431'] = AR

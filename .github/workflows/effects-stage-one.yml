@@ -1,4 +1,4 @@
-# 311c: economic effect scenarios, stage one (results/effects-stage-one/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# 311c: economic effect scenarios, stage one (results/311c-effects-stage-one/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 name: 311c effects-stage-one study
 run-name: 311c ${{ inputs.by || 'code' }} effects-stage-one study
 on:
@@ -18,8 +18,8 @@ jobs:
     with:
       brief: 311c
       role: ${{ inputs.by || 'code' }}
-      driver: results/effects-stage-one/run.py --workers {nproc} --out out
-      tables: results/effects-stage-one/tables.py out
+      driver: results/311c-effects-stage-one/run.py --workers {nproc} --out out
+      tables: results/311c-effects-stage-one/tables.py out
       out_dir: out
       artifact: effects-stage-one-results
       timeout: 330

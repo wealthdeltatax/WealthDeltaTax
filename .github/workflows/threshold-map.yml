@@ -1,4 +1,4 @@
-# 319c: the threshold map (results/threshold-map/). A study run: starts by dispatch or a [run] commit.
+# 319c: the threshold map (results/319c-threshold-map/). A study run: starts by dispatch or a [run] commit.
 # A push runs the six stages (situation a or b, group core, levy or var) in parallel; a dispatch takes one stage.
 # A head commit with [smoke] (and not [run]) runs the same six stages at smoke size (20 paths, one seed, 100 years): a check of the driver, not the study.
 name: 319c threshold-map study
@@ -25,8 +25,8 @@ jobs:
     with:
       brief: 319c
       role: ${{ inputs.by || 'code' }}
-      driver: results/threshold-map/run.py --workers {nproc} --stage ${{ matrix.stage }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
-      tables: results/threshold-map/tables.py out
+      driver: results/319c-threshold-map/run.py --workers {nproc} --stage ${{ matrix.stage }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
+      tables: results/319c-threshold-map/tables.py out
       out_dir: out
       artifact: ${{ format('threshold-map-{0}-{1}', matrix.stage, github.run_id) }}
       print: tables.md meta.json

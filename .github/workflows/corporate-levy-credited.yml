@@ -1,5 +1,5 @@
-# 285c: the credited corporate levy on 268c's council (results/corporate-levy-credited/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
-# Which stage runs is read from results/corporate-levy-credited/stage.json. Read a finished run with .github/workflows/read.yml (291c); no read workflow is written for this brief.
+# 285c: the credited corporate levy on 268c's council (results/285c-corporate-levy-credited/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# Which stage runs is read from results/285c-corporate-levy-credited/stage.json. Read a finished run with .github/workflows/read.yml (291c); no read workflow is written for this brief.
 name: 285c corporate-levy-credited study
 run-name: 285c ${{ inputs.by || 'code' }} corporate-levy-credited study
 on:
@@ -19,8 +19,8 @@ jobs:
     with:
       brief: 285c
       role: ${{ inputs.by || 'code' }}
-      driver: results/corporate-levy-credited/run.py --workers {nproc} --out out
-      tables: results/corporate-levy-credited/tables.py out
+      driver: results/285c-corporate-levy-credited/run.py --workers {nproc} --out out
+      tables: results/285c-corporate-levy-credited/tables.py out
       out_dir: out
       artifact: corporate-levy-credited-results
       timeout: 355

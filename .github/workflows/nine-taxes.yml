@@ -1,4 +1,4 @@
-# 260c: how long until all nine taxes are replaced, and the relaxed schedule sweep (results/nine-taxes/run.py): stage A the 217c schedule at 1,000 paths and three seeds, stage B the schedule sweep at 200 paths, stage C the inverse winners at 1,000 paths,
+# 260c: how long until all nine taxes are replaced, and the relaxed schedule sweep (results/260c-nine-taxes/run.py): stage A the 217c schedule at 1,000 paths and three seeds, stage B the schedule sweep at 200 paths, stage C the inverse winners at 1,000 paths,
 # stage D the feasibility map and the named schedules under the M2 cap at 2 to 8. A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main.
 # About 40 to 70 minutes on a hosted 4-core runner. The outputs are uploaded as one artifact (the per-path file is large and is not committed).
 name: 260c nine-taxes study
@@ -7,7 +7,7 @@ run-name: 260c ${{ inputs.by || 'code' }} nine-taxes study
 on:
   push:
     branches: ['brief/260-nine-taxes']
-    paths: ['results/nine-taxes/run.py', 'results/nine-taxes/tables.py']
+    paths: ['results/260c-nine-taxes/run.py', 'results/260c-nine-taxes/tables.py']
   workflow_dispatch:
     inputs:
       by:
@@ -54,10 +54,10 @@ jobs:
       - name: The study (each stage prints when it ends)
         run: |
           mkdir -p nine-out
-          python -I results/nine-taxes/run.py --paths 1000 --sweep-paths 200 --workers "$(nproc)" --out nine-out 2>&1 | tee nine-out/run.log
+          python -I results/260c-nine-taxes/run.py --paths 1000 --sweep-paths 200 --workers "$(nproc)" --out nine-out 2>&1 | tee nine-out/run.log
 
       - name: Tables
-        run: python -I results/nine-taxes/tables.py nine-out 2>&1 | tee nine-out/tables.log | tail -3
+        run: python -I results/260c-nine-taxes/tables.py nine-out 2>&1 | tee nine-out/tables.log | tail -3
 
       - name: Summary
         if: always()

@@ -1,4 +1,4 @@
-"""Brief 386c: the council's threshold control (core/threshold.py `control_levels`, `stable_years`; results/proactive-council-threshold/design.md): the hand cases of the design note (two-way, one-way, dwell, smoothing, the start gate), that a level reads only the runway of
+"""Brief 386c: the council's threshold control (core/threshold.py `control_levels`, `stable_years`; results/386c-proactive-council-threshold/design.md): the hand cases of the design note (two-way, one-way, dwell, smoothing, the start gate), that a level reads only the runway of
 earlier years and never the situation, that a control that never moves is the fixed path, and that a watching control leaves the replacement as it is. Numpy only."""
 import inspect
 

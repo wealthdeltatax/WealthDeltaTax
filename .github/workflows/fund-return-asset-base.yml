@@ -1,4 +1,4 @@
-# 413c S3: the fund return, wealth growth and the asset base (results/fund-return-asset-base/). A study run: starts by dispatch or a [run] commit; [smoke] (and not [run]) runs one job at smoke size (30 years, three cells).
+# 413c S3: the fund return, wealth growth and the asset base (results/413c-fund-return-asset-base/). A study run: starts by dispatch or a [run] commit; [smoke] (and not [run]) runs one job at smoke size (30 years, three cells).
 # A push runs situations a and b x the unreactive and the proactive council x the two blocks (8 jobs; 24 or 28 cells each, 1,000 paths, 300 years; about two hours a job by 401c's times).
 name: 413c fund return and asset base
 run-name: 413c ${{ inputs.by || 'code' }} fund return study ${{ inputs.block || 'both blocks' }}
@@ -27,8 +27,8 @@ jobs:
     with:
       brief: 413c
       role: ${{ inputs.by || 'code' }}
-      driver: results/fund-return-asset-base/run.py --workers {nproc} --sit ${{ matrix.stage }} --council ${{ matrix.council }} --block ${{ matrix.block }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke --paths 50' || '' }} --out out
-      tables: results/fund-return-asset-base/tables.py out
+      driver: results/413c-fund-return-asset-base/run.py --workers {nproc} --sit ${{ matrix.stage }} --council ${{ matrix.council }} --block ${{ matrix.block }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke --paths 50' || '' }} --out out
+      tables: results/413c-fund-return-asset-base/tables.py out
       out_dir: out
       artifact: ${{ format('fund-return-{0}-{1}-{2}-{3}', matrix.stage, matrix.council, matrix.block, github.run_id) }}
       print: tables.md summary_${{ matrix.stage }}_${{ matrix.council }}_${{ matrix.block }}.json

@@ -1,4 +1,4 @@
-# 318c: what "worse off" looks like in cash (results/cash-settlement/). A study run: starts by dispatch or a [run] commit on code/318-*; a plain push starts nothing.
+# 318c: what "worse off" looks like in cash (results/318c-cash-settlement/). A study run: starts by dispatch or a [run] commit on code/318-*; a plain push starts nothing.
 name: 318c cash-settlement study
 run-name: 318c ${{ inputs.by || 'code' }} cash-settlement study
 on:
@@ -17,8 +17,8 @@ jobs:
     with:
       brief: 318c
       role: ${{ inputs.by || 'code' }}
-      driver: results/cash-settlement/run.py --workers {nproc} --out out
-      tables: results/cash-settlement/tables.py out
+      driver: results/318c-cash-settlement/run.py --workers {nproc} --out out
+      tables: results/318c-cash-settlement/tables.py out
       out_dir: out
       artifact: cash-settlement-results
       timeout: 180

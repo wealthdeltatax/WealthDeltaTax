@@ -5,7 +5,7 @@ question: Should WDT's fund-size problem be reframed as consolidated sovereign a
 in-reply-to: none
 supersedes: none
 repo-commit: b12f88a
-sources: https://www.imf.org/en/topics/fiscal-policies/fiscal-risks/fiscal-risks-toolkit/fiscal-risks-toolkit-psbs (read 2026-12-14); https://www.imf.org/en/topics/fiscal-policies/fiscal-risks/fiscal-risks-toolkit/fiscal-risks-toolkit-fst (read 2026-12-14); https://www.imf.org/external/np/pp/eng/2014/061014.pdf (read 2026-12-14); repo: project/next-phase.md, results/headline/run9-report.md, model-specs/swf-redesign.md, model-specs/promise-regimes.md (main b12f88a)
+sources: https://www.imf.org/en/topics/fiscal-policies/fiscal-risks/fiscal-risks-toolkit/fiscal-risks-toolkit-psbs (read 2026-12-14); https://www.imf.org/en/topics/fiscal-policies/fiscal-risks/fiscal-risks-toolkit/fiscal-risks-toolkit-fst (read 2026-12-14); https://www.imf.org/external/np/pp/eng/2014/061014.pdf (read 2026-12-14); repo: project/next-phase.md, results/292c-headline/run9-report.md, model-specs/swf-redesign.md, model-specs/promise-regimes.md (main b12f88a)
 verified: read-only
 confidence: medium
 status: new
@@ -29,8 +29,8 @@ The IMF's Public Sector Balance Sheet framework consolidates assets, debt and no
 
 ### What the current WDT record says
 
-- Run 9 reports that the fund return, rather than the take, carries replacement in situation a after year 20, and that the fund reaches roughly 18 to 31 times GDP by year 100 in the tested configuration (project/next-phase.md, “The reading so far”; results/headline/run9-report.md, prediction 14).
-- The same report says the return exceeds the take in situation a over the later periods, but the fund's return does not cover replacement in years 21 to 100 at x 50 and x 70. This distinction matters: an accounting return flow, a cash distribution and the fund's ability to finance a scheduled transfer are not interchangeable (results/headline/run9-report.md, prediction 14).
+- Run 9 reports that the fund return, rather than the take, carries replacement in situation a after year 20, and that the fund reaches roughly 18 to 31 times GDP by year 100 in the tested configuration (project/next-phase.md, “The reading so far”; results/292c-headline/run9-report.md, prediction 14).
+- The same report says the return exceeds the take in situation a over the later periods, but the fund's return does not cover replacement in years 21 to 100 at x 50 and x 70. This distinction matters: an accounting return flow, a cash distribution and the fund's ability to finance a scheduled transfer are not interchangeable (results/292c-headline/run9-report.md, prediction 14).
 - The WDT design already distinguishes S (refund reserve), L (tax-replacement reserve), and government backstop claims (model-specs/swf-redesign.md; model-specs/promise-regimes.md). The next phase also proposes an endogenous interest-saving channel (410c). These are useful components, but they do not by themselves establish that the model reports a consolidated sovereign balance sheet or a joint solvency/liquidity/financing-burden stress result.
 
 ## What this could change

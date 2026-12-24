@@ -1,4 +1,4 @@
-# 339c: the three promise regimes (results/promise-regimes/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# 339c: the three promise regimes (results/339c-promise-regimes/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 name: 339c promise-regimes study
 run-name: 339c ${{ inputs.by || 'code' }} promise-regimes study
 on:
@@ -18,8 +18,8 @@ jobs:
     with:
       brief: 339c
       role: ${{ inputs.by || 'code' }}
-      driver: results/promise-regimes/run.py --workers {nproc} --out out
-      tables: results/promise-regimes/tables.py out
+      driver: results/339c-promise-regimes/run.py --workers {nproc} --out out
+      tables: results/339c-promise-regimes/tables.py out
       out_dir: out
       artifact: promise-regimes-results
       timeout: 355

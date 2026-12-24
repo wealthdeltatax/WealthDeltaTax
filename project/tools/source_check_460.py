@@ -96,7 +96,7 @@ setr("REG-I-D9e-S2", None, "S2 Table 5.12 prints the aggregates the register not
 setr("REG-I-D10a-S16", None, "re-tested on the full held text (61 pages): 30.4 does not occur; the nearest cell is -30.45 (p. 32, 'Elastic=0 x Delta Tax'), so 30.4 is a truncation of a different specification, not confirmed")
 setr("REG-I-D10b-S16", None, "re-tested on the full held text (61 pages): 24.2 does not occur; no recipe found in held text")
 setr("REG-I-M8d-S38", None, "re-tested on the full held text (136 pages): 0.71 does not occur; no recipe found")
-setr("OA-REPO-share-b-B145-z0.2", None, "stored cell re-read: median share at year 300 is 0.154348 = 15.4%; the note's 15.5 is a rounding error in the note, not a different run; 2.7 and 6.4 agree", recipe="results/fund-return-asset-base/summary_b_unreactive_base.json cell B0 145 g 2.5% z 0.2, share.median['300'] = 0.154348")
+setr("OA-REPO-share-b-B145-z0.2", None, "stored cell re-read: median share at year 300 is 0.154348 = 15.4%; the note's 15.5 is a rounding error in the note, not a different run; 2.7 and 6.4 agree", recipe="results/413c-fund-return-asset-base/summary_b_unreactive_base.json cell B0 145 g 2.5% z 0.2, share.median['300'] = 0.154348")
 # ---- bibliography rows: the entry now carries the record the reader found
 KEYS = ("Weisbach2000 GarbintiEtAl2026 Hasen2017 ICMIF2020 ResolutionFoundation2020 Shaviro2021 TaxWatch2025 UBS2025 "
         "BollEtAl2026 FungWright2003 IacononoSmedsvik2024 ResolutionFoundation2026 Simons1938 WeylZhang2022 Wilson1980 McKinseyGWW2026 VDem2026 "

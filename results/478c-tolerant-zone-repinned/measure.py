@@ -28,7 +28,7 @@ ARGS = ap.parse_args()
 sys.path.insert(0, 'model')
 _argv = sys.argv
 sys.argv = ['x', '--confirm-full', '415c', '--workers', '1']                                                 # run 10's driver reads its settings at import; nothing runs (its stages are under __main__)
-_s = importlib.util.spec_from_file_location('run10', 'results/run10/run.py')
+_s = importlib.util.spec_from_file_location('run10', 'results/415c-run10/run.py')
 R10 = importlib.util.module_from_spec(_s)
 sys.modules['run10'] = R10
 _s.loader.exec_module(R10)

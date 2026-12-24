@@ -4,7 +4,7 @@ run-name: 373c ${{ inputs.by || 'code' }} dashboard check
 on:
   push:
     branches: ['code/373-*', 'code/374-*', 'code/378-*']
-    paths: ['results/dashboard/**', 'tests/project/tools/test_dashboard_build.py', 'tests/project/tools/test_explorer.py', '.github/workflows/council-scenario-dashboard.yml']
+    paths: ['results/230c-dashboard/**', 'tests/project/tools/test_dashboard_build.py', 'tests/project/tools/test_explorer.py', '.github/workflows/council-scenario-dashboard.yml']
   workflow_dispatch:
     inputs:
       by:
@@ -25,17 +25,17 @@ jobs:
       - run: pip install pytest playwright && python -m playwright install --with-deps chromium
       - name: The committed page is the one build.py makes
         run: |
-          python -I results/dashboard/build.py
-          git diff --exit-code --stat results/dashboard/index.html
-          ls -l results/dashboard/index.html
+          python -I results/230c-dashboard/build.py
+          git diff --exit-code --stat results/230c-dashboard/index.html
+          ls -l results/230c-dashboard/index.html
       - name: The committed explorer is the one explorer.py makes
         run: |
-          python -I results/dashboard/explorer.py
-          git diff --exit-code --stat results/dashboard/explorer.html
-          ls -l results/dashboard/explorer.html
+          python -I results/230c-dashboard/explorer.py
+          git diff --exit-code --stat results/230c-dashboard/explorer.html
+          ls -l results/230c-dashboard/explorer.html
       - name: Test files
         run: python -m pytest tests/project/tools/test_dashboard_build.py tests/project/tools/test_explorer.py -q
       - name: Headless check
-        run: python -I results/dashboard/check_headless.py --shots shots
+        run: python -I results/230c-dashboard/check_headless.py --shots shots
       - uses: actions/upload-artifact@v4
         with: {name: dashboard-shots-373c-374c, path: shots}

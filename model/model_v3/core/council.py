@@ -1,5 +1,5 @@
 """
-council.py -- the proactive council's control: one signed pace, read from the year's observation only (brief 364c, `results/proactive-council/design.md`)
+council.py -- the proactive council's control: one signed pace, read from the year's observation only (brief 364c, `results/364c-proactive-council/design.md`)
 ================================================================================================================================================
 Layer L0.5 (architecture.md 5.1; numpy only, no project import, R8, R11). `replacement.Replacement` builds a `Control` when the lever `council_control` is on and gives it the year's observation (cash c, the long reserve L, its own D);
 it returns the level of the year. The control reads nothing else: not the growth, not the return, not the situation, not the path ahead.

@@ -51,8 +51,8 @@ def _old_declaration_runs(rate_fn, g, V0, alphas):
 
 
 def _zone_runs():
-    """`runs` of results/tolerant-zone/zone.py (the 267c copy of the change), taken from its source: the script parses arguments at import."""
-    src = pathlib.Path(__file__).resolve().parents[3] / 'results' / 'tolerant-zone' / 'zone.py'
+    """`runs` of results/267c-tolerant-zone/zone.py (the 267c copy of the change), taken from its source: the script parses arguments at import."""
+    src = pathlib.Path(__file__).resolve().parents[3] / 'results' / '267c-tolerant-zone' / 'zone.py'
     fn = next(n for n in ast.parse(src.read_text(encoding='utf-8')).body if isinstance(n, ast.FunctionDef) and n.name == 'runs')
     ns = {'np': np, 'K': K}
     exec(compile(ast.Module(body=[fn], type_ignores=[]), str(src), 'exec'), ns)

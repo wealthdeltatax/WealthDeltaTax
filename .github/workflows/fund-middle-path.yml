@@ -1,4 +1,4 @@
-# 350c: the middle path: fund cap, L bounded, S on A2 at s 6, refund promise as a government backstop (results/fund-middle-path/). A study run: starts by dispatch or a [run] commit. S2 (341c merged): `line_anchor: external`, pace x swept at 5, 10, 20, 30.
+# 350c: the middle path: fund cap, L bounded, S on A2 at s 6, refund promise as a government backstop (results/350c-fund-middle-path/). A study run: starts by dispatch or a [run] commit. S2 (341c merged): `line_anchor: external`, pace x swept at 5, 10, 20, 30.
 # A push runs the two situations at each x in parallel (8 jobs); a dispatch takes one situation (stage) and/or one x. A head commit with [smoke] (and not [run]) runs them at smoke size (50 paths, one seed, 30 years, four cells) at x 10 only: a check of the driver, not the study.
 name: 350c fund-middle-path study
 run-name: 350c ${{ inputs.by || 'code' }} fund-middle-path ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || 'sweep' }}
@@ -25,8 +25,8 @@ jobs:
     with:
       brief: 350c
       role: ${{ inputs.by || 'code' }}
-      driver: results/fund-middle-path/run.py --workers {nproc} --stage ${{ matrix.stage }} --x ${{ matrix.x }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
-      tables: results/fund-middle-path/tables.py out
+      driver: results/350c-fund-middle-path/run.py --workers {nproc} --stage ${{ matrix.stage }} --x ${{ matrix.x }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
+      tables: results/350c-fund-middle-path/tables.py out
       out_dir: out
       artifact: ${{ format('fund-middle-path-{0}-x{1}-{2}', matrix.stage, matrix.x, github.run_id) }}
       print: ${{ format('tables_{0}_x{1}.md meta.json', matrix.stage, matrix.x) }}

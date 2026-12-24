@@ -22,7 +22,7 @@ size = (['--paths', str(a.paths)] if a.paths else []) + (['--horizon', str(a.hor
 
 if a.dump:
     sys.argv = ['x', '--dry', '--out', str(Path(a.dump).parent / '_unused')] + size
-    spec = importlib.util.spec_from_file_location('run10', 'results/run10/run.py')
+    spec = importlib.util.spec_from_file_location('run10', 'results/415c-run10/run.py')
     R = importlib.util.module_from_spec(spec)
     sys.modules['run10'] = R
     spec.loader.exec_module(R)

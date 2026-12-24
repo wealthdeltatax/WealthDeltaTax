@@ -1,4 +1,4 @@
-# 449c: re-run the 54 cell-seeds of the 444c sweep that failed invariant I1 (results/beneficiary-envelope/i1-failed.json), at each of the three returns, with the fixed check. Not the sweep: 162 cell-seeds.
+# 449c: re-run the 54 cell-seeds of the 444c sweep that failed invariant I1 (results/443c-beneficiary-envelope/i1-failed.json), at each of the three returns, with the fixed check. Not the sweep: 162 cell-seeds.
 name: 449c i1 rerun
 run-name: 449c ${{ inputs.by || 'code' }} i1 rerun
 on:
@@ -21,7 +21,7 @@ jobs:
     with:
       brief: 449c
       role: ${{ inputs.by || 'code' }}
-      driver: results/beneficiary-envelope/sweep.py --kind fund --jobs-file results/beneficiary-envelope/i1-failed.json --rets ${{ matrix.ret }} --workers {nproc} --out out
+      driver: results/443c-beneficiary-envelope/sweep.py --kind fund --jobs-file results/443c-beneficiary-envelope/i1-failed.json --rets ${{ matrix.ret }} --workers {nproc} --out out
       out_dir: out
       artifact: i1-rerun-${{ matrix.ret }}
       timeout: 120

@@ -5,7 +5,7 @@ question: Can the beneficiary-envelope results be decomposed tax by tax across a
 in-reply-to: none
 supersedes: none
 repo-commit: 642c08d
-sources: results/beneficiary-envelope/definition.md (incidence paragraph and inventory); model/model_v3/core/burden.py (incidence, incidence_status, m4); data/country-packs/GBR/household_incidence.csv (FYE 2023-24); results/incidence-nine/report.md and tables.md (354c); project/briefs/done/354c-non-payer-saving-incidence-for-the-nine-taxes.md
+sources: results/443c-beneficiary-envelope/definition.md (incidence paragraph and inventory); model/model_v3/core/burden.py (incidence, incidence_status, m4); data/country-packs/GBR/household_incidence.csv (FYE 2023-24); results/354c-incidence-nine/report.md and tables.md (354c); project/briefs/done/354c-non-payer-saving-incidence-for-the-nine-taxes.md
 verified: read-only
 confidence: high
 status: new
@@ -53,7 +53,7 @@ The current code and pack imply the following:
 | NICs | Published ONS decile shares in etb; gross-income fallback in proportional | Employee/employer incidence and wage adjustment need to be explicit |
 | VAT | Published ONS decile shares in etb; gross-income fallback in proportional | Decile averages conceal different consumption baskets, zero-rating and saving patterns |
 
-results/incidence-nine/report.md (354c) explicitly says stamp duties and corporation tax use the gross-income fallback in both methods; income tax, NICs and VAT use ONS decile shares under etb; council tax and business rates use the two published shares; IHT and CGT are payer taxes. It also warns that the common rescale reconciles the national mean but does not fix the decile-level disagreement.
+results/354c-incidence-nine/report.md (354c) explicitly says stamp duties and corporation tax use the gross-income fallback in both methods; income tax, NICs and VAT use ONS decile shares under etb; council tax and business rates use the two published shares; IHT and CGT are payer taxes. It also warns that the common rescale reconciles the national mean but does not fix the decile-level disagreement.
 
 ### 3. What the next decomposition should answer
 

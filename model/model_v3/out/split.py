@@ -1,7 +1,7 @@
 """
 split.py -- partial files of a split run, and the checks the merge makes before it reads one (model v3, brief 183c stage A)
 ==========================================================================================================================
-Layer L5 (`out/`; numpy and the standard library only). Design: results/split-run/design.md, sections 2 to 4. A split run is `plan`, then `point` units (level 1 and
+Layer L5 (`out/`; numpy and the standard library only). Design: results/182c-split-run/design.md, sections 2 to 4. A split run is `plan`, then `point` units (level 1 and
 tornado of one grid point), then `o1e` units (the point roots, then batches of draws of one schedule), then the merge. Each unit writes one partial file; this module
 holds what they and the merge share: the byte encoding, the header, the draw slice and its hash, the list of units a run must have, and `check`, which refuses a set of
 partials before anything is merged. It runs no model and writes no file.

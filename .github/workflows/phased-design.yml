@@ -1,4 +1,4 @@
-# 299c: the phased design (results/phased-design/). A study run: starts by dispatch or a [run] commit. A push runs the stages named in the matrix default below in parallel; a dispatch takes one stage (smoke, core, crash, oat, seed, support)
+# 299c: the phased design (results/299c-phased-design/). A study run: starts by dispatch or a [run] commit. A push runs the stages named in the matrix default below in parallel; a dispatch takes one stage (smoke, core, crash, oat, seed, support)
 # and the paths; --part k/n splits a stage across jobs.
 name: 299c phased-design study
 run-name: 299c ${{ inputs.by || 'code' }} phased-design ${{ inputs.stage || 'core crash oat seed support' }}
@@ -26,8 +26,8 @@ jobs:
     with:
       brief: 299c
       role: ${{ inputs.by || 'code' }}
-      driver: results/phased-design/run.py --workers {nproc} --stage ${{ matrix.stage }} --paths ${{ inputs.paths || (matrix.stage == 'seed' && '1000' || '200') }} --part ${{ inputs.part || '1/1' }} --out out
-      tables: results/phased-design/tables.py out
+      driver: results/299c-phased-design/run.py --workers {nproc} --stage ${{ matrix.stage }} --paths ${{ inputs.paths || (matrix.stage == 'seed' && '1000' || '200') }} --part ${{ inputs.part || '1/1' }} --out out
+      tables: results/299c-phased-design/tables.py out
       out_dir: out
       artifact: ${{ format('phased-design-{0}-{1}', matrix.stage, github.run_id) }}
       print: cells.csv meta.json

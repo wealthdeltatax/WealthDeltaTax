@@ -5,7 +5,7 @@ question: Is residual tax-replacement revenue divided by a sustainable fund dist
 in-reply-to: none
 supersedes: none
 repo-commit: f205860d
-sources: repo: model-specs/fund-size-rule.md; model-specs/fund-cap.md; model-specs/swf-redesign.md; model-specs/reserve-targets.md; results/fund-rules/report.md (436c); results/fund-size-rule/report_s3b.md (426c); results/fund-return-asset-base/report.md (413c); project/briefs/done/426c-the-funds-size-from-standard-actuarial-rules.md; project/briefs/done/436c-the-funds-size-and-the-rule-that-limits-it.md; project/STATUS.md (main f205860d)
+sources: repo: model-specs/fund-size-rule.md; model-specs/fund-cap.md; model-specs/swf-redesign.md; model-specs/reserve-targets.md; results/436c-fund-rules/report.md (436c); results/426c-fund-size-rule/report_s3b.md (426c); results/413c-fund-return-asset-base/report.md (413c); project/briefs/done/426c-the-funds-size-from-standard-actuarial-rules.md; project/briefs/done/436c-the-funds-size-and-the-rule-that-limits-it.md; project/STATUS.md (main f205860d)
 verified: read-only
 confidence: high
 status: new
@@ -21,7 +21,7 @@ The proposal should therefore be treated as an extension / operationalisation of
 
 ### 1. The direct match: 436c
 
-results/fund-rules/report.md, section 5, defines the combined-funding condition as:
+results/436c-fund-rules/report.md, section 5, defines the combined-funding condition as:
 
 > T + pF >= D
 
@@ -44,7 +44,7 @@ model-specs/fund-size-rule.md defines term d as:
 
 This is the replacement revenue not carried by the year's net receipts, capitalised as a perpetuity at median return less median GDP growth. The full target adds accrued refund provisions, 12-month liquidity, joint-stress capital, and a chosen share of this replacement commitment.
 
-However, results/fund-size-rule/report_s3b.md diagnoses the failure clearly: the rule failed the replacement promise, not the refund promise. Across 798 runs, no path had an unpaid refund or unpaid cost after S and L, but political ever-breach was 99.9 to 100% for as_built and incremental; the full commitment basis still breached in 19.5 to 100% of paths, with no setting at or below 5%. The note says this diagnoses that particular rule and its commitment base, not actuarial sizing in general.
+However, results/426c-fund-size-rule/report_s3b.md diagnoses the failure clearly: the rule failed the replacement promise, not the refund promise. Across 798 runs, no path had an unpaid refund or unpaid cost after S and L, but political ever-breach was 99.9 to 100% for as_built and incremental; the full commitment basis still breached in 19.5 to 100% of paths, with no setting at or below 5%. The note says this diagnoses that particular rule and its commitment base, not actuarial sizing in general.
 
 The important lesson is not that residual-gap capitalisation is wrong. It is that a target based on a commitment must count the obligations from the correct start date and must not release capital before future obligations are accounted for. The simpler 436c break-even identity is more transparent, but it still needs a dynamic implementation that respects the planned tax-retirement schedule.
 

@@ -15,7 +15,7 @@ def pq(v, p):
 
 
 def identity(D, m1a, m1b, rg):
-    """F* (% of GDP) by year and path: max(D - (M1a + M1b), 0) / max(rg - 0.002, RG_MIN), as 436c (`results/fund-rules/run.py`, `extra`). D, m1a, m1b are (T, P) in % of GDP, rg is (T,) the year's median return less growth, already floored by the caller's RG_MIN."""
+    """F* (% of GDP) by year and path: max(D - (M1a + M1b), 0) / max(rg - 0.002, RG_MIN), as 436c (`results/436c-fund-rules/run.py`, `extra`). D, m1a, m1b are (T, P) in % of GDP, rg is (T,) the year's median return less growth, already floored by the caller's RG_MIN."""
     D, m1a, m1b, rg = (np.asarray(x, float) for x in (D, m1a, m1b, rg))
     return np.maximum(D - (m1a + m1b), 0.0) / np.maximum(rg - 0.002, 0.01)[:, None]
 
@@ -291,7 +291,7 @@ def digit_compare(new_rows, old_rows, tol=1e-9):
 SER_YEARS = tuple(range(1, 101)) + tuple(range(105, 301, 5))     # the model's year y is array row y - 1; the model has no year 0 (its first year is year 1), so the brief's year 0 is not written
 SER_LEVELS = tuple(range(5, 16)) + tuple(range(45, 56)) + tuple(range(85, 96))   # per-seed percentile levels kept around the three reported ones: a job cannot hand its paths on, so the pooled P10, P50, P90 are read from these (an approximation, see `pool_sketches`)
 SER_P = (10, 50, 90)
-BREACH = 0.01                                                    # % of GDP of unmet replacement in a year: 288c's materiality tier, as `fail_pct` (results/proactive-council/run.py)
+BREACH = 0.01                                                    # % of GDP of unmet replacement in a year: 288c's materiality tier, as `fail_pct` (results/364c-proactive-council/run.py)
 # quantity -> (unit, source array, how). `f` is raw.r['fund'] (the waterfall's view), `r` raw.r, `hk` the replacement hook, idn the 436c identity from `combined`.
 QUANTITIES = {
     'fund': ('% of GDP', "f['stock'] (S + L) / gdp", 'p'),

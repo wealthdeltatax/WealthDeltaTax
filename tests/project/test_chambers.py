@@ -1,4 +1,4 @@
-"""445c: the arithmetic of results/chambers/run.py on synthetic records (no walk)."""
+"""445c: the arithmetic of results/445c-chambers/run.py on synthetic records (no walk)."""
 import importlib.util
 import pathlib
 import sys
@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 ROOT = pathlib.Path(__file__).parents[2]
-SPEC = importlib.util.spec_from_file_location('chambers_run', ROOT / 'results' / 'chambers' / 'run.py')
+SPEC = importlib.util.spec_from_file_location('chambers_run', ROOT / 'results' / '445c-chambers' / 'run.py')
 M = importlib.util.module_from_spec(SPEC)
 sys.modules['chambers_run'] = M
 SPEC.loader.exec_module(M)

@@ -100,7 +100,7 @@ def test_no_relief_means_an_empty_block_and_nothing_to_measure():
 
 
 def test_steady_state_equals_434cs_block_on_the_same_arrays():
-    spec = importlib.util.spec_from_file_location('ldw_run', ROOT / 'results' / 'ldw-household' / 'run.py')
+    spec = importlib.util.spec_from_file_location('ldw_run', ROOT / 'results' / '434c-ldw-household' / 'run.py')
     M = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(M)
     rng = np.random.default_rng(434)

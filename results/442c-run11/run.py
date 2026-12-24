@@ -1,10 +1,10 @@
 """442c S2: run 11, the confirmation run (design.md, predictions.md). ANALYSIS ONLY: nothing under `model/` changes.
-Run 10's driver (results/run10/run.py) is imported and run UNCHANGED; this driver adds only what it did not record, through wrappers that read and do not change a number:
+Run 10's driver (results/415c-run10/run.py) is imported and run UNCHANGED; this driver adds only what it did not record, through wrappers that read and do not change a number:
   R3  the fund as a share of GDP and as a multiple of the break-even fund F* at years 30, 50, 100, 200, 300 and the peak (`combined` is wrapped: it already has the series in hand),
   R1  the burden as a percentage of start-of-year wealth and of gross income by wealth line (`hl.extract` is wrapped: it already has the household arm's flows), summarised in the job,
   R4  the death calendar: `switches.N_PHASE` set for a job and restored (441c's mechanism), and the fund return R for arms U and C (run 10's own switch),
   the windows arm: 446c's own cell function (`results/446c-assessment-windows/run.py`, `job`) called on the arms the guru approved.
-Stages (one process loads one of the two drivers): digit, base, p2, ph15, ph10, windows. The digit check pairs every row with run 10's stored row (results/run10/rows_coarse.csv.gz, rows_p2.csv) and writes digit.json.
+Stages (one process loads one of the two drivers): digit, base, p2, ph15, ph10, windows. The digit check pairs every row with run 10's stored row (results/415c-run10/rows_coarse.csv.gz, rows_p2.csv) and writes digit.json.
   NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/442c-run11/run.py --confirm-full 442c --stage base --parts 4 --part K --workers 4 --out out      (--plan: counts and weights, no model; --dry: one of every kind, timed, and the checks)"""
 import argparse
 import csv
@@ -42,7 +42,7 @@ SEEDS = (20261118, 20261125, 20261201)
 XS10 = (5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 70.0, 100.0)
 RETS = (3.5, 4.74, 5.5)
 MEAN = 4.74
-OLD = dict(base=HERE.parent / 'run10' / 'rows_coarse.csv.gz', digit=HERE.parent / 'run10' / 'rows_coarse.csv.gz', p2=HERE.parent / 'run10' / 'rows_p2.csv')
+OLD = dict(base=HERE.parent / '415c-run10' / 'rows_coarse.csv.gz', digit=HERE.parent / '415c-run10' / 'rows_coarse.csv.gz', p2=HERE.parent / '415c-run10' / 'rows_p2.csv')
 
 
 def read_rows(p):
@@ -150,7 +150,7 @@ TOL = 1e-9
 # ---------------------------------------------------------------- the base / digit / p2 / phase stages (run 10's driver imported)
 def setup_run10():
     argv = ['--dry', '--out', str(OUT / '_unused')] + (['--paths', str(A_.paths)] if A_.paths else []) + (['--horizon', str(A_.horizon)] if A_.horizon else [])
-    R = load('run10', HERE.parent / 'run10' / 'run.py', argv)
+    R = load('run10', HERE.parent / '415c-run10' / 'run.py', argv)
     import numpy as np
     from model_v3.core import fund_size as fz
     _comb, _ext = R.combined, R.hl.extract

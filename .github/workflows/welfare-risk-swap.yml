@@ -18,6 +18,6 @@ jobs:
     with:
       brief: 290c
       role: ${{ inputs.by || 'code' }}
-      driver: results/welfare-risk-swap/swap.py --out out
+      driver: results/290c-welfare-risk-swap/swap.py --out out
       out_dir: out
       artifact: welfare-risk-swap-results

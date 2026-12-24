@@ -206,7 +206,7 @@ jobs:
           echo "+ python -I -c \"... run.main(['--size', 'rough', '--workers', '4', '--out', 'rough-out'])\""
           python -I -c "import sys; sys.path.insert(0, 'model'); from model_v3 import run; run.main(['--size', 'rough', '--workers', '4', '--out', 'rough-out'])"
           test -s rough-out/outputs.json
-          python -I -c "import json, sys; sys.path.insert(0, 'results/speedup/190c-rough'); import rough_study as r; v = r.values(json.load(open('rough-out/outputs.json'))); print('\n'.join(f'| {k} | {x} |' for k, x in v.items()))" | { echo '### Rough run: for refining the model by eye, not for acceptance'; echo '| value (S_central, central point) | number |'; echo '|---|---|'; cat; } >> "$GITHUB_STEP_SUMMARY"
+          python -I -c "import json, sys; sys.path.insert(0, 'results/192c-speedup/190c-rough'); import rough_study as r; v = r.values(json.load(open('rough-out/outputs.json'))); print('\n'.join(f'| {k} | {x} |' for k, x in v.items()))" | { echo '### Rough run: for refining the model by eye, not for acceptance'; echo '| value (S_central, central point) | number |'; echo '|---|---|'; cat; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: 'Lever smoke (302c): one rough run per entry of model/model_v3/lever_smoke/'
         if: ${{ env.DOCS_ONLY != 'true' }}
@@ -376,7 +376,7 @@ jobs:
       group: model-checks-timing
       cancel-in-progress: false
     env:
-      # Seconds, hosted 4-core runner (brief 177c): the slowest of three runs (EPYC 7763, 1335 s) plus 25%; the median rule alone (975 s plus 25%, 1219 s) would fail that CPU family. Ledger: results/speedup/ledger.md.
+      # Seconds, hosted 4-core runner (brief 177c): the slowest of three runs (EPYC 7763, 1335 s) plus 25%; the median rule alone (975 s plus 25%, 1219 s) would fail that CPU family. Ledger: results/192c-speedup/ledger.md.
       QUICK_BUDGET_S: '1589'
     steps:
       - name: Checkout (full history)
@@ -462,7 +462,7 @@ jobs:
           echo 'rough-run is a deprecated alias: the rough run now runs inside standard-checks (302c), on every pull request that changes more than documents'
           echo "+ python -I -c \"... run.main(['--size', 'rough', '--workers', '4', '--out', 'rough-out'])\""
           python -I -c "import sys; sys.path.insert(0, 'model'); from model_v3 import run; run.main(['--size', 'rough', '--workers', '4', '--out', 'rough-out'])"
-          python -I -c "import json, sys; sys.path.insert(0, 'results/speedup/190c-rough'); import rough_study as r; v = r.values(json.load(open('rough-out/outputs.json'))); print('\n'.join(f'| {k} | {x} |' for k, x in v.items()))" | { echo '### Rough run: for refining the model by eye, not for acceptance'; echo '| value (S_central, central point) | number |'; echo '|---|---|'; cat; } >> "$GITHUB_STEP_SUMMARY"
+          python -I -c "import json, sys; sys.path.insert(0, 'results/192c-speedup/190c-rough'); import rough_study as r; v = r.values(json.load(open('rough-out/outputs.json'))); print('\n'.join(f'| {k} | {x} |' for k, x in v.items()))" | { echo '### Rough run: for refining the model by eye, not for acceptance'; echo '| value (S_central, central point) | number |'; echo '|---|---|'; cat; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Wall time and the machine (202c)
         if: always()
@@ -572,7 +572,7 @@ jobs:
           UNIT: ${{ matrix.unit }}
         run: sh .github/job-line.sh
 
-  # 183c. The split run: plan, one job per grid point, O1e in batches, merge. Design: results/split-run/design.md. Each unit job writes one partial file; `merge` reads them all and
+  # 183c. The split run: plan, one job per grid point, O1e in batches, merge. Design: results/182c-split-run/design.md. Each unit job writes one partial file; `merge` reads them all and
   # writes the one outputs.json. run_full (old name run_final_size) is the full-run, `--size full`; run_split_matches_unsplit (old name run_split_quick) runs it at quick size, then the unsplit quick run and a `cmp`.
   # `--size full` is a size (called `final` before 245c); the flag --final that the script refuses is not used.
   split-plan:

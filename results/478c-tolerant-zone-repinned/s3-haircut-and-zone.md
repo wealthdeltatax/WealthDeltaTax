@@ -10,7 +10,7 @@ Run 51540295412 (commit 967477a6, 54 of 54 jobs), driver `s3.py`; tables `tables
 2. **The nine still complete where they did, later.** Unfinished is at most 1% in 12 of 21 scenarios of a and 16 of 16 of b at every haircut. The worst unfinished share in a rises from 6.2% to 7.5%. The median year of the nine moves 89 to 96 (central a), 68 to 74 (central b), 163 to 173 (worst a), 113 to 119 (worst b).
 3. **The wealth tax falls one for one, the fund less.** Central a, years 1 to 30: 2.81 to 2.25% of GDP (b: 4.68 to 3.75). The smallest fund at year 100 falls from 573 to 508% of GDP (a) and 826 to 719 (b).
 4. **The author's expectation** (minimal sensitivity of timing and breach): holds for the breach, not fully for timing, which moves by 5 to 11 years at the median.
-5. **For scale**, the HMRC tax gap 428c cites is 6.4% (2024-25; `results/declaration-thorough/report_head.md`): between the 5% and 10% columns. It is non-compliance, not lawful avoidance. Not refreshed here.
+5. **For scale**, the HMRC tax gap 428c cites is 6.4% (2024-25; `results/428c-declaration-thorough/report_head.md`): between the 5% and 10% columns. It is non-compliance, not lawful avoidance. Not refreshed here.
 
 ## The tolerant zone (rich lines; alpha is declared over true)
 

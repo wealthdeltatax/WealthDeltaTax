@@ -1,11 +1,11 @@
-"""440c S2: the mixes, the job lists and the plan of results/route-split/run.py. No model run."""
+"""440c S2: the mixes, the job lists and the plan of results/440c-route-split/run.py. No model run."""
 import importlib.util
 import sys
 from pathlib import Path
 
 import pytest
 
-_s = importlib.util.spec_from_file_location('route_split440', Path(__file__).resolve().parents[2] / 'results/route-split/run.py')
+_s = importlib.util.spec_from_file_location('route_split440', Path(__file__).resolve().parents[2] / 'results/440c-route-split/run.py')
 RS = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(RS)
 

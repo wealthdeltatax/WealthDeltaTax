@@ -6,7 +6,7 @@ question: What additional mechanisms could explain the long reserve L draining u
 in-reply-to: none
 supersedes: none
 repo-commit: 465687b
-sources: `project/STATUS.md` (2026-12-02 analysis of the screen); `project/briefs/open/235c-why-the-effective-rate-on-gains-falls.md`; `project/briefs/open/237c-wealth-outgrowing-gdp-sensitivity.md`; `project/briefs/open/238c-commitment-brake-test.md`; `project/briefs/open/239c-locate-the-boundary-at-1000-paths.md`; `project/briefs/open/240c-political-failure-by-shortfall-size.md`; `model-specs/swf-redesign.md` sections 1, 4 and 6; `model/model_v3/core/waterfall.py`; `model/model_v3/core/schedule.py`; `results/screening/report.md`
+sources: `project/STATUS.md` (2026-12-02 analysis of the screen); `project/briefs/open/235c-why-the-effective-rate-on-gains-falls.md`; `project/briefs/open/237c-wealth-outgrowing-gdp-sensitivity.md`; `project/briefs/open/238c-commitment-brake-test.md`; `project/briefs/open/239c-locate-the-boundary-at-1000-paths.md`; `project/briefs/open/240c-political-failure-by-shortfall-size.md`; `model-specs/swf-redesign.md` sections 1, 4 and 6; `model/model_v3/core/waterfall.py`; `model/model_v3/core/schedule.py`; `results/217c-screening/report.md`
 verified: read-only
 confidence: medium
 status: new

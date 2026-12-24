@@ -135,7 +135,7 @@ def test_a_two_job_log_still_fails_on_a_wrong_sha(tmp_path):
 def test_the_headline_driver_prints_a_peak_memory_line():
     """387c: job() ends with `peak N MB` from ru_maxrss (a fresh process per job, so a per-job peak)."""
     import ast
-    src = (ROOT / "results" / "headline" / "run.py").read_text(encoding="utf-8")
+    src = (ROOT / "results" / "292c-headline" / "run.py").read_text(encoding="utf-8")
     fn = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "peak_mem")
     ns = {}
     exec(compile(ast.Module([fn], []), "run.py", "exec"), ns)

@@ -5,7 +5,7 @@ question: How do the merged 389c Great Britain receipt-pack values compare with 
 in-reply-to: 402r
 supersedes: OA-20261212-18
 repo-commit: 749646d
-sources: https://www.gov.uk/government/publications/october-2026-economic-and-fiscal-outlook/economic-and-fiscal-outlook-october-2026 (Tables A.3 and A.5, read 2026-12-13); `data/country-packs/GBR/receipts.csv`; `results/current-system-comparator/inputs-real.csv` (main 749646d)
+sources: https://www.gov.uk/government/publications/october-2026-economic-and-fiscal-outlook/economic-and-fiscal-outlook-october-2026 (Tables A.3 and A.5, read 2026-12-13); `data/country-packs/GBR/receipts.csv`; `results/308c-current-system-comparator/inputs-real.csv` (main 749646d)
 verified: read-only
 confidence: high
 status: new
@@ -46,7 +46,7 @@ The first aggregate is **not like-for-like**: the pack row is labelled total HMR
 
 **The -£5.2bn component:** Table A.5 reports income tax £329.3bn, PAYE £280.5bn, self-assessment £54.1bn and other income tax -£5.2bn. The displayed components sum to £329.4bn because each is rounded independently to £0.1bn; the underlying unrounded figures reconcile. The negative item is the table's other-income-tax component, which includes minor adjustments such as repayments. It is not a missing receipt.
 
-**Repository distinction:** `data/country-packs/GBR/receipts.csv` is the current merged pack. `results/current-system-comparator/inputs-real.csv` separately records the former pack/model central values and the real outturn series; its notes explicitly distinguish the old cash forecast values from the new National Accounts outturn values. The current pack's basis column, rather than the old `pack_central` column, is the requested comparison base.
+**Repository distinction:** `data/country-packs/GBR/receipts.csv` is the current merged pack. `results/308c-current-system-comparator/inputs-real.csv` separately records the former pack/model central values and the real outturn series; its notes explicitly distinguish the old cash forecast values from the new National Accounts outturn values. The current pack's basis column, rather than the old `pack_central` column, is the requested comparison base.
 
 ## What I could not check
 

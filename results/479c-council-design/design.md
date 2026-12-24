@@ -159,7 +159,7 @@ Each lever is off by default with a neutrality test and a smoke file.
 
 ### 6.2 Cost
 
-Units as run 11's "about 40 to 45 runner-hours": seconds per cell of 1,000 paths and 300 years, summed. A pace-only cell takes about 45 to 55 s. With rates or threshold on, 399c took 230 to 1,300 s (median near 600) because the walk repeats until the council's levels settle (`results/multi-instrument-council/cells_core.csv`, `wall_s`). Windows, blocks and combined rules are **not timed**; R0 does that.
+Units as run 11's "about 40 to 45 runner-hours": seconds per cell of 1,000 paths and 300 years, summed. A pace-only cell takes about 45 to 55 s. With rates or threshold on, 399c took 230 to 1,300 s (median near 600) because the walk repeats until the council's levels settle (`results/399c-multi-instrument-council/cells_core.csv`, `wall_s`). Windows, blocks and combined rules are **not timed**; R0 does that.
 
 | run | what | cells x seeds | hours at 600 s | decides |
 |---|---|---|---|---|

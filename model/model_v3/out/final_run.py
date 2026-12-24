@@ -1,4 +1,4 @@
-"""Output layer, final-run writer (334c): the files the presentation reads, under results/final-run/<run>/. Pure arrays in, files out.
+"""Output layer, final-run writer (334c): the files the presentation reads, under results/181c-final-run/<run>/. Pure arrays in, files out.
 
 Takes plain numpy arrays (years x paths) per situation and metric from a driver (the driver, not this module, runs the model: R4, out/ imports no core and no runner),
 takes P10, P50 and P90 across paths, and writes point.json, fan.csv, levers.csv, ribbons.csv and cube.csv. `read` loads the files back and

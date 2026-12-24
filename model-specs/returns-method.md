@@ -188,7 +188,7 @@ Longer UK history; asset-class generators; GARCH or other state-dependent volati
 The fund earns a fixed 4.74% at any size. This section says how large it gets against what it could own, and why its return should then fall. The asset sizes below were read from the web for this argument; none is a register row.
 
 ### 12.1 How large the fund is
-Fund (S + L) at the fixed return, 401c's reference (x 10, N1, median; `results/return-size/report.md`): 18.1 times UK GDP (a) and 31.4 (b) at year 100; 1,839 and 4,456 times at year 300.
+Fund (S + L) at the fixed return, 401c's reference (x 10, N1, median; `results/401c-return-size/report.md`): 18.1 times UK GDP (a) and 31.4 (b) at year 100; 1,839 and 4,456 times at year 300.
 
 | Asset base, 2025 | US$ tn | x world GDP | x UK GDP |
 |---|---|---|---|
@@ -198,7 +198,7 @@ Fund (S + L) at the fixed return, 401c's reference (x 10, N1, median; `results/r
 
 - Sources: SIFMA Capital Markets Fact Book 2026 key findings (equity, fixed income outstanding, 2025); McKinsey Global Institute, global balance sheet 2026 (household wealth, economies with about 70% of world GDP, so a lower bound for the world); IMF WEO October 2026 table A1 (world GDP US$118.5tn in 2025, 128.0 in 2026). UK GDP US$4.26tn in 2026 is from a secondary page (Wikipedia), so the UK share, 3.33%, is weak.
 - UK only: the listed market is about 0.84 of GDP (I-D7e) and household wealth 5.65 at the run's start. The fund passes both long before year 100, so **it cannot be a domestic fund**: it holds the world.
-- The model's own economy is not a usable base. Its household wealth outgrows GDP without bound (14.9 and 41.3 times GDP at year 100, 595 and 5,862 at year 300, a different setting: `results/fund-targets/report.md` section 3; the 341c finding). The base has to be external, with its own stated growth.
+- The model's own economy is not a usable base. Its household wealth outgrows GDP without bound (14.9 and 41.3 times GDP at year 100, 595 and 5,862 at year 300, a different setting: `results/340c-fund-targets/report.md` section 3; the 341c finding). The base has to be external, with its own stated growth.
 
 ### 12.2 What share it must own
 The base in UK GDPs grows by the gap between its real growth g_b and the model's UK growth of 1.57%: B(t) = B0 x ((1 + g_b) / 1.0157)^t. The share is s = fund / B(t).

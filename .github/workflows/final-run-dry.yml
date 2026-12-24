@@ -17,7 +17,7 @@ jobs:
     with:
       brief: 334c
       role: ${{ inputs.by || 'code' }}
-      driver: results/final-run-dry/run.py --run dry-run --out out
+      driver: results/334c-final-run-dry/run.py --run dry-run --out out
       out_dir: out
       artifact: final-run-dry-results
       timeout: 60

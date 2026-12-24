@@ -242,7 +242,7 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 - Status: dropped (duplicate of the 211c plugin-copy entry; author to-do `skills`)
 
 ### 2026-11-30 · 212c · code
-- Instruction: `results/final-run/how-to-run.md`, steps 1, 3 and 6.
+- Instruction: `results/181c-final-run/how-to-run.md`, steps 1, 3 and 6.
 - Happened: step 6 gave the read dispatch without `run_accept=false`, so following it as written would also have started the 5 h accept job; the brief carried the flag. Step 6 also left out how to get the log and strip it, and steps 1 and 3 described the 181c state.
 - Cost: none (caught from the brief).
 - Status: fixed (how-to-run.md; run_acceptance defaults to false)
@@ -341,7 +341,7 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 
 ### 2026-12-04 · 263c · code
 - Instruction: `AGENTS.md` Auto-merge ("diff stays inside the brief's `Touches`").
-- Happened: third time (240c, 259c, 263c): Status `review` needs `project/lane-plan.html` regenerated, outside `Touches`. Also: `results/council-stall/stall.py` loads its own copy of `council_two.py` as module `ct`, so a study that loads both gets two copies and patches the wrong one (cost one debug round).
+- Happened: third time (240c, 259c, 263c): Status `review` needs `project/lane-plan.html` regenerated, outside `Touches`. Also: `results/256c-council-stall/stall.py` loads its own copy of `council_two.py` as module `ct`, so a study that loads both gets two copies and patches the wrong one (cost one debug round).
 - Cost: the auto-merge rule forbids merging. Suggest: allow the generated lane-plan files in every brief's `Touches`; have `stall.py` reuse an already loaded `ct`.
 - Status: fixed 2026-12-04 (AGENTS.md Auto-merge; stall.py note moved to 272c)
 
@@ -425,7 +425,7 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 
 ### 2026-12-06 · 282c · code
 - Instruction: `AGENTS.md` Tests ("run no test locally").
-- Happened: the dashboard page is a tracked file that only a local `results/dashboard/build.py` run writes, and the workflow then checks that the committed page equals it. Unclear whether the build counts as a test; built locally (precedent 268c).
+- Happened: the dashboard page is a tracked file that only a local `results/230c-dashboard/build.py` run writes, and the workflow then checks that the committed page equals it. Unclear whether the build counts as a test; built locally (precedent 268c).
 - Cost: a doubt, nothing lost. Suggest: a line saying the build may run locally, or a workflow that commits the page.
 - Status: fixed (AGENTS.md Tests: `build.py` may run locally, author 2026-12-06)
 
@@ -458,7 +458,7 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 - Status: fixed (checklist: a brief that lengthens a run lists the absolute tolerances of the yearly checks; tolerances made relative in 295c)
 
 ### 2026-12-07 · 298c · code
-- Instruction: brief 298c Touches, a list of model files, `levers.json`, the budget row, tests and `results/threshold-path/`; "Checks to run: the new tests through `standard-checks`".
+- Instruction: brief 298c Touches, a list of model files, `levers.json`, the budget row, tests and `results/298c-threshold-path/`; "Checks to run: the new tests through `standard-checks`".
 - Happened: a new `core` module and a new lever broke four gates the Touches list does not name: the layer table in `tests/model/model_v3/conftest.py` (and its line in `architecture.md`), the country rule on a currency symbol in a docstring, the move tripwire's `levers_sha256` (`project/restructure/move-tripwire-baseline.json`), and a loop variable that reused the new parameter's name in `_walk_batched`. The last one a local run of the changed test file would have found.
 - Cost: four red `standard-checks` runs (3 to 10 minutes each) and four fix commits; the last two (tripwire hash, merge of main moving it again) were mechanical.
 - Suggest: a brief that adds a module or a lever names the layer table, the budget table and the tripwire baseline in Touches, and says "run the changed test file locally before the first push" (the rule that no test runs locally cost three rounds here).
@@ -479,7 +479,7 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 - Status: fixed 292c (the decision-log guard test)
 
 ### 2026-11-30 · 212c · code
-- Instruction: `results/final-run/how-to-run.md`, step 7 (`validation.md` copied from the previous record).
+- Instruction: `results/181c-final-run/how-to-run.md`, step 7 (`validation.md` copied from the previous record).
 - Happened: the run 2 record's `validation.md` is committed empty (0 bytes); no check notices. Not edited: older records are out of 212c's scope.
 - Cost: a few minutes. Suggest: restore it from the run 2 validator output, or note the gap in that folder. 
 - Status: fixed 292c (the empty file guard)
@@ -581,7 +581,7 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 - Status: fixed 2026-12-13 (guru): the guides carry it. Skills: the author re-uploaded the role skills; decode per job: `decode_read.py` writes each job to its own folder (387c) and the code guide says so; run-appearance delay and the conventions path: code guide; Touches checklist for levers and widened ranges: brief template; full-size part rule: code guide.
 
 - 2026-12-14 (code, 399c S3 follow-up): a follow-up stacked on a branch in review conflicted after the guru squash-merged it (six add/add files), and a driver silently switched the rate off after main's `run_cell` change. Status: fixed 2026-12-16 (guru): the code guide says to rebuild from main with the diff applied and to smoke-run a driver that sets a context field after every merge; `AGENTS.md` forbids stacked pull requests.
-- 2026-12-15 (code, 408c): the stored run 9 files are on a results branch, not under `results/headline/`; about 15 minutes of searching. Status: fixed 2026-12-16 (guru): the code guide says where run outputs live; a brief names the branch in `Read:`.
+- 2026-12-15 (code, 408c): the stored run 9 files are on a results branch, not under `results/292c-headline/`; about 15 minutes of searching. Status: fixed 2026-12-16 (guru): the code guide says where run outputs live; a brief names the branch in `Read:`.
 - 2026-12-14 (code, 413c S2): a new ledger row failed `standard-checks` because a test pins the ledger at 33 rows and the dashboard page embeds it; parallel briefs adding a row will conflict. Status: moved to `project/brief-suggestions.md` 2026-12-16 (a code change: drop the fixed count in the dashboard build test).
 - 2026-12-15 (code, 423c): `gh run download` fails from a session (403, agent proxy); the log carries the tables. Status: fixed 2026-12-16 (guru): the code guide says to read a run from its log and to print every needed file.
 

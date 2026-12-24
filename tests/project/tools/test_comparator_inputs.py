@@ -1,10 +1,10 @@
-"""378c S1: the real-series input table of the current-system comparator (results/current-system-comparator/inputs-real.csv) is complete, adds up and agrees with the comparator's own pack-vintage inputs."""
+"""378c S1: the real-series input table of the current-system comparator (results/308c-current-system-comparator/inputs-real.csv) is complete, adds up and agrees with the comparator's own pack-vintage inputs."""
 import ast
 import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-D = ROOT / "results" / "current-system-comparator"
+D = ROOT / "results" / "308c-current-system-comparator"
 ROWS = {r["id"]: r for r in csv.DictReader(open(D / "inputs-real.csv", encoding="utf-8"))}
 NINE = ("iht", "stamp_duties", "cgt", "business_rates", "council_tax", "corporation_tax", "income_tax", "nics", "vat")
 

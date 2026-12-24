@@ -1,4 +1,4 @@
-# 338c: what the line_growth lever does to the council runs (results/line-growth/). A study run: starts by dispatch or a [run] commit.
+# 338c: what the line_growth lever does to the council runs (results/338c-line-growth/). A study run: starts by dispatch or a [run] commit.
 # One job: both situations, persons and cohort.
 name: 338c line-growth study
 run-name: 338c ${{ inputs.by || 'code' }} line-growth
@@ -19,8 +19,8 @@ jobs:
     with:
       brief: 338c
       role: ${{ inputs.by || 'code' }}
-      driver: results/line-growth/run.py --workers {nproc} --out out
-      tables: results/line-growth/tables.py out
+      driver: results/338c-line-growth/run.py --workers {nproc} --out out
+      tables: results/338c-line-growth/tables.py out
       out_dir: out
       artifact: ${{ format('line-growth-{0}', github.run_id) }}
       print: tables.md line_growth.json meta.json

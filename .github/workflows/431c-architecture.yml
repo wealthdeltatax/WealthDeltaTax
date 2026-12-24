@@ -1,4 +1,4 @@
-# 431c S3: the refund and replacement arms (results/architecture/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size only; [run] runs it and then, if it passes, the four parts and the merge. Or dispatch.
+# 431c S3: the refund and replacement arms (results/431c-architecture/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size only; [run] runs it and then, if it passes, the four parts and the merge. Or dispatch.
 name: 431c architecture
 run-name: 431c ${{ inputs.by || 'code' }} architecture ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || 'run' }}
 on:
@@ -18,8 +18,8 @@ jobs:
     with:
       brief: 431c
       role: ${{ inputs.by || 'code' }}
-      driver: results/architecture/run.py --smoke --workers {nproc} --out out
-      tables: results/architecture/tables.py out
+      driver: results/431c-architecture/run.py --smoke --workers {nproc} --out out
+      tables: results/431c-architecture/tables.py out
       out_dir: out
       artifact: architecture-dry
       timeout: 60
@@ -34,7 +34,7 @@ jobs:
     with:
       brief: 431c
       role: ${{ inputs.by || 'code' }}
-      driver: results/architecture/run.py --parts 4 --part ${{ matrix.part }} --workers {nproc} --out out
+      driver: results/431c-architecture/run.py --parts 4 --part ${{ matrix.part }} --workers {nproc} --out out
       out_dir: out
       artifact: architecture-part-${{ matrix.part }}
       timeout: 180
@@ -44,8 +44,8 @@ jobs:
     with:
       brief: 431c
       role: ${{ inputs.by || 'code' }}
-      driver: results/architecture/run.py --merge fetched --out out
-      tables: results/architecture/tables.py out
+      driver: results/431c-architecture/run.py --merge fetched --out out
+      tables: results/431c-architecture/tables.py out
       out_dir: out
       artifact: architecture-results
       fetch_pattern: architecture-part-*

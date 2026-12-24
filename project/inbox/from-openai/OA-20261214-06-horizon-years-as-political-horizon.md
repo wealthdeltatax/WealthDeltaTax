@@ -5,7 +5,7 @@ question: Does any register row or paper establish 100 years as the political ho
 in-reply-to: 402r
 supersedes: none
 repo-commit: dbde9b7
-sources: `results/horizon/report.md` (295c; horizon sweep and 75% line, main dbde9b7); `model-specs/parameter-provenance.md` (levers.horizon_years tag, main dbde9b7); `model-specs/lever-register.md` (horizon and retirement-order description, main dbde9b7)
+sources: `results/295c-horizon/report.md` (295c; horizon sweep and 75% line, main dbde9b7); `model-specs/parameter-provenance.md` (levers.horizon_years tag, main dbde9b7); `model-specs/lever-register.md` (horizon and retirement-order description, main dbde9b7)
 verified: read-only
 confidence: high
 status: new

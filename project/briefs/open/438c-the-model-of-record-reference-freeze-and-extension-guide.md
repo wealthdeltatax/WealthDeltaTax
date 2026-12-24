@@ -7,7 +7,7 @@
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17
 - **Depends on:** 479c (the council design and the outputs the model of record would freeze); 437w; 416r; 417c; 418c; 442c; 451c; 460r; 461c; 427c
-- **Read:** `model-specs/architecture.md`, `lever-register.md`, `limitations.md`, `assumptions-ledger.md`, `parameter-provenance.md`; `results/pre-run-10/report.md` (427c, its switch table); `project/agents/agent-code.md`; the audits' reports
+- **Read:** `model-specs/architecture.md`, `lever-register.md`, `limitations.md`, `assumptions-ledger.md`, `parameter-provenance.md`; `results/427c-pre-run-10/report.md` (427c, its switch table); `project/agents/agent-code.md`; the audits' reports
 
 ## Goal
 The author wants a fully comprehensive model so future work can be built on it. This brief makes the model a **model of record**: one reference a new agent or paper can build on without re-deriving anything, frozen at a tagged state with reproducible reference runs. Most of the pieces exist scattered (architecture, lever register, limitations, ledger, provenance, the switch table of 427c); this brief gathers them, closes what the audits found, and freezes. Coverage gaps are a separate brief (439r and its rulings), not this.

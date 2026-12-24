@@ -1,4 +1,4 @@
-# 255c: the headline boundary at the corrected reinvestment shares: four cases (net financial and pension, and all four classes, each at 1.1% and 2.1% a year of payer wealth over GDP) and the reference, 1,000 paths, three seeds (results/headline-corrected/run.py).
+# 255c: the headline boundary at the corrected reinvestment shares: four cases (net financial and pension, and all four classes, each at 1.1% and 2.1% a year of payer wealth over GDP) and the reference, 1,000 paths, three seeds (results/255c-headline-corrected/run.py).
 # A study run, not a check: it starts on a push to the brief's branch that changes the driver, the shared module or the tables, or by hand; never on a pull request or on main. About 195 points of about 8 s on one core (about 20 to 40 minutes on a hosted 4-core runner), plus the calibration and the rate trace.
 # The outputs are uploaded as one artifact (the per-path files are large and are not committed).
 name: 255c headline-corrected study
@@ -7,7 +7,7 @@ run-name: 255c ${{ inputs.by || 'code' }} headline-corrected study
 on:
   push:
     branches: ['brief/255-corrected-headline-council']
-    paths: ['results/headline-corrected/run.py', 'results/headline-corrected/corr.py', 'results/headline-corrected/tables.py']
+    paths: ['results/255c-headline-corrected/run.py', 'results/255c-headline-corrected/corr.py', 'results/255c-headline-corrected/tables.py']
   workflow_dispatch:
     inputs:
       by:
@@ -54,10 +54,10 @@ jobs:
       - name: The study (each seed prints when it ends)
         run: |
           mkdir -p headline-out
-          python -I results/headline-corrected/run.py --paths 1000 --workers "$(nproc)" --out headline-out 2>&1 | tee headline-out/run.log
+          python -I results/255c-headline-corrected/run.py --paths 1000 --workers "$(nproc)" --out headline-out 2>&1 | tee headline-out/run.log
 
       - name: Tables
-        run: python -I results/headline-corrected/tables.py headline-out 2>&1 | tee headline-out/tables.log | tail -5
+        run: python -I results/255c-headline-corrected/tables.py headline-out 2>&1 | tee headline-out/tables.log | tail -5
 
       - name: Summary
         if: always()
