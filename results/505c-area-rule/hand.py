@@ -40,7 +40,7 @@ def g(x):
 
 
 def main():
-    out = ['# 505c hand cases', '', f'Kernel runs (`hand.py`), one line, GBP m. W_min {W_MIN:.4f}; tau_0 0.04, tau_m 0.7, k_ln 1; threshold index 1. A tax is +, a refund -. `assessed` is what the rule computes; a refund is paid only up to the kernel's caps (in shares, only the units handed over come back), so read the settled result in the last two columns. End holding is net of any unpaid lien; paid from outside is the net cash of the income mode.', '']
+    out = ['# 505c hand cases', '', f'Kernel runs (`hand.py`), one line, GBP m. W_min {W_MIN:.4f}; tau_0 0.04, tau_m 0.7, k_ln 1; threshold index 1. A tax is +, a refund -. `assessed` is what the rule computes; a refund is paid only up to the kernel caps (in shares, only the units handed over come back), so read the settled result in the last two columns. End holding is net of any unpaid lien; paid from outside is the net cash of the income mode.', '']
     for title, values in (('Rise 5 to 8', [5.0, 8.0]), ('Round trip 10, 100, 10', [10.0, 100.0, 10.0])):
         rows = []
         for pay in ('cash', 'shares', 'deferred'):

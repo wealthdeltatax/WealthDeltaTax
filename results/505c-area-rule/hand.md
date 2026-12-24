@@ -1,10 +1,10 @@
 # 505c hand cases
 
-Kernel runs (`hand.py`), one line, GBP m. W_min 0.1500; tau_0 0.04, tau_m 0.7, k_ln 1; threshold index 1. A tax is +, a refund -. End holding is net of any unpaid lien; paid from outside is the net cash of the income mode.
+Kernel runs (`hand.py`), one line, GBP m. W_min 0.1500; tau_0 0.04, tau_m 0.7, k_ln 1; threshold index 1. A tax is +, a refund -. `assessed` is what the rule computes; a refund is paid only up to the kernel caps (in shares, only the units handed over come back), so read the settled result in the last two columns. End holding is net of any unpaid lien; paid from outside is the net cash of the income mode.
 
 ## Rise 5 to 8
 
-| paid in | rule | tax by year | net tax | end holding | paid from outside |
+| paid in | rule | assessed by year | assessed, net | end holding less lien | paid from outside |
 |---|---|---|---|---|---|
 | cash | end-point | 1.604 | 1.604 | 8 | 1.604 |
 | cash | area | 1.515 | 1.515 | 8 | 1.515 |
@@ -15,7 +15,7 @@ Kernel runs (`hand.py`), one line, GBP m. W_min 0.1500; tau_0 0.04, tau_m 0.7, k
 
 ## Round trip 10, 100, 10
 
-| paid in | rule | tax by year | net tax | end holding | paid from outside |
+| paid in | rule | assessed by year | assessed, net | end holding less lien | paid from outside |
 |---|---|---|---|---|---|
 | cash | end-point | 61.48, -50.5 | 10.98 | 10 | 10.98 |
 | cash | area | 59.35, -59.35 | 0 | 10 | 0 |
