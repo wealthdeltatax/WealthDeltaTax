@@ -1,6 +1,6 @@
 # 434c S1: the majority block on the household arm, definition and inventory
 
-Stage S1 (read only, no model run). Base: `main` at `f1e4a710`. Read: the brief; `results/ldw-majority/` (`definition.md`, `report.md`, `run.py`); `project/progress/done/430c.md`; `results/headline/run.py` (setup, `run_cell`, `extract`); `model-specs/household-arm-paths.md`; `model-specs/limitations.md` (the matching lines); `results/declaration-thorough/measure.py` and `measure.md` on `code/428c-declaration-thorough`; in `model/model_v3`: `runner/arm.py`, `runner/switches.py`, and parts of `runner/runner.py`, `core/revenue.py`, `core/kernel.py`, `core/burden.py`, `core/support.py`, `core/schedule.py`. Where a thing was not run or not read it says so.
+Stage S1 (read only, no model run). Base: `main` at `f1e4a710`. Read: the brief; `results/ldw-majority/` (`definition.md`, `report.md`, `run.py`); `project/progress/done/430c.md`; `results/headline/run.py` (setup, `run_cell`, `extract`); `model-specs/household-arm-paths.md`; `model-specs/limitations.md` (the matching lines); `results/428c-declaration-thorough/measure.py` and `measure.md` on `code/428c-declaration-thorough`; in `model/model_v3`: `runner/arm.py`, `runner/switches.py`, and parts of `runner/runner.py`, `core/revenue.py`, `core/kernel.py`, `core/burden.py`, `core/support.py`, `core/schedule.py`. Where a thing was not run or not read it says so.
 
 ## 0. What the guru is asked to approve
 

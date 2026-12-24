@@ -29,7 +29,7 @@ Working tree about 514 MB (`data/` 273 MB raw and `results/` 153 MB). Trees and 
 | 33.2 (33.2) | `model_new_2/audit_d0/Research/5a SaezZucman2016.zip` | 11-15 | no |
 | 29.0 (10.4) | `model_new_2/SS/sweep_out/all_windows.csv` | 11-15 | no |
 | 21.9 (19.5) | `.../5c SaezZucman2016QJEAppendix.pdf` | 11-15 | no |
-| 10.4 / 10.1 / 10.0 / 9.7 / 8.5 (1.6 / 0.0 / 0.9 / 2.1 / 0.1) | `results/dashboard/index.html`, five versions | 12-02 to 12-03 | latest yes |
+| 10.4 / 10.1 / 10.0 / 9.7 / 8.5 (1.6 / 0.0 / 0.9 / 2.1 / 0.1) | `results/230c-dashboard/index.html`, five versions | 12-02 to 12-03 | latest yes |
 | 5.6 (5.3), 4.9 (4.4) | `Research/…IFS_Green_Budget…pdf`, `Koster_How-do-households…pdf` | 11-18 | no (moved) |
 | 4.8 (4.6) | `results/phase-two/phase_two_series.npz` | 12-03 | yes |
 | 4.8 (1.4) | `model/OUTPUTS/VAL/val_data.json` | 10-16 | no |
@@ -62,7 +62,7 @@ Within `results/` (tree MB / history disk MB): `screening` 66.1 / 34.4, `reinves
 
 **Growth by brief** (`briefs.csv`, by the brief number in the first commit's message). 3,337 blobs and 246 MB of disk are in commits that name no brief (September's `model/`, November's `model_new_2/`, imports). Of named briefs: 217c 24.9 MB (`results/screening`), 247c 15.1 (`reinvest`), 237c 14.8 (`wealth-growth`), 246c 5.0 (`phase-two`), 129r 5.0 (research data), 233c 5.0, 231c 4.6, 228c 3.0, 230c 2.9, 242c 2.7. Per day (`days.csv`): 2 Dec 46.4 MB and 3 Dec 38.2 MB, 46 and 38 MB of it under `results/`; every other day since 15 Nov except 15 Nov (81, the `model_new_2` import) and 18 Nov (27) is under 7 MB.
 
-**Files rewritten many times** (`rewrites.csv`): `results/dashboard/index.html` has 5 versions over 10 commits: 48.7 MB raw but only **4.8 MB on disk**, because git delta-compresses the html well (about 1 MB per rebuild). It is a modest cost in git and would be the worst case in LFS (see option c). The next most rewritten files are deleted `model/OUTPUTS/VAL/*.png` (2 to 4 versions, 1 to 4 MB each). No `outputs.json` or npz has more than one version: studies write new files rather than overwrite, so rewrite cost is not today's problem; **new files are**.
+**Files rewritten many times** (`rewrites.csv`): `results/230c-dashboard/index.html` has 5 versions over 10 commits: 48.7 MB raw but only **4.8 MB on disk**, because git delta-compresses the html well (about 1 MB per rebuild). It is a modest cost in git and would be the worst case in LFS (see option c). The next most rewritten files are deleted `model/OUTPUTS/VAL/*.png` (2 to 4 versions, 1 to 4 MB each). No `outputs.json` or npz has more than one version: studies write new files rather than overwrite, so rewrite cost is not today's problem; **new files are**.
 
 ## 2. Cost today
 - **CI checkout:** all 14 jobs in `model-checks.yml` use `actions/checkout@v4` with `fetch-depth: 0`. Measured from six sampled jobs of the latest runs: 9 to 15 s per job (median 10 s), about 2% of job time. A shallow checkout would save a few seconds per job; it is not worth a change. A final-size full run takes about 64 min on Actions in its split jobs, so checkout is noise.
@@ -116,8 +116,8 @@ Each rewrite option also invalidates the brief's own premise that history is the
 
 ## 5. Full outputs on hand: a layout that works under (b) plus (d)
 The aim is that every full run's complete `outputs.json` and any per-path data stay comparable.
-- **In git (small, always there):** `results/final-run/<YYYY-MM-DD>-run<N>/outputs.json` (0.38 MB each; 13 distinct files today, so about 5 MB; at one a week it is 20 MB a year) and a `meta.json` beside it with `run_id`, `commit`, `seed`, `paths`, `arm`, `seconds`, `status`. The folder already exists and `final-run/README.md` already indexes records (record, brief, run id, SHA, status; baseline `2026-11-29-run2`); keep that name pattern.
-- **Index:** one machine-readable `results/final-run/index.csv` (record, brief, run id, date, commit, paths, seconds, sha256 of `outputs.json`, `paths_asset` name, `paths_sha256`, `paths_where`). The README table can be generated from it.
+- **In git (small, always there):** `results/181c-final-run/<YYYY-MM-DD>-run<N>/outputs.json` (0.38 MB each; 13 distinct files today, so about 5 MB; at one a week it is 20 MB a year) and a `meta.json` beside it with `run_id`, `commit`, `seed`, `paths`, `arm`, `seconds`, `status`. The folder already exists and `final-run/README.md` already indexes records (record, brief, run id, SHA, status; baseline `2026-11-29-run2`); keep that name pattern.
+- **Index:** one machine-readable `results/181c-final-run/index.csv` (record, brief, run id, date, commit, paths, seconds, sha256 of `outputs.json`, `paths_asset` name, `paths_sha256`, `paths_where`). The README table can be generated from it.
 - **Per-path data (large):** one npz per run named `<run id>_paths.npz` (and `_series.npz` where kept), uploaded to a release tagged `data-<run id>`; the index holds the file name, size and sha256, and `meta.json` the rebuild command. A fetch script checks the hash after download.
 - **Comparable by construction:** each `outputs.json` carries the schema version, the commit and the parameters, so two runs compare only if their `schema`, `paths` and `arm` match; the compare tool refuses otherwise.
 - **A small loader and compare script is missing:** none was found in `project/tools` or `model/model_v3/out` (the existing tools read single runs). Proposal for a separate brief: `project/tools/runs.py` with `list` (index), `get <id>` (fetch and verify the per-path asset), `diff <idA> <idB>` (keys of `outputs.json`, absolute and relative difference, flags the ones above a tolerance), run with `python -I`. It would not write the run files, only read them.

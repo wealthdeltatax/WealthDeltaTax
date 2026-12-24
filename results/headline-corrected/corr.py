@@ -6,7 +6,7 @@ Per line and year the extra credited to net financial and pension is `max(s y W 
 import numpy as np
 from model_v3.runner import arm as AB
 
-SHARE_LOW = (98189 + 142008) / 1801414                       # ons.csv of results/double-count
+SHARE_LOW = (98189 + 142008) / 1801414                       # ons.csv of results/254c-double-count
 MODE = dict(s=0.0, share=SHARE_LOW, y=0.0426115)
 _orig = AB.HouseholdHook._year
 

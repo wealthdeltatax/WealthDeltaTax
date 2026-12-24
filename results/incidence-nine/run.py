@@ -1,5 +1,5 @@
 """354c: the non-payer saving for the nine taxes. Reads the model's lever `incidence_scope: nine` (runner.core_run: income tax, NICs and VAT join the six in M4a to M4c) on 268c's council case in the two situations
-(a and b; x from `results/council-scenario/solve_<sit>_20261118.json`, scenario none), under `incidence: proportional` (the three spread by gross income: a fallback, not data) and `incidence: etb` (the ONS decile shares,
+(a and b; x from `results/268c-council-scenario/solve_<sit>_20261118.json`, scenario none), under `incidence: proportional` (the three spread by gross income: a fallback, not data) and `incidence: etb` (the ONS decile shares,
 I-H9a to I-H11j). 2,000 paths of the seed 20261118 in two chunks of 1,000. The nine's pounds carry the one factor N1 (the model's `incidence` run label). Checks: the six's columns of the nine run, divided by the factor, equal a run with `incidence_scope: six` (the default); the sum test (a tax's pounds over the deciles are the same
 under both methods); the three are in the saving only from their retirement year. ANALYSIS ONLY: the model change is the lever, nothing here edits `model/`.
 Run from the repo root (Actions only):  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/incidence-nine/run.py --workers 4 --out out    (--smoke: 40 paths)"""
@@ -14,7 +14,7 @@ ap.add_argument('--smoke', action='store_true')
 ARGS = ap.parse_args()
 
 sys.argv = ['x', 'full', '--out', ARGS.out] + (['--smoke'] if ARGS.smoke else [])
-_s = importlib.util.spec_from_file_location('cs', 'results/council-scenario/run.py')
+_s = importlib.util.spec_from_file_location('cs', 'results/268c-council-scenario/run.py')
 cs = importlib.util.module_from_spec(_s)
 sys.modules['cs'] = cs
 _s.loader.exec_module(cs)
@@ -22,7 +22,7 @@ import numpy as np
 from model_v3.core import burden as bd
 
 SEED, YEARS, METHODS = 20261118, (30, 50, 100), ('proportional', 'etb')
-SOLVE = 'results/council-scenario/solve_{}_20261118.json'
+SOLVE = 'results/268c-council-scenario/solve_{}_20261118.json'
 CHUNKS = 2 if not ARGS.smoke else 1
 PROBE = 'D5'                                                                       # the median worker's decile (burden.REF_DECILE p50)
 

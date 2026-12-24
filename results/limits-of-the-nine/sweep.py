@@ -1,4 +1,4 @@
-"""409c S3: the two-phase council against the single-phase council, on 400c's 14 cells (situations a and b x {no shock, crash A1 to A4, the 342c effects bracket up and adverse}, levy N1), scored by 400c's own driver (`results/council-search/run.py`, loaded here, not copied).
+"""409c S3: the two-phase council against the single-phase council, on 400c's 14 cells (situations a and b x {no shock, crash A1 to A4, the 342c effects bracket up and adverse}, levy N1), scored by 400c's own driver (`results/400c-council-search/run.py`, loaded here, not copied).
 A RULE is 400c's rule table (`DEFAULT`: the council on, lag 1, the reference schedule and threshold, no cap) with the pace x and three more keys: `p2_f` (off, or the share of the cap x that a positive level is held to in the second phase), `p2_year` (off, or the year the second phase starts)
 and `p2_cover` (off, or the years of replaced revenue D the long reserve must cover for it to start: the lever of S2, `council_control` `phase2_*`). The rules:
   single-phase  x 20, 34, 50, 70                                   (p2 off: the council as it is)
@@ -14,7 +14,7 @@ def load(argv):
     old = sys.argv
     sys.argv = argv
     try:
-        s = importlib.util.spec_from_file_location('cs400', 'results/council-search/run.py')
+        s = importlib.util.spec_from_file_location('cs400', 'results/400c-council-search/run.py')
         m = importlib.util.module_from_spec(s)
         sys.modules['cs400'] = m
         s.loader.exec_module(m)

@@ -1,4 +1,4 @@
-"""301c S3: the baseline map. Net levy target N (% of GDP at full phase) x ramp P, both situations, the 268c council, scenario none, 293c's machinery (results/corporate-levy-tranche/run.py).
+"""301c S3: the baseline map. Net levy target N (% of GDP at full phase) x ramp P, both situations, the 268c council, scenario none, 293c's machinery (results/293c-corporate-levy-tranche/run.py).
 Run from the repo root:  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/levy-baseline/map.py --workers 4 --out out    (--smoke: tiny sizes, two combos)
 Stages (all in one run; each writes its file before the next starts):
   R  the ruling's cells: K 0 in (a) at x 16, 16.6, 16.94, 17.5, 1,000 paths by three seeds, both fund-failure definitions -> ruling.jsonl
@@ -21,7 +21,7 @@ ARGS = ap.parse_args()
 T0 = time.time()
 _argv = sys.argv
 sys.argv = ['x', '--workers', '1']
-_spec = importlib.util.spec_from_file_location('run293', 'results/corporate-levy-tranche/run.py')
+_spec = importlib.util.spec_from_file_location('run293', 'results/293c-corporate-levy-tranche/run.py')
 T = importlib.util.module_from_spec(_spec)
 sys.modules['run293'] = T
 _spec.loader.exec_module(T)

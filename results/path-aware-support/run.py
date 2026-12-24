@@ -1,5 +1,5 @@
 """303c: the beneficiary bloc (M16) and the transition burden (M17) along a descending threshold, on 268c's council case (situation a, scenario none). Reuses 296c's and 300c's walk and calls
-(results/beneficiary-bloc/run.py, results/transition-burden/run.py) and 298c's lever setting (results/threshold-path/run.py): `support.bloc` and `support.burden` now take the payer flag of each year.
+(results/296c-beneficiary-bloc/run.py, results/transition-burden/run.py) and 298c's lever setting (results/threshold-path/run.py): `support.bloc` and `support.burden` now take the payer flag of each year.
 Run from the repo root:  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/path-aware-support/run.py --workers 4 --paths 200 --out out    (--smoke: 40 paths)
 Cases: `fixed` and `descending` (log_linear) from 67 and from 20 times the end threshold over N = 20 and 60 years. The flag of a year is W0 >= w_min x idx x phase(t), from the walk's start-of-year wealth.
 Checks (checks.json): the fixed run with the launch flag equals the pre-303c reading (the flag and the payer group written out as before), cell for cell; the flag's adult share equals the walk's own payer
@@ -16,7 +16,7 @@ ap.add_argument('--smoke', action='store_true')
 ARGS = ap.parse_args()
 
 sys.argv = ['x', 'full', '--out', ARGS.out] + (['--smoke'] if ARGS.smoke else [])
-_s = importlib.util.spec_from_file_location('cs', 'results/council-scenario/run.py')
+_s = importlib.util.spec_from_file_location('cs', 'results/268c-council-scenario/run.py')
 cs = importlib.util.module_from_spec(_s)
 sys.modules['cs'] = cs
 _s.loader.exec_module(cs)
@@ -94,7 +94,7 @@ def job(j):
 def main():
     os.makedirs(ARGS.out, exist_ok=True)
     n = 40 if ARGS.smoke else ARGS.paths
-    x = json.load(open(f'results/council-scenario/solve_{SIT}_20261118.json'))['x_used']
+    x = json.load(open(f'results/268c-council-scenario/solve_{SIT}_20261118.json'))['x_used']
     jobs = [(k, n, x) for k in CASES]
     if ARGS.workers > 1:
         with mp.get_context('fork').Pool(min(ARGS.workers, len(jobs)), maxtasksperchild=1) as p:

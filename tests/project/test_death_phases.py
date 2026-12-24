@@ -2,7 +2,7 @@
 import csv, json, os, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-D = os.path.join(ROOT, 'results/death-phases')
+D = os.path.join(ROOT, 'results/140c-death-phases')
 
 
 def test_grid_counts():

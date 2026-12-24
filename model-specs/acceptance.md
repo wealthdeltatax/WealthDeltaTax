@@ -84,7 +84,7 @@ Tests P8 and P9 (listed under `pack` in `architecture.md` 6.2) are assigned to V
 
 | # | Test | Passes when |
 |---|---|---|
-| C1 | five seeds (the master and four more) at `N1` = 10,000 | the spread (max minus min) of the mean, P10 and P90 of O1, O2, O3 and O4a is at most the limit for that output and statistic in `tests/model/model_v3/c1_limits.json`, in the output's unit; the limits are measured seed noise (`model/tools/c1_noise.py`, `results/converge/c1-noise.md`, brief 187c): q times the standard deviation across seeds at `N1`, q the 99th percentile of the range of five draws; the test lists every output and statistic that fails |
+| C1 | five seeds (the master and four more) at `N1` = 10,000 | the spread (max minus min) of the mean, P10 and P90 of O1, O2, O3 and O4a is at most the limit for that output and statistic in `tests/model/model_v3/c1_limits.json`, in the output's unit; the limits are measured seed noise (`model/tools/c1_noise.py`, `results/187c-converge/c1-noise.md`, brief 187c): q times the standard deviation across seeds at `N1`, q the 99th percentile of the range of five draws; the test lists every output and statistic that fails |
 | C2 | the master seed at `N1` = 20,000 against 10,000 | the mean of each of the four moves by at most 0.05 |
 | C3 | level 2 at `N2` = 400 against 200 (the master seed) | P10 and P90 of the level 1 mean of O1 move by at most 0.10 |
 | C4 | tornado at two seeds | the top three inputs for M1 are the same, in the same order |

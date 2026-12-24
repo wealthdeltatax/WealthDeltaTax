@@ -91,7 +91,7 @@ Entry format, newest at the bottom:
 
 ### F1 and CK1 fail on a constant path because deaths settle in a five-year cycle (six phases)
 - Found by: code / 140c, 2026-11-23
-- Where: `model/model_v3/core/revenue.py` (`run_lines`: `n_phase` 6, `G` 30; the fund's payout); read in `results/f1-household/f1-household.md`
+- Where: `model/model_v3/core/revenue.py` (`run_lines`: `n_phase` 6, `G` 30; the fund's payout); read in `results/124c-f1-household/f1-household.md`
 - Problem: under the household arm on a constant 4.74% path, M1a is about 1.0 of GDP in four years of five and 11 to 12 in the fifth (years 10, 15, 20 ...), the fund pays each lump out over two years, and relief runs 7.3, 7.3, 3.8, 3.8 against M1d 4.74. Relief first falls below M1d in year 13 in all 15 (point, schedule) rows and P3 to the end of the short window is 0.29 to 6.90, so F1 at tol 0 cannot reach 75% even with no volatility. Over years 10 to 14 relief sums to 29.85 against 23.70 for M1d. Not tested here: whether more phases or a longer payout window remove it, and whether the legacy arm's year-13 shortfall in 083c has the same cause.
 - Suggested lane: c (diagnose by varying `n_phase` and the payout window on the constant path, no rule change), then g
 - Status: dropped 2026-12-10 (353c: not reproduced; note: M1a still spikes in single years, untraced)
@@ -160,7 +160,7 @@ Entry format, newest at the bottom:
 
 ### Full-run guards left by 212c
 - Found by: 212c, 2026-11-30 (filed by the guru)
-- Where: `.github/workflows/model-checks.yml`, `results/final-run/`, `project/tools/check_agent_docs.py`
+- Where: `.github/workflows/model-checks.yml`, `results/181c-final-run/`, `project/tools/check_agent_docs.py`
 - Problem: `run_accept` defaults to true (about 5 h on any dispatch that omits it); the merged file carries no run id or SHA; `2026-11-29-run2/validation.md` is committed empty (0 bytes); no local check runs `build_lane_plan.py --check`.
 - Suggested lane: c
 - Status: briefed 292c (the empty run 2 `validation.md` and a guard test; `run_accept` now defaults to false and the local lane-plan check is in `AGENTS.md` Tests: fixed)
@@ -210,7 +210,7 @@ Entry format, newest at the bottom:
 
 ### Screening dashboard (author, 2026-12-02)
 - Found by: guru with the author
-- Where: new `results/dashboard/` (a file in the repo, linked from the lane plan), built from the 217c sweep records
+- Where: new `results/230c-dashboard/` (a file in the repo, linked from the lane plan), built from the 217c sweep records
 - Problem: 217c results need a visual form. Agreed: just the author for now, some views may become published outputs; a repo file; the boundary chart (x against political success with the 75% line, both arms, E1 to E3 as a selector) opens the page; filters over saved points only, no model rerun; each view labelled exploratory, arm and commit shown. Views: replacement time by x with the never-reached band; fund health by x; fill-year histogram; settings effect (n, p, o); single-point drill-down with fans; old rule against new. Key outputs with p10 and p90: revenue, S and L balances, refunds, GDP growth, tax to GDP. Needs yearly p10, median, p90 per series for every point saved by the sweep (stage 2, or a follow-up brief), and the full per-path series for a few chosen points. Population: the page says "per adult, stationary population" until 227c reports.
 - Possible later additions (author: keep simple for now): paused-cut share by year and other extra series.
 - Suggested lane: c (after 217c stage 2; wait for it to finish)
@@ -274,7 +274,7 @@ Entry format, newest at the bottom:
 
 ### O7 manifest unit says percentage points but the cells are declaration ratios
 - Found by: code / 242c, 2026-12-03
-- Where: `model-specs/outputs.yml` (O7 unit); `results/final-run/2026-12-02-run4/outputs.json` (O7 cells, 0.78 to 1.254)
+- Where: `model-specs/outputs.yml` (O7 unit); `results/181c-final-run/2026-12-02-run4/outputs.json` (O7 cells, 0.78 to 1.254)
 - Problem: the dashboard shows O7 in the manifest's unit (percentage points), but the cell values are ratios of declared to true value (the headline tab already shows O7 as a declaration ratio). Not edited here (`outputs.yml` is out of scope). Also: OP8 to OP13, OW1, OF1 and CK1 hold no cells in run 4, so the All outputs tab lists them with the reason only.
 - Suggested lane: g
 - Status: open
@@ -296,7 +296,7 @@ Entry format, newest at the bottom:
 
 ### Run the corrected reinvestment cases (s about 71 and 100) at 1,000 paths, three seeds
 - Found by: code / 251c, 2026-12-03
-- Where: `results/double-count/corrected.py` (254c), `results/headline-cases/run.py` (251c driver)
+- Where: `results/254c-double-count/corrected.py` (254c), `results/headline-cases/run.py` (251c driver)
 - Problem: 251c ran the 247c route (which 254c shows double counts) at 1,000 paths; the corrected s of about 71 (1.1%) and about 100 (2.1%) exist only as 254c's 200-path, one-seed reruns (boundary 3.11 to 3.21 and 4.69 to 5.06). The headline cases can only be quoted from those, without an interval. The 251c driver can wrap the corrected hook (about 15 minutes on Actions for two cases, three seeds).
 - Suggested lane: c
 - Status: dropped (moot after 341c; 345c triage)
@@ -317,7 +317,7 @@ Entry format, newest at the bottom:
 - Wire base-fall-after-cut into the replacement rule (`core/revenue.py` switch) so order can matter through the bases, not only through D timing. Status: open (a model change; wait for 277c)
 
 ### 2026-12-05 · from 268c
-- Household-arm paths depend on which other paths are in the batch: the same path run in a batch of 100 or of 200 gives different receipts from about year 50 to 80 on (one path: year 100 receipts 687 against 709% of GDP; refunds differ by 40% in one year). Success, fund failure, replacement and years to complete were identical in a 200-path check; decade p10/median/mean/p90 moved by at most 0.02 (L/L*, M2b) and 1.9% of GDP (L). Likely the batch-wide `if np.any(...)` branches in `core/household.py`, `core/kernel.py` or `runner/arm.py` followed by chaotic amplification (not confirmed). Evidence: `results/council-scenario/run.py checks`. Status: briefed 278c (diagnosis done); fixes briefed 279c, 280c
+- Household-arm paths depend on which other paths are in the batch: the same path run in a batch of 100 or of 200 gives different receipts from about year 50 to 80 on (one path: year 100 receipts 687 against 709% of GDP; refunds differ by 40% in one year). Success, fund failure, replacement and years to complete were identical in a 200-path check; decade p10/median/mean/p90 moved by at most 0.02 (L/L*, M2b) and 1.9% of GDP (L). Likely the batch-wide `if np.any(...)` branches in `core/household.py`, `core/kernel.py` or `runner/arm.py` followed by chaotic amplification (not confirmed). Evidence: `results/268c-council-scenario/run.py checks`. Status: briefed 278c (diagnosis done); fixes briefed 279c, 280c
 - Pace solves: success is a step function of x (a tax retires in ceil(100 / x) whole years), so linear interpolation between grid points understates the largest x at the 75% line and its bootstrap interval misses it (268c: 23.7 solved against just under 25; 49.5 against just under 50). Solve over the number of years per tax instead. Status: briefed 277c
 - One-at-a-time retirement with phase two at "m 0.1 of x": x is then the step of one tax, so phase two moves about six times faster than under the parallel rule. Run the order with phase two at the parallel pound pace before reading the one-at-a-time against parallel comparison (268c, 266c). Status: briefed 277c
 
@@ -331,14 +331,14 @@ Entry format, newest at the bottom:
 
 ### A path run alone differs from its batch in the last bits (sum order)
 - Found by: code / 279c, 2026-12-05
-- Where: `model/model_v3/core/replacement.py` lines 111 (`(self.phi * base).sum(axis=0)`) and 150 (`m1d`); `results/council-two/council_two.py` line 94
+- Where: `model/model_v3/core/replacement.py` lines 111 (`(self.phi * base).sum(axis=0)`) and 150 (`m1d`); `results/253c-council-two/council_two.py` line 94
 - Problem: numpy sums a (9, 1) array pairwise and a (9, P) array row by row, so L, D and M1d of a one-path run differ from the same path in a batch (largest 4.5e-13); M2 and other full-precision arrays not traced. Shared with the legacy arm, so pins may move.
 - Suggested lane: c (an explicit row-by-row sum, then trace the rest), after 280c
 - Status: briefed 352c (hold)
 
 ### Dashboard: the true commit and run id for four studies
 - Found by: guru, 282c review, 2026-12-06
-- Where: `results/dashboard/studies.py` META for 271c, 272c, 273c and 278c; the `report.md` of 272c
+- Where: `results/230c-dashboard/studies.py` META for 271c, 272c, 273c and 278c; the `report.md` of 272c
 - Problem: the commit shown for four studies is 8817031, the first commit in a shallow clone, not the commit that made them; 272c's report has no run id.
 - Suggested lane: c
 - Status: briefed 352c (hold)
@@ -361,7 +361,7 @@ Entry format, newest at the bottom:
 ### `levers.csv` is the register's tables, not the lever file: 20 lever keys never reach the presentation
 - Found by: code / 344c, 2026-12-10
 - Where: `model/model_v3/out/final_run.py:110` (`register_rows`); `model-specs/lever-register.md` (sections 1 to 3); `tests/model/model_v3/test_final_run.py:80`
-- Problem: `levers.csv` holds only the rows of the register tables. No row exists for `fund_cap` and `cap_release` (336c), `reserve_unit_gdp` (320c), `l_bound` (349c), `promise_regime` with `promise_ceiling`, `promise_q`, `promise_cap_form`, `promise_defer` (339c), `promise_k`, `promise_fall`, `retirement_pace`, `levy_phase` and `levy_phase_years`, or the effect constants. A ribbon for any of them cannot be labelled from the file; the test only checks "at least 30 rows". Two register rows (`Opening reserve`, `Pace x`) name no lever key (they are driver settings). Detail: `results/code-review/replacement-runner-levers.md` sections 2 and 3.
+- Problem: `levers.csv` holds only the rows of the register tables. No row exists for `fund_cap` and `cap_release` (336c), `reserve_unit_gdp` (320c), `l_bound` (349c), `promise_regime` with `promise_ceiling`, `promise_q`, `promise_cap_form`, `promise_defer` (339c), `promise_k`, `promise_fall`, `retirement_pace`, `levy_phase` and `levy_phase_years`, or the effect constants. A ribbon for any of them cannot be labelled from the file; the test only checks "at least 30 rows". Two register rows (`Opening reserve`, `Pace x`) name no lever key (they are driver settings). Detail: `results/343c-code-review/replacement-runner-levers.md` sections 2 and 3.
 - Suggested lane: guru (rows for the merged levers, and say which rows are driver settings), then c (a test that every key of `levers.json` is named in a register row or listed as a constant; 288c's data contract says `levers.csv` is the register as data)
 - Status: open
 
@@ -388,7 +388,7 @@ Entry format, newest at the bottom:
 
 ### 2026-12-09 · 343c code review: four bugs in the fund and levy code (code)
 - B1: `live = A > 0` decides the S and L target checks (`waterfall.py:233`, `fund_design.py:92`), but with `s_b` the target does not depend on A: events and fill years are missed in a year of non-positive net receipts. B2: `NoHook` has no `cap_cut`, so `fund_cap` with `replace` and no hook is an AttributeError (`waterfall.py:231`). B3: `levy.setting` reads `axes` before it checks the levy name, so a typo is a KeyError (`levy.py:40`). B4: an int `l_bound` in a direct `cfg` is silently ignored (`waterfall.py:130`).
-- Also: 336c's "the target grows with the refund bills" is not what the code does (C1), and `claim_paid` in 339c's study is the admitted claim, not the paid one (C3). All in `results/code-review/fund-and-promise.md`, with lines and one-line fixes. Not fixed (read-only brief).
+- Also: 336c's "the target grows with the refund bills" is not what the code does (C1), and `claim_paid` in 339c's study is the admitted claim, not the paid one (C3). All in `results/343c-code-review/fund-and-promise.md`, with lines and one-line fixes. Not fixed (read-only brief).
 - **341c, re-solve x under `line_anchor: external` (code, from 341c S3).** The study used the pace solved for the arm as it is; under `external` the base is smaller and political failure rises (a 52% to 57 to 60%, b 30% to 83 to 87%) partly because x is too high. Re-solve x for each situation under `external` with `cohort` (the headline point) before 288c; 350c S2 runs once under the external anchor, so the re-solve belongs just before it. Evidence: `results/line-anchor/report.md`.
 - **341c, a bounded wealth to GDP ratio (guru).** At the exact evidence rate situation b still reaches 148 to 297 times GDP at year 300 (a: 21 to 36). A mean reversion of wealth to GDP is out of 341c's scope; the author may want it designed before the headline is quoted at 300 years.
 
@@ -424,48 +424,48 @@ Entry format, newest at the bottom:
 
 ### Commit the per-seed rows of the 359c pace map
 - Found by: code / 368c, 2026-12-11
-- Where: `results/council-scenario/pace_map_tranche.csv`, `pace-map-tranche.md`
+- Where: `results/268c-council-scenario/pace_map_tranche.csv`, `pace-map-tranche.md`
 - Problem: the stored row is the mean of two seeds "rebuilt from the printed tables"; the per-seed rows are the `pace-map-tranche-tables` artifact of run 48660088697, which expires, so the single-seed check of `project/tools/reproduce_point.py` has only the mean (and a spread taken from the P10 to P90 columns) to compare with
 - Suggested lane: c
 - Status: open
 
 ### The 356c pace map names no run
 - Found by: code / 368c, 2026-12-11
-- Where: `results/council-scenario/pace-map.md`, `pace_map.csv`
+- Where: `results/268c-council-scenario/pace-map.md`, `pace_map.csv`
 - Problem: neither file states the Actions run, brief commit or artifact that wrote the numbers (the header gives seeds and paths only), so the headline claim that reads the map cannot be traced to a run id (`project/reproduce.md`, claims table)
 - Suggested lane: c
 - Status: open
 
 ### Run 8's grid cases are 10,000 paths, not 3,000
 - Found by: code / 385c, 2026-12-12
-- Where: `results/final-run/2026-12-11-run8/run-record.md` (Setting line and statement 4: "grid cells 1,000 paths, 3 seeds", "Grid cells have 3,000 paths: about 1.5 points of sampling error"); `model-specs/limitations.md` section 8.2 (copies the 3,000)
+- Where: `results/181c-final-run/2026-12-11-run8/run-record.md` (Setting line and statement 4: "grid cells 1,000 paths, 3 seeds", "Grid cells have 3,000 paths: about 1.5 points of sampling error"); `model-specs/limitations.md` section 8.2 (copies the 3,000)
 - Problem: run 8's log says "grid cases 10000, cells 1000 paths x 3 seeds" and the plan has 320 point chunks for 32 cases: the 32 grid cases (x by levy by situation) are 10,000 paths on seed 20261118; the 1,000-path three-seed figure is the ribbon and cube cells. The sampling error of a grid case is about 0.7 to 1 point, not 1.5. 385c's fixed cells (3,000 paths, three seeds) agree with run 8's cases inside that error (for example (a) x 20 N1: 63.6% against 64.1%).
 - Suggested lane: c (record) and a (limitations 8.2)
 - Status: open
 ### 370c follow-up: the 1e-9 label and "not by year N" in the other printers and in the metric definitions
 - Found by: code / 370c, 2026-12-12
-- Where: `data/input-register/metrics.json` rows P10 and P11 (the source of `model-specs/metrics.md`, which `model/tools/build_metrics.py` generates and `tests/model/data` compares, so a hand edit of the .md fails); the other table printers that print "never": `results/pace-of-replacement/tables.py` (25 lines), `results/effects-stage-one/tables.py` (15), `results/transition-burden/tables.py` (9), `results/threshold-map/tables.py`, `results/threshold-growth/tables.py`, `results/fund-calibration/tables.py`, `results/promise-floor/tables.py`, `results/promise-regimes/tables.py`, `results/line-anchor/tables.py`, `results/fund-cap/tables.py`, `results/effects-spending/tables.py`, `results/ledger-sizes/tables.py`, `results/corporate-levy-tranche/tables.py`, `results/council-scenario/pace_map_tables.py`
+- Where: `data/input-register/metrics.json` rows P10 and P11 (the source of `model-specs/metrics.md`, which `model/tools/build_metrics.py` generates and `tests/model/data` compares, so a hand edit of the .md fails); the other table printers that print "never": `results/pace-of-replacement/tables.py` (25 lines), `results/311c-effects-stage-one/tables.py` (15), `results/transition-burden/tables.py` (9), `results/threshold-map/tables.py`, `results/threshold-growth/tables.py`, `results/fund-calibration/tables.py`, `results/promise-floor/tables.py`, `results/promise-regimes/tables.py`, `results/line-anchor/tables.py`, `results/fund-cap/tables.py`, `results/321c-effects-spending/tables.py`, `results/ledger-sizes/tables.py`, `results/293c-corporate-levy-tranche/tables.py`, `results/268c-council-scenario/pace_map_tables.py`
 - Problem: 370c relabelled only the headline printer (`results/headline/dry_tables.py`: the 1e-9 flags "numerical, not material", "never %" now "not by year N, %"). The metric definitions (P10, P11) and about 14 older printers still print the 1e-9 flags unlabelled and "never" where the cutoff is the horizon (100 years in the older studies, 300 in the newer); `never_share` is also a data key read by other scripts, so only the printed text should change
 - Suggested lane: c
 - Status: partly answered by 388c (2026-12-12): the headline printer, the headline page generator (`results/headline/tables.py`) and the dashboard now label the flags numerical diagnostics and say "not by the horizon"; the 14 older study printers and the P10 and P11 rows were outside 388c's Touches; 403c (2026-12-13) labels the failure columns "(diagnostic)" and prints a "no axes" line in each of 16 printers, and rewrites P10 and P11 in `model-specs/metrics.md` (the source of `metrics.json`) as diagnostics with P15 to P17 as the axes. The word "never" stays in the cell text of those printers; the note says it means not by the horizon. The drivers' own log lines are not changed
 
 ### The bloc and `maj50` shares of the headline carry no duration
 - Found by: code / 370c, 2026-12-12
-- Where: `results/final-run/2026-12-11-run8/tables.md` section 3 (payers, net WDT, bloc, half and maj50 by decade, mean over paths); `core/support.py` (`bloc`, `half`, `maj50`)
+- Where: `results/181c-final-run/2026-12-11-run8/tables.md` section 3 (payers, net WDT, bloc, half and maj50 by decade, mean over paths); `core/support.py` (`bloc`, `half`, `maj50`)
 - Problem: the headline reader meets `bloc`, `half` and `maj50` as a mean over paths per decade (for example 0.058 at year 100 and 0.556 at year 150 in situation (a), the share of households with a net gain of at least half the old bill); the yes or no of the visible majority has no paired size or duration (how many years a path holds it, how far it falls back), which G38 of the gates inventory names and which `limitations.md` section 6 says the proxies need
 - Suggested lane: c
 - Status: open
 
 ### The 75% political success line is still a bare share in the studies a headline reader follows
 - Found by: code / 370c, 2026-12-12
-- Where: `results/council-scenario/run.py:55`, `:252`; `corporate-levy*/run.py` (`LINE = 0.75`) (gates inventory G32)
+- Where: `results/268c-council-scenario/run.py:55`, `:252`; `corporate-levy*/run.py` (`LINE = 0.75`) (gates inventory G32)
 - Problem: the older studies that the first paper's figures still lean on report the share of paths clearing a 75% success line, with a Wilson interval but no size of how badly the failing paths fall short; run 8's severity tables pair the share with the gap, these do not
 - Suggested lane: c
 - Status: partly done by 403c (2026-12-13): the corporate-levy tables and the other printers label the 75% success as a screening share, not a verdict, and print "no axes" (those studies kept the success count, not the size of the shortfall); the drivers (`council-scenario/run.py`, `corporate-levy*/run.py`) still print `success` in their logs and solve x on the 75% line. Pairing the share with the median and P90 gap needs a rerun that keeps per-path gaps
 
 ### The headline run does not write the three failure axes the author ruled on
 - Found by: code / 370c, 2026-12-12
-- Where: `results/headline/run.py` (the per-path features), `results/headline/dry_tables.py`; the features exist in `results/failure-archetypes/run.py` (run 48949806128)
+- Where: `results/headline/run.py` (the per-path features), `results/headline/dry_tables.py`; the features exist in `results/382c-failure-archetypes/run.py` (run 48949806128)
 - Problem: the ruling of 2026-12-12 retires the old flags from reports and headline pages in favour of severity (maximum gap), persistence (years in breach) and lowest runway from year 50, each as a share of paths in a tier. The headline run writes only the maximum gap tiers above 1e-9, 0.01% and 0.1% of GDP; it does not write each path's years in breach or lowest runway, so its pages cannot print two of the three axes and the gap tiers are not the ruled ones (5, 10, 20% of GDP)
 - Suggested lane: c
 - Status: partly done by 370c S2 (2026-12-12): the headline run writes `paths.csv` at the reference point and the printer prints the three axes; what remains is the other printers and the severity tiers beside the old 1e-9 and 0.1% tiers
@@ -473,7 +473,7 @@ Entry format, newest at the bottom:
 ### Fuel duty, total receipts, PAYE and self assessment are still at the March 2023 forecast in the pack
 - Found by: code / 389c S1, 2026-12-13
 - Where: `data/country-packs/GBR/receipts.csv` (rows fuel_duty, total_hmrc, total_current, paye, self_assessment, basis forecast); register rows I-T3b, I-T3c, I-T3g, I-T3o, I-T3p
-- Problem: the real series (`results/current-system-comparator/inputs-real.csv`) has no fuel duty or total, and its PAYE 280.5 plus self assessment 54.1 exceeds income tax 329.4 by the -5.2 bn other adjustments, so the pack's parts-of-parent rule fails on it. The pack therefore mixes outturn and forecast lines in 2025-26.
+- Problem: the real series (`results/308c-current-system-comparator/inputs-real.csv`) has no fuel duty or total, and its PAYE 280.5 plus self assessment 54.1 exceeds income tax 329.4 by the -5.2 bn other adjustments, so the pack's parts-of-parent rule fails on it. The pack therefore mixes outturn and forecast lines in 2025-26.
 - Suggested lane: r
 - Status: scheduled for run 11, after the audits 416r to 418c (author, 2026-12-18: run 10 is accurate enough to move on; run 11 is a tweak and source-check run)
 - Status: done for the headline run, printer, page generator and dashboard (370c S2, 388c; 2026-12-12); the older study printers are the first entry above
@@ -495,7 +495,7 @@ Entry format, newest at the bottom:
 
 ### The 268c stored counts no longer reproduce on main
 - Found by: code / 410c S3, 2026-12-15
-- Where: the base cell of `results/effects-stage-one/run.py` `checks` (political 236 / 193, fund 2 / 0 stored)
+- Where: the base cell of `results/311c-effects-stage-one/run.py` `checks` (political 236 / 193, fund 2 / 0 stored)
 - Problem: main now gives political 212 and fund 2 in a, 184 and 0 in b (1,000 paths, horizon 100, own cost, constant levy), identical on `main` and on the 410c branch, so changes between 321c and 407c moved the base. A study that gates on `same_as_268c` stops unless run with `--no-expect-reproduction`.
 - Suggested lane: c (re-pin on the author's word)
 - Status: scheduled for run 11, as a re-pin (author, 2026-12-18)
@@ -533,13 +533,13 @@ Entry format, newest at the bottom:
 ### The register's route split is not anchored on UK composition
 - Found by: code / 428c, 2026-12-16
 - Where: register I-D13a to d (50/25/8/17, judgements), `core/base.py`
-- Problem: the split puts 58% of wealth on fungible routes (A and C). UK composition of non-pension wealth gives 22% (ONS WAS 2020-22) to 33% (Wealth Tax Commission paper 1, with business wealth). The rough sweep (`results/declaration-thorough/sweep.md`) shows the mix moves tax in years 1-30 more than misdeclaration does. Needs a ruling: keep the split, re-base it, or show it as a range.
+- Problem: the split puts 58% of wealth on fungible routes (A and C). UK composition of non-pension wealth gives 22% (ONS WAS 2020-22) to 33% (Wealth Tax Commission paper 1, with business wealth). The rough sweep (`results/428c-declaration-thorough/sweep.md`) shows the mix moves tax in years 1-30 more than misdeclaration does. Needs a ruling: keep the split, re-base it, or show it as a range.
 - Suggested lane: g
 - Status: briefed as 440c, a range (author, 2026-12-18)
 
 
 ### Valuation paper: the incentive result and the launch-scrutiny argument (author, 2026-12-16)
-- Found by: the 428c S2 report (`results/declaration-thorough/measure.md` on `code/428c-declaration-thorough`) and the author's reading of it
+- Found by: the 428c S2 report (`results/428c-declaration-thorough/measure.md` on `code/428c-declaration-thorough`) and the author's reading of it
 - Note for the valuation paper, not a brief: the model measures the incentive with no scrutiny at all. Understating costs the taxpayer more the larger it is (the richest keep 0.43 of honest final wealth at a declaration of 0.1 and 0.68 at 0.5); inside a narrow zone final wealth and revenue barely move; the state's present value stays within a few percent of honest. Overstating gains only through a grandfathered opening value (refunds when the true price later shows a loss); with an honest opening value it is about neutral and the state gets slightly more (tax paid to death 1.001 at a declaration of 1.25).
 - The author's point: at launch, valuation declarations will be closely scrutinised in public, given the novelty of the system, so extreme declarations are not expected to get through. The model's figures are therefore the case with no scrutiny, a worst case for that part. Say it in that form: the incentive alone keeps extremes small; scrutiny at launch only tightens it.
 - Keep separate in the paper: the incentive result (the model's) and the launch-scrutiny argument (political and practical implementation, outside the model). "No enforcement needed" is a conclusion from the incentive, not a simulated outcome, and holds for understating only.

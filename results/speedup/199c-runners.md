@@ -4,7 +4,7 @@
 Everything marked *assumption* could not be verified from this session (no GitHub API access: the session's token cannot read Actions, and the API host is not on its allowlist). Documentation read on 2026-11-29.
 
 ## 1. What the repo already holds, by CPU
-Every job is a hosted `ubuntu-latest` runner with 4 vCPU and 16 GB (so the repository is public; section 2). Sources: `ledger.md` (177c, 193c, 194c), `193c-support-paths.md`, `results/final-run/run-record.md` (run 46155421750).
+Every job is a hosted `ubuntu-latest` runner with 4 vCPU and 16 GB (so the repository is public; section 2). Sources: `ledger.md` (177c, 193c, 194c), `193c-support-paths.md`, `results/181c-final-run/run-record.md` (run 46155421750).
 
 **Same code, same job, different chip (the only fair pairs):**
 

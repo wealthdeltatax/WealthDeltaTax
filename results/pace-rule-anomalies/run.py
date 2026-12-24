@@ -20,7 +20,7 @@ ap.add_argument('--smoke', action='store_true')
 ARGS = ap.parse_args()
 _argv = sys.argv
 sys.argv = ['x', '--workers', '1']                                  # 293c's driver parses its own arguments at import; its stages sit under __main__ and do not run
-_spec = importlib.util.spec_from_file_location('run293', 'results/corporate-levy-tranche/run.py')
+_spec = importlib.util.spec_from_file_location('run293', 'results/293c-corporate-levy-tranche/run.py')
 T = importlib.util.module_from_spec(_spec)
 sys.modules['run293'] = T
 _spec.loader.exec_module(T)
@@ -130,7 +130,7 @@ def lines_run(thr, n, x, seed):
 
 
 def x_used():
-    return json.load(open(f'results/council-scenario/solve_{SIT}_20261118.json'))['x_used']
+    return json.load(open(f'results/268c-council-scenario/solve_{SIT}_20261118.json'))['x_used']
 
 
 def payers_stage():

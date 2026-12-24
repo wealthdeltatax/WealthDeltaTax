@@ -59,9 +59,9 @@ def cmp_():
     m = json.load(open(f'{OUT}/meta_cmp.json'))
     w(f"# 314c study (ii): the 308c comparator, GDP mode `{m['mode']}` (commit {m['commit']})")
     w()
-    w('The tables below are 308c\'s own (tables.py of results/current-system-comparator) on this leg\'s output. The `constant` leg repeats 308c; the `history` leg gives both systems the GDP draw.')
+    w('The tables below are 308c\'s own (tables.py of results/308c-current-system-comparator) on this leg\'s output. The `constant` leg repeats 308c; the `history` leg gives both systems the GDP draw.')
     w()
-    r = subprocess.run([sys.executable, '-I', 'results/current-system-comparator/tables.py', OUT], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, '-I', 'results/308c-current-system-comparator/tables.py', OUT], capture_output=True, text=True)
     w(r.stdout[-200000:] if r.returncode == 0 else f'*308c tables failed: {r.stderr.strip().splitlines()[-1] if r.stderr.strip() else r.returncode}*')
     p = f'{OUT}/tables.md'
     if os.path.exists(p):

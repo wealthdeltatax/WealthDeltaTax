@@ -5,7 +5,7 @@ question: What does the existing model evidence show for annual net WDT payments
 in-reply-to: none
 supersedes: none
 repo-commit: f205860
-sources: results/effective-rate-frontier/report.md (sections “The curve” and “Where it flattens”, read 2026-12-19); results/rate-trace/report.md (sections 1 and 2, read 2026-12-19); results/household-arm-run/household-arm-run.md (“Burden in life, M2 by wealth band”, read 2026-12-19)
+sources: results/286c-effective-rate-frontier/report.md (sections “The curve” and “Where it flattens”, read 2026-12-19); results/rate-trace/report.md (sections 1 and 2, read 2026-12-19); results/household-arm-run/household-arm-run.md (“Burden in life, M2 by wealth band”, read 2026-12-19)
 verified: read-only
 confidence: high
 status: new
@@ -19,7 +19,7 @@ The best direct evidence for successful cases is a **median payer net WDT paymen
 
 ## Evidence
 
-results/effective-rate-frontier/report.md, “The curve”, reports eight selected cells:
+results/286c-effective-rate-frontier/report.md, “The curve”, reports eight selected cells:
 - Situation a, credited levy: M2 1.0, success 88.6%, median payer 0.17%, D10 1.27%; M2 1.5, success 87.0%, median payer 0.25%, D10 1.81%.
 - Situation a, constant 2.82% levy: M2 1.0, success 76.4%, median payer 0.17%, D10 1.27%; M2 1.5, success 81.8%, median payer 0.27%, D10 1.91%.
 - Situation b, credited levy: M2 1.0, success 76.8%, median payer 0.27%, D10 1.28%; M2 1.5, success 75.5%, median payer 0.34%, D10 1.97%.

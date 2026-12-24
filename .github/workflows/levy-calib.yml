@@ -1,4 +1,4 @@
-# 284c S0: the calibration read of v2's corporate levy (results/corporate-levy/calib_284c.py). Template: project/github/study-caller.yml.template.
+# 284c S0: the calibration read of v2's corporate levy (results/270c-corporate-levy/calib_284c.py). Template: project/github/study-caller.yml.template.
 name: 284c levy-calib study
 run-name: 284c ${{ inputs.by || 'code' }} levy-calib study
 on:
@@ -14,7 +14,7 @@ jobs:
     with:
       brief: 284c
       role: ${{ inputs.by || 'code' }}
-      driver: results/corporate-levy/calib_284c.py --out out
+      driver: results/270c-corporate-levy/calib_284c.py --out out
       out_dir: out
       artifact: levy-calib-results
       timeout: 30

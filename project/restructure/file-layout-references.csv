@@ -89,9 +89,9 @@ STATUS.md,6,docs/model-audit/synthesis.md,file,research/model-audit/synthesis.md
 STATUS.md,6,site/web,other,
 STATUS.md,18,model_v3/runner/arm.py,file,model/model_v3/runner/arm.py
 STATUS.md,18,model_v3/runner/switches.py,file,model/model_v3/runner/switches.py
-STATUS.md,26,docs/model-v3/feasibility-map.md,file,results/feasibility-map/feasibility-map.md
+STATUS.md,26,docs/model-v3/feasibility-map.md,file,results/089c-feasibility-map/feasibility-map.md
 STATUS.md,38,docs/model-v3/run-cost.md,file,results/run-cost/run-cost.md
-STATUS.md,39,docs/model-v3/death-phases.md,file,results/death-phases/death-phases.md
+STATUS.md,39,docs/model-v3/death-phases.md,file,results/140c-death-phases/death-phases.md
 STATUS.md,39,docs/model-v3/computational-architecture-hypothesis.md,file,model-specs/computational-architecture-hypothesis.md
 STATUS.md,46,docs/research/readable/,folder,
 STATUS.md,48,docs/housekeeping/delete_brief_branches.sh,file,project/housekeeping/delete_brief_branches.sh
@@ -116,7 +116,7 @@ STATUS.md,70,tests/model_v3/fixtures/legacy_digest.json,file,tests/model/model_v
 STATUS.md,72,docs/agents/research.md,file,project/agents/agent-research.md
 STATUS.md,75,docs/model-v3/household-flow-plan.md,file,model-specs/household-flow-plan.md
 STATUS.md,82,tests/model_v3,folder,
-STATUS.md,87,docs/model-v3/f1-diagnostic/report.md,file,results/f1-diagnostic/f1-diagnostic-report.md
+STATUS.md,87,docs/model-v3/f1-diagnostic/report.md,file,results/083c-f1-diagnostic/f1-diagnostic-report.md
 STATUS.md,87,tests/model_v3/conftest.py,file,tests/model/model_v3/conftest.py
 STATUS.md,88,docs/hypotheses/private-wealth-growth-relative-to-gdp-and-declining-wdt-revenue.md,file,research/hypotheses/private-wealth-growth-relative-to-gdp-and-declining-wdt-revenue.md
 STATUS.md,90,registry/metrics.json,file,data/input-register/metrics.json
@@ -384,7 +384,7 @@ docs/brief-suggestions.md,87,tests/data/make_fixture.py,file,tests/model/data/ma
 docs/brief-suggestions.md,87,tests/hooks/test_hooks.py,file,tests/website/hooks/test_hooks.py
 docs/brief-suggestions.md,87,tests/hooks/test_cli.py,file,tests/website/hooks/test_cli.py
 docs/brief-suggestions.md,94,model_v3/core/revenue.py,file,model/model_v3/core/revenue.py
-docs/brief-suggestions.md,94,docs/model-v3/f1-household.md,file,results/f1-household/f1-household.md
+docs/brief-suggestions.md,94,docs/model-v3/f1-household.md,file,results/124c-f1-household/f1-household.md
 docs/brief-suggestions.md,101,docs/model-v3/architecture.md,file,model-specs/architecture.md
 docs/brief-suggestions.md,101,tests/model_v3/test_budget.py::test_block_sums_equal_the_stated_totals,other,
 docs/brief-suggestions.md,102,model_v3/runner/switches.py,file,model/model_v3/runner/switches.py
@@ -679,14 +679,14 @@ docs/model-v3/country-pack.md,179,registry/inputs.json,file,data/input-register/
 docs/model-v3/country-pack.md,230,docs/brief-suggestions.md,file,project/brief-suggestions.md
 docs/model-v3/country-pack.md,233,docs/model-v3/inputs.md,file,model-specs/inputs.md
 docs/model-v3/death-phases.md,16,docs/model-v3/death-phases/,folder,
-docs/model-v3/death-phases/checks.md,26,docs/model-v3/f1-diagnostic/report.md,file,results/f1-diagnostic/f1-diagnostic-report.md
+docs/model-v3/death-phases/checks.md,26,docs/model-v3/f1-diagnostic/report.md,file,results/083c-f1-diagnostic/f1-diagnostic-report.md
 docs/model-v3/death-phases/death_phases.py,4,docs/model-v3/f1-household/f1_household.py,file,model/studies/f1-household/f1_household.py
 docs/model-v3/death-phases/death_phases.py,9,docs/model-v3/death-phases/death_phases.py,file,model/studies/death-phases/death_phases.py
 docs/model-v3/death-phases/death_phases.py,10,docs/model-v3/death-phases/death_phases.py,file,model/studies/death-phases/death_phases.py
 docs/model-v3/death-phases/death_phases.py,11,docs/model-v3/death-phases/death_phases.py,file,model/studies/death-phases/death_phases.py
 docs/model-v3/death-phases/death_phases.py,12,docs/model-v3/death-phases/death_phases.py,file,model/studies/death-phases/death_phases.py
 docs/model-v3/death-phases/death_phases.py,13,docs/model-v3/death-phases/death_phases.py,file,model/studies/death-phases/death_phases.py
-docs/model-v3/death-phases/death_phases.py,93,docs/model-v3/f1-diagnostic/report.md,file,results/f1-diagnostic/f1-diagnostic-report.md
+docs/model-v3/death-phases/death_phases.py,93,docs/model-v3/f1-diagnostic/report.md,file,results/083c-f1-diagnostic/f1-diagnostic-report.md
 docs/model-v3/drivers.md,3,docs/model-audit/synthesis.md,file,research/model-audit/synthesis.md
 docs/model-v3/drivers.md,43,docs/model-v3/tornado.md,file,results/tornado/tornado.md
 docs/model-v3/drivers.md,50,docs/model-v3/stage-c-decisions.md,file,model-specs/stage-c-decisions.md
@@ -1175,7 +1175,7 @@ docs/research/094r-kernel-map-and-household-accounts.md,24,model_v3/pack/GBR/sou
 docs/research/094r-kernel-map-and-household-accounts.md,30,tests/model_v3/test_kernel.py:32,other,
 docs/research/094r-kernel-map-and-household-accounts.md,32,docs/VAL_generational_model_plan.md:73,other,
 docs/research/094r-kernel-map-and-household-accounts.md,38,docs/VAL_generational_model_plan.md:76,other,
-docs/research/094r-kernel-map-and-household-accounts.md,73,docs/model-v3/f1-diagnostic/report.md,file,results/f1-diagnostic/f1-diagnostic-report.md
+docs/research/094r-kernel-map-and-household-accounts.md,73,docs/model-v3/f1-diagnostic/report.md,file,results/083c-f1-diagnostic/f1-diagnostic-report.md
 docs/research/094r-kernel-map-and-household-accounts.md,73,docs/briefs/090c-wealth-ratio-diagnostic.md,other,
 docs/research/094r-kernel-map-and-household-accounts.md,74,docs/model-v3/wealth-ratio-diagnostic/report.md,file,results/wealth-ratio-diagnostic/wealth-ratio-diagnostic-report.md
 docs/research/094r-kernel-map-and-household-accounts.md,75,docs/research/093r-consumption-depletion-evidence.md,file,research/notes/093r-consumption-depletion-evidence.md

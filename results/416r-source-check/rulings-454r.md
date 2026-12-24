@@ -17,7 +17,7 @@ Made on the decision sheet (an artifact; the 23 answers were read back from its 
 | REG-I-T1d-ST4 | use about 19.7% (April 2026 median) | agent 5 recomputes from the ASHE median weekly £811.20 and the 2026-27 rates and writes the exact figure and the recipe |
 | REG-I-H3f-SH2 | disposable income, £9,600 and £116,600 | basis named: ONS Effects of taxes and benefits, FYE 2024, disposable income |
 | OA-C44 | range 3.81 to 3.86 | the two GDP vintages named (5,584.944bn and 5,511.3bn); the statement quotes the range |
-| OA-C47 | correct to 2.33 and the guru rewrites | the statement (`results/feasibility/statement.md` section 8) was already corrected by 416r to "about 2.3 points"; the ledger row value is set to 2.33; nothing more to rewrite |
+| OA-C47 | correct to 2.33 and the guru rewrites | the statement (`results/437w-feasibility/statement.md` section 8) was already corrected by 416r to "about 2.3 points"; the ledger row value is set to 2.33; nothing more to rewrite |
 | OA-WEB-calpers-size | use $650.5bn (30 June 2026, draft report) | the 600.2 (31 Dec 2025) is kept only as an earlier dated point if both are shown |
 | OA-WEB-calpers-10y | show both, labelled | 8.6% fund time-weighted ten-year, 8.3% policy benchmark; two rows or one row with both |
 

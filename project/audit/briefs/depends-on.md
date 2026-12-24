@@ -221,7 +221,7 @@
 | 227c | done | 226r, 217c (stage 1 report and driver) | done; retired 2026-12-02 (guru review: criteria met as the brief allow |
 | 228c | done | 217c (retired; on `main` in `results/screening/`: stages 1 and 2, 400 points per arm, per-path records and yearly series | done; retired 2026-12-02 (guru review: criteria met as the brief allow |
 | 229c | done | 217c (retired; data in `results/screening/`) | done; retired 2026-12-02 (guru review: criteria met; report read, no r |
-| 230c | done | 228c (retired; `results/dashboard/`), 217c data in `results/screening/` | done; retired 2026-12-02 (guru review: criteria met; the 233c-based bu |
+| 230c | done | 228c (retired; `results/230c-dashboard/`), 217c data in `results/screening/` | done; retired 2026-12-02 (guru review: criteria met; the 233c-based bu |
 | 231c | done | 217c (retired) | done; retired 2026-12-02 (guru review: criteria met; 0 differences aga |
 | 232c | done | 221c part B (the headline household run with market paths), 228c and 230c (the page) | done; retired 2026-12-02 (guru review: criteria met; headline tab from |
 | 233c | done | 231c (retired; `results/screening/sweep_series2.py`), 230c (the page that reads these) | done; retired 2026-12-02 (guru review: criteria met; 0 differences; fo |
@@ -232,7 +232,7 @@
 | 238c | done | 229c (a pause cannot undo a cut already made), 235c (retired: no fault on the receipts side) | done; retired 2026-12-02 (guru review: criteria met; no-rule point 0 d |
 | 239c | done | 235c (retired: no fault, so no model fix to wait for; 237c may change the calibration later and a rerun then is cheap),  | done; retired 2026-12-03 (boundary located at 1,000 paths: x = 2.26%) |
 | 240c | done | 217c, 233c (series and per-path records) | done; retired 2026-12-02 (guru review: criteria met; 0 differences aga |
-| 241c | done | 221c, 234c (merged); full run 4 (`results/final-run/2026-12-02-run4/`) | done; retired 2026-12-03 (I1 fix (dead threshold 1e-7) merged in PR 31 |
+| 241c | done | 221c, 234c (merged); full run 4 (`results/181c-final-run/2026-12-02-run4/`) | done; retired 2026-12-03 (I1 fix (dead threshold 1e-7) merged in PR 31 |
 | 242c | done | 232c (the headline-run tab and its loader), 230c | done; retired 2026-12-03 (dashboard All outputs tab, acceptance criter |
 | 243c | done | run 4 (0 of 3 points met their target), 221c (the feasibility map) | done; decided by default 2026-12-02 (option 1: schedules chosen on fix |
 | 244c | done | 217c, 233c, 235c (retired); runs beside 237c, 238c (different questions) | done; retired 2026-12-03 (L drain diagnostics: real depletion by commi |
@@ -244,17 +244,17 @@
 | 250c | done | none | done; retired 2026-12-03 (repo size audit: pack 339 MiB, 62 percent is |
 | 251c | done | 247c (retired; the reinvest driver), 239c (the 1,000-path boundary method), 241c | done; retired 2026-12-03 (headline cases run at 1,000 paths and three  |
 | 252c | done | 237c, 247c (both retired), 235c (the F1 to F4 factors) | done; retired 2026-12-03 (the 237c and 247c gap is a class effect: all |
-| 253c | done | 249c (retired; `results/council-rule/council.py` and its two workflows), 247c (the reinvest override), 238c (brakes) | done; retired 2026-12-03 (council 2 by 2 at 247c s 50 and 85: only the |
+| 253c | done | 249c (retired; `results/249c-council-rule/council.py` and its two workflows), 247c (the reinvest override), 238c (brakes) | done; retired 2026-12-03 (council 2 by 2 at 247c s 50 and 85: only the |
 | 254c | done | 247c, 235c, 236r | done; retired 2026-12-03 (247c double counts: the saving rule already  |
-| 255c | done | 251c (`results/headline-cases/`), 253c (`results/council-two/`), 254c (`results/double-count/corrected.py` and `mapping. | done; retired 2026-12-04 (corrected shares: growth 1.1 percent boundar |
-| 256c | done | 255c (retired; `results/council-corrected/`, `results/headline-corrected/`), 253c (rules G1 to G5), 254c (the corrected  | done; retired 2026-12-04 (PR 46; stall rules S1 to S5 reach 0.00% fund |
+| 255c | done | 251c (`results/headline-cases/`), 253c (`results/253c-council-two/`), 254c (`results/254c-double-count/corrected.py` and `mapping. | done; retired 2026-12-04 (corrected shares: growth 1.1 percent boundar |
+| 256c | done | 255c (retired; `results/255c-council-corrected/`, `results/headline-corrected/`), 253c (rules G1 to G5), 254c (the corrected  | done; retired 2026-12-04 (PR 46; stall rules S1 to S5 reach 0.00% fund |
 | 257c | done | 255c, 254c, 252c, 241c | done; retired 2026-12-04 (PR 45; high-overlap boundary 3.19 and 4.88;  |
 | 258c | done | 230c, 232c, 242c (the dashboard), 246c to 255c (data), 235c, 244c | done; retired 2026-12-04 (merged by agent 6 earlier; nine study tabs b |
 | 259c | done | none (analysis; reads the legacy papers and the model) | done; retired 2026-12-04 (PR 48; WFR rebuilt from first principles: ra |
 | 260c | done | 246c (phase two), 255c, 252c, 237c | done; retired 2026-12-04 (PR 49; nine taxes take 110 years at the 217c |
 | 261c | done | none (research and arithmetic; no model run) | done; retired 2026-12-04 (PR 51; literature table, four of nine taxes  |
 | 262c | done | 252c (retired; `results/gap/`), 255c, 254c | done; retired 2026-12-04 (PR 54; hypothesis false: boundary unchanged  |
-| 263c | done | 255c (retired; `results/council-corrected/`), 253c (G1 to G5); read 256c (a council tuned to a stall) when it lands and  | done; retired 2026-12-04 (PR 52; FR3 and FR4 give zero fund failure in |
+| 263c | done | 255c (retired; `results/255c-council-corrected/`), 253c (G1 to G5); read 256c (a council tuned to a stall) when it lands and  | done; retired 2026-12-04 (PR 52; FR3 and FR4 give zero fund failure in |
 | 265c | done | 249c and 253c (the rate rules that failed), 255c | done; retired 2026-12-04 (PR 50; hypothesis not shown: L stays above 1 |
 | 266c | done | 246c, 255c; read 261c (the efficiency table) if it exists | done; retired 2026-12-05 (PR 59; at equal pound pace the order does no |
 | 267c | done | 232c (M7 headline) and 255c (corrected inputs) | done; retired 2026-12-04 (PR 53; median zone 0.93 to 1.07 at 20m; obse |
@@ -352,7 +352,7 @@
 | 360c | done | 350c (done), 336c | done (PR 139 merged 2026-12-11) |
 | 361c | done | 360c (done), 336c | done (PR 142 merged 2026-12-11) |
 | 362c | done | 358c (done), 354c (done) | done (PR 144 merged 2026-12-11; sizes provisional, see decisions) |
-| 363r | done | `model-specs/assumptions-ledger.md`; `results/council-scenario/pace-map-tranche.md`; `results/fund-cap-fix/report.md`; ` | done (answered by OA-20261211-01) |
+| 363r | done | `model-specs/assumptions-ledger.md`; `results/268c-council-scenario/pace-map-tranche.md`; `results/fund-cap-fix/report.md`; ` | done (answered by OA-20261211-01) |
 | 364c | done | 288c (done), 361c (done), 359c (done); 382c and 383c (read at S1: where failures start, how L grows); `model-specs/pace. | done |
 | 365c | done | 345c (done), 358c (done), OA-20261211-01 | done (PR 146 merged 2026-12-11) |
 | 366c | done | 362c (done), 316c, 359c (done) | done (PR 148 merged 2026-12-11) |
@@ -366,14 +366,14 @@
 | 374c | done | 288c, 373c, 342c (for the effects comparison) | done; S1 PR 203, S2 PR 207, S3 PR 211 merged; closed by the author 202 |
 | 375c | done | `model-specs/assumptions-ledger.md`, `model-specs/lever-register.md` (both done) | done (PR 152) |
 | 376r | done | OA-20261208-01 to -12; `model-specs/effects.md`; 342c; 371r; 369r | done (answered by OA-20261212-02) |
-| 377r | done | `results/current-system-comparator/report.md`; 376r | done (answered by OA-20261212-03) |
-| 378c | done | 288c; 377r; 376r; 342c; `results/current-system-comparator/` | done |
+| 377r | done | `results/308c-current-system-comparator/report.md`; 376r | done (answered by OA-20261212-03) |
+| 378c | done | 288c; 377r; 376r; 342c; `results/308c-current-system-comparator/` | done |
 | 379c | done | 342c; 369r; 376r; 288c; 364c (optional) | done; 342c's bracket is read (the failure map moves modestly, not in k |
 | 380c | done | 288c (merged) | done (PR 155) |
 | 381c | done | 288c (merged); 380c (same driver, sequential) | done (PR 156) |
-| 382c | done | 288c (done); `results/final-run/2026-12-11-run8/`; 370c (applies the result) | done (PR 157); the author's ruling on the proposed definitions is pend |
+| 382c | done | 288c (done); `results/181c-final-run/2026-12-11-run8/`; 370c (applies the result) | done (PR 157); the author's ruling on the proposed definitions is pend |
 | 383c | done | 288c (done); 361c (done); 384r (the evidence on size and influence); 364c (the response) | done |
-| 384r | done | `results/final-run/2026-12-11-run8/run-record.md` (L over GDP); 383c reads the note | done (answered by OA-20261212-01) |
+| 384r | done | `results/181c-final-run/2026-12-11-run8/run-record.md` (L over GDP); 383c reads the note | done (answered by OA-20261212-01) |
 | 385c | done | 288c (done); 319c (done); 298c and 317c (the threshold path lever); 380c and 381c (done); 373c (the dashboard view waits | done |
 | 386c | done | 364c (S2 merged); 385c (the threshold grid, read); 382c (the runway signal); 298c and 317c (the threshold path lever) | done |
 | 387c | done | none | done |
@@ -429,7 +429,7 @@
 | 437w | done | 415c; 435c; 436c; 428c; 434c; 414w | done; PR 258 merged and retired 2026-12-19 |
 | 438c | open | 437w; 416r; 417c; 418c; 442c; 451c; 460r; 461c; 427c | hold; assigned to agent 6 (author, 2026-12-17); waits for the audits ( |
 | 439r | done | 414w | done; reviewed twice by OpenAI (OA-20261218-01, -03), the guru's corre |
-| 440c | done | 428c (the rough sweep, `results/declaration-thorough/sweep.md`, now on `main`) | done; PR 255 merged and retired 2026-12-18 |
+| 440c | done | 428c (the rough sweep, `results/428c-declaration-thorough/sweep.md`, now on `main`) | done; PR 255 merged and retired 2026-12-18 |
 | 441c | done | 149c (the static phase comparison); 415c; 433c | done; PR 259 merged and retired 2026-12-18 |
 | 442c | done | 415c (run 10: the design and driver this repeats); 416r (the source audit); 450c (the fund target); 437w; 434c; 435c; 44 | done; PR 271 merged and retired 2026-12-20; the chart series (R5) move |
 | 443c | done | 434c (S1 to S4: the household-arm block driver, merged); 415c (run 10's per-path outputs); 435c (the R channel, 410c); 4 | done; PR 256 merged and retired 2026-12-19 |
@@ -452,7 +452,7 @@
 | 460r | open | 454r (the rulings); 457r; 458r (the rows proposed for application without the author) | ready; agent 5 for the edits, the guru for the rules; 462r is merged,  |
 | 461c | open | 442c (run 11: the design and driver this repeats); 454r to 460r (the source rulings); 417c and 418c (audit findings, if  | hold; agent 5 after 460r and 451c (author, 2026-12-20); Manual mode |
 | 462r | done | 459r (the reader's notes, done); 458r (the classification); 455r and 453r (how earlier rounds were ingested) | done; PR 272 merged and retired 2026-12-20 (the ledger and the apply t |
-| 463c | open | 442c (R2, R5: the export format); 437w (the statement); `results/dashboard/` (the existing dashboard, which stays) | hold; agent 4 (author, 2026-12-20); waits for its Needs |
-| 464c | open | 442c (the grid and export); 463c (the data layer and house style); `results/dashboard/explorer-design.md` (parallel coor | hold; agent 4 (author, 2026-12-20); waits for its Needs |
+| 463c | open | 442c (R2, R5: the export format); 437w (the statement); `results/230c-dashboard/` (the existing dashboard, which stays) | hold; agent 4 (author, 2026-12-20); waits for its Needs |
+| 464c | open | 442c (the grid and export); 463c (the data layer and house style); `results/230c-dashboard/explorer-design.md` (parallel coor | hold; agent 4 (author, 2026-12-20); waits for its Needs |
 | 465r | open | 462r (retired: it lists these seven rows as public pages no reader opened) | hold; OpenAI (the author runs it with the reader when convenient; 2026 |
 | 466c | open | 442c (retired: run 11 stages done, R5 code built and dry-checked, series not produced) | ready; agent 2 (author, 2026-12-20), Manual mode |

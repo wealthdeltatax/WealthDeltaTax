@@ -43,7 +43,7 @@ jobs:
     with:
       brief: 342c
       role: ${{ inputs.by || 'code' }}
-      driver: results/headline/run.py --mode dry --workers {nproc} --selected results/headline/dry_selected_test.json --tree selected_test --grounded results/final-run/2026-12-11-run8/headline.json --grounded-axes results/failure-archetypes/tables --out out
+      driver: results/headline/run.py --mode dry --workers {nproc} --selected results/headline/dry_selected_test.json --tree selected_test --grounded results/181c-final-run/2026-12-11-run8/headline.json --grounded-axes results/382c-failure-archetypes/tables --out out
       out_dir: out
       artifact: headline-dry-selected
       timeout: 90

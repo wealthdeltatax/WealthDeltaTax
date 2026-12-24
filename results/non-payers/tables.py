@@ -20,7 +20,7 @@ for r in d['runs']:
         for k, nm in (('added_base_pct', 'added base %'), ('added_taxweight_pct', 'tax-weight proxy %')):
             md.append(f"| {r['case']} | {r['reading']} | {nm} | " + ' | '.join(f"{r['years'][str(t)][k]:.2f}" for t in yrs) + ' |')
 # adequacy: M4c (pounds a month, p10 and p90 of run 5 S_central) and M4b (percent of income)
-run = json.load(open('results/final-run/2026-12-03-run5/outputs.json'))['outputs']
+run = json.load(open('results/181c-final-run/2026-12-03-run5/outputs.json'))['outputs']
 g = lambda k, by, h='short': next(c for c in run[k]['cells'] if c['schedule'] == 'S_central' and c['horizon'] == h and list(c['by'].values())[0] == by)
 rows = []
 md.append('\n## 4. Adequacy: what the tax saving alone does (run 5, S_central, p10 and p90; the model has no central)\n')

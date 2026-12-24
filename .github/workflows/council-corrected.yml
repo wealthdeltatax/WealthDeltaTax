@@ -1,4 +1,4 @@
-# 255c: the council study at the corrected reinvestment shares (results/council-corrected/council.py, importing the 253c driver): P0, G1, G2 (k 3), G3 at x of 2, 3, 4, 5, 6 and 8, scenarios none, A1 and A2, 200 paths, then 1,000 paths for P0 and G1 at the three x nearest the boundary.
+# 255c: the council study at the corrected reinvestment shares (results/255c-council-corrected/council.py, importing the 253c driver): P0, G1, G2 (k 3), G3 at x of 2, 3, 4, 5, 6 and 8, scenarios none, A1 and A2, 200 paths, then 1,000 paths for P0 and G1 at the three x nearest the boundary.
 # A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main. About 20 to 60 minutes on a hosted 4-core runner. The outputs are uploaded as one artifact.
 name: 255c council-corrected study
 run-name: 255c ${{ inputs.by || 'code' }} council-corrected study
@@ -6,7 +6,7 @@ run-name: 255c ${{ inputs.by || 'code' }} council-corrected study
 on:
   push:
     branches: ['brief/255-corrected-headline-council']
-    paths: ['results/council-corrected/council.py', 'results/council-corrected/tables.py', 'results/headline-corrected/corr.py']     # only a change of the driver, the shared module or the tables starts a run; the report, the brief and this file do not
+    paths: ['results/255c-council-corrected/council.py', 'results/255c-council-corrected/tables.py', 'results/headline-corrected/corr.py']     # only a change of the driver, the shared module or the tables starts a run; the report, the brief and this file do not
   workflow_dispatch:
     inputs:
       by:
@@ -54,10 +54,10 @@ jobs:
       - name: The study (checks first, then the runs; each run is saved when it ends)
         run: |
           mkdir -p council-two-out
-          python -I results/council-corrected/council.py --workers "$(nproc)" --out council-two-out 2>&1 | tee council-two-out/run.log
+          python -I results/255c-council-corrected/council.py --workers "$(nproc)" --out council-two-out 2>&1 | tee council-two-out/run.log
 
       - name: Tables
-        run: python -I results/council-corrected/tables.py council-two-out
+        run: python -I results/255c-council-corrected/tables.py council-two-out
 
       - name: Summary
         if: always()

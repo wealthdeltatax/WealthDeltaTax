@@ -1,5 +1,5 @@
 """334c: the final-run writer proved on a tiny dry run. ANALYSIS ONLY: nothing under `model/` changes; `model/model_v3/out/final_run.py` writes, this driver runs the model.
-Reuses the 268c council's `core` (results/council-scenario/run.py) as 296c and 311c do; the point is the council case, scenario none, levy 2.82, x from the committed solves.
+Reuses the 268c council's `core` (results/268c-council-scenario/run.py) as 296c and 311c do; the point is the council case, scenario none, levy 2.82, x from the committed solves.
 Run on Actions only (AGENTS.md Tests):  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/final-run-dry/run.py --out out        (--paths 50 --horizon 30 by default: a tiny point)
 Writes point.json, fan.csv, ribbons.csv, cube.csv and levers.csv, reads them back with `final_run.read` (every column of the contract), then runs the same point directly
 (`cs.core`, the 268c path) and requires the series, the fan and the ribbon cell to equal it; `equality.json` holds the result and the exit status is 1 on any difference.
@@ -20,7 +20,7 @@ ap.add_argument('--run', default='dry-run')
 ap.add_argument('--out', default='out')
 A = ap.parse_args()
 sys.argv = ['x', 'full', '--out', A.out, '--horizon', str(A.horizon)]
-_s = importlib.util.spec_from_file_location('cs', 'results/council-scenario/run.py')
+_s = importlib.util.spec_from_file_location('cs', 'results/268c-council-scenario/run.py')
 cs = importlib.util.module_from_spec(_s)
 sys.modules['cs'] = cs
 _s.loader.exec_module(cs)
@@ -30,7 +30,7 @@ from model_v3.out import final_run as fr
 from model_v3.runner import runner as R
 
 ct, SITS, TOL = cs.ct, ('a', 'b'), 1e-9
-X = {s: json.load(open(f'results/council-scenario/solve_{s}_20261118.json'))['x_used'] for s in SITS}
+X = {s: json.load(open(f'results/268c-council-scenario/solve_{s}_20261118.json'))['x_used'] for s in SITS}
 CACHE = {}
 
 

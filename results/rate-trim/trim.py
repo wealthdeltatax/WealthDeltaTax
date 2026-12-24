@@ -1,5 +1,5 @@
 """265c: a council that trims the rate only once replacement is complete (the author's hypothesis, tested in the right order). ANALYSIS ONLY: nothing under `model/` changes.
-Imports the 256c driver (`results/council-stall/stall.py`: the council hook, scenarios A3 and A4) which imports the 253c one (`council_two.py`: `core` with a rate multiplier mu per path and year, A1, A2) and the 254c wrapper (`corr.py`). Corrected inputs of 255c: net financial and pension,
+Imports the 256c driver (`results/256c-council-stall/stall.py`: the council hook, scenarios A3 and A4) which imports the 253c one (`council_two.py`: `core` with a rate multiplier mu per path and year, A1, A2) and the 254c wrapper (`corr.py`). Corrected inputs of 255c: net financial and pension,
 s = 68.64% (1.1% a year) and 98.17% (2.1%); household arm, `median_mid`, the 217c schedule, n 3, p 0.75, o 20 bp, E0, seed 20261118, 200 paths. x of 2 and 3 at 1.1%; 3, 4 and 5 at 2.1%.
 Rules (a multiplier mu per path and year; year y is decided from the closing L, the target and phi6 of year y - 1, by the 249c truncated replay: a run on the first y rows gives the same receipts and L for years 1 to y - 1), mu is 1 until the path's phi6 (the six taxes' replaced share) has reached 1:
   T1_d  after phi6 = 1: L/L* above 3: mu x (1 - d); L/L* below 1.5: mu x (1 + d); floor 0.25, cap 1.111 (d 2% and 5%: T1_2, T1_5).
@@ -32,7 +32,7 @@ def _load(name, path):
     return m
 
 
-ST = _load('st', 'results/council-stall/stall.py')
+ST = _load('st', 'results/256c-council-stall/stall.py')
 sys.argv = _argv
 import numpy as np
 from model_v3.runner import arm as ARM

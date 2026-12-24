@@ -1,5 +1,5 @@
 """295c: what the 268c council gives over 100 and over 300 years, and what a 300-year run costs. ANALYSIS ONLY: nothing under `model/` changes beyond the option `horizon_years` of this brief.
-Reuses 268c's machinery (`results/council-scenario/run.py --horizon H`: council = G1 plus the 256c stall hold with the 272c D5 detector, ascending one-at-a-time order, phase two as in 268c; situations a and b;
+Reuses 268c's machinery (`results/268c-council-scenario/run.py --horizon H`: council = G1 plus the 256c stall hold with the 272c D5 detector, ascending one-at-a-time order, phase two as in 268c; situations a and b;
 household arm, 217c schedule, n 3, p 0.75, o 20 bp, E0, the constant levy of 2.82% of GDP) at 268c's own pace x_used (23.7 and 49.4: the pace is NOT re-solved for 300 years).
 The paths are the first N of the 10,000 drawn at seed 20261118; with --horizon 300 the same stream is drawn to 300 rows, whose first 100 are the 100-year paths.
 Units (each in a forked child process, run one after the other, so that time and peak memory belong to the unit):
@@ -26,7 +26,7 @@ def repro_stop(msg):
 
 if __name__ == '__main__':                                                         # not when another study loads this file
     print('370c: reproduction of stored numbers is', 'EXPECTED (a difference stops the run)' if ARGS.expect_reproduction else 'NOT EXPECTED (--no-expect-reproduction: a difference is printed and the run goes on)', flush=True)
-_spec = importlib.util.spec_from_file_location('run268', 'results/council-scenario/run.py')
+_spec = importlib.util.spec_from_file_location('run268', 'results/268c-council-scenario/run.py')
 sys.argv = ['x', 'checks']
 m = importlib.util.module_from_spec(_spec)
 sys.modules['run268'] = m
@@ -69,7 +69,7 @@ KEEP = ('political_failure', 'fund_failure', 'started', 'years_six', 'years_nine
 
 
 def x_used(sit):
-    return json.load(open(f'results/council-scenario/solve_{sit}_20261118.json'))['x_used']
+    return json.load(open(f'results/268c-council-scenario/solve_{sit}_20261118.json'))['x_used']
 
 
 def unit(job):

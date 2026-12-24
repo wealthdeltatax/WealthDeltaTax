@@ -90,7 +90,7 @@ def commit():
 
 
 def x_of(sit):
-    return json.load(open(f"results/council-scenario/solve_{'b' if sit == 'b' else 'a'}_{SEED}.json"))['x_used']
+    return json.load(open(f"results/268c-council-scenario/solve_{'b' if sit == 'b' else 'a'}_{SEED}.json"))['x_used']
 
 
 def krun(sit, n, x):

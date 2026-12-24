@@ -11,7 +11,7 @@ Claims with status **matched**: 1 (yearly assessment on the change), 9 (all tax 
 | F3 | C3 refund ignores cause | No code reads the cause of a fall | matched | `kernel.py:325-351` | |
 | F4 | C4 refund capped by total tax paid | Cap is also the state's stake at today's value: after a -95% crash, 0.3875 refunded of a 1.672 claim, 7.750 paid | in code but different | `kernel.py:226-236`; kernel run | |
 | F5 | C4 refund cap | The cap resets at death | in code but different | `kernel.py:574` | |
-| F6 | C8 declaring low loses | Loses only because of 5% yearly verification and the Route D auction; with none, alpha 0.1 ends at 32.30 vs 14.23 honest | in code but different | kernel runs in `comparison.md`; `results/declaration-thorough` | |
+| F6 | C8 declaring low loses | Loses only because of 5% yearly verification and the Route D auction; with none, alpha 0.1 ends at 32.30 vs 14.23 honest | in code but different | kernel runs in `comparison.md`; `results/428c-declaration-thorough` | |
 | F7 | C7 move between categories each cycle | No household choice of route; shares fixed for the run; alpha fixed for life | not in code | `kernel.py:134-181`; `core/declare.py` | |
 | F8 | C6 five asset types, 2 x 2 plus automatic | Four routes by settlement and verification; no fungibility dimension; no fifth type | partly | grep "fungib" empty in `model/model_v3`, `model-specs` | |
 | F9 | C5 windows smooth measurement and payment | Off by default; household arm only; the overlay base moves payment timing only; extra deferral charge and levy | partly | `core/window.py`; `levers.json` | |

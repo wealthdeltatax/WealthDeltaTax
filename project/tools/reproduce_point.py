@@ -5,11 +5,11 @@
 
 Runs one cell of the 359c pace map (situation a, 1.1% growth; reference pace x 10; N1 tranche levy 1% of GDP; the grounded setting: external line anchor, cohort line growth,
 backstop promise regime, council rule, horizon 300 years, pace carry on) on a small number of paths, and compares its political failure, the six and nine median completion
-years (counted in years from the start of replacement) and the two never shares with the stored row of results/council-scenario/pace_map_tranche.csv. The tolerance is the
+years (counted in years from the start of replacement) and the two never shares with the stored row of results/268c-council-scenario/pace_map_tranche.csv. The tolerance is the
 sampling error: three standard errors of the difference between this run (--paths paths) and the stored row (the mean of two seeds of 1,000 paths each). Exit 0 if every
 measure is inside it, 1 if not. Writes reproduce_point.json (the row, the stored row, the tolerances, the environment) to --out.
 
-It builds the cell as results/council-scenario/pace_map_tranche.py does (the same import of the drivers and the same settings); only the number of paths differs. Needs numpy and pyyaml (the drivers import yaml);
+It builds the cell as results/268c-council-scenario/pace_map_tranche.py does (the same import of the drivers and the same settings); only the number of paths differs. Needs numpy and pyyaml (the drivers import yaml);
 a full-history clone is not needed. Run from anywhere: it changes to the repository root. The numerics path is fixed by NPY_DISABLE_CPU_FEATURES=X86_V4 (set here if unset;
 169c, model/model_v3/numerics.py)."""
 import os, sys, re, csv, json, math, time, platform, subprocess, argparse, importlib.util
@@ -31,11 +31,11 @@ Z = 3.0
 
 
 def stored_row():
-    for r in csv.DictReader(open('results/council-scenario/pace_map_tranche.csv')):
+    for r in csv.DictReader(open('results/268c-council-scenario/pace_map_tranche.csv')):
         if r['situation'] == SIT and float(r['N']) == NET and float(r['x']) == X:
             q = lambda k: tuple(float(v) for v in re.match(r'([\d.]+) \(([\d.]+)-([\d.]+)\)', r[k]).groups())
             return dict(six=q('six median (P10-P90)'), nine=q('nine median (P10-P90)'), six_never=float(r['six never %']) / 100, nine_never=float(r['nine never %']) / 100, political=float(r['political fail %']) / 100)
-    sys.exit('reproduce_point: the stored row (a, N 1, x 10) is not in results/council-scenario/pace_map_tranche.csv')
+    sys.exit('reproduce_point: the stored row (a, N 1, x 10) is not in results/268c-council-scenario/pace_map_tranche.csv')
 
 
 def tolerances(st, n):
@@ -51,7 +51,7 @@ st = stored_row()
 tol = tolerances(st, A.paths)
 _argv = sys.argv
 sys.argv = ['x', '--stage', 'checks']                                               # the drivers parse their own arguments at import; their stages sit under __main__
-_s = importlib.util.spec_from_file_location('lt', 'results/corporate-levy-tranche/run.py')
+_s = importlib.util.spec_from_file_location('lt', 'results/293c-corporate-levy-tranche/run.py')
 lt = importlib.util.module_from_spec(_s)
 sys.modules['lt'] = lt
 _s.loader.exec_module(lt)
@@ -80,7 +80,7 @@ except OSError:
 import numpy
 env = dict(python=platform.python_version(), numpy=numpy.__version__, platform=platform.platform(), commit=commit, npy_disable_cpu_features=os.environ['NPY_DISABLE_CPU_FEATURES'], paths=A.paths, seed=A.seed, seconds=round(time.time() - t0, 1))
 os.makedirs(A.out, exist_ok=True)
-json.dump(dict(cell=dict(sit=SIT, x=X, net=NET, horizon=300), environment=env, result=res, all_inside_tolerance=ok, stored_source='results/council-scenario/pace_map_tranche.csv'), open(f'{A.out}/reproduce_point.json', 'w'), indent=1, default=float)
+json.dump(dict(cell=dict(sit=SIT, x=X, net=NET, horizon=300), environment=env, result=res, all_inside_tolerance=ok, stored_source='results/268c-council-scenario/pace_map_tranche.csv'), open(f'{A.out}/reproduce_point.json', 'w'), indent=1, default=float)
 
 pct = lambda k: k.endswith('never') or k == 'political'
 print(f"reproduce_point: situation {SIT}, x {X:g}, N {NET:g}, {A.paths} paths, seed {A.seed}; {env}")

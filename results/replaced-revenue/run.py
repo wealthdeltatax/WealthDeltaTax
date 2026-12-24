@@ -1,5 +1,5 @@
 """287c: what the replaced revenue is made of. ANALYSIS ONLY: nothing under `model/` changes.
-Reruns 268c's council case (its driver `results/council-scenario/run.py` is imported and its `core` and `collect` used as they are; x from its `solve_<sit>_20261118.json`) in the scenarios none and A1 to A4,
+Reruns 268c's council case (its driver `results/268c-council-scenario/run.py` is imported and its `core` and `collect` used as they are; x from its `solve_<sit>_20261118.json`) in the scenarios none and A1 to A4,
 all 10,000 paths of the seed 20261118 in 268c's ten chunks of 1,000 (so each chunk is the batch 268c ran), and keeps the lines per path and year. The brief names 1,000 paths; 10,000 are run so that the rows reconcile with 268c's printed ones.
 Run from the repo root:  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/replaced-revenue/run.py --workers 4 --out out    (--smoke: 40 paths)"""
 import sys, json, time, argparse, importlib.util, subprocess, os, multiprocessing as mp
@@ -12,7 +12,7 @@ ap.add_argument('--smoke', action='store_true')
 ARGS = ap.parse_args()
 
 sys.argv = ['x', 'full', '--out', ARGS.out] + (['--smoke'] if ARGS.smoke else [])
-_s = importlib.util.spec_from_file_location('cs', 'results/council-scenario/run.py')
+_s = importlib.util.spec_from_file_location('cs', 'results/268c-council-scenario/run.py')
 cs = importlib.util.module_from_spec(_s)
 sys.modules['cs'] = cs
 _s.loader.exec_module(cs)
@@ -21,7 +21,7 @@ from model_v3.core import burden as bd
 
 SEED = 20261118
 YEARS = (30, 50, 100)
-SOLVE = 'results/council-scenario/solve_{}_20261118.json'
+SOLVE = 'results/268c-council-scenario/solve_{}_20261118.json'
 
 
 def payer_window(fl, lo, hi):

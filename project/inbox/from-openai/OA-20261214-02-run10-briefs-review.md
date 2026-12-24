@@ -5,7 +5,7 @@ question: Review the new held briefs 408c-415c for run 10: assess sequencing, sc
 in-reply-to: none
 supersedes: none
 repo-commit: fe143fbaf2a6c1366b5c0cc15d490a843b7426e0
-sources: project/briefs/open/407c-fewer-merge-conflicts-generated-files-hot-lines-and-brief-progress.md; project/briefs/open/408c-a-second-reading-of-run-9.md; 409c-415c; project/briefs/open/400c-searching-the-council-rule-parameters.md; project/next-phase.md; results/council-search/design.md
+sources: project/briefs/open/407c-fewer-merge-conflicts-generated-files-hot-lines-and-brief-progress.md; project/briefs/open/408c-a-second-reading-of-run-9.md; 409c-415c; project/briefs/open/400c-searching-the-council-rule-parameters.md; project/next-phase.md; results/400c-council-search/design.md
 verified: read-only
 confidence: high
 status: new

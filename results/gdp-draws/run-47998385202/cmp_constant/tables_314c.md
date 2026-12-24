@@ -1,6 +1,6 @@
 # 314c study (ii): the 308c comparator, GDP mode `constant` (commit 24124b50)
 
-The tables below are 308c's own (tables.py of results/current-system-comparator) on this leg's output. The `constant` leg repeats 308c; the `history` leg gives both systems the GDP draw.
+The tables below are 308c's own (tables.py of results/308c-current-system-comparator) on this leg's output. The `constant` leg repeats 308c; the `history` leg gives both systems the GDP draw.
 
 # 308c: the current tax system under the same draws and shocks as the WDT
 

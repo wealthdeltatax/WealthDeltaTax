@@ -82,7 +82,7 @@ This is one coherent interactive explorer, not an attempt to draw cube, fan and 
 
 ## Implementation fit
 
-The current dashboard is a self-contained HTML/CSS/JS page with inline SVG and no external network or chart library (`results/dashboard/report.md`, `results/dashboard/build.py`). Extend that pattern unless the author explicitly approves adding a dependency. A custom SVG heatmap/contour view, fan band and ribbon band are feasible without introducing a remote library. The existing dashboard build is a data-page builder; the 288c presentation can be a separate page or a new dedicated view, reading the committed CSV/JSON outputs only. It must not rerun the model.
+The current dashboard is a self-contained HTML/CSS/JS page with inline SVG and no external network or chart library (`results/230c-dashboard/report.md`, `results/230c-dashboard/build.py`). Extend that pattern unless the author explicitly approves adding a dependency. A custom SVG heatmap/contour view, fan band and ribbon band are feasible without introducing a remote library. The existing dashboard build is a data-page builder; the 288c presentation can be a separate page or a new dedicated view, reading the committed CSV/JSON outputs only. It must not rerun the model.
 
 ## Guardrails
 

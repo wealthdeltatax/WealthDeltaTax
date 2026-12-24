@@ -26,7 +26,7 @@ def test_h3f_is_split():
 
 
 def test_statement_quotes_the_c44_range_and_c47():
-    t = (R / "results/feasibility/statement.md").read_text()
+    t = (R / "results/437w-feasibility/statement.md").read_text()
     assert "3.81 to 3.86" in t and "5,584.944" in t and "5,511.3" in t and "about 2.3%" in t
     led = {r["id"]: r for r in csv.DictReader(open(R / "research/source-check/ledger.csv", newline="", encoding="utf-8"))}
     assert led["OA-C44"]["value"] == "3.81 to 3.86" and led["OA-C47"]["value"] == "2.33"

@@ -43,7 +43,7 @@ Condition, in the brief's words: the WDT at its steady rate, the fund in balance
 
 I propose, and the guru approves or changes:
 - **One shape, one scale.** Take the knots curve (397c, `knots_function`) with a fixed shape (rate rising in ln(W), flat beyond the last knot) and solve **one scale** so that the condition above holds. This is what `solve_rate` in `support.py` already does for a target (it bisects a scale; I read its signature, not its body).
-- **Which shape.** Not chosen here: it is a policy choice (author). I propose the S2 table shows three shapes: (i) proportional (one rate for all wealth, the simplest reading of "everyone is a taxpayer"), (ii) the 217c curve rescaled to W_min at the lowest wealth, (iii) the council curve in `results/council-scenario/`. The block's share is reported for each. If the author prefers one, S2 reports that alone.
+- **Which shape.** Not chosen here: it is a policy choice (author). I propose the S2 table shows three shapes: (i) proportional (one rate for all wealth, the simplest reading of "everyone is a taxpayer"), (ii) the 217c curve rescaled to W_min at the lowest wealth, (iii) the council curve in `results/268c-council-scenario/`. The block's share is reported for each. If the author prefers one, S2 reports that alone.
 - **Fund input.** The fund's retained yield is the **fund-return case times the fund** (fund as % of GDP, read from the model's paths at the year the nine are retired, or the 426c figure when it merges). S2 reports it as an input per case, not as a result.
 
 ## 3. Proposed computation (the smallest way)
@@ -70,6 +70,6 @@ If the driver needs a model switch, it is **off by default**, with a neutrality 
 2. **Adults or households first.** I propose households (the pack's unit, M16's), adults second.
 3. **The fund size in the steady state.** From the model's paths (available now) or from 426c (open). I propose the paths, with 426c's figure added if it merges first.
 4. **Early check for S2 (the brief's).** Reproduce 354c's median worker D5 saving (99.1% etb) with the code as it stands. Not done in S1 (no run); it is the first step of S2.
-5. **I did not read:** the LDW paper in full (only its headline lines), `papers/legacy/19`, `415c`, `results/council-scenario/report.md` beyond its size, or the body of `solve_rate`. If one of these changes the design, S2 starts by saying so.
+5. **I did not read:** the LDW paper in full (only its headline lines), `papers/legacy/19`, `415c`, `results/268c-council-scenario/report.md` beyond its size, or the body of `solve_rate`. If one of these changes the design, S2 starts by saying so.
 
 **Status: S1 pushed; waiting for the guru's approval before S2.**

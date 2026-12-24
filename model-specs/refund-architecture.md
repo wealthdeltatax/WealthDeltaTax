@@ -1,6 +1,6 @@
 # Refund and replacement architecture (brief 431c)
 
-Three switches in `model/model_v3/core/architecture.py`, all off by default, with no default choice between the arms. The choices were approved by the author on 2026-12-16 (`results/architecture/inventory.md`).
+Three switches in `model/model_v3/core/architecture.py`, all off by default, with no default choice between the arms. The choices were approved by the author on 2026-12-16 (`results/431c-architecture/inventory.md`).
 
 ## Arms
 | Arm | Switches |

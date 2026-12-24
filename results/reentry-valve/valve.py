@@ -1,12 +1,12 @@
 """269c: a re-entry valve, the temporary partial restoration of a retired tax in a long stall, at the corrected reinvestment shares of 255c. ANALYSIS ONLY: nothing under `model/` changes.
-Imports the 256c driver (`results/council-stall/stall.py`: the Stall council hook, the scenarios none and A1 to A4, the 254c wrapper stepping aside in them, `one2`-style measures, via the 253c driver `council_two.py`). The valve is a subclass of the Stall hook put in the
+Imports the 256c driver (`results/256c-council-stall/stall.py`: the Stall council hook, the scenarios none and A1 to A4, the 254c wrapper stepping aside in them, `one2`-style measures, via the 253c driver `council_two.py`). The valve is a subclass of the Stall hook put in the
 model's place for the run (the 249c pattern); with the valve off it is the Stall hook, so `NEUTRAL` (a valve that never fires) must equal the passive rule P0 (count of differing fields, expected 0).
 The valve (author's design, brief 269c; the readings of its ambiguities are in `results/reentry-valve/report.md`):
   trigger  L over L* below `lo` (0.5) for `run` (2) years running, after the fill (L* is the passive target n (D + the full next step), as in every council study); read from the year's L and L* only (no later value).
   action   a share r (0.25 or 0.5) of the ORIGINAL base of one tax is restored: phi_k falls by min(r, phi_k) at the end of the year (D falls from the next year, as a cut is replaced from the next year); that tax is held out of the schedule for `term` (5) years, then the ordinary
            schedule (pace x, the FILL and PAUSE rules) may cut it again. Each use counts as a reversal. No new use while a term runs; the run of low years starts again after a use.
   V1  the most recently retired tax (the first year phi_k = 1 latest; the six are cut in parallel and retire in the same year, so the tie goes to the last of the six in the model's order, corporation tax). No retired tax: the valve cannot fire (counted).
-  V2  the tax with the smallest efficiency cost among those with phi_k > 0, in the order of `results/efficiency/per_tax.csv` (261c): council tax, business rates (recurrent property: least harmful, OECD ordinal, no number), VAT 0.24, NICs 0.30, income tax 0.34, then CGT and IHT
+  V2  the tax with the smallest efficiency cost among those with phi_k > 0, in the order of `results/261c-efficiency/per_tax.csv` (261c): council tax, business rates (recurrent property: least harmful, OECD ordinal, no number), VAT 0.24, NICs 0.30, income tax 0.34, then CGT and IHT
       (not sourced: placed after the sourced numbers by assumption), stamp duties 0.71, corporation tax 0.83.
   V3  phase two only: VAT, then NICs, then income tax, the first with phi_k > 0 (what the sequential rule has replaced of them is small at m 0.1, so a use restores at most that).
 Cases: P0 (no valve), V1, V2, V3 at r 0.25 and 0.5 on the passive rule, and G1 (the pace governor) alone and with V1 at r 0.5 (the valve on the better council).
@@ -39,7 +39,7 @@ def _load(name, path):
     return m
 
 
-st = _load('stall', 'results/council-stall/stall.py')
+st = _load('stall', 'results/256c-council-stall/stall.py')
 sys.argv = _argv
 import numpy as np
 from model_v3.core import revenue as rv

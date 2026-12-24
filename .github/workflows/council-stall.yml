@@ -1,4 +1,4 @@
-# 256c: the council study at the corrected reinvestment shares (results/council-stall/stall.py, importing the 253c driver): P0, G1 and the stall rules S1 to S5 (alone and with G1) at x of 2, 3, 4, 5, 6 and 8, scenarios none and A1 to A4, 200 paths, then 1,000 paths for P0, G1 and the best new rule at the three x nearest the boundary.
+# 256c: the council study at the corrected reinvestment shares (results/256c-council-stall/stall.py, importing the 253c driver): P0, G1 and the stall rules S1 to S5 (alone and with G1) at x of 2, 3, 4, 5, 6 and 8, scenarios none and A1 to A4, 200 paths, then 1,000 paths for P0, G1 and the best new rule at the three x nearest the boundary.
 # A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main. Expected 1 to 3 hours on a hosted 4-core runner; the jobs are saved as they end. The outputs are uploaded as one artifact.
 name: 256c council-stall study
 run-name: 256c ${{ inputs.by || 'code' }} council-stall study
@@ -6,7 +6,7 @@ run-name: 256c ${{ inputs.by || 'code' }} council-stall study
 on:
   push:
     branches: ['brief/256-council-tuned-to-stall']
-    paths: ['results/council-stall/stall.py', 'results/council-stall/tables.py', 'results/headline-corrected/corr.py']     # only a change of the driver, the shared module or the tables starts a run; the report, the brief and this file do not
+    paths: ['results/256c-council-stall/stall.py', 'results/256c-council-stall/tables.py', 'results/headline-corrected/corr.py']     # only a change of the driver, the shared module or the tables starts a run; the report, the brief and this file do not
   workflow_dispatch:
     inputs:
       by:
@@ -54,10 +54,10 @@ jobs:
       - name: The study (checks first, then the runs; each run is saved when it ends)
         run: |
           mkdir -p council-two-out
-          python -I results/council-stall/stall.py --workers "$(nproc)" --out council-two-out 2>&1 | tee council-two-out/run.log
+          python -I results/256c-council-stall/stall.py --workers "$(nproc)" --out council-two-out 2>&1 | tee council-two-out/run.log
 
       - name: Tables
-        run: python -I results/council-stall/tables.py council-two-out
+        run: python -I results/256c-council-stall/tables.py council-two-out
 
       - name: Summary
         if: always()

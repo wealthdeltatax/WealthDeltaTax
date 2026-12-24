@@ -1,4 +1,4 @@
-"""results/dashboard/build.py (brief 373c): the page is one static file built from committed csv and json; the same input gives the same bytes; every number in the page data is a cell of its
+"""results/230c-dashboard/build.py (brief 373c): the page is one static file built from committed csv and json; the same input gives the same bytes; every number in the page data is a cell of its
 source file; the old household-arm views and study tabs are gone; the page is under 1 MB; the glossary check fails on a missing entry. The headless check (check_headless.py) runs on Actions."""
 import csv
 import importlib.util
@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
-DASH = ROOT / "results" / "dashboard"
+DASH = ROOT / "results" / "230c-dashboard"
 spec = importlib.util.spec_from_file_location("dash_build", DASH / "build.py")
 db = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(db)
@@ -134,10 +134,10 @@ def test_run_8_views_equal_their_files(built):
 
 def test_slim_files_are_rows_of_the_run_8_files():
     for name in ("completion", "shortfall_fan", "ribbons"):
-        r = rows("results/dashboard/data/%s.csv" % name)
+        r = rows("results/230c-dashboard/data/%s.csv" % name)
         assert r and all(x["brief"] == "288c" and x["commit"] == "26d53309" for x in r)
-    assert {(r["x"], r["levy"], r["situation"]) for r in rows("results/dashboard/data/completion.csv")} == {(x, l, s) for x in "5 10 20 30".split() for l in ("N1", "N2", "N3", "constant") for s in "ab"}
-    assert all(r["year"] == "1" or int(r["year"]) % 5 == 0 for r in rows("results/dashboard/data/completion.csv"))
+    assert {(r["x"], r["levy"], r["situation"]) for r in rows("results/230c-dashboard/data/completion.csv")} == {(x, l, s) for x in "5 10 20 30".split() for l in ("N1", "N2", "N3", "constant") for s in "ab"}
+    assert all(r["year"] == "1" or int(r["year"]) % 5 == 0 for r in rows("results/230c-dashboard/data/completion.csv"))
 
 
 def test_no_needs_288c_placeholder_remains(built):

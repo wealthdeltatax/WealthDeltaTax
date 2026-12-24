@@ -1,4 +1,4 @@
-"""294c: relax the burden cap. What tax rates does each take need, and what is the ceiling? ANALYSIS ONLY: nothing under `model/` changes; the 268c driver (`results/council-scenario/run.py`) is loaded as is, as in 286c.
+"""294c: relax the burden cap. What tax rates does each take need, and what is the ceiling? ANALYSIS ONLY: nothing under `model/` changes; the 268c driver (`results/268c-council-scenario/run.py`) is loaded as is, as in 286c.
 The 268c council (G1, the 256c hold on the 272c D5_n10_m8 detector, the 266c order one tax at a time), situations a and b as in 268c, the first N of the 10,000 paths drawn at seed 20261118, scenario none, the constant 2.82% levy, x 10,
 the register's phase-two multiplier (the 268c council as it is). The take M2 does not depend on the levy, the pace or the phase-two multiplier (the household arm is exogenous to them, 094r); the pace outputs are by-products at one x.
 The schedule is RESHAPED, not scaled (the author's ruling 2026-12-06): `tau_m` is the top marginal rate (a share of the gain), and the take is raised by `tau_0` (the entry rate), the threshold ratio (W_min over the median house price) and `k_ln` (the logistic in ln W).
@@ -53,7 +53,7 @@ def _load(name, path):
     return m
 
 
-cs = _load('run268', 'results/council-scenario/run.py')
+cs = _load('run268', 'results/268c-council-scenario/run.py')
 sys.argv = _argv
 import numpy as np
 from dataclasses import replace
@@ -71,7 +71,7 @@ RATIOS = (0.5, 0.1) if SM else (0.5, 0.25, 0.1)
 K_LN = (1.0, 4.0) if SM else (0.5, 1.0, 2.0, 4.0)
 PROBE = (1.05,) if SM else (1.02, 1.05, 1.1)                                     # tau_m above 1 on the central shape: where does I1 break
 SPEC0 = dict(cs.sw.SPEC)                                                         # the 217c schedule: tau_0 0.04, tau_m 0.9, k_ln 1, ratio 0.5
-R286 = 'results/effective-rate-frontier/stage1-run47648930696'                   # 286c stage 1 (run 47648930696, commit 320b221): the stored calibration and cells
+R286 = 'results/286c-effective-rate-frontier/stage1-run47648930696'                   # 286c stage 1 (run 47648930696, commit 320b221): the stored calibration and cells
 REAL_RETURN_PCT = 4.3                                                            # the brief's mean real return, % a year, for the arithmetic bound
 IP = {}
 N_ONE = len(cs.ASC)

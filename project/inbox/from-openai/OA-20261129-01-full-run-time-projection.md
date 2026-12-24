@@ -5,7 +5,7 @@ question: What are the original full-run time and the repository's predicted pos
 in-reply-to: none
 supersedes: none
 repo-commit: 66b851b
-sources: results/final-run/run-record.md (read 2026-11-29); results/speedup/ledger.md (read 2026-11-29); project/decisions.md (read 2026-11-29, entries 193c-198c)
+sources: results/181c-final-run/run-record.md (read 2026-11-29); results/speedup/ledger.md (read 2026-11-29); project/decisions.md (read 2026-11-29, entries 193c-198c)
 verified: read-only
 confidence: high
 status: new
@@ -19,7 +19,7 @@ The recorded full-size baseline is **64 minutes wall time**, comprising **43,054
 
 ### Recorded baseline (reported)
 
-results/final-run/run-record.md, heading "What was run":
+results/181c-final-run/run-record.md, heading "What was run":
 > wall 64 min, 32 jobs, all success.
 
 Same file, heading "Jobs, times and CPUs":
@@ -60,4 +60,4 @@ Main had advanced to 66b851b on 2026-11-29; inbox/openai was still at 6e31ece (2
 
 ## Suggested next step
 
-When the current full test completes, compare it with results/final-run/run-record.md using the same 181c workload and record: total wall time, sum of job seconds, per-unit job seconds, longest O1e batch, CPU model per job, and whether the output is byte-identical or has expected changes from intervening model rulings. Keep accumulated job time and elapsed wall time as separate headline measures.
+When the current full test completes, compare it with results/181c-final-run/run-record.md using the same 181c workload and record: total wall time, sum of job seconds, per-unit job seconds, longest O1e batch, CPU model per job, and whether the output is byte-identical or has expected changes from intervening model rulings. Keep accumulated job time and elapsed wall time as separate headline measures.

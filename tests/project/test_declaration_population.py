@@ -1,10 +1,10 @@
-"""428c S3: the arms of results/declaration-thorough/population.py and the lever value each one sends. No model run."""
+"""428c S3: the arms of results/428c-declaration-thorough/population.py and the lever value each one sends. No model run."""
 import importlib.util
 from pathlib import Path
 
 import numpy as np
 
-_s = importlib.util.spec_from_file_location('population428', Path(__file__).resolve().parents[2] / 'results/declaration-thorough/population.py')
+_s = importlib.util.spec_from_file_location('population428', Path(__file__).resolve().parents[2] / 'results/428c-declaration-thorough/population.py')
 P = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(P)
 LABELS = ['D1', 'D6', 'RL1']
@@ -31,7 +31,7 @@ def test_a_band_misdeclares_on_its_own_lines_only():
 
 
 def test_s4_variants_are_named_once_and_cover_the_brief():
-    s = importlib.util.spec_from_file_location('sensitivity428', Path(__file__).resolve().parents[2] / 'results/declaration-thorough/sensitivity.py')
+    s = importlib.util.spec_from_file_location('sensitivity428', Path(__file__).resolve().parents[2] / 'results/428c-declaration-thorough/sensitivity.py')
     S = importlib.util.module_from_spec(s)
     s.loader.exec_module(S)
     assert len(set(S.VARIANTS)) == len(S.VARIANTS) and S.VARIANTS[0] == 'base'

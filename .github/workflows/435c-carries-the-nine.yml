@@ -1,4 +1,4 @@
-# 435c S2/S3: what carries the nine, the reverse hypotheses (results/carries-the-nine/run.py). A study run, not a check: it starts on a push to the brief's branch only when the head commit message has [dry] (20 paths, 130 years: the size and the timing; not the study), [coarse] (two seeds, 500 paths: the first pass) or [run] (the study: three seeds, 1,000 paths), or by hand.
+# 435c S2/S3: what carries the nine, the reverse hypotheses (results/435c-carries-the-nine/run.py). A study run, not a check: it starts on a push to the brief's branch only when the head commit message has [dry] (20 paths, 130 years: the size and the timing; not the study), [coarse] (two seeds, 500 paths: the first pass) or [run] (the study: three seeds, 1,000 paths), or by hand.
 # Read a finished run with .github/workflows/read.yml (291c) or the log (decode_read.py).
 name: 435c carries the nine
 run-name: 435c ${{ inputs.by || 'code' }} carries the nine
@@ -18,8 +18,8 @@ jobs:
     with:
       brief: 435c
       role: ${{ inputs.by || 'code' }}
-      driver: results/carries-the-nine/run.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[dry]') && '--smoke --smoke-years 130' || (contains(github.event.head_commit.message, '[coarse]') && '--coarse' || '') }}
-      tables: results/carries-the-nine/tables.py out
+      driver: results/435c-carries-the-nine/run.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[dry]') && '--smoke --smoke-years 130' || (contains(github.event.head_commit.message, '[coarse]') && '--coarse' || '') }}
+      tables: results/435c-carries-the-nine/tables.py out
       out_dir: out
       artifact: carries-the-nine-results
       timeout: 350

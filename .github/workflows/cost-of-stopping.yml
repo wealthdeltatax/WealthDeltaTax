@@ -1,4 +1,4 @@
-# 309c: the cost of stopping (results/cost-of-stopping/). A study run: starts by dispatch or a [run] commit. A push runs smoke (40 paths) and core (200 paths) in parallel; a dispatch takes one stage.
+# 309c: the cost of stopping (results/309c-cost-of-stopping/). A study run: starts by dispatch or a [run] commit. A push runs smoke (40 paths) and core (200 paths) in parallel; a dispatch takes one stage.
 name: 309c cost-of-stopping study
 run-name: 309c ${{ inputs.by || 'code' }} cost-of-stopping ${{ inputs.stage || 'smoke core' }}
 on:
@@ -23,8 +23,8 @@ jobs:
     with:
       brief: 309c
       role: ${{ inputs.by || 'code' }}
-      driver: results/cost-of-stopping/run.py --workers {nproc} --stage ${{ matrix.stage }} --paths ${{ matrix.stage == 'smoke' && '40' || '200' }} --out out
-      tables: results/cost-of-stopping/tables.py out
+      driver: results/309c-cost-of-stopping/run.py --workers {nproc} --stage ${{ matrix.stage }} --paths ${{ matrix.stage == 'smoke' && '40' || '200' }} --out out
+      tables: results/309c-cost-of-stopping/tables.py out
       out_dir: out
       artifact: ${{ format('cost-of-stopping-{0}-{1}', matrix.stage, github.run_id) }}
       print: cells.csv meta.json

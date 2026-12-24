@@ -29,7 +29,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 203c Full split run after the speed-ups (done, merged 2026-11-29)
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Full split run at final size; record in `results/final-run/` with wall time, job seconds, comparison | run 46250340949 at `66b851b2`: 12 min 25 s, 6,986 job s | `results/final-run/2026-11-29-run2/` (outputs.json, run-record.md, validation.md) | matches |
+| 1 | Full split run at final size; record in `results/181c-final-run/` with wall time, job seconds, comparison | run 46250340949 at `66b851b2`: 12 min 25 s, 6,986 job s | `results/181c-final-run/2026-11-29-run2/` (outputs.json, run-record.md, validation.md) | matches |
 | 2 | Ledger rows | not stated | not checked | cannot tell |
 
 ### 204r How governments stage tax cuts (done, merged 2026-11-29)
@@ -97,8 +97,8 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 212c Check the full runs against the baseline (done; retired 2026-11-30)
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | One place in the repo names the baseline for current `main`, README and `how-to-run.md` | retired: runs 2 and 3 same sha256 `3ccd3955...`; leaf comparison 12,640 / 56 / 1, none differ | `results/final-run/README.md` line 3 still names run2 `2026-11-29-run2` (203c, `66b851b2`) as the baseline for current `main`, and notes that no record there is the first official run | differs (the README claims "current main" but main has had hundreds of model changes since `66b851b2`; later rows say "not a baseline") |
-| 2 | Run list from 46250340949 to the date of the work | retired | `results/final-run/README.md` table | matches |
+| 1 | One place in the repo names the baseline for current `main`, README and `how-to-run.md` | retired: runs 2 and 3 same sha256 `3ccd3955...`; leaf comparison 12,640 / 56 / 1, none differ | `results/181c-final-run/README.md` line 3 still names run2 `2026-11-29-run2` (203c, `66b851b2`) as the baseline for current `main`, and notes that no record there is the first official run | differs (the README claims "current main" but main has had hundreds of model changes since `66b851b2`; later rows say "not a baseline") |
+| 2 | Run list from 46250340949 to the date of the work | retired | `results/181c-final-run/README.md` table | matches |
 | 3 | `results/speedup/ledger.md` updated | retired | `results/speedup/ledger.md` exists | matches |
 
 ### 213c Fund waterfall, the L backstop and the failure events (done; retired 2026-12-01)
@@ -210,7 +210,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 228c A provisional results dashboard from the 217c stage 1 data (done; retired 2026-12-02)
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | `results/dashboard/index.html`: one self-contained page, no network, opens on the boundary chart | retired; screenshots read | `results/dashboard/index.html` (built by `build.py`; `check_headless.py` exists) | matches |
+| 1 | `results/230c-dashboard/index.html`: one self-contained page, no network, opens on the boundary chart | retired; screenshots read | `results/230c-dashboard/index.html` (built by `build.py`; `check_headless.py` exists) | matches |
 | 2 | Views in v1 (boundary chart and others), p10 and p90 bands | retired | the page was rebuilt by 230c, 232c, 242c, 258c and later; v1 views not separable | superseded (230c, 232c, 242c, 258c, 282c) |
 
 ### 229c Why p and n move no outcome in the 217c screen (done; retired 2026-12-02)
@@ -221,8 +221,8 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 230c Dashboard v2: household only, glossary, fund-balance and revenue views (done; retired 2026-12-02)
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Household arm only in every view and in the data embedded | retired; an older parallel build discarded | `results/dashboard/build.py` has no `legacy` string | matches |
-| 2 | One source file `results/dashboard/glossary.json`: term, name, definition, reference | retired | the file exists, 23 entries | matches |
+| 1 | Household arm only in every view and in the data embedded | retired; an older parallel build discarded | `results/230c-dashboard/build.py` has no `legacy` string | matches |
+| 2 | One source file `results/230c-dashboard/glossary.json`: term, name, definition, reference | retired | the file exists, 23 entries | matches |
 | 3 | Fund-balance view and revenue view as new tabs | retired | the page is built by `build.py`; the tab names were not read | cannot tell |
 
 ## Briefs 231 to 236
@@ -236,7 +236,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 232c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | A "Headline run" dashboard tab fed by `outputs.json` | reported done | `results/dashboard/build.py` has a headline block (grep hit); tab layout not rendered | cannot tell |
+| 1 | A "Headline run" dashboard tab fed by `outputs.json` | reported done | `results/230c-dashboard/build.py` has a headline block (grep hit); tab layout not rendered | cannot tell |
 | 2 | Later tab changes | 258c, 282c | later briefs reshape the tabs | superseded |
 
 ### 233c
@@ -273,17 +273,17 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 238c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Study driver only, no change to `model/` | retired, PR 28 | `results/commitment-brake/brake.py`; no `model/` file named | matches |
+| 1 | Study driver only, no change to `model/` | retired, PR 28 | `results/238c-commitment-brake/brake.py`; no `model/` file named | matches |
 | 2 | Rules: cap at 1, 2, 3 times the L target, reversal with k 3 and 5 | reported | `brake_table.csv`, `report.md` | matches |
 | 3 | No-rule point equals 217c | 0 differences in 164 fields | not re-run | cannot tell |
-| 4 | Extra cap multiple 0.5 | accepted by the guru | `results/commitment-brake/report.md:11` ("Cap at 0.5 l A, an extra beyond the brief") | in code, not instructed (accepted in the brief) |
+| 4 | Extra cap multiple 0.5 | accepted by the guru | `results/238c-commitment-brake/report.md:11` ("Cap at 0.5 l A, an extra beyond the brief") | in code, not instructed (accepted in the brief) |
 
 ### 239c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | x at 1.5 to 5 plus 1, 10; 1,000 paths; three seeds | retired: x = 2.26 percent | `results/boundary/report.md:7` x = 2.26 percent (interval 2.21 to 2.31) from three seeds; `boundary.py`, `analyse.py`, `boundary.json` | matches |
+| 1 | x at 1.5 to 5 plus 1, 10; 1,000 paths; three seeds | retired: x = 2.26 percent | `results/239c-boundary/report.md:7` x = 2.26 percent (interval 2.21 to 2.31) from three seeds; `boundary.py`, `analyse.py`, `boundary.json` | matches |
 | 2 | 200-path points agree with 217c within the stated noise | stated | `repro217_points.json` | matches |
-| 3 | Series kept under 10 MB | reported | files in `results/boundary/` not sized | cannot tell |
+| 3 | Series kept under 10 MB | reported | files in `results/239c-boundary/` not sized | cannot tell |
 
 ### 240c
 | # | Instruction | Reported | Code or file | Status |
@@ -297,15 +297,15 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
 | 1 | Find why I1 fails at `max_mid` and `median_high`, fix | the fix is a dead threshold 1e-7, PR 31 | `model/model_v3/runner/arm.py:159` (`dead = np.abs(N0) <= 1e-7`), `:235` I1 tolerance `max(1e-7, 1e-12*mag, ...)`, `:236` raises "I1 fails" | matches |
-| 2 | Run 5 shows all five points | reported | `results/final-run/2026-12-03-run5` exists; contents not read | cannot tell |
+| 2 | Run 5 shows all five points | reported | `results/181c-final-run/2026-12-03-run5` exists; contents not read | cannot tell |
 | 3 | Test | named in the progress of 246c: `test_a_line_a_cap_leaves_with_dust_restarts_from_its_saving_and_i1_holds` | found in tests (1 word hit) | matches |
 
 ### 242c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
 | 1 | "All outputs" dashboard tab from `outputs.json`, 47 ids | retired | `test_dashboard_build.py:17` lists "All outputs" in `DELETED`; 373c rebuilt the dashboard | superseded (373c) |
-| 2 | Screenshots `results/dashboard/screenshots/all-outputs-*.png` | reported | `results/dashboard/screenshots/` does not exist | superseded (373c) |
-| 3 | Glossary terms added | reported | `results/dashboard/glossary.json` has 23 entries now (brief 282c reported 159) | differs: the glossary shrank after the 373c rebuild; no brief in this range says why |
+| 2 | Screenshots `results/230c-dashboard/screenshots/all-outputs-*.png` | reported | `results/230c-dashboard/screenshots/` does not exist | superseded (373c) |
+| 3 | Glossary terms added | reported | `results/230c-dashboard/glossary.json` has 23 entries now (brief 282c reported 159) | differs: the glossary shrank after the 373c rebuild; no brief in this range says why |
 
 ### 243c
 | # | Instruction | Reported | Code or file | Status |
@@ -352,7 +352,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 249c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Audit table of settings held fixed; slow start; stylised council rule; driver only | merged PR 38 | `results/council-rule/council.py`, `report.md`, `table_all.csv` | matches |
+| 1 | Audit table of settings held fixed; slow start; stylised council rule; driver only | merged PR 38 | `results/249c-council-rule/council.py`, `report.md`, `table_all.csv` | matches |
 | 2 | Result: rate and pace rules do not settle L | reported | report not re-read | cannot tell |
 | 3 | Later council work | 252c onward and the council folders (`council-scenario`, `council-search`, `council-stall`, `council-two`, `council-corrected`) | folders exist | superseded (the later council briefs; the exact brief was not named in the chain for this row) |
 
@@ -380,29 +380,29 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 253c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Council 2 by 2 on the 249c wrapper, rules G1 to G5, P0 passive, at s 50 and 85 | merged; only G1 helps, G4 breaks the fund | `results/council-two/council_two.py`, `report.md`, `table_all.csv`, `results.json` | matches |
-| 2 | s of 50 and 85 stand for 1.1 and 2.1 percent growth | corrected: s 71 and 100 | `results/double-count/mapping.csv` | superseded (254c, 255c) |
+| 1 | Council 2 by 2 on the 249c wrapper, rules G1 to G5, P0 passive, at s 50 and 85 | merged; only G1 helps, G4 breaks the fund | `results/253c-council-two/council_two.py`, `report.md`, `table_all.csv`, `results.json` | matches |
+| 2 | s of 50 and 85 stand for 1.1 and 2.1 percent growth | corrected: s 71 and 100 | `results/254c-double-count/mapping.csv` | superseded (254c, 255c) |
 
 ### 254c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Analysis in `results/double-count/`: table of every wealth-change term, overlap | the saving rule already retains 34 to 39 percent of the yield | `results/double-count/report.md:7` ("34 to 39% of s x y at s 100"); `overlap.csv`, `ons.csv`, `mapping.csv` | matches |
+| 1 | Analysis in `results/254c-double-count/`: table of every wealth-change term, overlap | the saving rule already retains 34 to 39 percent of the yield | `results/254c-double-count/report.md:7` ("34 to 39% of s x y at s 100"); `overlap.csv`, `ons.csv`, `mapping.csv` | matches |
 | 2 | Corrected s about 71 and about 100 | reported | `mapping.csv` (low reading: s 100, growth 2.144, boundary 5.08) | matches |
 | 3 | `corrected.py` and variants | not named in the brief's touches | `corrected.py`, `corrected_high.json`, `corrected_low.json`, `corrected_uniform.json` | in code, not instructed (255c names `corrected.py`) |
-| 4 | `report.md` in the folder | brief touches name a report | `ls results/double-count` shows no `report.md` in the first seven files listed; the 34 to 39 percent line was found in a report (grep hit) | cannot tell |
+| 4 | `report.md` in the folder | brief touches name a report | `ls results/254c-double-count` shows no `report.md` in the first seven files listed; the 34 to 39 percent line was found in a report (grep hit) | cannot tell |
 
 ### 255c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
 | 1 | Headline boundary at corrected shares, 1,000 paths, three seeds | boundary 3.27 (net financial and pension) and 5.34 at 2.1 percent | `results/headline-corrected/report.md:33-34` (3.27, 5.34) | matches |
-| 2 | Council study at the corrected shares | G1 beats passive in 18 of 18 pairs | `results/council-corrected/` (`council.py`, `boundary.csv`, `report.md`) | matches |
+| 2 | Council study at the corrected shares | G1 beats passive in 18 of 18 pairs | `results/255c-council-corrected/` (`council.py`, `boundary.csv`, `report.md`) | matches |
 | 3 | Pair count, graceful-slowdown measures | reported | report not re-read | cannot tell |
 | 4 | "5.31 on all classes" | status line | `headline-corrected` all-classes row not read | cannot tell |
 
 ### 256c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Stall rules S1 to S5 on the 255c wrapper, corrected s 68.64 and 98.17 | PR 46; 0.00 percent fund failure at both growths | `results/council-stall/stall.py`, `report.md:3` names s 68.64 and 98.17; `boundary.csv` | matches |
+| 1 | Stall rules S1 to S5 on the 255c wrapper, corrected s 68.64 and 98.17 | PR 46; 0.00 percent fund failure at both growths | `results/256c-council-stall/stall.py`, `report.md:3` names s 68.64 and 98.17; `boundary.csv` | matches |
 | 2 | Detector fires in about 100 percent of paths, completion 2 to 4 times slower | reported | table not re-read | cannot tell |
 
 ### 257c
@@ -436,12 +436,12 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 261c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Literature table per tax; growth adjustment | PR 51; four of nine taxes unsourced; -0.004 to +0.02 pp a year | `results/efficiency/report.md:9` states "within about -0.004 to +0.02" | matches |
+| 1 | Literature table per tax; growth adjustment | PR 51; four of nine taxes unsourced; -0.004 to +0.02 pp a year | `results/261c-efficiency/report.md:9` states "within about -0.004 to +0.02" | matches |
 
 ### 262c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Driver in `results/settlement/`; a default-off switch only if needed | PR 54; hypothesis false | `results/settlement/run.py`, `gate.json`, `lien_decade.csv`; `results/cash-settlement/` is a second folder | matches |
+| 1 | Driver in `results/settlement/`; a default-off switch only if needed | PR 54; hypothesis false | `results/settlement/run.py`, `gate.json`, `lien_decade.csv`; `results/318c-cash-settlement/` is a second folder | matches |
 | 2 | Counterfactual boundary: 3.272 and 5.356 against 3.272 and 5.338 | reported | `results/settlement/report.md:11-12` (3.272, 5.338, 5.356) | matches |
 | 3 | Switch off equals the current run | `equality.json` | file exists, count not read | cannot tell |
 
@@ -471,13 +471,13 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 |---|---|---|---|---|
 | 1 | Check that `declaration_runs`, O7 and OD1 run today; read-only | `declaration_runs` runs | `results/tolerant-zone/report.md:9` ("Does it run? Yes ... `out_support.per_path` computes `declaration_runs`") | matches |
 | 2 | Compute M7, M7c and M7d on a grid of alpha | median zone 0.93 to 1.07 | `results/tolerant-zone/zones.csv`, `curve.csv`, `report.md:31-34` (zones in the 0.9 to 1.1 range) | matches |
-| 3 | The `declaration_runs` question left open | stated | the later folder `results/declaration-thorough/` and the 2026-12-16 ruling (ignore v1's zone) | superseded (the 2026-12-16 ruling and the later declaration briefs) |
+| 3 | The `declaration_runs` question left open | stated | the later folder `results/428c-declaration-thorough/` and the 2026-12-16 ruling (ignore v1's zone) | superseded (the 2026-12-16 ruling and the later declaration briefs) |
 
 ### 268c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Two full runs, 10,000 paths each, with the council settings | status "done" | `results/final-run/2026-12-05-run6/council.json` and `run7/council.json`; `run-record.md:6` gives 10,000 paths (10 chunks of 1,000) | matches |
-| 2 | Brief names `results/final-run/<folder>/council.json` | placeholder path | exists for run6 and run7 | matches |
+| 1 | Two full runs, 10,000 paths each, with the council settings | status "done" | `results/181c-final-run/2026-12-05-run6/council.json` and `run7/council.json`; `run-record.md:6` gives 10,000 paths (10 chunks of 1,000) | matches |
+| 2 | Brief names `results/181c-final-run/<folder>/council.json` | placeholder path | exists for run6 and run7 | matches |
 | 3 | Status line gives no result, only "done" | none | the brief has no retire date or number | cannot tell (no reported number to confirm) |
 
 ### 269c
@@ -489,8 +489,8 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 270c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Confirm the treatment of the levy, read-only | reported | `results/corporate-levy/report.md` | matches |
-| 2 | Sweep the yield, including the `levy_off` ablation | boundary 2.29 to 5.69 (1.1 percent) and 3.82 to 7.38 (2.1 percent) | `results/corporate-levy/report.md:6` ("the largest single lever in the model after growth"); `results/corporate-levy/treatment.md:7` names `levy_off` as the other value tried (0 word hits in the model, tests and tools: it is a driver setting, not a code lever) | matches |
+| 1 | Confirm the treatment of the levy, read-only | reported | `results/270c-corporate-levy/report.md` | matches |
+| 2 | Sweep the yield, including the `levy_off` ablation | boundary 2.29 to 5.69 (1.1 percent) and 3.82 to 7.38 (2.1 percent) | `results/270c-corporate-levy/report.md:6` ("the largest single lever in the model after growth"); `results/270c-corporate-levy/treatment.md:7` names `levy_off` as the other value tried (0 word hits in the model, tests and tools: it is a driver setting, not a code lever) | matches |
 | 3 | Timing sweep (phased with corporation tax) | reported | `corporate-levy-tranche`, `corporate-levy-credited` folders exist | matches |
 
 ## Briefs 271 to 275
@@ -504,7 +504,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 272c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Detectors D1 onward, falsify at under 20 percent false alarm and under 0.5 percent fund failure | PR 55; best D5_n10_m8, 13 percent false alarm | `results/stall-detector/detect.py`, `detectors.csv`, `tradeoff.csv`, `report.md`; `results/council-scenario/report.md:156` reproduces "the 272c D5_n10_m8 rows" | matches |
+| 1 | Detectors D1 onward, falsify at under 20 percent false alarm and under 0.5 percent fund failure | PR 55; best D5_n10_m8, 13 percent false alarm | `results/stall-detector/detect.py`, `detectors.csv`, `tradeoff.csv`, `report.md`; `results/268c-council-scenario/report.md:156` reproduces "the 272c D5_n10_m8 rows" | matches |
 
 ### 273c
 | # | Instruction | Reported | Code or file | Status |
@@ -543,13 +543,13 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 277c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Report both phase-two paces under one-at-a-time retirement; neither made the rule; `retirement_pace` stays `pounds` | status "done"; decisions 2026-12-05 | `results/council-scenario/` and `results/pace-carry/` exist; no result folder is named for 277c | cannot tell |
-| 2 | The 268c council with 1,000 paths in situations (a) and (b) | status "done" | `results/final-run/2026-12-05-run6` and `run7` | cannot tell |
+| 1 | Report both phase-two paces under one-at-a-time retirement; neither made the rule; `retirement_pace` stays `pounds` | status "done"; decisions 2026-12-05 | `results/268c-council-scenario/` and `results/pace-carry/` exist; no result folder is named for 277c | cannot tell |
+| 2 | The 268c council with 1,000 paths in situations (a) and (b) | status "done" | `results/181c-final-run/2026-12-05-run6` and `run7` | cannot tell |
 
 ### 278c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Diagnosis only, nothing under `model/` | PR 67 | `results/batch-dependence/report.md`; the decisions entry names `HouseholdHook.settle` as the seed | matches |
+| 1 | Diagnosis only, nothing under `model/` | PR 67 | `results/278c-batch-dependence/report.md`; the decisions entry names `HouseholdHook.settle` as the seed | matches |
 
 ### 279c
 | # | Instruction | Reported | Code or file | Status |
@@ -579,7 +579,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 282c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Dashboard refresh for the studies after 258c | decisions 2026-12-06 (reported earlier in this audit): retired, PR 75, glossary 159 entries | brief status says `ready`; `results/dashboard/studies.py` does not exist; `glossary.json` has 23 entries | superseded (373c rebuilt the dashboard) |
+| 1 | Dashboard refresh for the studies after 258c | decisions 2026-12-06 (reported earlier in this audit): retired, PR 75, glossary 159 entries | brief status says `ready`; `results/230c-dashboard/studies.py` does not exist; `glossary.json` has 23 entries | superseded (373c rebuilt the dashboard) |
 | 2 | Status line | `ready` in `done/` | | differs (stale) |
 
 ### 283r
@@ -600,14 +600,14 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 285c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Driver `results/corporate-levy-credited/run.py`, nothing under `model/` | PR 78, run 47648161003, neutral check 0 differences | `results/corporate-levy-credited/report.md:3` names the run; folder exists | matches |
+| 1 | Driver `results/285c-corporate-levy-credited/run.py`, nothing under `model/` | PR 78, run 47648161003, neutral check 0 differences | `results/285c-corporate-levy-credited/report.md:3` names the run; folder exists | matches |
 | 2 | Boundary pace falls from 23.3 and 48.9 to 16.7 and 36.4 | decisions 2026-12-06 | number not re-read in the report | cannot tell |
 | 3 | Status line | `review (PR open)` | | differs (stale) |
 
 ### 286c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Higher net effective rate sweep; only M2 1.0 and 1.5 percent can be built | PR 79, runs 47648930696 and 47653560751 | `results/effective-rate-frontier/` (`curve.py`, `run.py`, `report.md`, `stage1-run47648930696`) | matches |
+| 1 | Higher net effective rate sweep; only M2 1.0 and 1.5 percent can be built | PR 79, runs 47648930696 and 47653560751 | `results/286c-effective-rate-frontier/` (`curve.py`, `run.py`, `report.md`, `stage1-run47648930696`) | matches |
 | 2 | Status line | `ready` | | differs (stale) |
 
 ## Briefs 287 to 292
@@ -621,10 +621,10 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 288c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | The headline baseline run and headline table | `done (PRs 116, 140, 141, 145, 147, 153); the numbers are provisional` | `results/final-run/2026-12-11-run8/` has `headline.json`, `cube.csv`, `run-record.md`, `tables.md`, `runner-losses.md` | matches |
+| 1 | The headline baseline run and headline table | `done (PRs 116, 140, 141, 145, 147, 153); the numbers are provisional` | `results/181c-final-run/2026-12-11-run8/` has `headline.json`, `cube.csv`, `run-record.md`, `tables.md`, `runner-losses.md` | matches |
 | 2 | Goal and Design as written | the brief says the author's 2026-12-06 decisions supersede its own Goal and Design | the 75 percent line "has outlived its usefulness"; the run 8 table uses shortfall, not the 75 percent line | superseded (the brief's own Decisions block; 373c, 442c) |
 | 3 | 103 decisions lines cite the brief | a large later chain | the chain lists the follow-on briefs | superseded (see the chain) |
-| 4 | Numbers provisional | stated | run 8 is the latest in `results/final-run/`; the folder `results/442c-run11` is later | superseded (run 11, 442c) |
+| 4 | Numbers provisional | stated | run 8 is the latest in `results/181c-final-run/`; the folder `results/442c-run11` is later | superseded (run 11, 442c) |
 
 ### 289r
 | # | Instruction | Reported | Code or file | Status |
@@ -659,14 +659,14 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 293c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Corporate levy by holder tranche: recalibrate `credited`, sweep | decisions 2026-12-06: retired, PR 81 | `runner/arm.py` has tranche code; `lever_smoke/293c-corporate-levy-tranche.json`; `results/corporate-levy-tranche/` | matches |
+| 1 | Corporate levy by holder tranche: recalibrate `credited`, sweep | decisions 2026-12-06: retired, PR 81 | `runner/arm.py` has tranche code; `lever_smoke/293c-corporate-levy-tranche.json`; `results/293c-corporate-levy-tranche/` | matches |
 | 2 | 284c's one-rate rule replaced by the tranche structure | brief | the lever `corporate_levy` still lists `constant` as default and `credited` | differs (the brief says replace; both rules remain selectable; the default is unchanged) |
 | 3 | Status line | `ready` in `done/` | | differs (stale) |
 
 ### 294c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Relax the 2 percent cap; `tau_m` above 100 percent of the gain | decisions 2026-12-07: retired, PR 87 | `decisions.md:505` (all 36 probe cells run to `tau_m` 1.5 on main); `results/corporate-burden`, `results/transition-burden` exist | matches |
+| 1 | Relax the 2 percent cap; `tau_m` above 100 percent of the gain | decisions 2026-12-07: retired, PR 87 | `decisions.md:505` (all 36 probe cells run to `tau_m` 1.5 on main); `results/411c-corporate-burden`, `results/transition-burden` exist | matches |
 | 2 | `levers.json` sweep `tau_m` | brief | `levers.json:7` lists `tau_m: [0.5, 0.7, 0.9]` | cannot tell (that line is a sweep list; the cap itself was not found) |
 | 3 | Status line | `ready` | | differs (stale) |
 
@@ -680,8 +680,8 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 296c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Output: share of households better off by year, the first year past 50 percent | decisions 2026-12-06: retired, PR 80 | `out/final_run.py:22` `FAN_METRICS` includes `bloc`, `half`, `maj50`; `results/beneficiary-bloc/` | matches |
-| 2 | A `bloc` entry in the output list | not named | no `bloc` file in `results/final-run/2026-12-11-run8` | cannot tell |
+| 1 | Output: share of households better off by year, the first year past 50 percent | decisions 2026-12-06: retired, PR 80 | `out/final_run.py:22` `FAN_METRICS` includes `bloc`, `half`, `maj50`; `results/296c-beneficiary-bloc/` | matches |
+| 2 | A `bloc` entry in the output list | not named | no `bloc` file in `results/181c-final-run/2026-12-11-run8` | cannot tell |
 | 3 | Status line | `ready` | | differs (stale) |
 
 ### 298c
@@ -719,7 +719,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 Stale status lines (19 briefs in `done/` that still say `ready`, `review` or `underway`): 279c, 280c, 281c, 282c, 283r, 284c, 285c, 286c, 287c, 289r, 290c, 291c, 292c, 293c, 294c, 295c, 296c, 298c, 299c (and 281c has no retirement entry in `decisions.md` that I found). All of these were retired in `decisions.md` or by their PRs.
 
 Other `differs`:
-- 212c row 1: `results/final-run/README.md` line 3 still names `2026-11-29-run2` as the baseline for "current main".
+- 212c row 1: `results/181c-final-run/README.md` line 3 still names `2026-11-29-run2` as the baseline for "current main".
 - 218r row 1: the note went to main, not only the inbox branch.
 - 225c row 2: `AGENTS.md` rule 4 does not name the timing job.
 - 242c row 3: the glossary has 23 entries; 282c reported 159 and 258c reported 21 (the dashboard was rebuilt by 373c).
@@ -734,11 +734,11 @@ Other `differs`:
 None found.
 
 ### Orphans and dead items
-- `results/dashboard/screenshots/all-outputs-*.png` (242c) and `results/dashboard/studies.py` (282c) do not exist; the tabs were deleted by 373c (`tests/project/tools/test_dashboard_build.py:17`).
+- `results/230c-dashboard/screenshots/all-outputs-*.png` (242c) and `results/230c-dashboard/studies.py` (282c) do not exist; the tabs were deleted by 373c (`tests/project/tools/test_dashboard_build.py:17`).
 - `results/wealth-growth/` holds eight cases the brief 237c did not ask for (`g0.3`, `g0.7`, `g1.6`, `match10`, `match25`, `yield10`, `yield25`, `high_fundmoves`).
 - `results/welfare-extension/` still holds the per-system results that 429c withdrew.
-- `results/double-count/` has no `report.md` in the listing I read; the 34 to 39 percent figure was found in a report that I did not locate by name (254c row 4).
-- `levy_off` (270c) is a driver setting in `results/corporate-levy/treatment.md`, with no lever or code hit.
+- `results/254c-double-count/` has no `report.md` in the listing I read; the 34 to 39 percent figure was found in a report that I did not locate by name (254c row 4).
+- `levy_off` (270c) is a driver setting in `results/270c-corporate-levy/treatment.md`, with no lever or code hit.
 - Rows not covered by the chain: the `superseded` rows cite the later brief or ruling where I found one; 249c row 3 and 275c row 1 name the ruling but the chain was not checked row by row.
 
 ### Checks not done here

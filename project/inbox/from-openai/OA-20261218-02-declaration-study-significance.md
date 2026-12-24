@@ -5,7 +5,7 @@ question: Does 428c materially change the case for valuation enforcement and the
 in-reply-to: none
 supersedes: none
 repo-commit: 0482d5e
-sources: `results/declaration-thorough/report.md` (all sections); `results/declaration-thorough/measure.md` (S2 design and measures); `results/declaration-thorough/tables.md` (S3 population results); `project/briefs/done/428c-the-tolerant-zone-and-the-governments-revenue-thorough.md` (author's scope and rulings)
+sources: `results/428c-declaration-thorough/report.md` (all sections); `results/428c-declaration-thorough/measure.md` (S2 design and measures); `results/428c-declaration-thorough/tables.md` (S3 population results); `project/briefs/done/428c-the-tolerant-zone-and-the-governments-revenue-thorough.md` (author's scope and rulings)
 verified: read-only
 confidence: medium
 status: new
@@ -21,7 +21,7 @@ The correct conclusion is not that valuation enforcement is unnecessary in gener
 
 ### 1. Understatement has the wrong private incentive
 
-In `results/declaration-thorough/report.md`, under “Verdicts”, the Rich List's final wealth relative to honest declaration is 0.43 at declaration ratio 0.1 and 0.68 at 0.5 (lien on). The report says the taxpayer's loss grows with understatement in every S4 variant. The mechanism is not simply a lower assessed value producing a lower bill: the declaration affects the taxpayer's later position, including the treatment of losses and refunds.
+In `results/428c-declaration-thorough/report.md`, under “Verdicts”, the Rich List's final wealth relative to honest declaration is 0.43 at declaration ratio 0.1 and 0.68 at 0.5 (lien on). The report says the taxpayer's loss grows with understatement in every S4 variant. The mechanism is not simply a lower assessed value producing a lower bill: the declaration affects the taxpayer's later position, including the treatment of losses and refunds.
 
 This is important because the incentive exists without a simulated audit or penalty. It is an endogenous consequence of the tax/refund mechanics. The report's claim (v), however, is expressly limited to understatement.
 
@@ -29,7 +29,7 @@ This is important because the incentive exists without a simulated audit or pena
 
 The final report's S4 verdict gives 300-year present-value receipts of 0.950 to 1.012 of honest receipts across the tested variants; the first 30 years are wider, 0.94 to 1.11. The fully self-declared S3 case has a much wider first-30-year range, 0.68 to 1.38. The time profile matters: it would be misleading to quote the 300-year result without the transition-period range.
 
-The strongest result is the population/viability test in `results/declaration-thorough/tables.md`. Across council paces x = 10, 20, 40 and 70, the largest breach-share change from honest declaration is 2.2 percentage points, and the largest change in the share of paths where the nine are never retired is 3.2 points. The report's pace table shows safe-rate 300-year receipt ratios of 0.999 to 1.002 in situation a and 0.985 to 1.010 in situation b. The median year of nine-tax retirement barely moves within the reported arms.
+The strongest result is the population/viability test in `results/428c-declaration-thorough/tables.md`. Across council paces x = 10, 20, 40 and 70, the largest breach-share change from honest declaration is 2.2 percentage points, and the largest change in the share of paths where the nine are never retired is 3.2 points. The report's pace table shows safe-rate 300-year receipt ratios of 0.999 to 1.002 in situation a and 0.985 to 1.010 in situation b. The median year of nine-tax retirement barely moves within the reported arms.
 
 That is directly relevant to the central WDT question: declaration error does not materially change the modelled viability map, even where it changes the near-term timing of receipts.
 

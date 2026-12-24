@@ -1,5 +1,5 @@
 """304c S2: government funds the fund's running cost (lever `fund_cost: government`, `core/waterfall.py` step 3), on the 268c council in both situations.
-Reuses 293c's machinery (results/corporate-levy-tranche/run.py: `run_spec` with the levy of a case, the 268c council, situations a and b, scenario none) and sets the rule on the context (`ctx.gov`, as the lever file does).
+Reuses 293c's machinery (results/293c-corporate-levy-tranche/run.py: `run_spec` with the levy of a case, the 268c council, situations a and b, scenario none) and sets the rule on the context (`ctx.gov`, as the lever file does).
 Cases: two levies at their 301c early-check pace (constant 2.82% at x 23.4 a / 48.5 b, tranche K = 0 at 16.9 a / 35.6 b) x six rules: `own` (the running cost paid from the fund, today), `none` (a grant of 0: the fund claims all it cannot meet; also
 the same as gov_cooperates false), g 0.5 and 1 for Y 10 and 20 years (floor 0). 200 paths, seed 20261118, paths 0 to 199 of 268c's draw. A grid of g {0, 0.5, 1} x Y {0, 10, 20}: g 0 and Y 0 are the same rule (the grant is 0), so five government rules.
 Per case and situation: fund failure under the old definition (a refund or the running cost unpaid) and the new (a refund unpaid); the claim (paths with one, first year, years of claim); and the reliance line by decade: the grant and the claim as a share of the
@@ -17,7 +17,7 @@ ap.add_argument('--smoke', action='store_true')
 ARGS = ap.parse_args()
 _argv = sys.argv
 sys.argv = ['x', '--workers', '1']                                  # 293c's driver parses its own arguments at import; its stages sit under __main__ and do not run
-_spec = importlib.util.spec_from_file_location('run293', 'results/corporate-levy-tranche/run.py')
+_spec = importlib.util.spec_from_file_location('run293', 'results/293c-corporate-levy-tranche/run.py')
 T = importlib.util.module_from_spec(_spec)
 sys.modules['run293'] = T
 _spec.loader.exec_module(T)

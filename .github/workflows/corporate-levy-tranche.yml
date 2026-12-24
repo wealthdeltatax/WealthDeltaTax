@@ -1,5 +1,5 @@
-# 293c: the corporate levy by holder tranche on 268c's council (results/corporate-levy-tranche/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
-# Which stage runs is read from results/corporate-levy-tranche/stage.json. Read a finished run with .github/workflows/read.yml (291c); no read workflow is written for this brief.
+# 293c: the corporate levy by holder tranche on 268c's council (results/293c-corporate-levy-tranche/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# Which stage runs is read from results/293c-corporate-levy-tranche/stage.json. Read a finished run with .github/workflows/read.yml (291c); no read workflow is written for this brief.
 name: 293c corporate-levy-tranche study
 run-name: 293c ${{ inputs.by || 'code' }} corporate-levy-tranche study
 on:
@@ -19,8 +19,8 @@ jobs:
     with:
       brief: 293c
       role: ${{ inputs.by || 'code' }}
-      driver: results/corporate-levy-tranche/run.py --workers {nproc} --out out
-      tables: results/corporate-levy-tranche/tables.py out
+      driver: results/293c-corporate-levy-tranche/run.py --workers {nproc} --out out
+      tables: results/293c-corporate-levy-tranche/tables.py out
       out_dir: out
       artifact: corporate-levy-tranche-results
       timeout: 355

@@ -65,10 +65,10 @@ Excludes the four patterns above. Part A, B and C rows are as those parts worded
 |---|---|---|---|
 | 006c | No tracked `.bak`, `SS` or `_backups` path remains under `model/` or `model_new_2/`. | present: model/; absent: model_new_2/ | `findings-001-099.md:79` |
 | 006c | `model/` and `model_new_2/` core imports still resolve. | present: model/; absent: model_new_2/ | `findings-001-099.md:81` |
-| 212c | One place in the repo names the baseline for current `main`, README and `how-to-run.md` | `results/final-run/README.md` line 3 still names run2 `2026-11-29-run2` (203c, `66b851b2`) as the baseline for current `main`, and notes that no record there is the first official run | `findings-200-299.md:100` |
+| 212c | One place in the repo names the baseline for current `main`, README and `how-to-run.md` | `results/181c-final-run/README.md` line 3 still names run2 `2026-11-29-run2` (203c, `66b851b2`) as the baseline for current `main`, and notes that no record there is the first official run | `findings-200-299.md:100` |
 | 218r | A note `project/inbox/from-openai/OA-<date>-<nn>-operating-cost.md` (on the inbox/openai branch, not main) | `project/inbox/from-openai/OA-20261130-09-operating-cost.md` is on main | `findings-200-299.md:141` |
 | 225c | `AGENTS.md` Tests rule 4 names it in the list of big runs | `AGENTS.md` rule 4 lists `convergence-test`, `smoke`, `acceptance-run`, `full-run`; the speed or timing job is not named in that list | `findings-200-299.md:196` |
-| 242c | Glossary terms added | `results/dashboard/glossary.json` has 23 entries now (brief 282c reported 159) | `findings-200-299.md:308` |
+| 242c | Glossary terms added | `results/230c-dashboard/glossary.json` has 23 entries now (brief 282c reported 159) | `findings-200-299.md:308` |
 | 250c | Size today | `.git` is 343 MB today | `findings-200-299.md:363` |
 | 275c | Run name rule applies to every workflow | `model-checks.yml:2` `run-name` begins with `${{ inputs.by \\|\\| 'code' }}`, not a brief number (it belongs to no brief) | `findings-200-299.md:527` |
 | 279c | Status line | the status line was not updated at retirement; `decisions.md:1451` says retired | `findings-200-299.md:558` |
@@ -98,12 +98,12 @@ Excludes the four patterns above. Part A, B and C rows are as those parts worded
 | 299c | Status line |  | `findings-200-299.md:699` |
 | 307c | Explain the jump between x 16.6 and 16.94 at K 0, situation a, 3,000 paths | `results/pace-rule-anomalies/report.md:9` (intended behaviour, a rounding step of one-at-a-time); `:17` "the step is at x = 100/6, not between 16.6 and 16.94" | `findings-300-399.md:61` |
 | 311c | Default of every effect lever is 0 | `effect_asset_pass` 0.5, `effect_capital_share` 0.4, `effect_ramp_years` 20 | `findings-300-399.md:86` |
-| 351c | The folder `results/fund-checks/` has a report | the folder holds only `run.py` (the report is in `results/code-review/`) | `findings-300-399.md:274` |
+| 351c | The folder `results/fund-checks/` has a report | the folder holds only `run.py` (the report is in `results/343c-code-review/`) | `findings-300-399.md:274` |
 | 370c | `acceptance.md` | `tests/model/model_v3/acceptance.md` does not exist; `model-specs/acceptance.md` does (`accept.sh:2` refers to "acceptance.md section 1") | `findings-300-399.md:385` |
-| 373c | Screenshots | `results/dashboard/screenshots/` does not exist | `findings-300-399.md:404` |
+| 373c | Screenshots | `results/230c-dashboard/screenshots/` does not exist | `findings-300-399.md:404` |
 | 380c | Make the flow means order-independent with `fsum` | `results/headline/run.py:198` computes totals as exact Python integers (units of 2^-80); `:784` uses them; no `fsum` in `results/headline/`, `out/` or `runner/` | `findings-300-399.md:446` |
 | 381c | A failure-share column for each ribbon row | `results/headline/run.py:452,460` (`SHARE_COLUMNS` appended after x and levy, 381c); `out/final_run.py:28` `ribbons.csv` columns list the quantiles and `label` only | `findings-300-399.md:453` |
-| 392c | Run 9: the full suite; records under `results/final-run/` (new) | `results/final-run/` holds runs 2 to 8 and `2026-12-12-selected-bracket`; no run 9 folder; the study files are `results/headline/run9-report.md`, `run9-grid-proposal.md`, `run9-predictions.md`, `run9-s2-plan.md`, `arms9.py`; work… | `findings-300-399.md:515` |
+| 392c | Run 9: the full suite; records under `results/181c-final-run/` (new) | `results/181c-final-run/` holds runs 2 to 8 and `2026-12-12-selected-bracket`; no run 9 folder; the study files are `results/headline/run9-report.md`, `run9-grid-proposal.md`, `run9-predictions.md`, `run9-s2-plan.md`, `arms9.py`; work… | `findings-300-399.md:515` |
 | 394c | Tests under `tests/project/` | `tests/model/data/test_parameter_provenance.py` (the test found is under `tests/model/data/`) | `findings-300-399.md:528` |
 | 395r | "No repo file" | the notes are on main in `project/inbox/from-openai/` | `findings-300-399.md:536` |
 | 401c | r_eff = r_floor + (r - r_floor)/(1 + (L/M)^q); M, r_floor and q are the parameters (brief names M, r_floor, q) | levers are `return_size_base`, `return_size_floor`, `return_size_q` (default off); no brief names these keys (chain: orphan candidates) | `findings-400-466.md:26` |
@@ -132,7 +132,7 @@ Excludes the four patterns above. Part A, B and C rows are as those parts worded
 | 200c | (not asked) the batched walk is used only up to 150 paths, the phase loop above | `core/revenue.py:60` | `findings-200-299.md:14` |
 | 208c | (not asked) pace `pounds` and `share`, carry, the sequential phase rule with theta | `core/replacement.py:15-21` | `findings-200-299.md:72` |
 | 237c | Extra cases (`g0.3`, `g0.7`, `g1.6`, `match10`, `match25`, `yield10`, `yield25`, `high_fundmoves`) | files in `results/wealth-growth/` | `findings-200-299.md:270` |
-| 238c | Extra cap multiple 0.5 | `results/commitment-brake/report.md:11` ("Cap at 0.5 l A, an extra beyond the brief") | `findings-200-299.md:279` |
+| 238c | Extra cap multiple 0.5 | `results/238c-commitment-brake/report.md:11` ("Cap at 0.5 l A, an extra beyond the brief") | `findings-200-299.md:279` |
 | 254c | `corrected.py` and variants | `corrected.py`, `corrected_high.json`, `corrected_low.json`, `corrected_uniform.json` | `findings-200-299.md:391` |
 | 298c | Legacy arm | `core/burden.py:93-94` raises `NotImplementedError` for a descending path in the legacy arm | `findings-200-299.md:691` |
 | 317c | `controlled` path | `core/threshold.py:26` | `findings-300-399.md:122` |
@@ -221,9 +221,9 @@ Without the 27 `test_legacy_digest` rows. Rows of parts A and B that name paths 
 
 - `schedule_family`, `threshold_basis`: removed by 427c; confirmed absent from `levers.json` (part E).
 - `levy_off` (270c): a driver setting with no lever and no code hit (part C).
-- `results/dashboard/screenshots/` and `results/dashboard/studies.py` (242c, 282c): deleted on purpose by 373c (parts C, D).
-- `results/wealth-growth/` holds eight cases 237c did not ask for; `results/welfare-extension/` still holds results that 429c withdrew; `results/double-count/` has no `report.md` by that name (part C).
-- `results/final-run/` has no run 9 although 392c says so; run 9 is in `results/headline/` (part D).
+- `results/230c-dashboard/screenshots/` and `results/230c-dashboard/studies.py` (242c, 282c): deleted on purpose by 373c (parts C, D).
+- `results/wealth-growth/` holds eight cases 237c did not ask for; `results/welfare-extension/` still holds results that 429c withdrew; `results/254c-double-count/` has no `report.md` by that name (part C).
+- `results/181c-final-run/` has no run 9 although 392c says so; run 9 is in `results/headline/` (part D).
 - The 350c results folder is not found by that name (`results/fund-cap`, `fund-cap-council`, `fund-cap-fix`, `fund-cap-trace` exist; `INDEX.md` names 207c for `fund-cap`) (part D).
 - Levers kept after their arm was dropped: `gate_basis`, `gate_cover`, `gate_k`, `fund_cap_gap_from`, `fund_cap_gap_ahead` (456c); no ruling says whether they stay (part E).
 - `effect_asset_pass`, `effect_capital_share`, `effect_ramp_years` are not 0 by default although 311c says every effect lever is (part D, listed above).
@@ -275,7 +275,7 @@ Ten rows per part, chosen by script at even steps through the part, mixed across
 | 281c | differs | Status line | decisions 2026-12-05 hand it to agent 2; no retirement entry found in the lines grepped | `findings-200-299.md:577` |
 | 291c | differs | Status line |  | `findings-200-299.md:646` |
 | 258c | superseded | Nine study tabs by growth; full-run slot; 21 glossary entries | `test_dashboard_build.py:17` `DELETED` list names the old study tabs ("Boundary", "Failure shares", "Tax mix" and others); `glossary.json` has 23 entries | `findings-200-299.md:418` |
-| 238c | in code, not instructed | Extra cap multiple 0.5 | `results/commitment-brake/report.md:11` ("Cap at 0.5 l A, an extra beyond the brief") | `findings-200-299.md:279` |
+| 238c | in code, not instructed | Extra cap multiple 0.5 | `results/238c-commitment-brake/report.md:11` ("Cap at 0.5 l A, an extra beyond the brief") | `findings-200-299.md:279` |
 | 237c | cannot tell | Boundary figure in the status line | `boundary.csv` exists; values not re-read | `findings-200-299.md:271` |
 | 245c | matches | Inventory in `results/naming/inventory.md` | file exists | `findings-200-299.md:326` |
 
@@ -298,7 +298,7 @@ Ten rows per part, chosen by script at even steps through the part, mixed across
 
 | Brief | Status | Row | Code side | Source |
 |---|---|---|---|---|
-| 411c | matches | Burden table for native shares 41.2 and 46.3% and 100% native as a limit case | `results/corporate-burden/report.md`, `tables.py`; text names 41.2, 46.3 and a 100 native share | `findings-400-466.md:108` |
+| 411c | matches | Burden table for native shares 41.2 and 46.3% and 100% native as a limit case | `results/411c-corporate-burden/report.md`, `tables.py`; text names 41.2, 46.3 and a 100 native share | `findings-400-466.md:108` |
 | 424c | matches | Provenance row unranked, not evidenced | `model-specs/parameter-provenance-ranking.csv` names 424c | `findings-400-466.md:205` |
 | 433c | matches | Default on in code, register and docs | `levers.json` `pension_gain_lien` on; `lever-register.md` line 48 "on (since 433c)"; `lien_netting` net | `findings-400-466.md:283` |
 | 443c | matches | Every model change a labelled switch with the default unchanged (the equalities exact) | `lever_smoke/443c-retired-share-0-5.json`; `tests/model/model_v3/test_retired_share.py`, `test_retired_tax_switch.py`, `test_beneficiary_block.py` | `findings-400-466.md:372` |

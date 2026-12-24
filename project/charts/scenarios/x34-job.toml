@@ -38,4 +38,4 @@ w_min_gbp = 150000
 alternatives = []
 
 [fan]
-file = "results/final-run/2026-12-12-selected-bracket/selected_up/fan.csv"
+file = "results/181c-final-run/2026-12-12-selected-bracket/selected_up/fan.csv"

@@ -1,5 +1,5 @@
 """440c S2: the route split as a range. What the valuation route mix (A, B, C, D) does to the headlines. ANALYSIS ONLY: nothing under model/ changes, no default or register row moves.
-The mix is patched into the base here (V0 by route = wealth x share; in the household arm it applies to NON-PENSION wealth), as results/declaration-thorough/sweep.py did. Three kinds of job, one kind to a process:
+The mix is patched into the base here (V0 by route = wealth x share; in the household arm it applies to NON-PENSION wealth), as results/428c-declaration-thorough/sweep.py did. Three kinds of job, one kind to a process:
   honest   the fund and breach base of 436c (`uncapped` setting: proactive council at lag 1, `pension_gain_lien` on, tranche levy N1), every adult honest, 1,000 paths a seed: tax by period, the nine's completion year, fund, breach.
            x 10 and 34 (G2), and x 70 for the honest cells when the plan stays under 3 hours (`--x70`).
   zone     the tolerant zone on the five named mixes, 428c's setting (unreactive council, lien on): final wealth at first death against all-honest, at four alphas, with the current-system comparator;
@@ -167,7 +167,7 @@ S4 = {}
 def zone_load():
     """428c's S4 runner (population.py, measure.py and the headline driver under it), with the five named mixes known to measure.py."""
     if not S4:
-        S = load_module('sensitivity428', 'results/declaration-thorough/sensitivity.py')
+        S = load_module('sensitivity428', 'results/428c-declaration-thorough/sensitivity.py')
         S.ARGS.smoke = ARGS.smoke
         P, M = S.load()
         for name, (f, sc, sd) in MIXES.items():

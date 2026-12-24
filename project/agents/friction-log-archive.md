@@ -242,7 +242,7 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 - Status: dropped (duplicate of the 211c plugin-copy entry; author to-do `skills`)
 
 ### 2026-11-30 · 212c · code
-- Instruction: `results/final-run/how-to-run.md`, steps 1, 3 and 6.
+- Instruction: `results/181c-final-run/how-to-run.md`, steps 1, 3 and 6.
 - Happened: step 6 gave the read dispatch without `run_accept=false`, so following it as written would also have started the 5 h accept job; the brief carried the flag. Step 6 also left out how to get the log and strip it, and steps 1 and 3 described the 181c state.
 - Cost: none (caught from the brief).
 - Status: fixed (how-to-run.md; run_acceptance defaults to false)
@@ -341,7 +341,7 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 
 ### 2026-12-04 · 263c · code
 - Instruction: `AGENTS.md` Auto-merge ("diff stays inside the brief's `Touches`").
-- Happened: third time (240c, 259c, 263c): Status `review` needs `project/lane-plan.html` regenerated, outside `Touches`. Also: `results/council-stall/stall.py` loads its own copy of `council_two.py` as module `ct`, so a study that loads both gets two copies and patches the wrong one (cost one debug round).
+- Happened: third time (240c, 259c, 263c): Status `review` needs `project/lane-plan.html` regenerated, outside `Touches`. Also: `results/256c-council-stall/stall.py` loads its own copy of `council_two.py` as module `ct`, so a study that loads both gets two copies and patches the wrong one (cost one debug round).
 - Cost: the auto-merge rule forbids merging. Suggest: allow the generated lane-plan files in every brief's `Touches`; have `stall.py` reuse an already loaded `ct`.
 - Status: fixed 2026-12-04 (AGENTS.md Auto-merge; stall.py note moved to 272c)
 
@@ -425,7 +425,7 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 
 ### 2026-12-06 · 282c · code
 - Instruction: `AGENTS.md` Tests ("run no test locally").
-- Happened: the dashboard page is a tracked file that only a local `results/dashboard/build.py` run writes, and the workflow then checks that the committed page equals it. Unclear whether the build counts as a test; built locally (precedent 268c).
+- Happened: the dashboard page is a tracked file that only a local `results/230c-dashboard/build.py` run writes, and the workflow then checks that the committed page equals it. Unclear whether the build counts as a test; built locally (precedent 268c).
 - Cost: a doubt, nothing lost. Suggest: a line saying the build may run locally, or a workflow that commits the page.
 - Status: fixed (AGENTS.md Tests: `build.py` may run locally, author 2026-12-06)
 
@@ -479,7 +479,7 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 - Status: fixed 292c (the decision-log guard test)
 
 ### 2026-11-30 · 212c · code
-- Instruction: `results/final-run/how-to-run.md`, step 7 (`validation.md` copied from the previous record).
+- Instruction: `results/181c-final-run/how-to-run.md`, step 7 (`validation.md` copied from the previous record).
 - Happened: the run 2 record's `validation.md` is committed empty (0 bytes); no check notices. Not edited: older records are out of 212c's scope.
 - Cost: a few minutes. Suggest: restore it from the run 2 validator output, or note the gap in that folder. 
 - Status: fixed 292c (the empty file guard)

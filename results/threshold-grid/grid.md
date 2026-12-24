@@ -1,6 +1,6 @@
 # 385c S1: the joint grid of coverage pace and replacement pace on the 288c settings (the proposal for the guru to approve)
 
-Nothing is run and nothing is chosen. This page proposes the cells, counts them, estimates the cost from run 8's own figures and states the check that the fixed cell reproduces run 8's. The run (S2) waits for the guru's approval of the grid. Sources read: `results/headline/run.py` (cells, mutators, plan weights), `results/threshold-map/run.py` and `report.md` (319c), `results/final-run/2026-12-11-run8/run-record.md`, `model/model_v3/core/threshold.py`, `levers.json` (`threshold_path`), `.github/workflows/headline.yml`.
+Nothing is run and nothing is chosen. This page proposes the cells, counts them, estimates the cost from run 8's own figures and states the check that the fixed cell reproduces run 8's. The run (S2) waits for the guru's approval of the grid. Sources read: `results/headline/run.py` (cells, mutators, plan weights), `results/threshold-map/run.py` and `report.md` (319c), `results/181c-final-run/2026-12-11-run8/run-record.md`, `model/model_v3/core/threshold.py`, `levers.json` (`threshold_path`), `.github/workflows/headline.yml`.
 
 ## The cells
 
@@ -26,7 +26,7 @@ Total 224 cells at 1,000 paths plus 4 point cases of 10,000 paths. The 8 `fixed`
 
 ## What each cell reports
 
-The 288c outputs (the case table: six and nine completion times and never-shares, political failure, refund failure, borrowing, L over GDP, severity tiers) and, per case, beside them: the 382c failure archetypes and runway tiers (`results/failure-archetypes/analyse.py`), the 319c payer share by decade, the first year half of households are payers and the beneficiary bloc with the `maj50` visible-majority benchmark (`results/threshold-map/run.py` `support_record`, `durability`), and the fund's payments as a share of receipts (383c: `results/fund-size/run.py` `bases`). The driver is new code reusing these; the model is untouched (the threshold path lever exists: 298c, 317c).
+The 288c outputs (the case table: six and nine completion times and never-shares, political failure, refund failure, borrowing, L over GDP, severity tiers) and, per case, beside them: the 382c failure archetypes and runway tiers (`results/382c-failure-archetypes/analyse.py`), the 319c payer share by decade, the first year half of households are payers and the beneficiary bloc with the `maj50` visible-majority benchmark (`results/threshold-map/run.py` `support_record`, `durability`), and the fund's payments as a share of receipts (383c: `results/fund-size/run.py` `bases`). The driver is new code reusing these; the model is untouched (the threshold path lever exists: 298c, 317c).
 
 Report layout (S2): one panel per end threshold; rows = coverage pace (the descent length: `fixed`, 20, 50, 100, 200 years), columns = replacement pace x; failure and completion in each cell; the `fixed` row is the limit; each descent beside the same case's `fixed` cell. One seed, 1,000 paths: about 1.5 to 3 points of sampling error in a cell, stated in the report.
 

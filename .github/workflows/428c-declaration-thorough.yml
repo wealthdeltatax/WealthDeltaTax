@@ -1,4 +1,4 @@
-# 428c S4: the sensitivities of the declaration study (results/declaration-thorough/sensitivity.py), four parts (situation x pace), once with the pension-gain lien on and once off, then a merge for each. S3 (population.py) ran from this file at f698162d (run 50033796981). A study run, not a check: [dry] in the head commit message of a push to the branch
+# 428c S4: the sensitivities of the declaration study (results/428c-declaration-thorough/sensitivity.py), four parts (situation x pace), once with the pension-gain lien on and once off, then a merge for each. S3 (population.py) ran from this file at f698162d (run 50033796981). A study run, not a check: [dry] in the head commit message of a push to the branch
 # runs the smoke size, [run] the study, or dispatch.
 name: 428c declaration thorough
 run-name: 428c ${{ inputs.by || 'code' }} declaration ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || 'study' }}
@@ -38,7 +38,7 @@ jobs:
     with:
       brief: 428c
       role: ${{ inputs.by || 'code' }}
-      driver: results/declaration-thorough/sensitivity.py --part ${{ matrix.part }} --lien ${{ matrix.lien }} ${{ needs.gate.outputs.flag }} --workers {nproc} --out out
+      driver: results/428c-declaration-thorough/sensitivity.py --part ${{ matrix.part }} --lien ${{ matrix.lien }} ${{ needs.gate.outputs.flag }} --workers {nproc} --out out
       out_dir: out
       artifact: ${{ needs.gate.outputs.tag }}-${{ matrix.lien }}-part-${{ matrix.part }}
       timeout: 355
@@ -52,7 +52,7 @@ jobs:
     with:
       brief: 428c
       role: ${{ inputs.by || 'code' }}
-      driver: results/declaration-thorough/sensitivity.py --merge fetched --out out
+      driver: results/428c-declaration-thorough/sensitivity.py --merge fetched --out out
       fetch_pattern: ${{ needs.gate.outputs.tag }}-${{ matrix.lien }}-part-*
       out_dir: out
       artifact: ${{ needs.gate.outputs.tag }}-${{ matrix.lien }}-results

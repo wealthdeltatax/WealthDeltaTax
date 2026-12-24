@@ -41,7 +41,7 @@ def commit():
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------- item 4
 def item4():
-    ct = _load('ct', 'results/council-two/council_two.py', ['x'])
+    ct = _load('ct', 'results/253c-council-two/council_two.py', ['x'])
     import numpy as np
     sw = ct.sw
     ctx, th, gr, gd = sw.setup('household', 200)

@@ -3,7 +3,7 @@
 What "collected" means here: the 268c driver's `collect` stores float32, so M2, M2b and its other fields are compared as stored. Receipts, refunds and yearly L are compared at full precision.
 
 One known exception, named here and not hidden: run alone (one path), some full-precision outputs differ in their last bits, yearly L among them. numpy adds the nine taxes of `(phi * base).sum(axis=0)` pairwise when there is one path and row by row when there are more
-(`core/replacement.py` demand, and its copy in `results/council-two/council_two.py`); a path run as a batch of two copies of itself is byte identical. So alone, yearly L is held to a relative 1e-9, and byte for byte as two copies (`results/batch-dependence/note-279c.md`).
+(`core/replacement.py` demand, and its copy in `results/253c-council-two/council_two.py`); a path run as a batch of two copies of itself is byte identical. So alone, yearly L is held to a relative 1e-9, and byte for byte as two copies (`results/278c-batch-dependence/note-279c.md`).
 
 The council is a results driver that patches the model's modules for the whole process, so the checks run in a child process (this file run as a script)."""
 import importlib.util
@@ -24,7 +24,7 @@ def test_a_path_does_not_depend_on_its_batch():
 def child():
     sys.path.insert(0, 'model')
     sys.argv = ['x', 'checks']                                          # the driver reads its stage at import
-    s = importlib.util.spec_from_file_location('run268', 'results/council-scenario/run.py')
+    s = importlib.util.spec_from_file_location('run268', 'results/268c-council-scenario/run.py')
     m = importlib.util.module_from_spec(s)
     sys.modules['run268'] = m
     s.loader.exec_module(m)

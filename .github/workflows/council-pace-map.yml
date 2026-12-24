@@ -1,4 +1,4 @@
-# 356c: the pace map under the headline setting (results/council-scenario/). Starts on a push to the brief's branch whose head commit message contains [smoke] (the dry run), [neutral] or [run] (the full map and the neutral check), or by hand once on main. Jobs: `neutral` (the solve with the three levers off, compared with the four committed solve files), `map` (one job per situation, seed
+# 356c: the pace map under the headline setting (results/268c-council-scenario/). Starts on a push to the brief's branch whose head commit message contains [smoke] (the dry run), [neutral] or [run] (the full map and the neutral check), or by hand once on main. Jobs: `neutral` (the solve with the three levers off, compared with the four committed solve files), `map` (one job per situation, seed
 # and x: 1,000 paths, horizon 300, the headline levers), `tables` (builds pace-map.md and pace_map.csv from the rows and prints them). Input `mode`: smoke (40 paths, two x, one seed: the dry run), full (the map), neutral (the check alone).
 name: 356c council pace map
 run-name: 356c code pace-map ${{ inputs.mode || (contains(github.event.head_commit.message, '[run]') && 'full') || (contains(github.event.head_commit.message, '[neutral]') && 'neutral') || (contains(github.event.head_commit.message, '[smoke]') && 'smoke') || 'idle' }}
@@ -18,7 +18,7 @@ env:
   PYTHON_VERSION: '3.13'
   NPY_DISABLE_CPU_FEATURES: 'X86_V4'
   PIP_PINS: 'numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'
-  RUN: results/council-scenario/run.py
+  RUN: results/268c-council-scenario/run.py
 
 jobs:
   plan:
@@ -54,7 +54,7 @@ jobs:
           python -I - <<'PY'
           import json
           new = json.load(open('out/solve_${{ matrix.sit }}_${{ matrix.seed }}.json'))
-          old = json.load(open('results/council-scenario/solve_${{ matrix.sit }}_${{ matrix.seed }}.json'))
+          old = json.load(open('results/268c-council-scenario/solve_${{ matrix.sit }}_${{ matrix.seed }}.json'))
           same = new == old
           print('NEUTRAL', '${{ matrix.sit }}', '${{ matrix.seed }}', 'identical' if same else 'DIFFERENT')
           if not same:
@@ -102,6 +102,6 @@ jobs:
         with: {python-version: '${{ env.PYTHON_VERSION }}'}
       - uses: actions/download-artifact@v4
         with: {pattern: 'part-map-*', path: rows, merge-multiple: true}
-      - run: python -I results/council-scenario/pace_map_tables.py rows tables
+      - run: python -I results/268c-council-scenario/pace_map_tables.py rows tables
       - uses: actions/upload-artifact@v4
         with: {name: pace-map-tables, path: tables}

@@ -106,7 +106,7 @@ def main():
             L.append(f'| {name} | ' + ' | '.join(cell(q(p[f'payer_{y}_{k}']), dg) for y in ('y30', 'y50', 'y100', 'short')) + ' |')
         # reconciliation with 268c's stored rows (case council, every scenario, every measure)
         if not SMOKE:
-            stored = json.load(open(f'results/final-run/2026-12-05-run{6 if s == "a" else 7}/council.json'))['stats']
+            stored = json.load(open(f'results/181c-final-run/2026-12-05-run{6 if s == "a" else 7}/council.json'))['stats']
             for adv in ADVS:
                 old = load('old', s, adv)
                 for r in stored:

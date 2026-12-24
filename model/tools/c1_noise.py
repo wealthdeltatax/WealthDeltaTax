@@ -141,7 +141,7 @@ def header(workers, n):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     p.add_argument('cmd', choices=('run', 'analyse'))
-    p.add_argument('--out', default=str(ROOT / 'results/converge'))
+    p.add_argument('--out', default=str(ROOT / 'results/187c-converge'))
     p.add_argument('--workers', type=int, default=1)
     p.add_argument('--n', type=int, default=10_000)
     p.add_argument('--seeds', type=int, default=len(SEEDS))

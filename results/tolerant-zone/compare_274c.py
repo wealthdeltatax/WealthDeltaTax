@@ -27,7 +27,7 @@ NAMED = {'S_low': dict(tau_0=0.04, tau_m=0.5, k_ln=0.5, ratio=1.0), 'S_central':
 AL = [a for _, a in OS.ALPHA]
 COLS = ('old', 'old_run5', 'c_lam', 'new', 'cd')
 NAME = dict(old='old', old_run5='old, run 5', c_lam='headline (c, hazard, share 100%)', new='whole 8% (I-D13c share)', cd='share 25% (C and D)')
-RUN5 = 'results/final-run/2026-12-03-run5/outputs.json'
+RUN5 = 'results/181c-final-run/2026-12-03-run5/outputs.json'
 
 
 def curve(rate, g, V0, **kw):

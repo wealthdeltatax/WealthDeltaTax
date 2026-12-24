@@ -50,7 +50,7 @@ def _load(name, path):
     return m
 
 
-lt = _load('lt306', 'results/corporate-levy-tranche/run.py')                     # 293c's driver (tranche levy), which loads 268c's
+lt = _load('lt306', 'results/293c-corporate-levy-tranche/run.py')                     # 293c's driver (tranche levy), which loads 268c's
 cs = lt.m
 sys.argv = _argv
 import numpy as np
@@ -60,7 +60,7 @@ SM = ARGS.smoke
 H = 120 if SM else 300
 N_PATHS = 20 if SM else 200
 SEEDS = (20261118,) if SM else (20261118, 20261125, 20261201)
-XU = {'a': 23.7, 'b': 49.4}                                                       # 268c's x_used (results/council-scenario/solve_{a,b}_20261118.json)
+XU = {'a': 23.7, 'b': 49.4}                                                       # 268c's x_used (results/268c-council-scenario/solve_{a,b}_20261118.json)
 NET_PER_K = 6.09                                                                  # 293c's mean unit levy: net levy = K x 6.09 % of GDP
 SPEC0 = dict(sw.SPEC)
 END_GBP, HOUSE = 150_000.0, 300_000.0

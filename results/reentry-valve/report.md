@@ -30,7 +30,7 @@ Under A the valve adds 0.6 to 3.3 points of success; under B it is below no valv
 
 ## Reading of the brief
 - A use restores min(r, phi_k) of the original base of one tax at year end, holds it out of the schedule for 5 years, then the schedule may cut it again. Each use is counted as a reversal, with and without it in success (A and B).
-- V1 picks the last retired tax; the six retire in the same year, so ties go to corporation tax. V2 orders by `results/efficiency/per_tax.csv`; CGT and IHT have no sourced number and sit after the sourced taxes by assumption. V3 restores VAT, then NICs, then income tax.
+- V1 picks the last retired tax; the six retire in the same year, so ties go to corporation tax. V2 orders by `results/261c-efficiency/per_tax.csv`; CGT and IHT have no sourced number and sit after the sourced taxes by assumption. V3 restores VAT, then NICs, then income tax.
 - The restored share of D per use and in % of GDP, the first-use year, the share where the valve cannot fire and the unmet years among failing paths are in `verdict.json` and `table_all.csv`.
 
 ## Checks

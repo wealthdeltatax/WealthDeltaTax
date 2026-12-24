@@ -1,6 +1,6 @@
 # 440c S1: the route mix and what it touches (read only)
 
-Nothing in this file was run. Every number is from `results/declaration-thorough/sweep.md` (428c, rough: 200 paths, one seed, unreactive council, x 10, N1) or the register.
+Nothing in this file was run. Every number is from `results/428c-declaration-thorough/sweep.md` (428c, rough: 200 paths, one seed, unreactive council, x 10, N1) or the register.
 
 ## 1. How the code uses the mix
 

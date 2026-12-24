@@ -30,7 +30,7 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-DATA = ROOT / 'results' / 'f1-household'   # outputs and stored tables stay here until 163c
+DATA = ROOT / 'results' / '124c-f1-household'   # outputs and stored tables stay here until 163c
 OUT = DATA                                     # where the CSVs go (--out)
 sys.path.insert(0, str(ROOT / 'model'))
 

@@ -1,4 +1,4 @@
-"""257c items 2 and 3: the council at 1,000 paths on further seeds, `results/council-corrected/council.py` imported (its `one2` job, the graceful-slowdown measures, the council hook through `council_two.py`). NOTHING under `model/` changes.
+"""257c items 2 and 3: the council at 1,000 paths on further seeds, `results/255c-council-corrected/council.py` imported (its `one2` job, the graceful-slowdown measures, the council hook through `council_two.py`). NOTHING under `model/` changes.
   --item 2  P0 and G1 at the x and scenarios of 255c stage 2 (1.1%: x 2, 3, 4; 2.1%: x 4, 5, 6; none, A1, A2) on the seeds given by --seeds (indexes into SEEDS: 1 and 2 are 20261125 and 20261202; seed 20261118 is the 255c run, read from its results.json)
   --item 3  G2 (k 3) and G3 at x 3 (1.1%) and x 5 (2.1%), none, A1, A2, 1,000 paths, on the seeds given by --seeds (0, 1, 2)
 s is the 255c value (solved at seed 1, x 5%, 1,000 paths, to the 237c growth measure): 68.6387 and 98.1654 percent of the yield, the 'low' overlap reading (share 0.1333).
@@ -26,9 +26,9 @@ def _load(name, path, argv):
     return m
 
 
-CC = _load('cc', 'results/council-corrected/council.py', ['x', '--workers', str(A.workers), '--out', A.out, '--big', '1000'])
+CC = _load('cc', 'results/255c-council-corrected/council.py', ['x', '--workers', str(A.workers), '--out', A.out, '--big', '1000'])
 ct, C, sw = CC.ct, CC.C, CC.sw
-prev = json.load(open('results/council-corrected/results.json'))
+prev = json.load(open('results/255c-council-corrected/results.json'))
 S_PCT = prev['reinvestment']['s_pct']                                              # the 255c s, as strings of the codes
 NEAR = {int(k): v for k, v in prev['nearest_x'].items()}                           # {0: .., 1: [2, 3, 4], 2: [4, 5, 6]}
 for c in (0, 1, 2):

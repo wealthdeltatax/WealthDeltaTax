@@ -31,7 +31,7 @@ jobs:
     with:
       brief: 342c
       role: ${{ inputs.by || 'code' }}
-      driver: results/headline/run.py --mode full --confirm-full 288c --chunk 1000 --workers -1 --selected results/headline/selected_${{ matrix.sheet }}.json --tree selected_${{ matrix.sheet }} --grounded results/final-run/2026-12-11-run8/headline.json --grounded-axes results/failure-archetypes/tables --out out
+      driver: results/headline/run.py --mode full --confirm-full 288c --chunk 1000 --workers -1 --selected results/headline/selected_${{ matrix.sheet }}.json --tree selected_${{ matrix.sheet }} --grounded results/181c-final-run/2026-12-11-run8/headline.json --grounded-axes results/382c-failure-archetypes/tables --out out
       out_dir: out
       artifact: headline-selected-${{ matrix.sheet }}
       timeout: 200

@@ -154,7 +154,7 @@ o("OA-WEB-calpers-10y", "definition-or-vintage", "reader: 10-year time-weighted 
   "author chooses the horizon and measure", "454r")
 o("OA-REPO-share-b-B145-z0.2", "rounding", "stored cell gives 15.4, the note 15.5", "medium", "recheck the stored cell", "agent-held")
 o("OA-C48", "judgement", "no source prints the real-return ranges; the note's own envelope", "high", "keep as judgement", "none")
-o("OA-C47", "substantive", "1,000^(1/300) - 1 = 2.33% a year, not 0.77; cited at results/feasibility/statement.md line 42", "high",
+o("OA-C47", "substantive", "1,000^(1/300) - 1 = 2.33% a year, not 0.77; cited at results/437w-feasibility/statement.md line 42", "high",
   "correct the number; the author owns the statement", "454r")
 o("OA-C44", "definition-or-vintage", "21,268/5,584.9 = 3.808; with the 5,511.3 denominator 3.86", "medium", "author chooses the GDP vintage", "454r")
 o("OA-C49", "retrieval", "the figures sit in the Ofgem XLSX, not opened", "high", "open the XLSX", "459r")

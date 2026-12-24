@@ -26,7 +26,7 @@ def _load(name, path):
     return m
 
 
-ES = _load('es311', 'results/effects-stage-one/run.py')
+ES = _load('es311', 'results/311c-effects-stage-one/run.py')
 sys.argv = ['x', '--workers', '1', '--stage', 'smoke']
 PD = _load('pd299', 'results/phased-design/run.py')
 sys.argv = _argv

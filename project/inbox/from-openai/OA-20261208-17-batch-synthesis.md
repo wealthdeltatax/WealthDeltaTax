@@ -5,7 +5,7 @@ question: What do the completed 322r–337r and 311c–335c briefs collectively 
 in-reply-to: none
 supersedes: none
 repo-commit: 3e34659
-sources: repo project/inbox/index.md (2026-12-08); project/decisions.md (2026-12-08 entries); project/STATUS.md (recently done); research/notes/OA-20261208-01 to -11; research/notes/337r-d1-d3-income-and-liquid-assets.md; results/promise-floor/report.md; results/coupled-retirement/report.md; results/effects-spending/report.md; results/threshold-growth/report.md; briefs 333c and 334c change reports
+sources: repo project/inbox/index.md (2026-12-08); project/decisions.md (2026-12-08 entries); project/STATUS.md (recently done); research/notes/OA-20261208-01 to -11; research/notes/337r-d1-d3-income-and-liquid-assets.md; results/promise-floor/report.md; results/317c-coupled-retirement/report.md; results/321c-effects-spending/report.md; results/threshold-growth/report.md; briefs 333c and 334c change reports
 verified: read-only
 confidence: high
 status: new

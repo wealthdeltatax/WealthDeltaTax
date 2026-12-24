@@ -1,4 +1,4 @@
-# 280c S1: the trace of line 10 under the ruled tolerance (results/batch-dependence/trace_280c.py). Template: project/github/study-caller.yml.template.
+# 280c S1: the trace of line 10 under the ruled tolerance (results/278c-batch-dependence/trace_280c.py). Template: project/github/study-caller.yml.template.
 name: 280c dust-trace study
 run-name: 280c ${{ inputs.by || 'code' }} dust-trace study
 on:
@@ -18,7 +18,7 @@ jobs:
     with:
       brief: 280c
       role: ${{ inputs.by || 'code' }}
-      driver: results/batch-dependence/trace_280c.py --out out
+      driver: results/278c-batch-dependence/trace_280c.py --out out
       out_dir: out
       artifact: dust-trace-results
       timeout: 90

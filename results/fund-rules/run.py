@@ -1,6 +1,6 @@
 """436c S2/S3: the fund's size and the rules that limit it, side by side on the same paths. Analysis only: no model change, no default moved, no rule chosen.
 Cells (author, 2026-12-17/18): situations a and b x paces x 10, 34, 70 x the fund's mean return 3.5, 4.74, 5.5% x three seeds (20261118, 20261125, 20261201), 1,000 paths, 300 years, no shock, levy N1,
-the proactive council at lag 1 (400c's reference rule, as results/architecture/run.py), `pension_gain_lien` on, the backstop regime of the base cell in every arm (only the rule moves).
+the proactive council at lag 1 (400c's reference rule, as results/431c-architecture/run.py), `pension_gain_lien` on, the backstop regime of the base cell in every arm (only the rule moves).
 Arms (settings): `uncapped`; `cap3`, `cap5`, `cap10` (fund_cap_gdp, release `replace`), `cap5safe` (release `replace_safe`); `gate_t{100,90,75}_m{0,25,50}_{step,comp}` (431c's gate alone, i.e. architecture C: tolerance, retention, commitment);
 `rule426` (426c's rule as built, cell a x 34 return 4.74 only) and `cap10_gate` (cap 10 + gate 1.00, 0.25, step, same cell) at the three seeds.
 The fund's return is the FUND's only (the drawn path shifted by R - 4.74, spread kept; 413c); the gate's stated return `gate_return_pct` is set to R in every gated cell.
@@ -53,11 +53,11 @@ def load():
     sys.path.insert(0, 'model')
     old, sys.argv = sys.argv, ['x', '--stage', 'screen']
     try:
-        s = importlib.util.spec_from_file_location('cs400', 'results/council-search/run.py')
+        s = importlib.util.spec_from_file_location('cs400', 'results/400c-council-search/run.py')
         CS = importlib.util.module_from_spec(s)
         sys.modules['cs400'] = CS
         s.loader.exec_module(CS)
-        s = importlib.util.spec_from_file_location('ar431', 'results/architecture/run.py')
+        s = importlib.util.spec_from_file_location('ar431', 'results/431c-architecture/run.py')
         sys.argv = ['x']
         AR = importlib.util.module_from_spec(s)
         sys.modules['ar431'] = AR

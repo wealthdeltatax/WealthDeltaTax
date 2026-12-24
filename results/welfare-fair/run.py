@@ -7,7 +7,7 @@ TWO RISKS, each charged to every system by one rule.
          expected value of receipts (over paths and over the year the rules end) meets the same target. The end year is integrated exactly (31 outcomes), not drawn. A system that collects late needs the rules to last and so needs a higher rate.
          h may differ between the WDT and the rivals: each system's result depends only on its own h, so the table of (system, h) covers every pair.
 CASES  run 10's two situations (a: growth 1.1% net of the WDT, b: 2.1%) at two revenue levels: the model's own (0.476% of wealth a year, 259c) and the council scenario's median (0.764% and 1.194%, 268c). As in each source, the return mean includes the
-  tax drag: the model level for the first, the council level for the second (results/council-scenario/merge.py). Fund-return cases: the state's receipts valued at the fund's return (3.5%, 4.74%, 5.5%) instead of the safe 1%, at theta 0, h 0.
+  tax drag: the model level for the first, the council level for the second (results/268c-council-scenario/merge.py). Fund-return cases: the state's receipts valued at the fund's return (3.5%, 4.74%, 5.5%) instead of the safe 1%, at theta 0, h 0.
 EARLY CHECK (stops the run): at h 0 the cells must equal the stored 259c, 271c, 281c and council figures within 0.01 bp, and the flat WDT's one-price flips at g11 1x must equal 281c's.
 Run from the repo root:  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/welfare-fair/run.py [--out DIR] [--workers N] [--smoke]"""
 import sys, os, json, time, argparse, importlib.util, subprocess
@@ -48,7 +48,7 @@ def load(p):
 def cells():
     """(key, growth case, level name, revenue level, return mean, seed)."""
     rho_model = wfr.m2_proxy()[1] / 100.0
-    council = load('results/council-scenario/welfare.json')
+    council = load('results/268c-council-scenario/welfare.json')
     out = []
     for sit, cn, seed in (('a', 'g11', 101), ('b', 'g21', 102)):
         out.append((f'{sit}-model', cn, 'model', rho_model, wfr.cases(rho_model)[cn], seed))
@@ -185,7 +185,7 @@ def flip_theta(cell, s):
 def early_check(specs):
     """Theta 0 and the head prices at h 0 against the stored figures, at full paths, for every cell. Returns the list of comparisons."""
     j259, j271, j281 = load('results/welfare-check/results.json'), load('results/welfare-risk/results.json'), load('results/welfare-extension/results.json')
-    council = load('results/council-scenario/welfare.json')
+    council = load('results/268c-council-scenario/welfare.json')
     out = []
     for key, cn, level, rho, m, seed, _ in specs:
         case = Case(m, rho, seed, PATHS)

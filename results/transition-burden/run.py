@@ -1,4 +1,4 @@
-"""300c: the transition burden (M17) of 268c's council case. Reuses 296c's walk (results/beneficiary-bloc/run.py): the same `core`, lines, WDT and incidence; the output is `support.burden` beside `support.bloc`.
+"""300c: the transition burden (M17) of 268c's council case. Reuses 296c's walk (results/296c-beneficiary-bloc/run.py): the same `core`, lines, WDT and incidence; the output is `support.burden` beside `support.bloc`.
 Run from the repo root:  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/transition-burden/run.py --workers 4 --paths 200 --seeds 20261118 --out out    (--smoke: 40 paths)
 x is 268c's solved x for the seed 20261118 (`solve_<sit>_20261118.json`), as 296c used it; the situations are a (1.1%) and b (2.1%), the scenarios none and A1 to A4.
 Early check: the share in burden equals one minus the 296c bloc share within the zero band (the share at exactly zero, `near0`), every year and path, for the six and the nine."""
@@ -14,7 +14,7 @@ ap.add_argument('--smoke', action='store_true')
 ARGS = ap.parse_args()
 
 sys.argv = ['x', 'full', '--out', ARGS.out] + (['--smoke'] if ARGS.smoke else [])
-_s = importlib.util.spec_from_file_location('cs', 'results/council-scenario/run.py')
+_s = importlib.util.spec_from_file_location('cs', 'results/268c-council-scenario/run.py')
 cs = importlib.util.module_from_spec(_s)
 sys.modules['cs'] = cs
 _s.loader.exec_module(cs)
@@ -22,7 +22,7 @@ import numpy as np
 from model_v3.core import burden as bd, support as su
 from model_v3.runner import runner as R
 
-SOLVE = 'results/council-scenario/solve_{}_20261118.json'
+SOLVE = 'results/268c-council-scenario/solve_{}_20261118.json'
 SLICE = 50                                                                   # paths per call of `bloc` and `burden`: their (T, lines, paths) arrays are large
 YEARS = (5, 10, 15, 20, 30, 50, 100)
 PER_PATH = ('peak', 'year', 'cum', 'before', 'never_pos', 'peaks', 'never', 'payers')

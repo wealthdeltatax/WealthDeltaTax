@@ -10,7 +10,7 @@ n is the whole years per phase-one tax; the six are scheduled for 6 n years in a
 The price of the slower phase two is that **the nine are not replaced within 100 years** at the n that reach 75%. Under asc-matched and par, 100% of paths never complete the nine in (a) at n 3 and 4 and in (b) at n 2. Delivered replacement of the nine at year 100 is a median of 41.9% (a, n 4) and 72.8% (b, n 2), against 100% under asc-fast. Which pace to take is a council decision (author, 2026-12-05), so both are reported and neither is made the rule.
 
 ## Early check
-asc-fast reproduces 268c's probe rows exactly: at n 4 in (a) (x 25), success is 0.633, and at n 2 in (b) (x 50) it is 0.677, the same as `results/council-scenario/step-probe.txt`. The check was run by hand and repeated in the study's `early` stage.
+asc-fast reproduces 268c's probe rows exactly: at n 4 in (a) (x 25), success is 0.633, and at n 2 in (b) (x 50) it is 0.677, the same as `results/268c-council-scenario/step-probe.txt`. The check was run by hand and repeated in the study's `early` stage.
 
 ## The smallest n with success at or above 75% (scenario none, Wilson 95%)
 | situation | case | n (six in years) | success at n | n below | success below |

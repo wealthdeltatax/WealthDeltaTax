@@ -32,7 +32,7 @@ ARGS = ap.parse_args()
 
 _argv = sys.argv
 sys.argv = ['x', '--stage', 'checks']                                            # 293c's parser runs at import and so does its load of 268c's driver; nothing of either runs (their stages sit under __main__)
-_s = importlib.util.spec_from_file_location('lt', 'results/corporate-levy-tranche/run.py')
+_s = importlib.util.spec_from_file_location('lt', 'results/293c-corporate-levy-tranche/run.py')
 lt = importlib.util.module_from_spec(_s)
 sys.modules['lt'] = lt
 _s.loader.exec_module(lt)
@@ -217,12 +217,12 @@ def cells_differing(a, b, keys=None):
 
 
 def checks():
-    x = json.load(open('results/council-scenario/solve_a_20261118.json'))['x_used']
+    x = json.load(open('results/268c-council-scenario/solve_a_20261118.json'))['x_used']
     runs = {k: run268(s, CHECK_N, x)[0].run for k, s in (('unset', None), ('fixed', {'path': 'fixed'}), ('degenerate', dict(path='descending', w_start=1.0, years=1, shape='log_linear')))}
     out = {k: cells_differing(runs['unset'], v) for k, v in runs.items()}
     raw, hk = run268(None, CHECK_N, 3, dict(g1=cs.G1, s1=cs.HOLD, det=cs.DET))               # 272c's D5 row at x 3 (parallel, no order), as 298c checked
     c = cs.collect(raw, hk, None)
-    stored = json.load(open('results/council-scenario/checks.json'))['272c_D5_n10_m8_a_x3']
+    stored = json.load(open('results/268c-council-scenario/checks.json'))['272c_D5_n10_m8_a_x3']
     got = dict(success=float(1 - c['political_failure'].mean()), fund_failure=float(c['fund_failure'].mean()), years_six_median=float(np.nanmedian(c['years_six'])),
                phi6_y30_mean=float(c['replaced_six'][2].mean()), phi6_y30_median=float(np.median(c['replaced_six'][2])))
     out['stored_272c_D5_a_x3'] = dict(got=got, stored=stored, max_abs_diff=max(abs(got[k] - stored[k]) for k in stored), paths=CHECK_N)

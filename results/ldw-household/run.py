@@ -39,7 +39,7 @@ XS, PATH_YEARS, WINDOWS = (10.0, 34.0), 101, ((1, 30), (31, 60), (71, 100))
 CUT = (10, 50, 90)
 # ONS ad hoc 15140, Table 1a (data/uk-wealth-tables/434c/): households, thousands; rows the total wealth quintile, columns the equivalised income quintile, both low to high.
 ONS_15140 = ((2092, 1532, 982, 507, 172), (1205, 1319, 1211, 1004, 547), (1095, 1199, 1102, 1014, 876), (627, 900, 1264, 1391, 1103), (270, 334, 726, 1370, 2585))
-# 428c, results/declaration-thorough/measure.csv on code/428c-declaration-thorough (6881e586): final wealth at first death over the current system's, register mix, alpha 1.0.
+# 428c, results/428c-declaration-thorough/measure.csv on code/428c-declaration-thorough (6881e586): final wealth at first death over the current system's, register mix, alpha 1.0.
 MEASURE_428C = dict(a=dict(deciles=0.957861, rich=0.237868, all=0.957851), b=dict(deciles=0.954137, rich=0.205379, all=0.954127))
 H = None                                            # results/headline/run.py, loaded by `load`
 

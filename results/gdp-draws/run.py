@@ -18,7 +18,7 @@ ARGS = ap.parse_args()
 os.makedirs(ARGS.out, exist_ok=True)
 _argv = sys.argv
 sys.argv = ['x', '--workers', str(ARGS.workers), '--out', ARGS.out] + (['--smoke'] if ARGS.smoke else [])      # the comparator parses its own arguments at import (and 299c's under it); only its jobs and main() run
-_s = importlib.util.spec_from_file_location('cmp308', 'results/current-system-comparator/run.py')
+_s = importlib.util.spec_from_file_location('cmp308', 'results/308c-current-system-comparator/run.py')
 cmp = importlib.util.module_from_spec(_s)
 sys.modules['cmp308'] = cmp
 _s.loader.exec_module(cmp)

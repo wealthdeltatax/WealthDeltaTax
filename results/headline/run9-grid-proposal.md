@@ -39,7 +39,7 @@ At 22.5 s a weight: four parts of 519 weight, about 3.2 hours each (cap 5.9); si
 | 399c multi-instrument council | on hold behind 397c and 386c | **run 10**, as a labelled arm |
 
 ## 6. Settings (as run 8, brief)
-Three seeds of 1,000 paths, chunk 1000, three workers, a fresh process per job, one core spare, exact integer totals (380c), a peak-memory line per job (387c), one part dispatched and read before the others, the identity pair for a repeated part. Records in `results/final-run/2026-12-NN-run9/`. The guru writes the run 9 predictions section first; each names its measure and axis.
+Three seeds of 1,000 paths, chunk 1000, three workers, a fresh process per job, one core spare, exact integer totals (380c), a peak-memory line per job (387c), one part dispatched and read before the others, the identity pair for a repeated part. Records in `results/181c-final-run/2026-12-NN-run9/`. The guru writes the run 9 predictions section first; each names its measure and axis.
 
 ## 7. Needs open
 389c (S2 in progress), 391c and 397c (ready, proposed for run 10). The brief's Needs list can be held at 389c for the run.

@@ -1,4 +1,4 @@
-# 445c: the DR pool and the TP bond on the household arm (results/chambers/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with a tag in the head commit message: [dry] (one walk a situation, the whole post-processing, timed, and the checks), [run] (every level, three seeds). Reading the finished run needs no workflow of yours: dispatch .github/workflows/read.yml (291c).
+# 445c: the DR pool and the TP bond on the household arm (results/445c-chambers/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with a tag in the head commit message: [dry] (one walk a situation, the whole post-processing, timed, and the checks), [run] (every level, three seeds). Reading the finished run needs no workflow of yours: dispatch .github/workflows/read.yml (291c).
 name: 445c chambers
 run-name: ${{ inputs.by || 'code' }} 445c chambers ${{ inputs.mode || (contains(github.event.head_commit.message, '[dry]') && 'dry') || (contains(github.event.head_commit.message, '[run]') && 'run') || '' }}
 on:
@@ -19,7 +19,7 @@ jobs:
     with:
       brief: 445c
       role: ${{ inputs.by || 'code' }}
-      driver: results/chambers/run.py --dry --workers {nproc} --out out
+      driver: results/445c-chambers/run.py --dry --workers {nproc} --out out
       out_dir: out
       artifact: chambers-dry
       timeout: 120
@@ -31,7 +31,7 @@ jobs:
     with:
       brief: 445c
       role: ${{ inputs.by || 'code' }}
-      driver: results/chambers/run.py --workers {nproc} --out out
+      driver: results/445c-chambers/run.py --workers {nproc} --out out
       out_dir: out
       artifact: ${{ format('chambers-{0}', github.run_id) }}
       timeout: 350

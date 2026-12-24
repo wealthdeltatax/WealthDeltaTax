@@ -3,7 +3,7 @@ import sys, json, math
 from collections import defaultdict
 
 d = sys.argv[1] if len(sys.argv) > 1 else 'out'
-sys.path.insert(0, 'results/effects-stage-one')
+sys.path.insert(0, 'results/311c-effects-stage-one')
 import be
 
 recs = [json.loads(l) for l in open(f'{d}/cells.jsonl')]

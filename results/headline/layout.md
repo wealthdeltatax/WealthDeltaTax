@@ -15,7 +15,7 @@
 ## Run
 ```
 python -I results/headline/tables.py DIR                      # DIR holds council_a.json and council_b.json (merge.py output); --run ID --lines-run ID
-python -I results/headline/tables.py results/final-run/2026-12-05-run6/council.json results/final-run/2026-12-05-run7/council.json     # the dry run on stored 268c output
+python -I results/headline/tables.py results/181c-final-run/2026-12-05-run6/council.json results/181c-final-run/2026-12-05-run7/council.json     # the dry run on stored 268c output
 ```
 The study workflow calls `tables.py out` after the driver. The builder reads only: for a run with per-path arrays it would be extended (the stubs in item 1 and the bands in item 2), not changed in layout.
 

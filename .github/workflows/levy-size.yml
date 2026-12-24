@@ -1,4 +1,4 @@
-# 284c S3: the size of the credited levy (results/corporate-levy/size_284c.py). Template: project/github/study-caller.yml.template.
+# 284c S3: the size of the credited levy (results/270c-corporate-levy/size_284c.py). Template: project/github/study-caller.yml.template.
 name: 284c levy-size study
 run-name: 284c ${{ inputs.by || 'code' }} levy-size study
 on:
@@ -18,7 +18,7 @@ jobs:
     with:
       brief: 284c
       role: ${{ inputs.by || 'code' }}
-      driver: results/corporate-levy/size_284c.py --out out
+      driver: results/270c-corporate-levy/size_284c.py --out out
       out_dir: out
       artifact: levy-size-results
       timeout: 60

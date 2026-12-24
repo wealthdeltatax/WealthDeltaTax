@@ -1,12 +1,12 @@
 """251c: the two headline cases (50% and 85% of the yield reinvested) run directly at 1,000 paths and three seeds, with s = 0 as the reference. ANALYSIS ONLY: nothing under `model/` changes.
 Reuses the 247c override (`results/reinvest/run.py`, imported: its `household_inputs` and `build` hooks add s x y to the real gain of net financial and pension and hold the fund's safe return at the 217c value;
-its `growth`, `p14`, `wealth_series`, `factor_rows`) and the 239c method (`results/boundary/boundary.py`: 1,000 paths, seeds 20261118, 20261125, 20261202, points run in a fork pool, one `core_run` per point).
+its `growth`, `p14`, `wealth_series`, `factor_rows`) and the 239c method (`results/239c-boundary/boundary.py`: 1,000 paths, seeds 20261118, 20261125, 20261202, points run in a fork pool, one `core_run` per point).
 Household arm, `median_mid`, the 217c schedule, n 3, p 0.75, o 20 bp, E0. x in XS (13 values). Per (seed, s, x): `core_run`, the per-path record, the 217c/231c/233c series quantiles, the 247c series (payer wealth over GDP,
 L over L*), P14 per path, and (x 5% only) the per-path growth of payer wealth over GDP. Per (seed, s): the rate trace (factors F1 to F4 by decade at x 1, 5, 10; seed 1 only).
 Growth targets: after the grid, the s that gives the target growth (1.1% and 2.1% a year, the 237c measure: median over paths of ln(R10 / R1) / 90) is solved by secant at seed 1 (x does not touch wealth); a case
 at that s is added to the run only if the s of 50 or 85 misses its target by more than 0.1 points (`--add-solved always|never|auto`, default auto).
 Writes under --out: `headline_points.json` (settings, measures, P14, growth, seconds), `headline_paths.npz` (`s<s>/s<seed>/x<x>/<name>` per-path arrays, float32), `headline_series.npz` (`q/...`, `mean/...`, `scalar/...`),
-`headline_factors.csv`, `solve.json`. `--equal` instead of the grid: only s = 0 at the 239c x values, for the equality check against `results/boundary/` (analyse.py reads it).
+`headline_factors.csv`, `solve.json`. `--equal` instead of the grid: only s = 0 at the 239c x values, for the equality check against `results/239c-boundary/` (analyse.py reads it).
 Run from the repo root:  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/headline-cases/run.py [--paths 1000] [--workers 4] [--out DIR] [--seeds 0,1,2] [--s 0,50,85] [--xs ...] [--equal]"""
 import sys, json, time, argparse, subprocess, os, importlib.util, multiprocessing as mp
 sys.path.insert(0, 'model')

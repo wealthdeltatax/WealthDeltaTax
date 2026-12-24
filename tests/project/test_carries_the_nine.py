@@ -2,7 +2,7 @@
 import ast, csv, json, pathlib, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-DIR = ROOT / 'results' / 'carries-the-nine'
+DIR = ROOT / 'results' / '435c-carries-the-nine'
 
 
 def consts():

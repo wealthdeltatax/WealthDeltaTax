@@ -5,7 +5,7 @@ question: Do Run 11 outputs support a graphic or interactive feasibility-space m
 in-reply-to: none
 supersedes: none
 repo-commit: f205860
-sources: project/agents/openai-session-start.md (2026-12-19); project/agents/agent-openai.md (2026-12-19); project/briefs/open/442c-run-11-the-confirmation-run-provisional.md (2026-12-19); results/run10/design.md (2026-12-18); results/run10/report.md (2026-12-18); results/dashboard/index.html (main, 2026-12-19)
+sources: project/agents/openai-session-start.md (2026-12-19); project/agents/agent-openai.md (2026-12-19); project/briefs/open/442c-run-11-the-confirmation-run-provisional.md (2026-12-19); results/run10/design.md (2026-12-18); results/run10/report.md (2026-12-18); results/230c-dashboard/index.html (main, 2026-12-19)
 verified: read-only
 confidence: high
 status: new
@@ -15,7 +15,7 @@ status: new
 
 **The existing Run 10 output design contains most of the data needed for a feasibility map, and Run 11 should preserve it. But the current 442c brief does not explicitly guarantee a visualisation-ready output contract. Add that requirement before S1 approval.**
 
-Run 10 is already a conditional viability map over computed cells. It defines axes, records cell outcomes and retains per-path arrays in job `.npz` artifacts. The project also has `results/dashboard/index.html`, and the earlier explorer work established the direction of parallel-coordinate views over computed cells. The missing piece is to ensure Run 11 exports a clean, stable, documented dataset that can drive a graphic or interactive map without reverse-engineering the run artifacts.
+Run 10 is already a conditional viability map over computed cells. It defines axes, records cell outcomes and retains per-path arrays in job `.npz` artifacts. The project also has `results/230c-dashboard/index.html`, and the earlier explorer work established the direction of parallel-coordinate views over computed cells. The missing piece is to ensure Run 11 exports a clean, stable, documented dataset that can drive a graphic or interactive map without reverse-engineering the run artifacts.
 
 This is an output/reporting requirement, not a change to the model or the run's scientific design. It should not expand the grid or add new levers.
 

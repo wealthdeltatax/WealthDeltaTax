@@ -2,7 +2,7 @@
 
 The incidence enters only the relief, and the relief is not read by the funding side (443c), so every case is a post-processing of the same council walks of 444c: per (situation, seed, rho) one walk (the bill by line, PHI by tax, per path); the cases
 change tax k's pounds by household type (income decile x wealth line); the coalitions of retired taxes (2^7: IHT and CGT have no household incidence) give leave-one-out and the exact Shapley value of the adults' block share.
-Reuses 444c's `results/beneficiary-envelope/run.py` (`council_walk`, `inc_by_tax`) and `support` (`bill_series`).
+Reuses 444c's `results/443c-beneficiary-envelope/run.py` (`council_walk`, `inc_by_tax`) and `support` (`bill_series`).
 
   NPY_DISABLE_CPU_FEATURES=X86_V4 PYTHONPATH=model python -I results/nine-taxes/run_448c.py --workers N --out DIR      (the run)
   ... --dry     one seed, 20 paths, the whole post-processing, timed, and the checks
@@ -38,7 +38,7 @@ def _load(name, path):
     return m
 
 
-BE = _load('be_run', ROOT / 'results' / 'beneficiary-envelope' / 'run.py')            # 444c's driver module (its own import of the 434c driver is `BE.W`)
+BE = _load('be_run', ROOT / 'results' / '443c-beneficiary-envelope' / 'run.py')            # 444c's driver module (its own import of the 434c driver is `BE.W`)
 W = BE.W
 SEEDS = (20261118, 20261125, 20261201)
 SITS = ('a', 'b')
@@ -160,7 +160,7 @@ def reduce_ss(S, w):
 
 
 def solved_scale():
-    d = json.load(open(ROOT / 'results' / 'beneficiary-envelope' / 'solve.json'))
+    d = json.load(open(ROOT / 'results' / '443c-beneficiary-envelope' / 'solve.json'))
     return float(d['council_logistic']['8.0']['scale'])
 
 

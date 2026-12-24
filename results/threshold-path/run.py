@@ -1,4 +1,4 @@
-"""298c: a threshold that descends over time, on 268c's council case. Reuses 268c's `core` (results/council-scenario/run.py) as 287c and 296c do.
+"""298c: a threshold that descends over time, on 268c's council case. Reuses 268c's `core` (results/268c-council-scenario/run.py) as 287c and 296c do.
 Run from the repo root:  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/threshold-path/run.py --workers 4 --paths 200 --out out    (--smoke: 40 paths)
 Situation a (1.1% growth), the 268c council, x = 268c's solved x for the seed 20261118 (`solve_a_20261118.json`). Configs: the fixed threshold, and `descending` with w_start 67 and 20 times the end
 threshold, N 20 and 60 years, log_linear. The early checks: a fixed setting (unset, {'path': 'fixed'}) and a degenerate descending path (w_start 1, years 1) give the same arrays; the fixed run gives 268c's stored row."""
@@ -14,7 +14,7 @@ ap.add_argument('--smoke', action='store_true')
 ARGS = ap.parse_args()
 
 sys.argv = ['x', 'full', '--out', ARGS.out] + (['--smoke'] if ARGS.smoke else [])
-_s = importlib.util.spec_from_file_location('cs', 'results/council-scenario/run.py')
+_s = importlib.util.spec_from_file_location('cs', 'results/268c-council-scenario/run.py')
 cs = importlib.util.module_from_spec(_s)
 sys.modules['cs'] = cs
 _s.loader.exec_module(cs)
@@ -58,7 +58,7 @@ def checks(n, x):
     out = {k: {'cells_differing': int(sum(d.values())), 'keys_differing': [key for key, c in d.items() if c]} for k, d in diff.items()}
     raw, hk = run(None, n, 3, D5)
     c = cs.collect(raw, hk, None)
-    stored = json.load(open('results/council-scenario/checks.json'))['272c_D5_n10_m8_a_x3']
+    stored = json.load(open('results/268c-council-scenario/checks.json'))['272c_D5_n10_m8_a_x3']
     got = dict(success=float(1 - c['political_failure'].mean()), fund_failure=float(c['fund_failure'].mean()), years_six_median=float(np.nanmedian(c['years_six'])),
                phi6_y30_mean=float(c['replaced_six'][2].mean()), phi6_y30_median=float(np.median(c['replaced_six'][2])))
     out['stored_272c_D5_a_x3'] = dict(got=got, stored=stored, max_abs_diff=max(abs(got[k] - stored[k]) for k in stored), paths=n)
@@ -68,7 +68,7 @@ def checks(n, x):
 def main():
     os.makedirs(ARGS.out, exist_ok=True)
     n = 40 if ARGS.smoke else ARGS.paths
-    x = json.load(open(f'results/council-scenario/solve_{SIT}_20261118.json'))['x_used']
+    x = json.load(open(f'results/268c-council-scenario/solve_{SIT}_20261118.json'))['x_used']
     chk = checks(n, x)
     print(json.dumps(chk, indent=1), flush=True)
     jobs = [(k, n, x) for k in CASES]

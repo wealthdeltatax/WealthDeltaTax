@@ -18,7 +18,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 |---|---|---|---|---|
 | 1 | Levy phase-in lever, default `fixed` bit for bit | retired | `levers.json:97` `levy_phase_note` (301c): `fixed` default, ramp with `levy_phase_years`; `tests/model/model_v3/test_levy.py` | matches |
 | 2 | No refund or carry-forward in a loss year | author decision 2026-12-06 | `tests/model/model_v3/test_levy.py` (levy credited and net); the loss-year test was not named | cannot tell |
-| 3 | Explain the 33 to 37 percent fund failure | decisions entry | `results/corporate-levy-tranche/` | cannot tell |
+| 3 | Explain the 33 to 37 percent fund failure | decisions entry | `results/293c-corporate-levy-tranche/` | cannot tell |
 
 ### 302c
 | # | Instruction | Reported | Code or file | Status |
@@ -64,13 +64,13 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 308c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Run the current system through the same draws | retired | `results/current-system-comparator/` (`report.md`, `report-378.md`, two run folders, `inputs-real.csv`) | matches |
+| 1 | Run the current system through the same draws | retired | `results/308c-current-system-comparator/` (`report.md`, `report-378.md`, two run folders, `inputs-real.csv`) | matches |
 | 2 | Later rerun with real inputs | `report-378.md` | file exists | superseded (378c, from the file name) |
 
 ### 309c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | At years 1, 2, 3, 5, 10, 20, 30, 50, 100: the refund liability outstanding and taxes to restore | retired | `results/cost-of-stopping/` (`run.py`, `report.md`, `tables.md`, `run-47905438729`) | matches |
+| 1 | At years 1, 2, 3, 5, 10, 20, 30, 50, 100: the refund liability outstanding and taxes to restore | retired | `results/309c-cost-of-stopping/` (`run.py`, `report.md`, `tables.md`, `run-47905438729`) | matches |
 
 ### 310c
 | # | Instruction | Reported | Code or file | Status |
@@ -82,7 +82,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
 | 1 | Effect levers E1 to E8, zero by default, zero case equals today (0 differences) | retired | `levers.json:26-33` `effect_asset_pass`, `effect_base_pts`, `effect_capital_share`, `effect_debt_pct`, `effect_efficiency_pct`, `effect_growth_pts`, `effect_inflow_pct`, `effect_inflow_years`; `effect_ramp_years` 20; `model-specs/effects.md` | matches |
-| 2 | Break-even results per effect | retired | `results/effects-stage-one/` (`be.py`, `breakeven.csv`, `cells.csv`, `checks.json`) | matches |
+| 2 | Break-even results per effect | retired | `results/311c-effects-stage-one/` (`be.py`, `breakeven.csv`, `cells.csv`, `checks.json`) | matches |
 | 3 | Default of every effect lever is 0 | brief | `effect_asset_pass` 0.5, `effect_capital_share` 0.4, `effect_ramp_years` 20 | differs (three effect levers are not 0; they are settings of a lever that is 0 elsewhere, not the lever itself) |
 
 ## Briefs 312 to 317
@@ -106,7 +106,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 315c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Decile incidence of income tax, NICs, VAT from ONS ETB | retired | `results/decile-incidence/` (`run.py`, `report.md`, `tables.md`, `run-47998589103`); `pack/build_gbr.py:25,31` holds the decile composition file and its schema | matches |
+| 1 | Decile incidence of income tax, NICs, VAT from ONS ETB | retired | `results/315c-decile-incidence/` (`run.py`, `report.md`, `tables.md`, `run-47998589103`); `pack/build_gbr.py:25,31` holds the decile composition file and its schema | matches |
 | 2 | Visible-majority benchmark | brief | not found by name | cannot tell |
 
 ### 316c
@@ -118,7 +118,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
 | 1 | `threshold_path: triggered` with a ladder | retired | `core/threshold.py:26` `PATHS` includes `triggered` (and `controlled`), `:56` validates `w_start` for it | matches |
-| 2 | Study | retired | `results/coupled-retirement/` (`run.py`, `report.md`, `run-48047826423`) | matches |
+| 2 | Study | retired | `results/317c-coupled-retirement/` (`run.py`, `report.md`, `run-48047826423`) | matches |
 | 3 | `controlled` path | not in 317c | `core/threshold.py:26` | in code, not instructed (a later brief: the `council_control_note` cites 364c) |
 
 ## Briefs 318 to 332
@@ -126,7 +126,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 318c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Cash reading for stylised households in `results/cash-settlement/`, no model code unless one accessor | decisions: parked 2026-12-07, later in `done/` | `results/cash-settlement/` exists | matches |
+| 1 | Cash reading for stylised households in `results/318c-cash-settlement/`, no model code unless one accessor | decisions: parked 2026-12-07, later in `done/` | `results/318c-cash-settlement/` exists | matches |
 | 2 | Run and report | brief | folder contents not opened | cannot tell |
 
 ### 319c
@@ -143,7 +143,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
 | 1 | Spending-growth scalar `effect_spend_elast`, default 1 | retired | `levers.json:38` `effect_spend_elast: 1`; note at `:40` cites 311c and 321c | matches |
-| 2 | Study | retired | `results/effects-spending/` (`run.py`, `report.md`, `breakeven.json`, `checks.json`) | matches |
+| 2 | Study | retired | `results/321c-effects-spending/` (`run.py`, `report.md`, `breakeven.json`, `checks.json`) | matches |
 
 ### 322r to 332r (evidence notes)
 | # | Instruction | Reported | Code or file | Status |
@@ -220,18 +220,18 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 342c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | The selected-effects point and combined run | decisions: merged S1 PR 162, S2 setup PR 166, S2 run and report PR 168, run 48978048272 | `results/final-run/2026-12-12-selected-bracket/` (`README.md:14` names 342c, run 48978048272); `model-specs/selected-effects-point.md`, `-up.md`, `-adverse.md`, `hand-picked-point-draft.md` | matches |
+| 1 | The selected-effects point and combined run | decisions: merged S1 PR 162, S2 setup PR 166, S2 run and report PR 168, run 48978048272 | `results/181c-final-run/2026-12-12-selected-bracket/` (`README.md:14` names 342c, run 48978048272); `model-specs/selected-effects-point.md`, `-up.md`, `-adverse.md`, `hand-picked-point-draft.md` | matches |
 
 ### 343c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Read-only review of fund, waterfall, levy and promise code | retired | `results/code-review/fund-and-promise.md`, `fund-checks.md` | matches |
+| 1 | Read-only review of fund, waterfall, levy and promise code | retired | `results/343c-code-review/fund-and-promise.md`, `fund-checks.md` | matches |
 | 2 | Review finds nothing changed | brief says read-only | no code change attributed in the file list | matches |
 
 ### 344c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Review of replacement, runner and lever code against the register | retired | `results/code-review/replacement-runner-levers.md` | matches |
+| 1 | Review of replacement, runner and lever code against the register | retired | `results/343c-code-review/replacement-runner-levers.md` | matches |
 
 ## Briefs 345 to 351
 
@@ -270,8 +270,8 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 351c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Four fund checks before the headline run | retired | `results/fund-checks/run.py` and `results/code-review/fund-checks.md` | matches |
-| 2 | The folder `results/fund-checks/` has a report | brief | the folder holds only `run.py` (the report is in `results/code-review/`) | differs (no report in the results folder; it is under `code-review`) |
+| 1 | Four fund checks before the headline run | retired | `results/fund-checks/run.py` and `results/343c-code-review/fund-checks.md` | matches |
+| 2 | The folder `results/fund-checks/` has a report | brief | the folder holds only `run.py` (the report is in `results/343c-code-review/`) | differs (no report in the results folder; it is under `code-review`) |
 
 ## Briefs 352 to 358
 
@@ -300,7 +300,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 356c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | The pace map under `external`, `cohort` and the headline setting, not a 75 percent solve; argument changes only in `results/council-scenario/run.py` | retired | `results/council-scenario/pace-map.md`, `pace_map.csv`, `pace_map_tables.py`; also `pace_map_tranche.*` (a second map) | matches |
+| 1 | The pace map under `external`, `cohort` and the headline setting, not a 75 percent solve; argument changes only in `results/268c-council-scenario/run.py` | retired | `results/268c-council-scenario/pace-map.md`, `pace_map.csv`, `pace_map_tables.py`; also `pace_map_tranche.*` (a second map) | matches |
 | 2 | Tranche pace map | not in 356c | `pace_map_tranche.csv`, `pace_map_tranche.py`, `pace-map-tranche.md` | in code, not instructed (a later brief, not named here) |
 
 ### 357r
@@ -318,7 +318,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 359c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Pace map and fund check under the tranche levy, N 1, 2, 3, x swept; `results/council-scenario/run.py` or a new driver; not `model/` | retired | `results/council-scenario/pace-map-tranche.md`, `pace_map_tranche.csv`, `pace_map_tranche.py` | matches |
+| 1 | Pace map and fund check under the tranche levy, N 1, 2, 3, x swept; `results/268c-council-scenario/run.py` or a new driver; not `model/` | retired | `results/268c-council-scenario/pace-map-tranche.md`, `pace_map_tranche.csv`, `pace_map_tranche.py` | matches |
 
 ### 360c
 | # | Instruction | Reported | Code or file | Status |
@@ -400,15 +400,15 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 373c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Rebuild the dashboard around the failure points: `build.py`, `index.html`, `glossary.json`, `report.md`, screenshots | PRs 150, 163 | `results/dashboard/` has `build.py`, `index.html`, `glossary.json`, `report.md`, `explorer.*`, `check_headless.py`, `slim.py` | matches |
-| 2 | Screenshots | PRs 150, 163 | `results/dashboard/screenshots/` does not exist | differs (the brief names screenshots; no folder on main) |
+| 1 | Rebuild the dashboard around the failure points: `build.py`, `index.html`, `glossary.json`, `report.md`, screenshots | PRs 150, 163 | `results/230c-dashboard/` has `build.py`, `index.html`, `glossary.json`, `report.md`, `explorer.*`, `check_headless.py`, `slim.py` | matches |
+| 2 | Screenshots | PRs 150, 163 | `results/230c-dashboard/screenshots/` does not exist | differs (the brief names screenshots; no folder on main) |
 | 3 | `tests/project/tools/test_dashboard_build.py` | brief | exists; `:17` lists the deleted tabs | matches |
 | 4 | Retire the 26 study tabs | brief | the `DELETED` list names the old tabs | matches |
 
 ### 374c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Interactive scenario explorer in `results/dashboard/` | S1 PR 203, S2 PR 207, S3 PR 211; closed 2026-12-14 | `results/dashboard/explorer.py`, `explorer.html`, `explorer-design.md` | matches |
+| 1 | Interactive scenario explorer in `results/230c-dashboard/` | S1 PR 203, S2 PR 207, S3 PR 211; closed 2026-12-14 | `results/230c-dashboard/explorer.py`, `explorer.html`, `explorer-design.md` | matches |
 
 ### 375c
 | # | Instruction | Reported | Code or file | Status |
@@ -430,8 +430,8 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 378c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | The same instrument on the current income tax, in `results/current-system-comparator/` | decisions: S2 headline basis is the real 30.96 percent series | `results/current-system-comparator/` has `report.md`, `report-378.md`, `inputs-real.csv`, two run folders | matches |
-| 2 | Dashboard (373c) shows it | brief touches the dashboard | `results/dashboard/` rebuilt; the comparator view was not searched | cannot tell |
+| 1 | The same instrument on the current income tax, in `results/308c-current-system-comparator/` | decisions: S2 headline basis is the real 30.96 percent series | `results/308c-current-system-comparator/` has `report.md`, `report-378.md`, `inputs-real.csv`, two run folders | matches |
+| 2 | Dashboard (373c) shows it | brief touches the dashboard | `results/230c-dashboard/` rebuilt; the comparator view was not searched | cannot tell |
 
 ### 379c
 | # | Instruction | Reported | Code or file | Status |
@@ -456,7 +456,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 382c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Define a failure from run 8's paths in `results/failure-archetypes/`; proposals only in `gates-inventory.md` | PR 157; author's ruling pending | `results/failure-archetypes/` (`analyse.py`, `run.py`, `report.md`, `data`, `tables`); `project/gates-inventory.md:9,11` carry the severity text | matches |
+| 1 | Define a failure from run 8's paths in `results/382c-failure-archetypes/`; proposals only in `gates-inventory.md` | PR 157; author's ruling pending | `results/382c-failure-archetypes/` (`analyse.py`, `run.py`, `report.md`, `data`, `tables`); `project/gates-inventory.md:9,11` carry the severity text | matches |
 
 ### 383c
 | # | Instruction | Reported | Code or file | Status |
@@ -512,7 +512,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 392c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Run 9: the full suite; records under `results/final-run/` (new) | S1 PR 189, S2 PRs 199, 205, 213 merged 2026-12-14 | `results/final-run/` holds runs 2 to 8 and `2026-12-12-selected-bracket`; no run 9 folder; the study files are `results/headline/run9-report.md`, `run9-grid-proposal.md`, `run9-predictions.md`, `run9-s2-plan.md`, `arms9.py`; workflow `headline-dry-run9.yml` | differs (the brief names `results/final-run/` for run 9 and the folder is absent; the run 9 report is in `results/headline/`) |
+| 1 | Run 9: the full suite; records under `results/181c-final-run/` (new) | S1 PR 189, S2 PRs 199, 205, 213 merged 2026-12-14 | `results/181c-final-run/` holds runs 2 to 8 and `2026-12-12-selected-bracket`; no run 9 folder; the study files are `results/headline/run9-report.md`, `run9-grid-proposal.md`, `run9-predictions.md`, `run9-s2-plan.md`, `arms9.py`; workflow `headline-dry-run9.yml` | differs (the brief names `results/181c-final-run/` for run 9 and the folder is absent; the run 9 report is in `results/headline/`) |
 | 2 | `results/headline/predictions.md` | brief | `results/headline/predictions.md` and `run9-predictions.md` exist | matches |
 
 ### 393w
@@ -573,12 +573,12 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### Every `differs`
 - 307c row 1: the study found the step at x = 100/6, not "between 16.6 and 16.94" as the brief says.
 - 311c row 3: `effect_asset_pass` (0.5), `effect_capital_share` (0.4) and `effect_ramp_years` (20) are not 0 by default; the brief says every effect lever defaults to 0.
-- 351c row 2: `results/fund-checks/` holds only `run.py`; the report is `results/code-review/fund-checks.md`.
+- 351c row 2: `results/fund-checks/` holds only `run.py`; the report is `results/343c-code-review/fund-checks.md`.
 - 370c row 2: the brief names `tests/model/model_v3/acceptance.md`; the file is `model-specs/acceptance.md`.
-- 373c row 2: the brief names dashboard screenshots; `results/dashboard/screenshots/` does not exist.
+- 373c row 2: the brief names dashboard screenshots; `results/230c-dashboard/screenshots/` does not exist.
 - 380c row 1: the brief says `fsum`; the code uses exact integers (units of 2^-80) at `results/headline/run.py:198`.
 - 381c row 1: the brief names `out/final_run.py` for the failure-share columns; they are added in `results/headline/run.py:452,460`.
-- 392c row 1: the brief puts run 9 under `results/final-run/`; that folder has no run 9 (the report is `results/headline/run9-report.md`).
+- 392c row 1: the brief puts run 9 under `results/181c-final-run/`; that folder has no run 9 (the report is `results/headline/run9-report.md`).
 - 394c row 3: the brief names tests under `tests/project/`; the test found is `tests/model/data/test_parameter_provenance.py`.
 - 395r row 2: the brief says the notes stay on the `inbox/openai` branch; they are on main in `project/inbox/from-openai/`.
 
@@ -595,8 +595,8 @@ None found.
 317c row 3 (the `controlled` threshold path, 364c); 336c row 2 (`cap_release`, `fund_cap_gap` 450c); 356c row 2 (the tranche pace map).
 
 ### Orphans and dead items
-- `results/final-run/` has no run 9 folder although 392c says run 9 is recorded there; run 9 exists as study files in `results/headline/` and as artifacts.
-- `results/dashboard/screenshots/` is missing (373c); the explorer (374c) files exist.
+- `results/181c-final-run/` has no run 9 folder although 392c says run 9 is recorded there; run 9 exists as study files in `results/headline/` and as artifacts.
+- `results/230c-dashboard/screenshots/` is missing (373c); the explorer (374c) files exist.
 - Not found by name: the 350c results folder (`results/fund-cap`, `fund-cap-council`, `fund-cap-fix`, `fund-cap-trace` exist; `results/INDEX.md` names 207c for `fund-cap`).
 - The 322r to 332r notes were matched by file name only; their contents were not read.
 

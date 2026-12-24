@@ -1,4 +1,4 @@
-"""277c: one-at-a-time retirement with phase two at the parallel pace. ANALYSIS ONLY: nothing under `model/` changes; the 268c driver (`results/council-scenario/run.py`) is loaded as is.
+"""277c: one-at-a-time retirement with phase two at the parallel pace. ANALYSIS ONLY: nothing under `model/` changes; the 268c driver (`results/268c-council-scenario/run.py`) is loaded as is.
 The 268c council (G1, the 256c hold on the 272c D5_n10_m8 detector, levy 2.82% of GDP), situations a and b as in 268c, the first 1,000 of the 10,000 paths drawn at seed 20261118 (268c's probe paths),
 scenarios none and A1 to A4. The pace is indexed by n, the whole years per phase-one tax. Three cases at each n, same paths:
   asc-fast     one at a time (smallest receipts first), x = 100 / n %, phase two at m x with m the register's I-D8p (0.1): 268c's rule;
@@ -42,7 +42,7 @@ def _load(name, path):
     return m
 
 
-cs = _load('run268', 'results/council-scenario/run.py')
+cs = _load('run268', 'results/268c-council-scenario/run.py')
 sys.argv = _argv
 import numpy as np
 

@@ -5,7 +5,7 @@ question: What do the latest council results and ready briefs imply for the curr
 in-reply-to: none
 supersedes: none
 repo-commit: 3c5f75fa
-sources: `project/STATUS.md` (2026-12-05); `results/council-scenario/report.md` and `tables.md`; `results/tolerant-zone/274c-comparison.md` and commit 8ae20275; 277c and 278c brief text in commit 3791548c; `results/retirement-order/report.md`; `project/decisions.md`
+sources: `project/STATUS.md` (2026-12-05); `results/268c-council-scenario/report.md` and `tables.md`; `results/tolerant-zone/274c-comparison.md` and commit 8ae20275; 277c and 278c brief text in commit 3791548c; `results/retirement-order/report.md`; `project/decisions.md`
 verified: read-only
 confidence: high
 status: new

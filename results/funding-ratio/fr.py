@@ -1,5 +1,5 @@
 """263c: a funding-ratio pace for replacement (an actuarial rule), tested and tried to falsify. ANALYSIS ONLY: nothing under `model/` changes.
-Imports the 253c driver (`results/council-two/council_two.py`: council hook, A1, A2, `core`, `measures`, `extra`) and the 256c driver (`results/council-stall/stall.py`: A3 and A4, the frame read of the year's receipts, `graceful`, `set_code`, the
+Imports the 253c driver (`results/253c-council-two/council_two.py`: council hook, A1, A2, `core`, `measures`, `extra`) and the 256c driver (`results/256c-council-stall/stall.py`: A3 and A4, the frame read of the year's receipts, `graceful`, `set_code`, the
 255c reinvestment shares s = 68.64% for 1.1% a year and 98.17% for 2.1%, net financial and pension). Household arm, `median_mid`, 217c schedule, n 3, p 0.75, o 20 bp, E0, seed 20261118.
 The rule (information up to year t only; rows <= t of the receipts and of GDP; the fund's L):
   FR(t) = (L + PV of expected net WDT receipts over H years) / (PV of committed replacement over H years).
@@ -37,7 +37,7 @@ def _load(name, path):
 
 
 sys.argv = ['x']
-st = _load('st', 'results/council-stall/stall.py')                                   # loads its own copy of the 253c driver and sets ct.patched = patched2 (A3, A4) on it: use that copy
+st = _load('st', 'results/256c-council-stall/stall.py')                                   # loads its own copy of the 253c driver and sets ct.patched = patched2 (A3, A4) on it: use that copy
 ct = st.ct
 sys.argv = _argv
 import numpy as np

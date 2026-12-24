@@ -5,7 +5,7 @@ question: What do the newly retired 266c and 269c–273c studies collectively im
 in-reply-to: none
 supersedes: none
 repo-commit: f5d0af4
-sources: `project/STATUS.md`, `results/retirement-order/report.md`, `results/corporate-levy/report.md`, `results/stall-detector/report.md`, `results/welfare-risk/report.md`, `results/non-payers/report.md`, `results/reentry-valve/report.md` (main, f5d0af4; read 2026-12-05)
+sources: `project/STATUS.md`, `results/retirement-order/report.md`, `results/270c-corporate-levy/report.md`, `results/stall-detector/report.md`, `results/welfare-risk/report.md`, `results/non-payers/report.md`, `results/reentry-valve/report.md` (main, f5d0af4; read 2026-12-05)
 verified: read-only
 confidence: high
 status: new

@@ -1,5 +1,5 @@
 """272c: a stall detector that tells a real stall from noise (the 256c follow-up). ANALYSIS ONLY: nothing under `model/` changes.
-Imports the 256c driver (`results/council-stall/stall.py`: the S1G1 council, scenarios A1 to A4, `one2`-style measures) and replaces only the detector. Same inputs as 256c: corrected shares of 255c (s = 68.64% for 1.1% growth, 98.17% for 2.1%),
+Imports the 256c driver (`results/256c-council-stall/stall.py`: the S1G1 council, scenarios A1 to A4, `one2`-style measures) and replaces only the detector. Same inputs as 256c: corrected shares of 255c (s = 68.64% for 1.1% growth, 98.17% for 2.1%),
 household arm, E0, n 3, p 0.75, o 20 bp, seed 20261118. The rule is 256c's S1G1: the pace governor G1 plus, while the detector says 'stall', new steps held and the target n raised from 3 to 4. Only the flag changes between detectors.
 Every detector reads payer wealth over GDP (R) or receipts over GDP for rows up to the year (no later value). Growth over a window w is ln(Rm(t) / Rm(t - w)) / w with Rm a three-year mean ending at the year (as 256c's S1).
   D1  longer window on trend: window w of 10 or 15 years, enter below lo, leave after 3 years above lo + 0.5 pp.
@@ -30,7 +30,7 @@ def _load(name, path):
     return m
 
 
-ST = _load('st', 'results/council-stall/stall.py')
+ST = _load('st', 'results/256c-council-stall/stall.py')
 sys.argv = _argv
 import numpy as np
 ct, C, sw = ST.ct, ST.C, ST.sw

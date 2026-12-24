@@ -17,8 +17,8 @@ jobs:
     with:
       brief: 411c
       role: ${{ inputs.by || 'code' }}
-      driver: results/corporate-burden/run.py --workers {nproc} --out out
-      tables: results/corporate-burden/tables.py out
+      driver: results/411c-corporate-burden/run.py --workers {nproc} --out out
+      tables: results/411c-corporate-burden/tables.py out
       out_dir: out
       artifact: 411c-results
       print: cells.csv decades.csv meta.json

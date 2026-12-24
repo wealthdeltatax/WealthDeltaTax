@@ -41,7 +41,7 @@ SEED, N, H = 20261118, (50 if ARGS.smoke else 1000), (30 if ARGS.smoke else 300)
 HM.H, HM.DRY = H, False
 HM.cs.ARGS.horizon = H                                                                              # 366c: the dry import set the council's horizon to 30; its context draws the paths and `core` runs `rows=ARGS.horizon` years
 HM.cs.CTX.clear()                                                                                   # no context built at the dry horizon survives
-REF = {'a': dict(six_median=87.5, six_never=0.9, nine_median=213.0, nine_never=17.1, political=18.1, gov_draw=6.7),    # 359c results/council-scenario/pace_map_tranche.csv, x 10, N 1: the mean of seeds 20261118 and 20261125, 1,000 paths each, 300 years
+REF = {'a': dict(six_median=87.5, six_never=0.9, nine_median=213.0, nine_never=17.1, political=18.1, gov_draw=6.7),    # 359c results/268c-council-scenario/pace_map_tranche.csv, x 10, N 1: the mean of seeds 20261118 and 20261125, 1,000 paths each, 300 years
        'b': dict(six_median=70.0, six_never=0.0, nine_median=186.0, nine_never=0.1, political=0.8, gov_draw=2.8)}
 TOL_Y, TOL_PT = 5.0, {'a': 3.0, 'b': 1.5}                                                           # years; percentage points (about 2.5 binomial sd of a 1,000-path share at 18% and 5 times that at 0.8%, so the b bound is a fixed floor)
 VARIANTS = ('default', 'N10 wealth scale off', 'N10 payer loss off', 'N22 tail pension ceiling off')

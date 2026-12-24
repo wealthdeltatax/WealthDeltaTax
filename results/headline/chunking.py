@@ -1,4 +1,4 @@
-"""292c: the council `full` stage at one chunk size, and the byte comparison of two chunk sizes. Imports the 268c driver (results/council-scenario/run.py, unchanged) and sets its CHUNK, which it fixes at 1,000.
+"""292c: the council `full` stage at one chunk size, and the byte comparison of two chunk sizes. Imports the 268c driver (results/268c-council-scenario/run.py, unchanged) and sets its CHUNK, which it fixes at 1,000.
 Run from the repo root, on Actions (the workflow headline-chunking.yml):
   python -I results/headline/chunking.py run --size 1000 --workers 4 --out out       # both situations, all 10,000 paths, seed 20261118, the committed solves (x 23.7 and 49.4), scenarios none and A1 to A4
   python -I results/headline/chunking.py compare A_DIR B_DIR... --out out            # every array of A and of the B directories together, joined over chunks as merge.py joins them, equal byte for byte
@@ -21,7 +21,7 @@ SITS = ('a', 'b')
 
 def driver():
     argv, sys.argv = sys.argv, ['x', 'full', '--workers', str(A.workers), '--out', A.out] + (['--smoke'] if A.smoke else [])
-    s = importlib.util.spec_from_file_location('run268', 'results/council-scenario/run.py')
+    s = importlib.util.spec_from_file_location('run268', 'results/268c-council-scenario/run.py')
     m = importlib.util.module_from_spec(s)
     sys.modules['run268'] = m
     s.loader.exec_module(m)
@@ -36,7 +36,7 @@ def run():
     os.makedirs(A.out, exist_ok=True)
     m.CHUNK = A.size
     for sit in A.sits:
-        shutil.copy(f'results/council-scenario/solve_{sit}_20261118.json', A.out)
+        shutil.copy(f'results/268c-council-scenario/solve_{sit}_20261118.json', A.out)
         m.ARGS.sit = sit
         for k in range(N_ALL // A.size):
             m.ARGS.chunk = k
