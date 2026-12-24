@@ -1,5 +1,5 @@
-# 478c S2: the tolerant zone and the revenue distortion on the model of record (results/478c-tolerant-zone-repinned/). A study run, not a check: a push starts it only with [run] in the head commit message.
-# S2b (s2b.py): three seeds of 1,000 paths, verification rates, pace x 30, the burden pair; 20 parts. S2's arms: git history (run 50804157006). Reading the finished run: .github/workflows/read.yml (291c).
+# 478c S3: the tolerant zone and the declaration haircut on the recommended policy (results/478c-tolerant-zone-repinned/s3.py). A study run, not a check: a push starts it only with [run] in the head commit message.
+# S2 and S2b matrices: git history (runs 50804157006, 51016127949). Reading the finished run: .github/workflows/read.yml (291c).
 name: 478c tolerant zone repinned
 run-name: ${{ inputs.by || 'code' }} 478c tolerant zone repinned
 on:
@@ -12,19 +12,35 @@ concurrency:
   group: study-478c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') }}
   cancel-in-progress: false
 jobs:
-  study:
+  hair:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 478c
       role: ${{ inputs.by || 'code' }}
-      driver: results/478c-tolerant-zone-repinned/s2b.py --workers {nproc} --parts 20 --part ${{ matrix.part }} --out out/measure-s2b.csv
+      driver: results/478c-tolerant-zone-repinned/s3.py --arm hair --groups 48 --group ${{ matrix.group }} --workers 1 --fresh --out out
       out_dir: out
-      artifact: ${{ format('478c-s2b-{0}-{1}', matrix.part, github.run_id) }}
-      timeout: 350
-      print: measure-s2b.csv
+      artifact: ${{ format('478c-s3-hair-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 355
+      print: meta.json manifest.json rows.csv series.csv
+      print_max_kb: 3000
+  zone:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 478c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/478c-tolerant-zone-repinned/s3.py --arm zone --groups 6 --group ${{ matrix.group }} --workers {nproc} --out out
+      out_dir: out
+      artifact: ${{ format('478c-s3-zone-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 355
+      print: zone.csv
       print_max_kb: 3000

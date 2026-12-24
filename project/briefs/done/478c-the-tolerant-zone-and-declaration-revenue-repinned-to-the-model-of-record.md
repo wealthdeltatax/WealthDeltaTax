@@ -1,6 +1,6 @@
 # 478c: The tolerant zone and the declaration revenue distortion, repinned to the model of record
 
-- **Status:** ready; agent 3 (author, 2026-12-24); S3; starts when 488c is merged; mode as the session prompt names it
+- **Status:** done; PR 316 merged and retired 2026-12-24
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3

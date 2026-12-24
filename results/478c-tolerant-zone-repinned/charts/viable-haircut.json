@@ -1,0 +1,60 @@
+{
+ "id": "viable-haircut",
+ "title": "The declaration haircut: completion, wealth tax and fund",
+ "source": {
+  "kind": "series"
+ },
+ "x": {
+  "label": "Year"
+ },
+ "rows": [
+  {
+   "y": {
+    "label": "Paths with all nine retired",
+    "unit": "%",
+    "range": [
+     0,
+     100
+    ]
+   },
+   "lines": [
+    {
+     "quantity": "nine_complete_cum",
+     "label": "nine retired"
+    }
+   ]
+  },
+  {
+   "y": {
+    "label": "Wealth tax, share of GDP",
+    "unit": "%"
+   },
+   "lines": [
+    {
+     "quantity": "wealth_tax",
+     "label": "wealth tax",
+     "color": 2,
+     "band": true
+    }
+   ]
+  },
+  {
+   "y": {
+    "label": "Fund, share of GDP",
+    "unit": "%",
+    "unbounded": true,
+    "linthresh": 100,
+    "clip": 10000
+   },
+   "lines": [
+    {
+     "quantity": "fund",
+     "label": "fund",
+     "color": 0,
+     "band": true
+    }
+   ]
+  }
+ ],
+ "caption": "Fast T2, runway band 40 to 80; run {run_id}; scenario {scenario_id}; seed 20261118, n = {n_paths}; fund and tax lines are medians, years up to 275; bands (no haircut) P10 to P90 across paths, not a confidence interval. Source status: {status}."
+}
