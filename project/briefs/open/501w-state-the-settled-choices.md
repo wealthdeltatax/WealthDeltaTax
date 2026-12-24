@@ -1,28 +1,27 @@
-# 501: State the settled choices plainly: windows, Route D, inflation, losses
+# 501: State the settled choices: Route D, inflation, losses, payments
 
 - **Status:** ready; agent 5
 - **Agent:** 5
 - **Needs:** none
-- **Length:** 2
-- **Asks:** should WDT payments and refunds be left out of the change in net worth (the model leaves them out; no paper rule found)
+- **Length:** 1
+- **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-24
 - **Depends on:** none
-- **Read:** `papers/legacy/1_Wealth_Delta_Tax_Whitepaper.md` section 3; `5_Valuing_Wealth.md` sections 3, 4.4; `5a` appendix A.4 and E; `project/decisions.md` 2026-12-24; `model/model_v3/core/window.py` (docstring); `OA-20261224-04` sections 3 and 4.2
+- **Read:** `papers/legacy/1_Wealth_Delta_Tax_Whitepaper.md` section 3; `5_Valuing_Wealth.md` sections 3.2, 4.4; `5a` appendix A.4 and E; `project/decisions.md` 2026-12-24; `OA-20261224-04` sections 3 and 4.2
 
 ## Goal
-The papers say what the author has decided, where they are now silent or outdated.
+The papers say what the author has decided and that does not depend on the rate rule now under study.
 
 ## Decisions (author, 2026-12-24)
-1. **Windows** (the whitepaper is outdated): a window changes the amount, not only the timing. The rate is read once, at the window's end, on the whole change. 1, 2, 3, 5 or 7 years, the taxpayer's choice.
-2. **End-point rate:** intended. Equal start and end values can give different bills by path. Do not present the speed effect as aimed at the largest fortunes.
-3. **Route D:** self-valued each window; checked only as a statistical outlier; the bill is calculated then and charged at sale.
-4. **Inflation:** nominal; the burden is accepted and is for the council and political debate.
-5. **Losses:** no general carry-forward. State the consequence: a loss before entry or inheritance cannot offset a later recovery.
-6. **No debt for a WDT bill:** tax is taken only down to net worth at the threshold; the rest is written off.
+1. **Route D:** self-valued each window; checked only as a statistical outlier; the bill is calculated then and charged at sale.
+2. **Inflation:** nominal; the burden is accepted, for the council and political debate.
+3. **Losses:** no general carry-forward. State the consequence: a loss before entry or inheritance cannot offset a later recovery.
+4. **No debt for a WDT bill:** tax is taken only down to net worth at the threshold; the rest is written off.
+5. **WDT payments and refunds are not counted in the change in net worth.**
 
 ## Design
-1. List every passage, in all papers, that says otherwise or depends on it (timing-only windows, "equivalent to annual assessment", "no liability accrues" on Route D). Then edit.
-2. Do not touch the Route C refund rule or the refund cap: they wait for 499c. List the passages for it (the appendix caps refunds in pounds, the code in units).
+1. List every passage, in all papers, that says otherwise or depends on these. Then edit.
+2. **Leave alone:** how a change is taxed (end point or area), what windows do to the amount, and the Route C refund rule. All three are under study (505c, 499c). List those passages for later.
 3. Where a point has no home, propose one before writing.
 
 ## Touches
@@ -39,7 +38,7 @@ The papers say what the author has decided, where they are now silent or outdate
 The write guide's format checks; `standard-checks` on the pull request.
 
 ## Out of scope
-The model; new results; the reviewer's curve formula.
+The model; new results.
 
 ## Open questions
-The Asks line: write nothing on it until ruled.
+None.

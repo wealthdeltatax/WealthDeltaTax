@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 3
 - **Agent:** 3
-- **Needs:** ~499c
+- **Needs:** ~505c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-24
@@ -22,11 +22,10 @@ Make the deferred routes do what the author describes, and measure the choices s
 2. **S2, levers, all default off:**
    - a floor: a deferred settlement never takes net worth below the threshold, the rest written off and recorded. Net worth is all routes together;
    - a deferral charge on the Route D balance (a real rate; Route B's `lien_rate` is the model);
-   - the balance held as a share of the asset (fixed when calculated) instead of money, for comparison. This is under discussion, not ruled.
-3. Read-outs: the hand cases under each, and on the recommended policy (Fast T2, band 40 to 80, two centrals) the amounts written off and the change in receipts, fund and retirement year.
+3. Under the area rule (505c) a deferred bill cancels on a round trip; run the hand cases under both rules if 505c's lever is on main. Read-outs: the hand cases under each, and on the recommended policy (Fast T2, band 40 to 80, two centrals) the amounts written off and the change in receipts, fund and retirement year.
 
 ## Touches
-`results/500c-deferred-bills/`, a workflow named `500c-*`; `model/model_v3/core/kernel.py`, `core/pension_lien.py`, `levers.json`, the runner, their tests, smoke files and `model-specs/` rows. 499c edits `kernel.py` too: merge main before the pull request.
+`results/500c-deferred-bills/`, a workflow named `500c-*`; `model/model_v3/core/kernel.py`, `core/pension_lien.py`, `levers.json`, the runner, their tests, smoke files and `model-specs/` rows. 505c and 499c edit `kernel.py` too: merge main before the pull request.
 
 ## Stages and session budget
 - S1: the read and hand table. Push. S2: levers, study, report, pull request.
@@ -40,7 +39,7 @@ Make the deferred routes do what the author describes, and measure the choices s
 The changed test files and the rough run; `standard-checks` on the pull request.
 
 ## Out of scope
-Switching a default; the papers (501w); Route C (499c).
+Switching a default; the papers (501w); Route C (499c); the rate rule (505c).
 
 ## Open questions
 None.

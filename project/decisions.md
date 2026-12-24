@@ -4,6 +4,10 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-24
 
+- **Integrated marginal rate under study (author, not yet switched).** Tax as the area under the marginal-rate curve across the change. 505c builds it as a switch and compares. If switched it replaces the end-point rulings (417c F1, F2 and the accepted speed charge). Recalibrating the rates is acceptable.
+- **WDT payments and refunds are left out of the change in wealth (author).**
+- **Share route (author).** The fund sells handed-over shares; refunds are in cash or SWF units, or the shares where still held. A refund never exceeds what the fund got for the shares, and the fund keeps at least the tax on the gain left over the starting value. 499c, rewritten.
+- **Guru's hand figures for the area rule (reconstructed schedule, not a run).** Heir from zero, area against end point: 0.06 against 0.12 at 1, 3.2 against 4.7 at 10, 59 against 67 at 100. Deferred 10, 100, 10 nets to zero. True 5 then 8, declared 50: cash refund uncapped ends 14.1, capped 8.0, with the floor 6.8 (honest).
 - **498c: the short reserve stays at 6 A (author).** The sensitivity is done: `results/498c-reserve-size/` (run 51581648907). No rerun of the moved-from-L arms; a bigger run comes later.
 - **External review (OA-20261224-04), author's rulings.** The whitepaper on windows is outdated (a window changes the amount; rate read at its end). Route D self-values each window, is checked only as an outlier, and its bill is calculated then and charged at sale. Nobody goes into debt for a WDT bill: tax is taken only to net worth at the threshold, the rest written off. A Route D deferral charge is added as a lever. Extending the auction to Route C is open. Inflation is nominal; no loss carry-forward.
 - **Spikes (author).** The rule judges no intent; there must be no clearly better path than honest declaration, and a round trip ends with the owner's original wealth. The rule is not chosen: 499c measures, the principle is discussed (`project/inbox/to-openai/20261224-01-deferred-bills-and-spikes.md`).

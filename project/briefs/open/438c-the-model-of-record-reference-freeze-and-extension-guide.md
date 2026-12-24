@@ -2,7 +2,7 @@
 
 - **Status:** hold; assigned to agent 6 (author, 2026-12-17); suspended 2026-12-21 (author): no freeze until the whole design and its outputs are settled (488c, the confirmation run); then reworked
 - **Agent:** 6
-- **Needs:** 499c, 500c
+- **Needs:** 499c, 500c, 505c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17

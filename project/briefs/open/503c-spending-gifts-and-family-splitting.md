@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 6
 - **Agent:** 6
-- **Needs:** none
+- **Needs:** ~505c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-24
@@ -18,6 +18,7 @@ Donor refunds on a real gift are accepted; the recipient is taxed on what is rec
 ## Design
 1. **S1, read first:** what the model can already represent (consumption, the 496c saving arms, one heir per generation) and what a gift needs. Reproduce the reviewer's two examples (10m to nine heirs; a 1m gift from a 100m holder to someone with 0.3m) and say why they differ. Report before building.
 2. **S2:** arms on the recommended policy (two centrals, 3 seeds of 1,000 paths): top holders spend all, or half, of each year's return; spend down capital; give to 1, 3, 9 recipients once or repeatedly, to low and high wealth. Control as 488c.
+   Run S2 after 505c's lever is on main, under both rules. S1 does not wait.
 3. Read out: receipts, refunds, fund, retirement year, unfinished, concentration of wealth.
 4. List, without modelling, where a transfer is not real (kept control, circular gifts, trusts).
 
