@@ -1,0 +1,40 @@
+# 489c: Run 5 of the council design, the tails (results/489c-tails/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with [r489-plan] (counts and hours) or [r489] (the full run) in the head commit message.
+name: 489c council tails
+run-name: ${{ inputs.by || 'code' }} 489c council tails
+on:
+  push:
+    branches: ['code/489*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      mode: {description: 'plan (counts and hours) or full', default: 'plan'}
+concurrency:
+  group: study-489c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r489') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  plan:
+    if: inputs.mode == 'plan' || contains(github.event.head_commit.message, '[r489-plan]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 489c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/489c-tails/run.py --plan --groups 50
+      out_dir: out
+      artifact: ${{ format('489c-plan-{0}', github.run_id) }}
+      timeout: 30
+  cells:
+    if: inputs.mode == 'full' || contains(github.event.head_commit.message, '[r489]')
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 489c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/489c-tails/run.py --groups 50 --group ${{ matrix.group }} --workers 1 --fresh --out out
+      out_dir: out
+      artifact: ${{ format('489c-cells-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 120
+      print: meta.json manifest.json rows.csv series.csv
+      print_max_kb: 3000
