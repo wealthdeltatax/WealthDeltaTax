@@ -1,0 +1,23 @@
+# 478c S3: Fast T2, council runway band 40 to 80; the scenario with the latest completion (X5-y30); haircut 0 against 20%.
+id = "478c-worst"
+label = "Fast T2 band 40-80, the scenario with the latest completion (X5-y30)"
+source_status = "provisional"
+
+[export]
+dir = "results/478c-tolerant-zone-repinned/charts/export"
+
+[cell]
+arm = "worst"
+x = "30"
+levy = "N1"
+situations = ["a", "b"]
+
+[[cases]]
+label = "no haircut"
+match = { h = "0" }
+style = "base"
+
+[[cases]]
+label = "haircut 20%"
+match = { h = "20" }
+style = "sensitivity"
