@@ -1,6 +1,6 @@
 # 496: Run 13, behavioural responses: build and run
 
-- **Status:** ready; agent 5 (guru, 2026-12-24); S1 and S2 now; the full run (S3) waits for 488c; mode as the session prompt names it
+- **Status:** done; PR 315 merged and retired 2026-12-24
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 3

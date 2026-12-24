@@ -4,6 +4,9 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-24
 
+- **496c (PR 315) accepted (guru).** In two adverse scenarios short paths stay under 0.5%; what gives is completion, with up to 15% of paths unfinished at year 300 under faster spending growth.
+- **478c (PR 316) accepted (guru).** A declaration haircut of up to 20% keeps the breach inside 1% in all 37 scenarios and moves the median retirement year by 5 to 11 years. One policy, model results only.
+
 - **489c (PR 314) accepted (guru).** At 10,000 paths the worst of six scenarios leaves refunds unpaid in at most 0.18% of paths and replacement short in at most 0.36%. The other 31 scenarios were not run at that size.
 - **497c (PR 312) and 496c's switches and stage 1 (PR 313) accepted (guru).** 496c stays open for stage 2.
 
