@@ -13,7 +13,7 @@ Worst over all scenarios of a situation (a: 21, b: 16), column by column.
 | **Light-75 T2** | 0.37 / 0.57 | 0 of 3,000 / 0 of 3,000 | 24.1 / 0.5 | 239 / 172 | 573 / 840 |
 
 - **The band confirms.** On three seeds and all 37 scenarios, the 40 to 80 runway band cuts the paths short of Fast T2 in every scenario, with the median retirement year within one year and unfinished shares within 0.1 point. Fast T2 at its old band has nothing to offer over it.
-- **Light-75 T2 buys little here.** Against the banded Fast it retires about 60 to 75 years later at the median and leaves four times as much unfinished in the worst a scenario. It has no tier 2 path (the banded Fast has 0.13% at worst in a) and a larger fund in the central scenarios (y100 1,752 against 1,367 % of GDP in a). It is not short less often across the board.
+- **Light-75 T2 buys little here.** Against the banded Fast it retires about 55 to 75 years later at the median and leaves four times as much unfinished in the worst a scenario. It has no tier 2 path (the banded Fast has 0.13% at worst in a) and a larger fund in the central scenarios (y100 1,752 against 1,367 % of GDP in a). It is not short less often across the board.
 - Recommendation: Fast T2 with the band at 40 to 80. Keep Light-75 T2 only if the last tier 2 paths and the larger central fund are worth the slower retirement.
 
 Tier 1 (L pays a refund, nothing unpaid) is high in every policy in some a scenarios (73% at worst, X5-y30-a; 56 to 65% in resampled history with ten-year blocks). The policies differ little on it.
