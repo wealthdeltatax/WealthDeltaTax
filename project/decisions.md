@@ -5,7 +5,7 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 ## 2026-12-24
 
 - **The recommended policy (author): Fast with T2 and the runway band 40 to 80.** Light-75 and the old band are dropped; 489c and 496c run this one policy.
-- **The funding figures' credit of S at L's return (author): small fix, in 496c.**
+- **The safe rate on S is the default (author); 497c, with the fix for S credited at L's return in the funding figures (moved there from 496c).**
 - **464c to the held lane (author); 478c to agent 3 (author).**
 - **475c ruled (author):** the proposed values stand; losses of base run flat and rate-dependent, both ways (his hypothesis: avoidance falls under the WDT, paying being cheaper); three policies for run 13 (guru's recommendation). 496c.
 

@@ -69,5 +69,5 @@ The freeze waits for the council-design confirmation run (488c; run 12, 461c, wa
 ## To fold in at the rework (guru, 2026-12-23)
 `council_stepping` on by default (491c); coverage and release records (493c, 494c, 495c); `short_reserve_return` and the author's ruling on its default (495c); the Run 3 findings (487c); the confirmed policies (488c). References to 461c (run 12) mean 488c.
 
-- The recommended policy (author, 2026-12-24) is Fast with T2 and the runway band 40 to 80. Fold in 496c's funding-figure fix too.
+- The recommended policy (author, 2026-12-24) is Fast with T2 and the runway band 40 to 80. Fold in 497c (the safe rate on S is the default, with the funding-figure fix).
 - Guru recommendation: rework and freeze after 478c S3.

@@ -46,7 +46,6 @@ Older entries are in `project/status-archive.md`.
 See `project/OVERVIEW.md` section 6. Priority list carried over from `project/todo.md`: citation button, CLOSE updates, PDF title page, WFR refactor, WP Appendix B forward links, internal bibliography to Zenodo v2.
 
 ## Waiting on the author
-- **495c:** should the safe rate on S become the model's default? The guru recommends yes.
 - **417c:** judge the 19 findings (merged, PR 290; low priority).
 - **457r:** drop files in `research/drop/` when you have them (low priority).
 - **ONS Round 8 corrected workbook:** unpublished at last check; `compare.py` (405c) runs on it when it appears.
