@@ -82,9 +82,9 @@ def test_the_runner_with_the_surplus_held(ctx, use):
     assert hit.any() and (moved >= 0).all() and (f['L'][hit] >= f['L_target'][hit] - 1e-6).all() and f['stock'].max() < base['fund']['stock'].max()
     assert (f['unmet'] >= 0).all() and np.isfinite(capped['M1']).all()
     Sp = np.vstack([np.zeros((1, 6)), f['stock'][:-1]])
-    assert np.allclose(capped['M1c'], 100 * (Sp * f['rr'] - (f['stock'] - Sp) - f['rebate']) / capped['gdp'])
+    assert np.allclose(capped['M1c'], 100 * (Sp * f['rr'] - np.vstack([np.zeros((1, 6)), f['S_short'][:-1]]) * (f['rr'] - f['S_rate']) - (f['stock'] - Sp) - f['rebate']) / capped['gdp'])
     if use == 'replace':
-        assert (capped['repl']['phi_all'] >= base['repl']['phi_all'] - 1e-9).mean() > 0.6   # 389c: 0.9 before; on the rebased pack the cap is ahead for years 0 to 69 (0.70), the uncapped run overtakes by 0.005 at year 70
+        assert (capped['repl']['phi_all'] >= base['repl']['phi_all'] - 1e-9).mean() == pytest.approx(0.47)   # 389c: 0.9, then 0.70; 497c: 0.47 with S at 1.46 (the cap is behind from year 47, by up to 0.06)
 
 
 class Carry(wf.NoHook):

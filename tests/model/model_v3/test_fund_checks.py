@@ -1,10 +1,14 @@
 """351c: two checks fixed by a test before the headline run. (1) The `safe` return is a gross market return: `mix_return` deducts nothing and the running cost `o` is charged once, in step 3, on the assets after the year's return.
 (2) The fund's outflow identity with the cap off and an extra cut: closing stock = opening x (1 + return) + receipts - every outflow, the planned and the extra draw included."""
+import json
+from pathlib import Path
+
 import numpy as np
 import pytest
 
 from model_v3.core import fund_design as fd
 from model_v3.core import waterfall as wf
+from model_v3.runner import fund_switches as fs
 from test_waterfall import Hook
 
 
@@ -68,3 +72,9 @@ def test_b4_an_int_l_bound_set_directly_in_cfg_counts_as_its_float():
     z, gdp = np.zeros((2, 1)), np.ones((2, 1))
     run = lambda b: wf.waterfall_fund(z, z, z, gdp=gdp, cfg={} if b is None else dict(l_bound=b), A=np.full((2, 1), 4.0))['L_target']
     assert np.array_equal(run(2), run(2.0)) and run(2.0)[0, 0] == pytest.approx(2.0) and run(None)[0, 0] == pytest.approx(12.0)
+
+
+def test_the_default_short_return_steps_aside_and_a_set_one_does_not_497c():
+    lever = json.loads((Path(__file__).resolve().parents[3] / 'model/model_v3/levers.json').read_text())['short_reserve_return']
+    d, chosen = fs.short_return({'short_reserve_return': lever}), fs.short_return({'short_reserve_return': lever}, user=True)
+    assert lever == fs.SHORT_DEFAULT and d == {**chosen, 'default': True} and chosen == dict(rate=0.0146, floor=False)

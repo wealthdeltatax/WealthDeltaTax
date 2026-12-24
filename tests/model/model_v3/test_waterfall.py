@@ -214,3 +214,12 @@ def test_the_short_reserve_earns_its_own_rate_495c():
     assert one(0.0, 6.0, s_return=floor, return_shift=-0.1) == pytest.approx((6.0, 9.0))
     with pytest.raises(ValueError, match='safe_share'):
         wf.waterfall_fund(z, z, z, cfg=dict(s_return=flat), safe=z, safe_share=0.5)
+
+
+def test_m1c_credits_s_at_its_own_rate_497c():
+    """M1c is the fund's income less its growth: S's part at S's rate, L's at the fund's return."""
+    T, P = 4, 1
+    z = np.zeros((T, P))
+    r = np.full((T, P), 0.10)
+    f = wf.waterfall_fund(np.full((T, P), 20.0), z, r, cfg=dict(cap=False, s_return=dict(rate=0.0146, floor=False)), A=np.full((T, P), 4.0))
+    assert np.allclose(f['S_rate'], 0.0146) and 'S_rate' not in wf.waterfall_fund(z, z, r, cfg=dict(cap=False), A=z)

@@ -23,6 +23,7 @@ import numpy as np
 
 st, ct, sw, s4 = ro.st, ro.ct, ro.sw, ro.s4
 ctx, th, gr, gd = sw.setup('household', A.paths)
+ctx = replace(ctx, sret=None)   # 497c: 266c predates the safe rate on S, so it is reproduced with the lever off (at 1.46 the E1 check's rounding noise passes 1e-12)
 ro.C.MODE['y'] = float(ctx.arm['inputs']['yreg']['mid'])
 PLAIN = ct.rp.Replacement                                                          # the model's own class, before any study puts a hook in its place
 
