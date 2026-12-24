@@ -4,6 +4,10 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-24
 
+- **498c: the short reserve stays at 6 A (author).** The sensitivity is done: `results/498c-reserve-size/` (run 51581648907). No rerun of the moved-from-L arms; a bigger run comes later.
+- **External review (OA-20261224-04), author's rulings.** The whitepaper on windows is outdated (a window changes the amount; rate read at its end). Route D self-values each window, is checked only as an outlier, and its bill is calculated then and charged at sale. Nobody goes into debt for a WDT bill: tax is taken only to net worth at the threshold, the rest written off. A Route D deferral charge is added as a lever. Extending the auction to Route C is open. Inflation is nominal; no loss carry-forward.
+- **Spikes (author).** The rule judges no intent; there must be no clearly better path than honest declaration, and a round trip ends with the owner's original wealth. The rule is not chosen: 499c measures, the principle is discussed (`project/inbox/to-openai/20261224-01-deferred-bills-and-spikes.md`).
+- **Guru's hand figures (reconstructed schedule, not a run), for 499c and 500c.** True 5 then 8 on Route C: honest ends 6.7; declared 15, 50, 150 for one year ends 6.8, 8.0, 8.0. Round trip 10, 100, 10: cash about 15, shares 10, deferred 18 still owed against 10.
 - **496c (PR 315) accepted (guru).** In two adverse scenarios short paths stay under 0.5%; what gives is completion, with up to 15% of paths unfinished at year 300 under faster spending growth.
 - **478c (PR 316) accepted (guru).** A declaration haircut of up to 20% keeps the breach inside 1% in all 37 scenarios and moves the median retirement year by 5 to 11 years. One policy, model results only.
 
