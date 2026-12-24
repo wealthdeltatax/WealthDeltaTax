@@ -107,7 +107,21 @@ def _putv(f, v, s, N, k):
 
 def _scaled(rate_fn, mu):
     """399c: the schedule's rate times the council's rate multiplier `mu` (per line, or None: the rate as it is), kept at or under the 249c cap of 100% of the gain; zero below the threshold stays zero."""
-    return rate_fn if mu is None else (lambda W: np.minimum(np.asarray(rate_fn(W), float) * mu, 1.0))
+    if mu is None:
+        return rate_fn
+    f = lambda W: np.minimum(np.asarray(rate_fn(W), float) * mu, 1.0)
+    F = getattr(rate_fn, 'area', None)
+    if F is not None:                                                             # 505c: mu x the area, only while the 100% cap does not bite (else it is not mu x the area)
+        if np.max(mu) * rate_fn.top > 1.0 + 1e-9:
+            raise ValueError('assessment_rule area: the rate multiplier takes the top rate above 100% of the gain')
+        f.area, f.top = (lambda W: mu * F(W)), float(np.max(mu)) * rate_fn.top
+    return f
+
+
+def _window_rate(rf, th, fl, dsum):
+    """505c: the rate the `delta` window base multiplies its net delta by. End-point: the rate read at the window's end. Area: the mean rate over the net delta, so that rate x delta is the area between W_new - dsum and W_new."""
+    due = K.area_tax(rf, th, fl.W_new, fl.W_new - dsum)
+    return fl.rate if due is None else np.where(dsum != 0.0, due / np.where(dsum != 0.0, dsum, 1.0), 0.0)
 
 
 def _threshold(il, W0, w, V, P, L, a1, asset):
@@ -179,6 +193,7 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
             if kind == 'tax':
                 pt += _value(fl, N)
                 ass, dl, rl, ll = np.where(fl.L > 0, fl.L, 0.0), fl.delta, fl.rate, fl.L
+                if win: rl = _window_rate(rf, th, fl, win.dsum + dl)
         for i, p0 in enumerate(phs):
             s = slice(i * n, (i + 1) * n)
             if t < T and t >= p0 and (t - p0) % G == 0:
@@ -330,6 +345,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
                 if kind == 'tax':
                     pt += _value(fl, n)
                     ass, dl, rl, ll = np.where(fl.L > 0, fl.L, 0.0), fl.delta, fl.rate, fl.L   # assessed, before routes: Route D accrues, C pays in kind
+                    if win: rl = _window_rate(rf, th, fl, win.dsum + dl)
             if t < T and t >= ph and (t - ph) % G == 0:
                 for kind, fl in K.step_death(book, rf, il, death_verify, th):
                     if tap: tap.add(kind, fl)

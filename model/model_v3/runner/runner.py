@@ -92,6 +92,7 @@ class Ctx:
     anchor: object = None               # line_anchor.setting(levers) (341c): None (the arm as before) or the anchor, a fraction a year over the index
     anchor_up: bool = False             # line_anchor.up(levers) (435c): true under `raise`, the anchor also lifts a year in which the arm is below it
     arch: object = None                 # architecture.setting(levers) (431c): None (off) | the ring-fence, the gate, the backstop's recovery rule
+    area: bool = False                  # 505c: lever assessment_rule 'area': the tax is the area under the rate between the old and the new wealth
     arm: object = 'legacy'              # 'legacy' or 'household' (arm.build: a dict names the scenario): read by core_run
     declare: object = None              # declare.setting(levers) (428c): None (everyone declares true values) or the declaration types
     eff: object = None                  # effects.setting(levers) (311c): None, every effect lever 0
@@ -135,6 +136,14 @@ class RunnerError(ValueError):
     """An input the run needs is missing or a draw left its admissible region."""
 
 
+def _area(levers):
+    """505c: the lever assessment_rule, endpoint (default, also when absent) or area."""
+    v = levers.get('assessment_rule', 'endpoint')
+    if v not in ('endpoint', 'area'):
+        raise RunnerError(f'assessment_rule is endpoint or area, got {v!r}')
+    return v == 'area'
+
+
 def context(pack, reg, levers, tier1, manifest_ids, once=()):
     levers = scn.expand(levers, float(reg[RET['mean']].central))          # 480c: X4 and X5 set the window, the fund's return and the lag
     mp = levers['pack_mappings']
@@ -150,6 +159,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
                anchor=la.setting(levers),
                anchor_up=la.up(levers),
                arch=ar_sw.setting(levers),
+               area=_area(levers),
                declare=dc.setting(levers),
                eff=ef.setting(levers),
                eros=ef.erosion(levers),
@@ -403,6 +413,8 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None, ste
     T, P = g.shape                                                            # 295c: the run's years are the rows of g (the module's T is the default horizon)
     b = (tweak or (lambda x: x))(shaped(ctx, theta, spec['ratio']))
     rate = sc.knots_function(spec['knots'], b.w_min) if spec.get('knots') else sc.rate_function(spec['k_ln'], spec['tau_0'], spec['tau_m'], b.w_min, 'logistic_ln')      # 397c: a curve by knots
+    if ctx.area:                                                                                                     # 505c
+        rate = sc.with_area(rate, sc.knots_area(spec['knots'], b.w_min), spec['knots'][-1][1]) if spec.get('knots') else sc.with_area(rate, sc.area_function(spec['k_ln'], spec['tau_0'], spec['tau_m'], b.w_min, 'logistic_ln'), spec['tau_m'])
     lam, ar = {**env_of(ctx, theta).lam, **sw.phase_kw(ctx.arm), **({'threshold_path': thr} if thr else {})}, ab.build(ctx.arm, ctx, theta, b, g, gdp_g)
     if thr and thr.get('mu') is not None and ar.name == 'legacy':
         raise RunnerError('rate_control needs the household arm: the legacy arm walks the years without the council')

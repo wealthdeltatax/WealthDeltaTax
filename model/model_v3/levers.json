@@ -1,6 +1,8 @@
 {
   "schema": "wdt-levers/1",
   "note": "Levers, not inputs (metrics.md range design). The named schedules S_low, S_central and S_high are computed from this grid by the choice rule, never typed here.",
+  "assessment_rule": "endpoint",
+  "assessment_rule_note": "Brief 505c, under study, not the rule. endpoint (default, every number as before): the tax on a change of declared wealth is the change times the rate at the new wealth. area: the area under the marginal-rate curve between the old and the new wealth, i x (F(W_new / i) - F(W_old / i)), i the threshold's index factor; used by every personal assessment (annual, death, heir, window delta base, the promised refund claim); a loss is refunded by the same area under the same caps. The corporate levy is unchanged.",
   "assessment_window": "off",
   "assessment_window_note": "Brief 446c, model-specs/assessment-windows.md, core/window.py. off (default: annual assessment, every number as before) or the mix of windows (VAL 3.2): n1, n2, n3, n5, n7 (one length for all), even (a fifth each of 1, 2, 3, 5, 7), short (60% annual), long (60% seven years), or shares (483c: the mix is window_shares). A line's cash is its window's settlement; the kernel keeps its annual year. Household arm only. With on, `window_base`, `window_stagger`, `window_deferral` and `window_levy` are needed (no default).",
   "axes": {
