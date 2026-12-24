@@ -15,7 +15,7 @@ ap.add_argument('--smoke', action='store_true')
 ARGS = ap.parse_args()
 _argv = sys.argv
 sys.argv = ['x', '--stage', 'replace', '--out', ARGS.out]      # 335c's parser runs at import; its stages sit under __main__ and do not run
-_s = importlib.util.spec_from_file_location('run335', 'results/threshold-growth/run.py')
+_s = importlib.util.spec_from_file_location('run335', 'results/335c-threshold-growth/run.py')
 T = importlib.util.module_from_spec(_s)
 sys.modules['run335'] = T
 _s.loader.exec_module(T)

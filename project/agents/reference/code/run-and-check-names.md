@@ -1,6 +1,6 @@
 # Run and check names (moved from agent-code.md, 275c)
 
-One table for every size, job and input (brief 245c); the inventory with the evidence is `results/245c-naming/inventory.md`. The old name stays in the "was" column and, for an input, works as a deprecated alias (a dispatch that still says `-f run_speed=true` starts `timing-check`); `--size final` still runs and prints one line. Times are measured (Actions history, `results/speedup/ledger.md`); "once" means one run.
+One table for every size, job and input (brief 245c); the inventory with the evidence is `results/245c-naming/inventory.md`. The old name stays in the "was" column and, for an input, works as a deprecated alias (a dispatch that still says `-f run_speed=true` starts `timing-check`); `--size final` still runs and prints one line. Times are measured (Actions history, `results/192c-speedup/ledger.md`); "once" means one run.
 
 
 **Sizes** (`run.py --size`; no output file carries the size except `rough`, so the rename touches no file or validator rule):

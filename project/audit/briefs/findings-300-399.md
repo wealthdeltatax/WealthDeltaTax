@@ -11,7 +11,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 300c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Transition burden as an output: peak and cumulative extra burden on payers, net of retired taxes; no compensation design | decisions: retired (agent 2) | `results/transition-burden/`; `core/support.py` holds the burden support (M17 name found in `levers.json` and `support.py`); `tests/model/model_v3/test_burden.py`, `test_out_burden.py` | matches |
+| 1 | Transition burden as an output: peak and cumulative extra burden on payers, net of retired taxes; no compensation design | decisions: retired (agent 2) | `results/300c-transition-burden/`; `core/support.py` holds the burden support (M17 name found in `levers.json` and `support.py`); `tests/model/model_v3/test_burden.py`, `test_out_burden.py` | matches |
 
 ### 301c
 | # | Instruction | Reported | Code or file | Status |
@@ -44,7 +44,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 305c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Five stylised households at the end state | decisions: run 47897585699, minimum wage with no wealth saves the retired taxes | `results/stylised-households/` (`run.py`, `report.md`, `table26.csv`) | matches |
+| 1 | Five stylised households at the end state | decisions: run 47897585699, minimum wage with no wealth saves the retired taxes | `results/305c-stylised-households/` (`run.py`, `report.md`, `table26.csv`) | matches |
 | 2 | The reported figure of +£11,680 a year | decisions | not found in `report.md` by grep | cannot tell |
 
 ## Briefs 306 to 311
@@ -132,12 +132,12 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 319c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Threshold map: `fixed` reference and a grid of descents against the visible-majority benchmark | decisions: queued for the headline, then done | `results/threshold-map/`, `results/threshold-grid/` | matches |
+| 1 | Threshold map: `fixed` reference and a grid of descents against the visible-majority benchmark | decisions: queued for the headline, then done | `results/319c-threshold-map/`, `results/385c-threshold-grid/` | matches |
 
 ### 320c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Reserve targets as the council's pace lever | decisions: parked, then done | `results/reserve-targets/` (`run.py`, `report.md`, `tables.md`, `runs.jsonl.gz`) | matches |
+| 1 | Reserve targets as the council's pace lever | decisions: parked, then done | `results/320c-reserve-targets/` (`run.py`, `report.md`, `tables.md`, `runs.jsonl.gz`) | matches |
 
 ### 321c
 | # | Instruction | Reported | Code or file | Status |
@@ -178,7 +178,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 335c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Trace why the lowest lines grow 3.2 to 6.2 percent a year; no model change by default | retired | `results/threshold-growth/` (report and a small table) | matches |
+| 1 | Trace why the lowest lines grow 3.2 to 6.2 percent a year; no model change by default | retired | `results/335c-threshold-growth/` (report and a small table) | matches |
 
 ### 336c
 | # | Instruction | Reported | Code or file | Status |
@@ -215,7 +215,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 341c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Wealth growth anchored to the evidence rate | retired | `results/wealth-growth/`, `results/threshold-growth/`; the line levers `line_anchor` and `line_growth` (`levers.json:104,107`) | cannot tell (no result folder is named for 341c) |
+| 1 | Wealth growth anchored to the evidence rate | retired | `results/237c-wealth-growth/`, `results/335c-threshold-growth/`; the line levers `line_anchor` and `line_growth` (`levers.json:104,107`) | cannot tell (no result folder is named for 341c) |
 
 ### 342c
 | # | Instruction | Reported | Code or file | Status |
@@ -278,12 +278,12 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 352c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Small defects from the triage (groups B and C) in `core/`, `tests/`, `levers.json`, the dashboard, `results/screening/`, `agent-code.md` and the tripwire baseline | retired | the list of defects is in the brief; none was re-checked one by one | cannot tell |
+| 1 | Small defects from the triage (groups B and C) in `core/`, `tests/`, `levers.json`, the dashboard, `results/217c-screening/`, `agent-code.md` and the tripwire baseline | retired | the list of defects is in the brief; none was re-checked one by one | cannot tell |
 
 ### 353c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Reproduce-first diagnostics, each ending in a drop or a real brief; no model change | retired | `results/triage-diagnostics/` (`report.md`, `run.py`) | matches |
+| 1 | Reproduce-first diagnostics, each ending in a drop or a real brief; no model change | retired | `results/353c-triage-diagnostics/` (`report.md`, `run.py`) | matches |
 
 ### 354c
 | # | Instruction | Reported | Code or file | Status |
@@ -471,7 +471,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 385c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Joint grid of coverage pace and replacement pace in `results/threshold-grid/` | status "done" | `results/threshold-grid/` (`cells.csv`, `decades.csv`, `grid.md`, `report.md`) | matches |
+| 1 | Joint grid of coverage pace and replacement pace in `results/385c-threshold-grid/` | status "done" | `results/385c-threshold-grid/` (`cells.csv`, `decades.csv`, `grid.md`, `report.md`) | matches |
 | 2 | Dashboard (S3) | brief | rebuilt by 373c | cannot tell |
 
 ### 386c
@@ -502,7 +502,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 390c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Explain household wealth 5.65 x GDP against 6.14, in `results/wealth-reconcile/`; no model file | status "done"; decisions 2026-12-13 "390c base ruled" | `results/wealth-reconcile/` (`reconcile.py`, `reconcile.csv`, `lines.csv`) | matches |
+| 1 | Explain household wealth 5.65 x GDP against 6.14, in `results/390c-wealth-reconcile/`; no model file | status "done"; decisions 2026-12-13 "390c base ruled" | `results/390c-wealth-reconcile/` (`reconcile.py`, `reconcile.csv`, `lines.csv`) | matches |
 
 ### 391c
 | # | Instruction | Reported | Code or file | Status |
@@ -544,7 +544,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
 | 1 | The knot form of the schedule in `core/schedule.py` | S1 PR 179, S2 PR 186 | `core/schedule.py:17` `KNOTS (397c)`, `:84` `knots_function`; `tests/model/model_v3/test_schedule.py` | matches |
-| 2 | Control-authority study | S1, S2 | `results/schedule-authority/` (`report.md`, `cells.csv`, `grid.md`) | matches |
+| 2 | Control-authority study | S1, S2 | `results/397c-schedule-authority/` (`report.md`, `cells.csv`, `grid.md`) | matches |
 
 ### 398c
 | # | Instruction | Reported | Code or file | Status |

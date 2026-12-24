@@ -10,7 +10,7 @@ import numpy as np
 
 BASE_CTL = dict(levels=5, r_low=10.0, r_high=30.0, k=3, lag=0, ewma=1, dead=0.0, step=None, dwell=0)          # 364c's base control (results/364c-proactive-council/run.py)
 THR_CTL = dict(path='controlled', w_start=4.0, w_low=0.5, steps=6, start=1.0, r_low=20.0, r_high=40.0, lag=0, ewma=1, dwell=0, up=True, max_passes=40)   # 386c's threshold control (results/386c-proactive-council-threshold/run.py)
-HI = 10_000_000                                                                                              # 385c's start of a descent (results/threshold-grid/run.py)
+HI = 10_000_000                                                                                              # 385c's start of a descent (results/385c-threshold-grid/run.py)
 CTL = [None]                                                                                                 # the pace control of the cell being run (None: off)
 _CACHE = {}
 
@@ -58,7 +58,7 @@ def _schedule_driver(smoke=False):
         argv = sys.argv
         sys.argv = ['x', '--parts', '4', '--part', '0', '--workers', '1'] + (['--smoke'] if smoke else [])             # 397c's smoke is 288c's dry size
         try:
-            s = importlib.util.spec_from_file_location('sa397', 'results/schedule-authority/run.py')
+            s = importlib.util.spec_from_file_location('sa397', 'results/397c-schedule-authority/run.py')
             m = importlib.util.module_from_spec(s)
             sys.modules['sa397'] = m
             s.loader.exec_module(m)

@@ -200,7 +200,7 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.horizon_years | 23.0 | 100 against 300 years, a: political failure 25.5 to 48.5%, fund failure 0 to 11%; six unchanged (295c, 268c council, constant levy) | results/295c-horizon/report.md |
 | levers.effect_shock_absorb | -19.8 | T1 1.0: political failure a 50.3 to 30.5%, six median 40 to 34, fund failure 8.8 to 0.0%. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran | results/311c-effects-stage-one/report.md |
 | levers.effect_growth_pts | 15.7 | E2 1.0: political failure a 50.3 to 66.0% (worse), six median 40 to 45, b 25.7 to 74.0%. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran | results/311c-effects-stage-one/report.md |
-| levers.debt_paydown_share | -11.0 | 410c, held reading, share 0.5: political failure a 48.8 to 37.8%, nine never 17.7 to 12.8%; the moved reading raises it to 67.2% (the sign depends on the fund's return); b 23.0 to 16.2% held, 33.7% moved; six unchanged; assumed, default 0 | results/required-tax-sweep/report.md |
+| levers.debt_paydown_share | -11.0 | 410c, held reading, share 0.5: political failure a 48.8 to 37.8%, nine never 17.7 to 12.8%; the moved reading raises it to 67.2% (the sign depends on the fund's return); b 23.0 to 16.2% held, 33.7% moved; six unchanged; assumed, default 0 | results/410c-required-tax-sweep/report.md |
 | levers.effect_level_pct | 4.9 | E1 10: political failure a 50.3 to 55.2% (worse), six median 40 to 39. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran | results/311c-effects-stage-one/report.md |
 | levers.effect_inflow_pct | -4.0 | M1 2.0: political failure a 50.3 to 46.3%, six median 40 to 38. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran | results/311c-effects-stage-one/report.md |
 | levers.effect_productivity_pct | 3.5 | E3 10: political failure a 50.3 to 53.8% (worse), six median 40 to 41. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran | results/311c-effects-stage-one/report.md |
@@ -208,7 +208,7 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | I-D7c | not in pp | derived (levy over corporate tax retired); moves with the levy rows above, not on its own | run 8 tables.md section 4 |
 | I-D7e | not in pp | crediting the levy against market capitalisation slows the pace: boundary x 23.3 to 16.7 (a) and 48.9 to 36.4 (b), about 28% and 26% (285c, old basis) | results/285c-corporate-levy-credited/report.md |
 | I-D7j | not in pp | native share of the listed market capitalisation sets the tranche levy net K; pace and boundary by K (293c); no one-line size is given here | results/293c-corporate-levy-tranche/report.md |
-| levers.axes.threshold_ratio | not in pp | end threshold £75,000 to £600,000 (ratios 0.25 to 1.0), a: nine never 7.3 to 33.2%, six median 102 to 90; 385c reads breach share by end threshold | run 8 tables.md section 4; results/threshold-grid/report.md |
+| levers.axes.threshold_ratio | not in pp | end threshold £75,000 to £600,000 (ratios 0.25 to 1.0), a: nine never 7.3 to 33.2%, six median 102 to 90; 385c reads breach share by end threshold | run 8 tables.md section 4; results/385c-threshold-grid/report.md |
 | levers.corporate_levy | not in pp | tranche N1 against constant 2.82%, a: nine never 14.7 to 3.9% (N2 7.6, N3 4.6); six median 96 to 95 (run 8 on the 31.46% pack; 389c reruns it) | run 8 tables.md section 4; results/293c-corporate-levy-tranche/report.md |
 | levers.fund_cap_gap_ahead | 0.0 | 450c: no move at h 5 and 10 (margins 0, 0.5, 1.0, a x 34, 4.74): political failure 100.0% in all six; never-nine falls to 12.0 to 19.1% (no cap 39.4) | results/450c-fund-gap-cap/report.md (run 50543448779, Tables 1 and 4) |
 | levers.fund_cap_gap_from | 0.0 | 450c: no move at start year 10 and 20 (margins 0, 0.5, 1.0, a x 34, 4.74): political failure 100.0% in all six; from 20 releases the fund into the nine at year 20 (nine median 20.0) | results/450c-fund-gap-cap/report.md (run 50543448779, Tables 1 and 4) |
@@ -219,7 +219,7 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.gov_cost_floor | not in pp | moves the late claim, not the six or the nine: only a floor of 1 removes it, lower floors leave it nearly as it was (316c) | results/316c-grant-floor/report.md |
 | levers.incidence | not in pp | proportional is the fallback for income tax, NICs and VAT; decile incidence changes 13 of 1,600 household verdicts (315c); the failure axes were not read | results/315c-decile-incidence/report.md |
 | levers.incidence_scope | not in pp | nine against six: the nine retired by year 100 on 55% of paths (a) and 96% (b); incidence moved 13 of 1,600 household verdicts (315c, 354c) | results/354c-incidence-nine/report.md; results/315c-decile-incidence/report.md |
-| levers.threshold_path.path | 11 to 26 | descents against fixed at (a, N1, x 10, end £150,000): breach share 15.4% fixed against 26.7, 41.5, 40.5, 32.9% for 20, 50, 100, 200 years (385c, 3,000 paths); run 8 nine never 14.7% fixed to 30.8 to 38.0% | results/threshold-grid/report.md; run 8 tables.md section 4 |
+| levers.threshold_path.path | 11 to 26 | descents against fixed at (a, N1, x 10, end £150,000): breach share 15.4% fixed against 26.7, 41.5, 40.5, 32.9% for 20, 50, 100, 200 years (385c, 3,000 paths); run 8 nine never 14.7% fixed to 30.8 to 38.0% | results/385c-threshold-grid/report.md; run 8 tables.md section 4 |
 
 ### No movement
 
@@ -246,9 +246,9 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | I-D9n | as I-D9f | as I-D9f (the same cells) |
 | levers.commit_basis | 426c: a scenario value for the fund-size rule (full, incremental or as_built), off by default; to be swept in 426c S3 | model-specs/fund-size-rule.md |
 | levers.commit_share | 426c: a scenario value for the fund-size rule, off by default; to be swept in 426c S3 | model-specs/fund-size-rule.md |
-| levers.debt_paydown_fund | 410c: moved or held, both reported in the same study, not ranked | results/required-tax-sweep/report.md |
-| levers.debt_real_rate_pct | 410c: JST R6 GBR bond return less CPI, 1.75% fixed, not swept | results/required-tax-sweep/report.md |
-| levers.debt_stock_gdp_pct | 410c: JST R6 GBR debtgdp 2019, 85.2% fixed, not swept | results/required-tax-sweep/report.md |
+| levers.debt_paydown_fund | 410c: moved or held, both reported in the same study, not ranked | results/410c-required-tax-sweep/report.md |
+| levers.debt_real_rate_pct | 410c: JST R6 GBR bond return less CPI, 1.75% fixed, not swept | results/410c-required-tax-sweep/report.md |
+| levers.debt_stock_gdp_pct | 410c: JST R6 GBR debtgdp 2019, 85.2% fixed, not swept | results/410c-required-tax-sweep/report.md |
 | levers.declaration | 428c: a labelled behaviour arm, off by default (every adult declares true value); run in 428c as fixed strategies, not ranked on the two political axes; not evidenced | 428c: results/428c-declaration-thorough/; a run 10 stress arm would rank it (the author decides) |
 | levers.effect_asset_pass | 311c held it at 0.5; no read varies it | 311c cells E1 10 and B1 2 at 0.25 and 0.75, a and b: 8 cells of 600 paths, about 8 weight |
 | levers.effect_capital_share | 311c held it at 0.4; no read varies it | the same cells at 0.2 and 0.6: about 8 weight |
@@ -280,15 +280,15 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.repay_rate_pct | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.repay_share | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.retired_share | 443c: a labelled scenario lever, the cap rho on the retired share of the last three taxes (off = 1, today); rho is the council's own parameter, not an estimate; not evidenced | 443c: results/443c-beneficiary-envelope/ |
-| levers.return_size_base | 401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted | results/return-size/report.md |
-| levers.return_size_effect | 401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted | results/return-size/report.md |
-| levers.return_size_floor | 401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted | results/return-size/report.md |
-| levers.return_size_q | 401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted | results/return-size/report.md |
+| levers.return_size_base | 401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted | results/401c-return-size/report.md |
+| levers.return_size_effect | 401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted | results/401c-return-size/report.md |
+| levers.return_size_floor | 401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted | results/401c-return-size/report.md |
+| levers.return_size_q | 401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted | results/401c-return-size/report.md |
 | levers.ringfence | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.ringfence_confidence | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.ringfence_horizon | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.sustain_gate | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
-| levers.threshold_path.index | 424c: the labelled switch gdp_pc/asset/none; no read varies it outside results/threshold-index | 424c comparison cells of results/threshold-index: a and the 419c cells, none and p10, three indexes: 6 cells of 1000 paths, about 6 weight |
+| levers.threshold_path.index | 424c: the labelled switch gdp_pc/asset/none; no read varies it outside results/424c-threshold-index | 424c comparison cells of results/424c-threshold-index: a and the 419c cells, none and p10, three indexes: 6 cells of 1000 paths, about 6 weight |
 | pack.GBR.source/jst_r6.json | a file in the pack the manifest does not name; whether the model reads it is not known here | no run: search the loader code and the pack tests for the file name |
 
 ## Sources (from the register's source tables)

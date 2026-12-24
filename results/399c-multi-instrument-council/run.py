@@ -1,5 +1,5 @@
 """399c S3: the multi-instrument proactive council (pace, threshold, rate multiplier) beside the unreactive, pace-only (364c) and threshold (386c) cells, on 385c's reference cells. READ-ONLY on the model: 288c's cell code (results/292c-headline/run.py) and 385c's feature and row code
-(results/threshold-grid/run.py) are imported, not changed; the levers are `threshold_path` path `controlled` (core/threshold.py) and `council_control` (364c) through the study hook with the pace control (the same `with_control` as results/364c-proactive-council/run.py).
+(results/385c-threshold-grid/run.py) are imported, not changed; the levers are `threshold_path` path `controlled` (core/threshold.py) and `council_control` (364c) through the study hook with the pace control (the same `with_control` as results/364c-proactive-council/run.py).
 Design: results/399c-multi-instrument-council/design.md. NO setting is chosen: every cell is a scenario. The rate multiplier's range is a parameter: the default is the 249c cap (m_hi 'cap', m_lo 0.75, six steps); the variants run the ranges 397c's report bounds.
 
 Run on Actions only: NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/399c-multi-instrument-council/run.py --stage core|variants --workers N --out out [--smoke]
@@ -21,7 +21,7 @@ if ARGS.workers < 0:
 sys.path.insert(0, 'model')
 _argv = sys.argv
 sys.argv = ['x', '--workers', '1']
-_s = importlib.util.spec_from_file_location('tg', 'results/threshold-grid/run.py')
+_s = importlib.util.spec_from_file_location('tg', 'results/385c-threshold-grid/run.py')
 tg = importlib.util.module_from_spec(_s)
 sys.modules['tg'] = tg
 _s.loader.exec_module(tg)                                         # 385c's driver loads 288c's as `hr`; its main() sits under __main__

@@ -1,5 +1,5 @@
 """484c: the council design's shared cell engine, used by 484c, 485c and 486c (results/484c-pilot, 485c-scenarios, 486c-policies). ANALYSIS ONLY: nothing under `model/` changes.
-Run 10's driver (results/run10/run.py) is imported and run unchanged, as run 11's was; a cell is a run 10 job (arm, situation, pace x, seed, paths, control) plus the design's levers, set on the run's context by a wrapper round the council core.
+Run 10's driver (results/415c-run10/run.py) is imported and run unchanged, as run 11's was; a cell is a run 10 job (arm, situation, pace x, seed, paths, control) plus the design's levers, set on the run's context by a wrapper round the council core.
 With no design lever set the wrapper passes the context through, so such a cell is run 11's. Every record is read after the walk (core/record.py) and changes no number.
 Output (a job of a matrix writes only its own cells): rows.csv (one row a cell-seed), series.csv (one row a cell-seed and report year), manifest.json (type, kind, unit and meaning of every column), meta.json."""
 import argparse
@@ -90,7 +90,7 @@ def load_run10(out, paths=0, horizon=0):
     saved = sys.argv
     sys.argv = ['x', '--dry', '--out', str(Path(out) / '_unused')] + (['--paths', str(paths)] if paths else []) + (['--horizon', str(horizon)] if horizon else [])
     try:
-        spec = importlib.util.spec_from_file_location('run10', 'results/run10/run.py')
+        spec = importlib.util.spec_from_file_location('run10', 'results/415c-run10/run.py')
         R = importlib.util.module_from_spec(spec)
         sys.modules['run10'] = R
         spec.loader.exec_module(R)

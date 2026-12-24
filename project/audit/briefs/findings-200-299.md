@@ -10,14 +10,14 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
 | 1 | One batched walk for the ten death phases, behind a switch; byte-identical if on by default | merged; main run 46287683056 passed | `core/revenue.py:60` `BATCH_PATHS = 150`, `:144` `_walk_batched` | matches |
-| 2 | Report `results/speedup/200c-batched-walk.md`: identity evidence, timings by path count, effect on quick, rough, final | report: adopted, on up to 150 paths, bit for bit | the file exists | matches |
+| 2 | Report `results/192c-speedup/200c-batched-walk.md`: identity evidence, timings by path count, effect on quick, rough, final | report: adopted, on up to 150 paths, bit for bit | the file exists | matches |
 | 3 | (not asked) the batched walk is used only up to 150 paths, the phase loop above | report section 4 | `core/revenue.py:60` | in code, not instructed |
 | 4 | Ledger row; budgets in `architecture.md` kept | not stated in the decisions entry | no `200c` or batched row found in `assumptions-ledger.md` or `architecture.md` by grep | cannot tell |
 
 ### 201c Even out the O1e batches (done, merged 2026-11-29)
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Find a batching of the O1e draws that shortens the wall time; report `results/speedup/201c-batches.md` with cost model, layout, simulated wall time | report: no layout change needed, nothing implemented | file exists | matches |
+| 1 | Find a batching of the O1e draws that shortens the wall time; report `results/192c-speedup/201c-batches.md` with cost model, layout, simulated wall time | report: no layout change needed, nothing implemented | file exists | matches |
 | 2 | If implemented: `test_split_proof` and `fast` green | not implemented | `tests/model/model_v3/test_split_proof.py` exists | matches (not applicable) |
 
 ### 202c Record the CPU of every Actions job (done, merged 2026-11-29)
@@ -99,7 +99,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 |---|---|---|---|---|
 | 1 | One place in the repo names the baseline for current `main`, README and `how-to-run.md` | retired: runs 2 and 3 same sha256 `3ccd3955...`; leaf comparison 12,640 / 56 / 1, none differ | `results/181c-final-run/README.md` line 3 still names run2 `2026-11-29-run2` (203c, `66b851b2`) as the baseline for current `main`, and notes that no record there is the first official run | differs (the README claims "current main" but main has had hundreds of model changes since `66b851b2`; later rows say "not a baseline") |
 | 2 | Run list from 46250340949 to the date of the work | retired | `results/181c-final-run/README.md` table | matches |
-| 3 | `results/speedup/ledger.md` updated | retired | `results/speedup/ledger.md` exists | matches |
+| 3 | `results/192c-speedup/ledger.md` updated | retired | `results/192c-speedup/ledger.md` exists | matches |
 
 ### 213c Fund waterfall, the L backstop and the failure events (done; retired 2026-12-01)
 | # | Instruction | Reported | Code or file | Status |
@@ -133,7 +133,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 217c Screening sweep of the new fund and replacement rule (done; retired 2026-12-02)
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Driver `results/screening/sweep.py`; stage 1 grid x in {1,2,5,10}, n in {0,1,3}, E0 to E3, p 0.75, 200 paths, seed 20261118 | retired, report and merged full run read | `results/screening/sweep.py` exists, with `tables.py`, `report.md` and the `household_*` and `legacy_*` point files for stage 1 and 2; the grid values were not read | matches (grid values not re-checked) |
+| 1 | Driver `results/217c-screening/sweep.py`; stage 1 grid x in {1,2,5,10}, n in {0,1,3}, E0 to E3, p 0.75, 200 paths, seed 20261118 | retired, report and merged full run read | `results/217c-screening/sweep.py` exists, with `tables.py`, `report.md` and the `household_*` and `legacy_*` point files for stage 1 and 2; the grid values were not read | matches (grid values not re-checked) |
 
 ### 218r What the fund costs to run: evidence for the operating-cost setting (done; retired 2026-12-01)
 | # | Instruction | Reported | Code or file | Status |
@@ -230,7 +230,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 231c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Series `cover_S`, `cover_SL` and tax mix, in a second sweep driver | decisions entry: 0 differences against 217c over 448 points | `results/screening/sweep_series2.py` line 4 names `cover_S, cover_SL`; `report_series2.md` exists | matches |
+| 1 | Series `cover_S`, `cover_SL` and tax mix, in a second sweep driver | decisions entry: 0 differences against 217c over 448 points | `results/217c-screening/sweep_series2.py` line 4 names `cover_S, cover_SL`; `report_series2.md` exists | matches |
 | 2 | Household series files | reported | household series files not re-opened | cannot tell |
 
 ### 232c
@@ -242,7 +242,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 233c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | `household_series3.npz` and `sweep_series3.py` with target series and flag series | reported done | `results/screening/sweep_series3.py` and `report_series3.md` exist; series name grep gives 5 hits | matches |
+| 1 | `household_series3.npz` and `sweep_series3.py` with target series and flag series | reported done | `results/217c-screening/sweep_series3.py` and `report_series3.md` exist; series name grep gives 5 hits | matches |
 
 ### 234c
 | # | Instruction | Reported | Code or file | Status |
@@ -265,9 +265,9 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 237c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Three wealth-growth cases (flat, central, high) through existing inputs, no code change, in `results/wealth-growth/` | retired: 1.1 percent a year moves the 75 percent boundary from about 2 to about 5 | `results/wealth-growth/` holds `flat`, `central`, `high` point, series and path files, `report.md`, `run.py`, `tables.py`; 237c names no file under `model/` and none changed | matches |
+| 1 | Three wealth-growth cases (flat, central, high) through existing inputs, no code change, in `results/237c-wealth-growth/` | retired: 1.1 percent a year moves the 75 percent boundary from about 2 to about 5 | `results/237c-wealth-growth/` holds `flat`, `central`, `high` point, series and path files, `report.md`, `run.py`, `tables.py`; 237c names no file under `model/` and none changed | matches |
 | 2 | Rerun x of 1, 2, 5, 10 percent, 200 paths, save the 233c series | reported | `central_series.npz`, `*_points.json` exist | matches |
-| 3 | Extra cases (`g0.3`, `g0.7`, `g1.6`, `match10`, `match25`, `yield10`, `yield25`, `high_fundmoves`) | not in the brief | files in `results/wealth-growth/` | in code, not instructed |
+| 3 | Extra cases (`g0.3`, `g0.7`, `g1.6`, `match10`, `match25`, `yield10`, `yield25`, `high_fundmoves`) | not in the brief | files in `results/237c-wealth-growth/` | in code, not instructed |
 | 4 | Boundary figure in the status line | 2 to 5 percent | `boundary.csv` exists; values not re-read | cannot tell |
 
 ### 238c
@@ -288,9 +288,9 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 240c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | New driver `sweep_series4.py`, `household_series4.npz`, `report_series4.md` | retired, 3.0 MB | 7 `series4` files in `results/screening/` | matches |
+| 1 | New driver `sweep_series4.py`, `household_series4.npz`, `report_series4.md` | retired, 3.0 MB | 7 `series4` files in `results/217c-screening/` | matches |
 | 2 | Append P14a to P14d to `project/brief-suggestions.md` | proposed, not applied | `project/brief-suggestions.md:267` has the P14a to P14d section | matches |
-| 3 | Append to `results/speedup/ledger.md` | reported | file exists; entry not re-read | cannot tell |
+| 3 | Append to `results/192c-speedup/ledger.md` | reported | file exists; entry not re-read | cannot tell |
 | 4 | 0 differences against 217c, 231c, 233c at 448 points | reported | not re-run | cannot tell |
 
 ### 241c
@@ -316,7 +316,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 244c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Diagnostics driver, no `model/` change | retired; premise on the fund return corrected (I-D14f = 0) | `results/reserve-diagnostic/` exists | matches |
+| 1 | Diagnostics driver, no `model/` change | retired; premise on the fund return corrected (I-D14f = 0) | `results/166c-reserve-diagnostic/` exists | matches |
 | 2 | Four diagnostics (L against GDP, correlated fund return, L target bridge, timing and costs) | the status line gives the result for the drain only | report not re-read | cannot tell |
 | 3 | Premise: the fund earns a safe return | corrected in decisions | `decisions.md` 2026-12-03 | superseded (its own decisions entry) |
 
@@ -359,7 +359,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 250c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | `results/repo-size/report.md` with sizes, the 30 largest blobs, folder sizes | pack 339 MiB, 62 percent dead history | `results/repo-size/report.md:6-7` states 339 MiB and 62 percent; `blobs_top30.csv`, `folders.csv` | matches |
+| 1 | `results/250c-repo-size/report.md` with sizes, the 30 largest blobs, folder sizes | pack 339 MiB, 62 percent dead history | `results/250c-repo-size/report.md:6-7` states 339 MiB and 62 percent; `blobs_top30.csv`, `folders.csv` | matches |
 | 2 | Size today | .git about 357 MB at the time | `.git` is 343 MB today | differs (it was a snapshot; no claim of the size now) |
 
 ### 251c
@@ -408,9 +408,9 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 257c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | High overlap reading: boundary 3.19 and 4.88 | PR 45 | `results/robustness/report.md:15` (3.19 and 4.88) | matches |
-| 2 | Council seeds 20261125 and 20261202; G1 beats passive in 54 of 54 pairs | reported | `results/robustness/report.md` exists | cannot tell |
-| 3 | 10,000 paths: 3.29 and 5.29 | reported | `results/robustness/report.md:11,14` (3.29 and 5.29, ten 1,000-path chunks pooled) | matches |
+| 1 | High overlap reading: boundary 3.19 and 4.88 | PR 45 | `results/257c-robustness/report.md:15` (3.19 and 4.88) | matches |
+| 2 | Council seeds 20261125 and 20261202; G1 beats passive in 54 of 54 pairs | reported | `results/257c-robustness/report.md` exists | cannot tell |
+| 3 | 10,000 paths: 3.29 and 5.29 | reported | `results/257c-robustness/report.md:11,14` (3.29 and 5.29, ten 1,000-path chunks pooled) | matches |
 
 ### 258c
 | # | Instruction | Reported | Code or file | Status |
@@ -422,7 +422,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 259c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Rebuild WFR from first principles; revenue level not fixed at 2 percent of W0 | PR 48; ranking depends on whether the state's risk is priced | `results/welfare-check/`, `welfare-extension`, `welfare-fair`, `welfare-risk`, `welfare-risk-swap` exist; contents not re-read | cannot tell |
+| 1 | Rebuild WFR from first principles; revenue level not fixed at 2 percent of W0 | PR 48; ranking depends on whether the state's risk is priced | `results/259c-welfare-check/`, `welfare-extension`, `welfare-fair`, `welfare-risk`, `welfare-risk-swap` exist; contents not re-read | cannot tell |
 | 2 | Later author rulings on the welfare headlines | `decisions.md` 2026-12-16, "three parallel papers' headlines" | entry exists | superseded (the 2026-12-16 entry) |
 
 ### 260c
@@ -441,8 +441,8 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 262c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Driver in `results/settlement/`; a default-off switch only if needed | PR 54; hypothesis false | `results/settlement/run.py`, `gate.json`, `lien_decade.csv`; `results/318c-cash-settlement/` is a second folder | matches |
-| 2 | Counterfactual boundary: 3.272 and 5.356 against 3.272 and 5.338 | reported | `results/settlement/report.md:11-12` (3.272, 5.338, 5.356) | matches |
+| 1 | Driver in `results/262c-settlement/`; a default-off switch only if needed | PR 54; hypothesis false | `results/262c-settlement/run.py`, `gate.json`, `lien_decade.csv`; `results/318c-cash-settlement/` is a second folder | matches |
+| 2 | Counterfactual boundary: 3.272 and 5.356 against 3.272 and 5.338 | reported | `results/262c-settlement/report.md:11-12` (3.272, 5.338, 5.356) | matches |
 | 3 | Switch off equals the current run | `equality.json` | file exists, count not read | cannot tell |
 
 ### 263c
@@ -463,14 +463,14 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 266c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Retirement orders (ascending, descending, three fixed), break-even growth; driver on Actions | PR 59; order does not matter at equal pound pace | `results/retirement-order/` and workflows `retirement-order.yml`, `retirement-order-read.yml` | matches |
-| 2 | Break-even growth 14 to 50 times the 261c range | reported | `results/retirement-order/report.md:60` shows "14 to 24" in one row; the 50 times figure was not found | cannot tell |
+| 1 | Retirement orders (ascending, descending, three fixed), break-even growth; driver on Actions | PR 59; order does not matter at equal pound pace | `results/266c-retirement-order/` and workflows `retirement-order.yml`, `retirement-order-read.yml` | matches |
+| 2 | Break-even growth 14 to 50 times the 261c range | reported | `results/266c-retirement-order/report.md:60` shows "14 to 24" in one row; the 50 times figure was not found | cannot tell |
 
 ### 267c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Check that `declaration_runs`, O7 and OD1 run today; read-only | `declaration_runs` runs | `results/tolerant-zone/report.md:9` ("Does it run? Yes ... `out_support.per_path` computes `declaration_runs`") | matches |
-| 2 | Compute M7, M7c and M7d on a grid of alpha | median zone 0.93 to 1.07 | `results/tolerant-zone/zones.csv`, `curve.csv`, `report.md:31-34` (zones in the 0.9 to 1.1 range) | matches |
+| 1 | Check that `declaration_runs`, O7 and OD1 run today; read-only | `declaration_runs` runs | `results/267c-tolerant-zone/report.md:9` ("Does it run? Yes ... `out_support.per_path` computes `declaration_runs`") | matches |
+| 2 | Compute M7, M7c and M7d on a grid of alpha | median zone 0.93 to 1.07 | `results/267c-tolerant-zone/zones.csv`, `curve.csv`, `report.md:31-34` (zones in the 0.9 to 1.1 range) | matches |
 | 3 | The `declaration_runs` question left open | stated | the later folder `results/428c-declaration-thorough/` and the 2026-12-16 ruling (ignore v1's zone) | superseded (the 2026-12-16 ruling and the later declaration briefs) |
 
 ### 268c
@@ -498,13 +498,13 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 271c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Price the state's risk in the welfare comparison with `wfr.py`; falsify if the ranking is unchanged | PR 60; WDT not cheapest at supported prices | `results/welfare-risk/` and `welfare-risk-swap/` exist; contents not re-read | cannot tell |
+| 1 | Price the state's risk in the welfare comparison with `wfr.py`; falsify if the ranking is unchanged | PR 60; WDT not cheapest at supported prices | `results/271c-welfare-risk/` and `welfare-risk-swap/` exist; contents not re-read | cannot tell |
 | 2 | Later ruling on the welfare headline | `decisions.md` 2026-12-16 | entry exists | superseded (2026-12-16 entry) |
 
 ### 272c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Detectors D1 onward, falsify at under 20 percent false alarm and under 0.5 percent fund failure | PR 55; best D5_n10_m8, 13 percent false alarm | `results/stall-detector/detect.py`, `detectors.csv`, `tradeoff.csv`, `report.md`; `results/268c-council-scenario/report.md:156` reproduces "the 272c D5_n10_m8 rows" | matches |
+| 1 | Detectors D1 onward, falsify at under 20 percent false alarm and under 0.5 percent fund failure | PR 55; best D5_n10_m8, 13 percent false alarm | `results/272c-stall-detector/detect.py`, `detectors.csv`, `tradeoff.csv`, `report.md`; `results/268c-council-scenario/report.md:156` reproduces "the 272c D5_n10_m8 rows" | matches |
 
 ### 273c
 | # | Instruction | Reported | Code or file | Status |
@@ -537,7 +537,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
 | 1 | Make `retirement_order` a real option in `core/replacement.py`, default `parallel`, default output identical | status "done" | `core/replacement.py:16` documents ORDER; `DEFAULT ... order='parallel'` at `:33`; `runner/fund_switches.py:38` reads `levers['retirement_order']`; `levers.json:133` `"retirement_order": "parallel"` | matches |
-| 2 | Logic taken from `results/retirement-order/ro.py` | stated | `ro.py` exists | matches |
+| 2 | Logic taken from `results/266c-retirement-order/ro.py` | stated | `ro.py` exists | matches |
 | 3 | Lever `retirement_pace` | brief and 277c keep `pounds` | `levers.json` names `retirement_pace`; value not read | cannot tell |
 
 ### 277c
@@ -572,7 +572,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 281c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Driver `results/welfare-extension/ext.py` importing `wfr.py` and `risk.py`; UK CGT with death uplift; per-system risk | brief status `underway; handover from agent 4` (file is in `done/`) | `results/welfare-extension/` has `ext.py`, `betas.csv`, `flips.csv`, `report.md`, `results.json` | matches |
+| 1 | Driver `results/281c-welfare-extension/ext.py` importing `wfr.py` and `risk.py`; UK CGT with death uplift; per-system risk | brief status `underway; handover from agent 4` (file is in `done/`) | `results/281c-welfare-extension/` has `ext.py`, `betas.csv`, `flips.csv`, `report.md`, `results.json` | matches |
 | 2 | Per-system risk results | author ruling 2026-12-16 (`decisions.md:109`): 429c withdraws 281c's per-system results | files still in the folder | superseded (429c) |
 | 3 | Status line | `underway` in a brief that sits in `done/` | decisions 2026-12-05 hand it to agent 2; no retirement entry found in the lines grepped | differs (status line never updated; retirement not found) |
 
@@ -635,7 +635,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 290c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Driver `results/welfare-risk-swap/swap.py`, on Actions only | brief status `ready`; no retirement entry found by name | `results/welfare-risk-swap/` has `swap.py`, `swap.csv`, `swap.json`, `report.md`; workflow `welfare-risk-swap-read.yml` | matches |
+| 1 | Driver `results/290c-welfare-risk-swap/swap.py`, on Actions only | brief status `ready`; no retirement entry found by name | `results/290c-welfare-risk-swap/` has `swap.py`, `swap.csv`, `swap.json`, `report.md`; workflow `welfare-risk-swap-read.yml` | matches |
 | 2 | Status line | `ready` in `done/` | | differs (stale) |
 
 ### 291c
@@ -666,7 +666,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 294c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Relax the 2 percent cap; `tau_m` above 100 percent of the gain | decisions 2026-12-07: retired, PR 87 | `decisions.md:505` (all 36 probe cells run to `tau_m` 1.5 on main); `results/411c-corporate-burden`, `results/transition-burden` exist | matches |
+| 1 | Relax the 2 percent cap; `tau_m` above 100 percent of the gain | decisions 2026-12-07: retired, PR 87 | `decisions.md:505` (all 36 probe cells run to `tau_m` 1.5 on main); `results/411c-corporate-burden`, `results/300c-transition-burden` exist | matches |
 | 2 | `levers.json` sweep `tau_m` | brief | `levers.json:7` lists `tau_m: [0.5, 0.7, 0.9]` | cannot tell (that line is a sweep list; the cap itself was not found) |
 | 3 | Status line | `ready` | | differs (stale) |
 
@@ -735,8 +735,8 @@ None found.
 
 ### Orphans and dead items
 - `results/230c-dashboard/screenshots/all-outputs-*.png` (242c) and `results/230c-dashboard/studies.py` (282c) do not exist; the tabs were deleted by 373c (`tests/project/tools/test_dashboard_build.py:17`).
-- `results/wealth-growth/` holds eight cases the brief 237c did not ask for (`g0.3`, `g0.7`, `g1.6`, `match10`, `match25`, `yield10`, `yield25`, `high_fundmoves`).
-- `results/welfare-extension/` still holds the per-system results that 429c withdrew.
+- `results/237c-wealth-growth/` holds eight cases the brief 237c did not ask for (`g0.3`, `g0.7`, `g1.6`, `match10`, `match25`, `yield10`, `yield25`, `high_fundmoves`).
+- `results/281c-welfare-extension/` still holds the per-system results that 429c withdrew.
 - `results/254c-double-count/` has no `report.md` in the listing I read; the 34 to 39 percent figure was found in a report that I did not locate by name (254c row 4).
 - `levy_off` (270c) is a driver setting in `results/270c-corporate-levy/treatment.md`, with no lever or code hit.
 - Rows not covered by the chain: the `superseded` rows cite the later brief or ruling where I found one; 249c row 3 and 275c row 1 name the ruling but the chain was not checked row by row.

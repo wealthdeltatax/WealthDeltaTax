@@ -16,14 +16,14 @@ All numbers below are counts and column names read from the committed files; no 
 
 | source | cells | levers carried | outcomes carried | three axes? | use in the explorer |
 |---|---|---|---|---|---|
-| `results/threshold-grid/cells.csv` (385c) | 228 (224 at 3 seeds, 3,000 paths; 4 points at 1 seed, 10,000 paths) | situation, x, levy (N1, N2, N3), end threshold (£75k, £150k, £300k, £600k), descent (`fixed` and 14 descents), start, years, shape | 72 columns: six and nine completion, `breach_pct`, severity, persistence and runway shares, L over GDP, `max_gap_p90_all` and more | **yes**, as shares of all paths (severity bands sum to `breach_pct`, runway bands to 100) | **the main source of the mock and of S2** |
-| `results/threshold-grid/decades.csv` (385c) | 6,840 rows by decade | the same levers | payers, bloc and `maj50` share of households by decade | no | a possible second panel (who pays and gains over time); not in the mock |
+| `results/385c-threshold-grid/cells.csv` (385c) | 228 (224 at 3 seeds, 3,000 paths; 4 points at 1 seed, 10,000 paths) | situation, x, levy (N1, N2, N3), end threshold (£75k, £150k, £300k, £600k), descent (`fixed` and 14 descents), start, years, shape | 72 columns: six and nine completion, `breach_pct`, severity, persistence and runway shares, L over GDP, `max_gap_p90_all` and more | **yes**, as shares of all paths (severity bands sum to `breach_pct`, runway bands to 100) | **the main source of the mock and of S2** |
+| `results/385c-threshold-grid/decades.csv` (385c) | 6,840 rows by decade | the same levers | payers, bloc and `maj50` share of households by decade | no | a possible second panel (who pays and gains over time); not in the mock |
 | `results/181c-final-run/2026-12-11-run8/cube.csv` (288c) | 120 | situation, x, end threshold, gap, levy | six median time, nine never-share, `promise_severity`, `fund_failure` | **no**, old outcomes only | not used. Run 9 (392c, grid in PR 189) is to write the axes into the cube |
 | `results/181c-final-run/2026-12-12-selected-bracket/` (342c) | one cell per situation and effects setting (up, adverse) at x 10, N1 | none swept | `fan.csv` (P10, P50, P90 by year and metric), `completion.csv`, `shortfall_fan.csv`, `point.json` | no | an overlay or side panel against the reference cell, not lines on the map |
-| `results/schedule-authority/cells.csv` (397c) | 184 | schedule parameters (`family`, `tau_0`, `tau_m`, `k_ln`, `end_gbp`, `x`, `shape`) | the same 72-column layout, including the three axes | **yes** | a different lever set; a second explorer page or tab, not mixed into the grid's lines |
+| `results/397c-schedule-authority/cells.csv` (397c) | 184 | schedule parameters (`family`, `tau_0`, `tau_m`, `k_ln`, `end_gbp`, `x`, `shape`) | the same 72-column layout, including the three axes | **yes** | a different lever set; a second explorer page or tab, not mixed into the grid's lines |
 | `results/364c-proactive-council/cells_grid.csv` (364c, 386c) | 96 | situation, x, levy, council setting, lag, levels | `fail_pct`, `fail100_pct`, `maxgap_p50`, `es5`, council-rule columns | no | needs a rerun that writes the axes before it can join |
 | `results/391c-fund-cap-council/data/cells_*.csv` (391c) | 12 per file, four files | situation, x, levy, control, cap in × GDP | `L_max`, bind shares, `ever_breach_pct`, `per_100_or_more_pct` | partly (one persistence band) | as the proactive council: needs the axes |
-| `results/return-size/tables.md` (401c) | 68 | return-size lever (M, floor, q), council | the three axes as printed text only | printed, no csv | needs a csv writer (a small change to its `tables.py`) before use |
+| `results/401c-return-size/tables.md` (401c) | 68 | return-size lever (M, floor, q), council | the three axes as printed text only | printed, no csv | needs a csv writer (a small change to its `tables.py`) before use |
 | `results/382c-failure-archetypes/data/` (382c) | per path, not per cell | x, levy | per-path features (gap, spell, runway) | the source of the axes | not for the map; the archetypes are a different view |
 
 What the table says: only the 385c grid and the 397c schedule study are ready as maps with the three axes. Everything else either lacks the axes or is not a grid.
@@ -46,7 +46,7 @@ The page reads columns from the embedded file, filters rows by lever value, and 
 
 ## The mock
 
-`python3 -I results/230c-dashboard/explorer_mock.py` writes `results/230c-dashboard/explorer-mock.html`, a single file (vanilla JS and SVG, light and dark by the dashboard's own tokens) from `results/threshold-grid/cells.csv`. The same input gives the same bytes. I opened it in headless Chromium in both colour schemes at 1,180 px: 228 cells drawn, no console errors, and the severity colour switch and legend worked. I did not run it on a phone width, and the existing `check_headless.py` does not know the page yet (S2).
+`python3 -I results/230c-dashboard/explorer_mock.py` writes `results/230c-dashboard/explorer-mock.html`, a single file (vanilla JS and SVG, light and dark by the dashboard's own tokens) from `results/385c-threshold-grid/cells.csv`. The same input gives the same bytes. I opened it in headless Chromium in both colour schemes at 1,180 px: 228 cells drawn, no console errors, and the severity colour switch and legend worked. I did not run it on a phone width, and the existing `check_headless.py` does not know the page yet (S2).
 
 ## Open questions for the author
 

@@ -11,7 +11,7 @@
        awk '/BEGIN outputs.json.gz.b64$/ && !/echo/{f=1;next} /END outputs.json.gz.b64$/{f=0} f{sub(/^[^ ]+ /,"");print}' read.log | base64 -d | gunzip > outputs.json
        sha256sum outputs.json   # must equal the line the job printed
 
-7. Commit under `results/181c-final-run/` (or a dated sub-folder for a later run): `outputs.json`, `validation.md` (hash table and validator output; form: `2026-11-29-run3/validation.md`) and `run-record.md` (headings of the previous record). Check no file is empty. Add the record to the table in `README.md` (a new baseline is the author's call) and rows to `results/speedup/ledger.md`. Artifacts keep 14 days.
+7. Commit under `results/181c-final-run/` (or a dated sub-folder for a later run): `outputs.json`, `validation.md` (hash table and validator output; form: `2026-11-29-run3/validation.md`) and `run-record.md` (headings of the previous record). Check no file is empty. Add the record to the table in `README.md` (a new baseline is the author's call) and rows to `results/192c-speedup/ledger.md`. Artifacts keep 14 days.
 8. Compare with the previous run: hash first, then the targets table, then the per-unit seconds.
 
 Run 2 (2026-11-29, brief 203c; started then as `-f run_accept=false -f run_final_size=true`, now `-f run_full=true`): read back as in step 6; the record is `results/181c-final-run/2026-11-29-run2/`. Per-job CPU lines come from `.github/job-line.sh` (202c): `gh api repos/<repo>/actions/jobs/<id>/logs | grep -m1 'CPU:'`. No push to main while a run is going (the units compare the SHA).

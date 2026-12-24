@@ -9,7 +9,7 @@ import sys, json, time, argparse, importlib.util, subprocess, csv
 sys.path.insert(0, 'model'); _argv = sys.argv; sys.argv = ['x', '--arm', 'household']
 def _load(name, path):
     s = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
-sw = _load('sw', 'results/screening/sweep.py'); s2 = _load('s2', 'results/screening/sweep_series2.py'); s3 = _load('s3', 'results/screening/sweep_series3.py'); s4 = _load('s4', 'results/screening/sweep_series4.py')
+sw = _load('sw', 'results/217c-screening/sweep.py'); s2 = _load('s2', 'results/217c-screening/sweep_series2.py'); s3 = _load('s3', 'results/217c-screening/sweep_series3.py'); s4 = _load('s4', 'results/217c-screening/sweep_series4.py')
 sys.argv = _argv
 from dataclasses import replace
 import numpy as np
@@ -106,7 +106,7 @@ def window_sums(a, wins):
 
 def equality(ctx, th, gr, gd):
     """The base points (x 5 and x 1, n 3, E0, p 0.75, o 20) through the driver against the saved household_series*.npz (fields and per-path measures; exact equality)."""
-    stored = {k: np.load(f'results/screening/household_series{s}.npz') for k, s in (('', ''), ('2', '2'), ('3', '3'), ('4', '4'))}
+    stored = {k: np.load(f'results/217c-screening/household_series{s}.npz') for k, s in (('', ''), ('2', '2'), ('3', '3'), ('4', '4'))}
     res = {}
     for x in (5, 1):
         raw, cap, hook = run(ctx, th, gr, gd, x)

@@ -3,7 +3,7 @@ Points: arm (legacy, household) x x in (2, 5) x case (E0, E1); p 0.5 against 1.0
 Run from the repo root:  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/229c-p-trace/trace.py"""
 import sys, json, importlib.util
 sys.path.insert(0, 'model'); sys.argv = ['x', '--arm', 'legacy']
-spec = importlib.util.spec_from_file_location('sw', 'results/screening/sweep.py'); sw = importlib.util.module_from_spec(spec); spec.loader.exec_module(sw)
+spec = importlib.util.spec_from_file_location('sw', 'results/217c-screening/sweep.py'); sw = importlib.util.module_from_spec(spec); spec.loader.exec_module(sw)
 from dataclasses import replace
 import numpy as np
 from model_v3.runner import runner as R, fund_switches as fs

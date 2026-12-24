@@ -22,7 +22,7 @@ def _load(name, path):
     return m
 
 
-sw = _load('sw', 'results/screening/sweep.py')
+sw = _load('sw', 'results/217c-screening/sweep.py')
 from model_v3.runner import runner as R, fund_switches as fs, arm as AB
 
 OUT = 'results/254c-double-count'

@@ -6,7 +6,7 @@ Reads model-specs/inputs.md (rows by id). Writes tornado_results.csv and tornado
 Identity (drivers.md section 1): M1a = eps * g * omega (refunds netted in g, see tornado.md section 6)."""
 import csv, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, '..', '..', '..', 'results', 'tornado')   # outputs stay here until 163c
+DATA = os.path.join(HERE, '..', '..', '..', 'results', '055c-tornado')   # outputs stay here until 163c
 REG = os.path.join(HERE, "..", "..", "..", "model-specs", "inputs.md")
 rows = {}
 for l in open(REG, encoding="utf-8"):

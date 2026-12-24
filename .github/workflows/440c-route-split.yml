@@ -1,4 +1,4 @@
-# 440c S3: the route split as a range (results/route-split/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size only; [run] runs it and then, if it passes, the parts and the merge. Or dispatch.
+# 440c S3: the route split as a range (results/440c-route-split/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size only; [run] runs it and then, if it passes, the parts and the merge. Or dispatch.
 name: 440c route split
 run-name: 440c ${{ inputs.by || 'code' }} route split ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || 'run' }}
 on:
@@ -18,7 +18,7 @@ jobs:
     with:
       brief: 440c
       role: ${{ inputs.by || 'code' }}
-      driver: results/route-split/run.py --kind block --smoke --out out
+      driver: results/440c-route-split/run.py --kind block --smoke --out out
       out_dir: out
       artifact: route-split-dry
       timeout: 30
@@ -29,7 +29,7 @@ jobs:
     with:
       brief: 440c
       role: ${{ inputs.by || 'code' }}
-      driver: results/route-split/run.py --check
+      driver: results/440c-route-split/run.py --check
       out_dir: out
       artifact: route-split-check
       timeout: 30
@@ -51,7 +51,7 @@ jobs:
     with:
       brief: 440c
       role: ${{ inputs.by || 'code' }}
-      driver: results/route-split/run.py --kind ${{ matrix.kind }} --part ${{ matrix.part }} --parts ${{ matrix.parts }} --x70 --workers {nproc} --out out
+      driver: results/440c-route-split/run.py --kind ${{ matrix.kind }} --part ${{ matrix.part }} --parts ${{ matrix.parts }} --x70 --workers {nproc} --out out
       out_dir: out
       artifact: route-split-${{ matrix.kind }}-${{ matrix.part }}
       timeout: 300
@@ -61,7 +61,7 @@ jobs:
     with:
       brief: 440c
       role: ${{ inputs.by || 'code' }}
-      driver: results/route-split/run.py --merge fetched --x70 --out out
+      driver: results/440c-route-split/run.py --merge fetched --x70 --out out
       out_dir: out
       artifact: route-split-results
       fetch_pattern: route-split-*-*

@@ -33,7 +33,7 @@ def _load(name, path):
     return m
 
 
-sw = _load('sw', 'results/screening/sweep.py')
+sw = _load('sw', 'results/217c-screening/sweep.py')
 tr = _load('tr', 'results/235c-rate-trace/trace.py')                      # run_point and table_factors: the 235c factor identity
 from model_v3.runner import runner as R, fund_switches as fs, arm as AB
 
@@ -229,7 +229,7 @@ def _one_case(name):
     if name in REPRO:
         r = REPRO[name]['rate']
         y = float(ctx.arm['inputs']['yreg']['mid'])
-        d = 0.0 if r == 0.0 else (json.load(open('results/wealth-growth/calibration.json'))['central']['extra_gain'] if r == 'cal:central' else float(r.split(':')[1]) * y)
+        d = 0.0 if r == 0.0 else (json.load(open('results/237c-wealth-growth/calibration.json'))['central']['extra_gain'] if r == 'cal:central' else float(r.split(':')[1]) * y)
         log = []
         STATE['delta'], STATE['ln'] = {}, None
         run_x(5)                                            # the first run sets STATE['st'] and ['base'] for the who tables

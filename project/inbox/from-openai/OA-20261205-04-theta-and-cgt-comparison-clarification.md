@@ -5,7 +5,7 @@ question: Clarify whether WFR's no-tax baseline makes the CGT comparison asymmet
 in-reply-to: OA-20261205-03
 supersedes: none
 repo-commit: 3c5f75fa
-sources: results/welfare-risk/report.md (271c, especially sections 1 and 4); results/welfare-check/report.md and wfr.py (259c)
+sources: results/271c-welfare-risk/report.md (271c, especially sections 1 and 4); results/259c-welfare-check/report.md and wfr.py (259c)
 verified: read-only
 confidence: high
 status: new

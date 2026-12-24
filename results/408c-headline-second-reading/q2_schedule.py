@@ -96,7 +96,7 @@ def curve(run) -> tuple[Table, float]:
     m = m.rename(columns={'fail_pct': 'breach %', 'L100_p50': 'median L y100'})
     f = {'x': '.0f', 'breach %': '.1f', 'median L y100': '.0f', 'l* (default)': '.0f', 'L100 / l*': '.2f', 'M2, 397c (x 10)': '.2f'}
     t = Table('q2_curve', f'Breach against the median year-100 fund over l*, the {len(m)} shape cells (nine shapes where run in a situation and pace)',
-              'arms.csv arm `schedule_397` (fail_pct, L100_p50); l* of the default schedule from q2_regimes; M2 from results/schedule-authority/cells.csv (397c, run 8 settings, x 10, as built; '
+              'arms.csv arm `schedule_397` (fail_pct, L100_p50); l* of the default schedule from q2_regimes; M2 from results/397c-schedule-authority/cells.csv (397c, run 8 settings, x 10, as built; '
               'a dash where 397c did not run the shape)', m, f,
               f'Spearman rank correlation of breach with L100 / l*: {rho:.3f} ({len(m)} cells). l* uses the default schedule\'s take; a shape changes the take, so the ratio is a placement, not an exact test.')
     return t, rho

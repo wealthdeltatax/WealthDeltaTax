@@ -131,7 +131,7 @@ Excludes the four patterns above. Part A, B and C rows are as those parts worded
 |---|---|---|---|
 | 200c | (not asked) the batched walk is used only up to 150 paths, the phase loop above | `core/revenue.py:60` | `findings-200-299.md:14` |
 | 208c | (not asked) pace `pounds` and `share`, carry, the sequential phase rule with theta | `core/replacement.py:15-21` | `findings-200-299.md:72` |
-| 237c | Extra cases (`g0.3`, `g0.7`, `g1.6`, `match10`, `match25`, `yield10`, `yield25`, `high_fundmoves`) | files in `results/wealth-growth/` | `findings-200-299.md:270` |
+| 237c | Extra cases (`g0.3`, `g0.7`, `g1.6`, `match10`, `match25`, `yield10`, `yield25`, `high_fundmoves`) | files in `results/237c-wealth-growth/` | `findings-200-299.md:270` |
 | 238c | Extra cap multiple 0.5 | `results/238c-commitment-brake/report.md:11` ("Cap at 0.5 l A, an extra beyond the brief") | `findings-200-299.md:279` |
 | 254c | `corrected.py` and variants | `corrected.py`, `corrected_high.json`, `corrected_low.json`, `corrected_uniform.json` | `findings-200-299.md:391` |
 | 298c | Legacy arm | `core/burden.py:93-94` raises `NotImplementedError` for a descending path in the legacy arm | `findings-200-299.md:691` |
@@ -222,7 +222,7 @@ Without the 27 `test_legacy_digest` rows. Rows of parts A and B that name paths 
 - `schedule_family`, `threshold_basis`: removed by 427c; confirmed absent from `levers.json` (part E).
 - `levy_off` (270c): a driver setting with no lever and no code hit (part C).
 - `results/230c-dashboard/screenshots/` and `results/230c-dashboard/studies.py` (242c, 282c): deleted on purpose by 373c (parts C, D).
-- `results/wealth-growth/` holds eight cases 237c did not ask for; `results/welfare-extension/` still holds results that 429c withdrew; `results/254c-double-count/` has no `report.md` by that name (part C).
+- `results/237c-wealth-growth/` holds eight cases 237c did not ask for; `results/281c-welfare-extension/` still holds results that 429c withdrew; `results/254c-double-count/` has no `report.md` by that name (part C).
 - `results/181c-final-run/` has no run 9 although 392c says so; run 9 is in `results/292c-headline/` (part D).
 - The 350c results folder is not found by that name (`results/207c-fund-cap`, `fund-cap-council`, `fund-cap-fix`, `fund-cap-trace` exist; `INDEX.md` names 207c for `fund-cap`) (part D).
 - Levers kept after their arm was dropped: `gate_basis`, `gate_cover`, `gate_k`, `fund_cap_gap_from`, `fund_cap_gap_ahead` (456c); no ruling says whether they stay (part E).
@@ -268,7 +268,7 @@ Ten rows per part, chosen by script at even steps through the part, mixed across
 
 | Brief | Status | Row | Code side | Source |
 |---|---|---|---|---|
-| 217c | matches | Driver `results/screening/sweep.py`; stage 1 grid x in {1,2,5,10}, n in {0,1,3}, E0 to E3, p 0.75, 200 paths, seed 2026… | `results/screening/sweep.py` exists, with `tables.py`, `report.md` and the `household_*` and `legacy_*` point files for stage 1 and 2; the grid values were not read | `findings-200-299.md:136` |
+| 217c | matches | Driver `results/217c-screening/sweep.py`; stage 1 grid x in {1,2,5,10}, n in {0,1,3}, E0 to E3, p 0.75, 200 paths, seed 2026… | `results/217c-screening/sweep.py` exists, with `tables.py`, `report.md` and the `household_*` and `legacy_*` point files for stage 1 and 2; the grid values were not read | `findings-200-299.md:136` |
 | 238c | matches | Rules: cap at 1, 2, 3 times the L target, reversal with k 3 and 5 | `brake_table.csv`, `report.md` | `findings-200-299.md:277` |
 | 255c | matches | Headline boundary at corrected shares, 1,000 paths, three seeds | `results/255c-headline-corrected/report.md:33-34` (3.27, 5.34) | `findings-200-299.md:397` |
 | 274c | matches | Wire `out_support` to pass the run's settings | `model/model_v3/runner/out_support.py:108` calls `U.declaration_runs(..., **run)` | `findings-200-299.md:519` |
@@ -283,7 +283,7 @@ Ten rows per part, chosen by script at even steps through the part, mixed across
 
 | Brief | Status | Row | Code side | Source |
 |---|---|---|---|---|
-| 319c | matches | Threshold map: `fixed` reference and a grid of descents against the visible-majority benchmark | `results/threshold-map/`, `results/threshold-grid/` | `findings-300-399.md:135` |
+| 319c | matches | Threshold map: `fixed` reference and a grid of descents against the visible-majority benchmark | `results/319c-threshold-map/`, `results/385c-threshold-grid/` | `findings-300-399.md:135` |
 | 339c | matches | Study | `results/339c-promise-regimes/` | `findings-300-399.md:207` |
 | 361c | matches | New `cap_release` value `replace_safe`; `replace` and `rebate` unchanged; default `replace` | `levers.json:12` `cap_release: replace`; `core/replacement.py:252` `replace_safe`: the largest release X with L - X >= n (D' + Delta + X); `core/waterfall.py` and `safe_… | `findings-300-399.md:331` |
 | 377r | matches | Research note on real data for the income-tax comparison | `project/inbox/from-openai/OA-20261212-03-income-tax-comparator-real-data.md` | `findings-300-399.md:428` |
@@ -292,7 +292,7 @@ Ten rows per part, chosen by script at even steps through the part, mixed across
 | 339c | superseded | A coverage floor `promise_cover` fixes the promise (313c) | `levers.json` note keeps `promise_cover` and `promise_k` under the `rule` regime | `findings-300-399.md:208` |
 | 361c | not in code | Trace of one `replace_safe` path | none | `findings-300-399.md:333` |
 | 336c | in code, not instructed | `cap_release` | `levers.json:12` `cap_release: replace` | `findings-300-399.md:187` |
-| 341c | cannot tell | Wealth growth anchored to the evidence rate | `results/wealth-growth/`, `results/threshold-growth/`; the line levers `line_anchor` and `line_growth` (`levers.json:104,107`) | `findings-300-399.md:218` |
+| 341c | cannot tell | Wealth growth anchored to the evidence rate | `results/237c-wealth-growth/`, `results/335c-threshold-growth/`; the line levers `line_anchor` and `line_growth` (`levers.json:104,107`) | `findings-300-399.md:218` |
 
 ### Part 400-466
 

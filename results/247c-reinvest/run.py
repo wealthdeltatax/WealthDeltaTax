@@ -26,8 +26,8 @@ def _load(name, path):
     return m
 
 
-sw = _load('sw', 'results/screening/sweep.py')
-s3 = _load('s3', 'results/screening/sweep_series3.py')
+sw = _load('sw', 'results/217c-screening/sweep.py')
+s3 = _load('s3', 'results/217c-screening/sweep_series3.py')
 tr = _load('tr', 'results/235c-rate-trace/trace.py')                      # run_point and table_factors: the 235c factor identity
 from model_v3.runner import runner as R, fund_switches as fs, arm as AB
 

@@ -62,7 +62,7 @@ Household-arm facts that shape the result:
 - Each line is a representative adult of a wealth band: D1 to D10b and three Rich List tiers (14 lines). No dispersion within a line.
 - Only net financial wealth and the pension move with the market path (loading 1), as the council's runs are set up (`run.py` `arm_ctx`; read, not run). Property and physical grow at fixed rates.
 - The WDT is paid from the non-pension classes. What they cannot pay is a lien on the pension, settled at death, up to the pension. The rest is written off.
-- All-adult threshold: it has run on this arm (319c, `results/threshold-map/`), and D1's non-pension classes are positive in total (59.8% of its wealth in `decile_composition.csv`), which the hook needs to start.
+- All-adult threshold: it has run on this arm (319c, `results/319c-threshold-map/`), and D1's non-pension classes are positive in total (59.8% of its wealth in `decile_composition.csv`), which the hook needs to start.
 
 ### 2.2 Solving the target
 The rate is `min(scale x shape(W), cap)`, with W wealth per adult over the index. It applies to the whole change in wealth, as an average rate. 430c bisects the scale, which assumes receipts rise with it. **That is not safe here:** at rates near or above 100% the tax removes capital over 30 years, so receipts can peak and fall. S2 therefore evaluates a grid of scales, reports the largest receipts reached, and takes the **smallest** scale that hits each target (interpolate, then confirm with one walk). A target above the peak is reported as unreachable, with the peak.

@@ -1,4 +1,4 @@
-# 281c: the WFR extension study (results/welfare-extension/ext.py). Copy of project/github/study-caller.yml.template.
+# 281c: the WFR extension study (results/281c-welfare-extension/ext.py). Copy of project/github/study-caller.yml.template.
 name: 281c welfare-extension study
 run-name: 281c ${{ inputs.by || 'code' }} welfare-extension study
 on:
@@ -18,6 +18,6 @@ jobs:
     with:
       brief: 281c
       role: ${{ inputs.by || 'code' }}
-      driver: results/welfare-extension/ext.py --out out
+      driver: results/281c-welfare-extension/ext.py --out out
       out_dir: out
       artifact: welfare-extension-results

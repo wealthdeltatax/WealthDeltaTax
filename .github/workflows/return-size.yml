@@ -1,4 +1,4 @@
-# 401c S2: the fund return that falls with the fund's size (results/return-size/). A study run: starts by dispatch or a [run] commit; [smoke] (and not [run]) runs one job at smoke size (50 paths, 30 years, three cells).
+# 401c S2: the fund return that falls with the fund's size (results/401c-return-size/). A study run: starts by dispatch or a [run] commit; [smoke] (and not [run]) runs one job at smoke size (50 paths, 30 years, three cells).
 # A push runs situations a and b x the unreactive and the proactive council (4 jobs; 17 cells each, 1,000 paths, 300 years); a dispatch takes one of each.
 name: 401c return size
 run-name: 401c ${{ inputs.by || 'code' }} return size ${{ inputs.stage || 'a and b' }} ${{ inputs.council || 'both councils' }}
@@ -25,8 +25,8 @@ jobs:
     with:
       brief: 401c
       role: ${{ inputs.by || 'code' }}
-      driver: results/return-size/run.py --workers {nproc} --sit ${{ matrix.stage }} --council ${{ matrix.council }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
-      tables: results/return-size/tables.py out
+      driver: results/401c-return-size/run.py --workers {nproc} --sit ${{ matrix.stage }} --council ${{ matrix.council }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
+      tables: results/401c-return-size/tables.py out
       out_dir: out
       artifact: ${{ format('return-size-{0}-{1}-{2}', matrix.stage, matrix.council, github.run_id) }}
       print: tables.md summary_${{ matrix.stage }}_${{ matrix.council }}.json

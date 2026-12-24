@@ -1,4 +1,4 @@
-# 320c: the reserve targets as the council's pace lever (results/reserve-targets/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# 320c: the reserve targets as the council's pace lever (results/320c-reserve-targets/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 name: 320c reserve-targets study
 run-name: 320c ${{ inputs.by || 'code' }} reserve-targets study
 on:
@@ -18,8 +18,8 @@ jobs:
     with:
       brief: 320c
       role: ${{ inputs.by || 'code' }}
-      driver: results/reserve-targets/run.py --workers {nproc} --out out
-      tables: results/reserve-targets/tables.py out
+      driver: results/320c-reserve-targets/run.py --workers {nproc} --out out
+      tables: results/320c-reserve-targets/tables.py out
       out_dir: out
       artifact: reserve-targets-results
       timeout: 355

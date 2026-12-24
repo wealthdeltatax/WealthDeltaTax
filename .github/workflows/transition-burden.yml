@@ -1,4 +1,4 @@
-# 300c: the transition burden of 268c's council case (results/transition-burden/). A study run: starts by dispatch or a [run] commit.
+# 300c: the transition burden of 268c's council case (results/300c-transition-burden/). A study run: starts by dispatch or a [run] commit.
 name: 300c transition-burden study
 run-name: 300c ${{ inputs.by || 'code' }} transition-burden study
 on:
@@ -20,7 +20,7 @@ jobs:
     with:
       brief: 300c
       role: ${{ inputs.by || 'code' }}
-      driver: results/transition-burden/run.py --workers {nproc} --paths ${{ inputs.paths || '1000' }} --seeds ${{ inputs.seeds || '20261118,20261119,20261120' }} --out out
-      tables: results/transition-burden/tables.py out
+      driver: results/300c-transition-burden/run.py --workers {nproc} --paths ${{ inputs.paths || '1000' }} --seeds ${{ inputs.seeds || '20261118,20261119,20261120' }} --out out
+      tables: results/300c-transition-burden/tables.py out
       out_dir: out
       artifact: transition-burden-results

@@ -117,9 +117,9 @@ def neutral_checks(tag):
     out = dict(neutral_rule_differences_vs_P0_at_x5=nd)
     set_code(0, ctx)
     kk = sw.key(dict(x=5, n=3, case=0, p=0.75, o=20.0))
-    pts217 = json.load(open('results/screening/household_points.json'))['points']
+    pts217 = json.load(open('results/217c-screening/household_points.json'))['points']
     if kk in pts217 and tag == 'small' and ARGS.paths == 200:
-        old = np.load('results/screening/household_paths.npz')
+        old = np.load('results/217c-screening/household_paths.npz')
         rec = sw.per_path(ct.core(ctx, th, gr, gd, 5, council={}).r)
         out['p0_code0_vs_217c_x5_fields_differing'] = {fl: int((old[f'{kk}/{fl}'] != v).reshape(len(v), -1).any(axis=1).sum()) for fl, v in rec.items() if eq(old[f'{kk}/{fl}'], v)}
     return out

@@ -5,7 +5,7 @@ question: Is the logistic-in-log schedule family empirically evidenced, or is 39
 in-reply-to: 402r
 supersedes: none
 repo-commit: 5b0e871
-sources: research/model-audit/synthesis.md §8; results/schedule-authority/grid.md; model-specs/lever-register.md §policy and scenario levers; model/model_v3/core/schedule.py
+sources: research/model-audit/synthesis.md §8; results/397c-schedule-authority/grid.md; model-specs/lever-register.md §policy and scenario levers; model/model_v3/core/schedule.py
 verified: read-only
 confidence: high
 status: new
@@ -19,7 +19,7 @@ The logistic-in-log family is **not empirically evidenced**. It was selected as 
 
 - `research/model-audit/synthesis.md`, “Rate function” row: says the family is v2's highest-revenue thresholded shape, logistic in ln W.
 - The same file, §8 “Evidence for the rate family”: describes a scratch run of v2's `rates_core`, says “v2 is incomplete and incorrect”, and reports `logistic_ln_ref` revenue of 5.73% GDP (P10-P90 4.51 to 7.18) (**reported model output**). The non-thresholded `logistic_ref` result is higher but applies to every adult, so was excluded on policy grounds.
-- `results/schedule-authority/grid.md`, S1: 397c states “No threshold, rate or curve is chosen”; it wires schedule settings into the council core and says the curve family is a driver setting, not a lever.
+- `results/397c-schedule-authority/grid.md`, S1: 397c states “No threshold, rate or curve is chosen”; it wires schedule settings into the council core and says the curve family is a driver setting, not a lever.
 - `model-specs/lever-register.md` §4 says `schedule_family` and `threshold_basis` have no reader and are to be deleted or read (344c M14).
 - `model/model_v3/core/schedule.py` supports both `logistic` and `logistic_ln`; that implementation capability is not evidence for either form.
 

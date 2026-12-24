@@ -5,7 +5,7 @@ question: What additional optimisation opportunities and sequencing improvements
 in-reply-to: none
 supersedes: none
 repo-commit: b71eacd5fbd6115adf3427cdf8f36438e1419e1c
-sources: project/STATUS.md; project/briefs/open/152c-shared-year-loop-for-burden-and-ledger.md; project/briefs/open/153c-fewer-evaluations-per-o1e-root.md; project/briefs/open/187c-c1-limits-from-measured-noise.md; project/briefs/open/189c-fewer-array-passes-in-level-1.md; project/briefs/open/190c-rough-size-for-fast-refinement.md; project/agents/reference/code/speedup.md; results/speedup/profile-after-154c.md; results/speedup/kernel-spike.md; results/speedup/ledger.md; model/model_v3/core/burden.py; model/model_v3/core/revenue.py; model/model_v3/runner/runner.py
+sources: project/STATUS.md; project/briefs/open/152c-shared-year-loop-for-burden-and-ledger.md; project/briefs/open/153c-fewer-evaluations-per-o1e-root.md; project/briefs/open/187c-c1-limits-from-measured-noise.md; project/briefs/open/189c-fewer-array-passes-in-level-1.md; project/briefs/open/190c-rough-size-for-fast-refinement.md; project/agents/reference/code/speedup.md; results/192c-speedup/profile-after-154c.md; results/192c-speedup/kernel-spike.md; results/192c-speedup/ledger.md; model/model_v3/core/burden.py; model/model_v3/core/revenue.py; model/model_v3/runner/runner.py
 verified: read-only source review; no benchmark executed
 confidence: medium-high
 status: new
@@ -50,7 +50,7 @@ Keep these as infrastructure work. The split final run should improve operationa
 - `burden.line_flows()` in `model/model_v3/core/burden.py` loops over death phases and years, calling `K.step_year(..., hook, t)`, and stores the burden-side flows and wealth.
 - `revenue.run_lines()` in `model/model_v3/core/revenue.py` separately loops over the same phases and years and calls `K.step_year(..., hook, t)`, while collecting tax, death, payer and ledger outputs.
 - Both paths use the household hook for the household arm.
-- `results/speedup/kernel-spike.md` states that each `core_run` walks the year loop twice, once in burden and again in revenue.
+- `results/192c-speedup/kernel-spike.md` states that each `core_run` walks the year loop twice, once in burden and again in revenue.
 - The 152c brief already proposes sharing one year loop, but its state is parked pending measurement.
 
 **Why it matters**

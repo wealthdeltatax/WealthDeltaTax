@@ -55,7 +55,7 @@ Three decisions are needed:
 | G5 | one stacked "full design" arm | the instruments together. Threshold, rate and pace already combine (399c). Gate, cap and top-up with the ladders: I found no study running them together; the cap is refused in its L* form with the council (`repl:266-267`) | M, mostly checks |
 | G6 | causal versions of the size rule and ring-fence, or their exclusion | replace whole-run stress with trailing windows | M, or zero if excluded |
 | G7 | levy rule in both directions | tau_h and tau_f on the runway, with a floor at the base | M |
-| G8 | fund return as a lever | the sweep is a driver patch (`results/run10/run.py:139`, `r + shift`). The return shares its draws with household wealth | S for a lever; L for an independent return process |
+| G8 | fund return as a lever | the sweep is a driver patch (`results/415c-run10/run.py:139`, `r + shift`). The return shares its draws with household wealth | S for a lever; L for an independent return process |
 | G9 | window mix as three axes | `assessment_window` takes named mixes only (`core/window.py:12,18-32`); a share vector and a synchronised share are needed | M |
 | G10 | windows with the legacy arm and an annual kernel | windows settle cash only (household arm); the wealth path does not feel the deferral | L; state as a limit instead |
 | G11 | the action count | level changes are kept for pace (`council.result`) and the ladders (`raw.thr`); top-up, gate and release counts need summing in the driver | S |
@@ -73,4 +73,4 @@ Two regimes change the meaning, and a design must say which it uses:
 - `backstop`: the government pays before a refund counts as unpaid (`wf:221-223`), so tier 2 should count `gov_draw` too.
 - `capped`: a deferred claim is not in `due`, so it is not flagged (`wf:213-217`); count `deferred` and `claim_lost`.
 
-**Not in the outputs that matter.** The run 10 cell rows keep `unpaid_refund_paths_pct` and `backstop_paths_pct` (that one is the Treasury draw, not tier 1) (`results/run10/run.py:260-261`). The runner reports the draw on L as a percent of GDP (P13, `runner/out_revenue.py:87`), not a path share. **Cost: S**, a few lines in the next study driver; no model change. No frequency of tier 1 in the council arm can be quoted from run 10 or 11.
+**Not in the outputs that matter.** The run 10 cell rows keep `unpaid_refund_paths_pct` and `backstop_paths_pct` (that one is the Treasury draw, not tier 1) (`results/415c-run10/run.py:260-261`). The runner reports the draw on L as a percent of GDP (P13, `runner/out_revenue.py:87`), not a path share. **Cost: S**, a few lines in the next study driver; no model change. No frequency of tier 1 in the council arm can be quoted from run 10 or 11.

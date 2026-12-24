@@ -23,7 +23,7 @@ def _load(name, path):
     return m
 
 
-sw = _load('sw', 'results/screening/sweep.py')
+sw = _load('sw', 'results/217c-screening/sweep.py')
 sys.argv = _argv
 import numpy as np
 import openpyxl

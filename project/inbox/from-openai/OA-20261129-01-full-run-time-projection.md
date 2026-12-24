@@ -5,7 +5,7 @@ question: What are the original full-run time and the repository's predicted pos
 in-reply-to: none
 supersedes: none
 repo-commit: 66b851b
-sources: results/181c-final-run/run-record.md (read 2026-11-29); results/speedup/ledger.md (read 2026-11-29); project/decisions.md (read 2026-11-29, entries 193c-198c)
+sources: results/181c-final-run/run-record.md (read 2026-11-29); results/192c-speedup/ledger.md (read 2026-11-29); project/decisions.md (read 2026-11-29, entries 193c-198c)
 verified: read-only
 confidence: high
 status: new
@@ -36,7 +36,7 @@ The same entry records one-root time 145.4 s to 41.1 s (3.54x), with the root ou
 
 ### Other merged changes (reported)
 
-results/speedup/ledger.md records:
+results/192c-speedup/ledger.md records:
 - 152c: one household core_run, 18.25 s to 11.0 s at 1,000 paths (1.66x); quick Actions comparison 29:54 to 18:29 in the ledger's earlier comparison.
 - 193c: quick level 1 serial 662 s to 385 s (1.72x); hosted quick 349 s to 268 s.
 - 197c: final feasibility map 248.4 s to 13.7 s (18.07x).

@@ -1,5 +1,5 @@
 """400c: search of the council rule parameters (results/400c-council-search/). READ-ONLY on the model: every cell is 288c's own `cell()` and `run_cell()` (results/292c-headline/run.py) with 385c's `path_features` as the reader, the schedule
-levers set the way 397c sets them (results/schedule-authority/run.py, imported), the proactive council put on the study hook the way 364c does, and the fund cap release of 391c. Design, cost and guard: results/400c-council-search/design.md.
+levers set the way 397c sets them (results/397c-schedule-authority/run.py, imported), the proactive council put on the study hook the way 364c does, and the fund cap release of 391c. Design, cost and guard: results/400c-council-search/design.md.
 No rule is chosen: every row is a scenario.
 
 A RULE is a point of PARAMS (a table: `rate_control` is 399c's rate multiplier, set on the run's context as the lever file would set it). A rule is scored on 14 cells, situations a and b x {no shock, crash A1 to A4, the 342c effects bracket up and adverse}, levy N1.
@@ -37,7 +37,7 @@ if ARGS.stage == 'fresh' and not ARGS.rules:
 sys.path.insert(0, 'model')
 _argv = sys.argv
 sys.argv = ['x', '--parts', '4', '--part', '0', '--workers', '1']          # 397c's driver parses its own arguments at import and loads 385c's and 288c's; its main() sits under __main__ and does not run
-_s = importlib.util.spec_from_file_location('sa', 'results/schedule-authority/run.py')
+_s = importlib.util.spec_from_file_location('sa', 'results/397c-schedule-authority/run.py')
 sa = importlib.util.module_from_spec(_s)
 sys.modules['sa'] = sa
 _s.loader.exec_module(sa)

@@ -12,7 +12,7 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 import measures as M
 
-OLD = (HERE.parent / 'run10' / 'rows_coarse.csv.gz', HERE.parent / 'run10' / 'rows_p2.csv')
+OLD = (HERE.parent / '415c-run10' / 'rows_coarse.csv.gz', HERE.parent / '415c-run10' / 'rows_p2.csv')
 CONTEXT = dict(
     G='run 10 arm G: levy and batch cells, household arm, unreactive plain hook',
     U='run 10 arm U: unreactive council (the plain schedule)',
@@ -141,7 +141,7 @@ def manifest(out, cols, failed, seeds):
                 outcome_columns=OUTCOMES, flags={k: dict(source=v, definition='a percentage of the cell-seed\'s paths; one column per condition, never one success field') for k, v in FLAGS.items()},
                 success_filter_of_R1='nine complete (finite time) and combined funding met in every 20-to-100-year window that fits (p1) and no unpaid refund on the path; the share of paths kept is `kept_by_success_filter_pct`',
                 fund_size_R3='r3_*: the fund (% of GDP) and F* (% of GDP, 436c identity max(D - (M1a + M1b), 0) / max(rg - 0.002, RG_MIN)) at years 30, 50, 100, 200, 300 and the peak: p5, p50, p95; the multiple fund / F*; the share of paths above 1, 1.5, 2, 3 times F* and above 100, 200, 300, 500% of GDP; no threshold is part of any flag',
-                paired='run10_* and change_* come from results/run10/rows_coarse.csv.gz and rows_p2.csv by the key (arm, sit, x, levy, seed, a, n, W, R, z, gross, req, rows, coupled, thr, p2_f, p2_year, ctl_lag); windows and phase arms have no run 10 pair (labelled arms)',
+                paired='run10_* and change_* come from results/415c-run10/rows_coarse.csv.gz and rows_p2.csv by the key (arm, sit, x, levy, seed, a, n, W, R, z, gross, req, rows, coupled, thr, p2_f, p2_year, ctl_lag); windows and phase arms have no run 10 pair (labelled arms)',
                 horizons=dict(years=300, fund_years=[30, 50, 100, 200, 300, 'peak'], breach_by_year_100_beside_any_year=True),
                 seeds_per_arm={a: sorted(s) for a, s in arms.items()},
                 npz_keys=dict(six='time to six complete (float32, P)', nine='time to nine complete (P)', fund_pct_gdp='fund % GDP at years 100, 200, 300 (3, P)', phi_six='phi of the six at 100, 200, 300', phi_nine='phi of the nine at 100, 200, 300', unmet_max='largest unmet refund % GDP (P)',

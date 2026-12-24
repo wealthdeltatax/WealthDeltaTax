@@ -53,7 +53,7 @@ Sum of job seconds: 43,054 (11.96 h of 4-vCPU time); points 8,312 s, O1e (point 
 - O1e at the first point (median_mid), fund return market, 200 draws: S_low point 13.3118 (range 0.7302 to 14.0413), S_central the same, S_high no sign change in 0 to 15 (`no_sign_change_0_15`). Ends 0 to 15 of S_high: [1.8763, 3.7783].
 - `check_gate.py`: not run. G1 runs the whole `accept.sh` (twice a full run) and G2 needs a run marked final; neither is meaningful for a provisional baseline. Open for the author.
 
-## Cost per unit against the 150c projection (`results/run-cost/run-cost.md`)
+## Cost per unit against the 150c projection (`results/150c-run-cost/run-cost.md`)
 The projection is one process, one core set; the run is 4 vCPU per unit with the work split, so the comparison is of work, taking job seconds as the work of a unit.
 
 | piece | 150c projection (one process) | measured (job seconds) | ratio |
@@ -63,7 +63,7 @@ The projection is one process, one core set; the run is 4 vCPU per unit with the
 | O1e, 603 roots | 91,600 to 550,000 s, central 230,000 s (64 h) | 34,228 | 0.15 of central |
 | whole run | 64 h central, 2.7 days | 43,054 s of job time; 64 min wall | 0.19 of central in work; 0.017 in wall |
 
-Largest gap: **O1e**. The projection assumed 4.5 evaluations per root (central); the run took about a seventh of that time. S_high roots have no sign change, so they cost the 2-evaluation floor (263 to 565 s per batch against 1,119 to 3,038 for S_low and S_central). The projection also ran at the speed of the 150c session machine, so part of the gap is the hosted runner, not the model. The points are about a third of the projected cost for the same reason; no model speed-up lever has been applied (`results/speedup/ledger.md`).
+Largest gap: **O1e**. The projection assumed 4.5 evaluations per root (central); the run took about a seventh of that time. S_high roots have no sign change, so they cost the 2-evaluation floor (263 to 565 s per batch against 1,119 to 3,038 for S_low and S_central). The projection also ran at the speed of the 150c session machine, so part of the gap is the hosted runner, not the model. The points are about a third of the projected cost for the same reason; no model speed-up lever has been applied (`results/192c-speedup/ledger.md`).
 
 ## Template: what the next record must contain
 Command and inputs; SHA and which branch; numerics setting; every job's seconds and CPU; wall time; hashes of the merged file and the validation result; what failed and what was rerun; targets and shortfalls with numbers; cost against the previous record's table. Compare any later run against this file with `sha256sum` first; a differing hash is then explained by the SHA diff, never assumed to be noise.

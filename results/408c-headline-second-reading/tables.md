@@ -244,7 +244,7 @@ Source: fan.csv (metrics fund_pct_gdp p10/p50/p90, nine_share p50, net_wdt_pct_g
 | b | 10 | k_2 | 1.4 | 3911 | 62 | 63.15 | 2.03 |
 | b | 10 | k_4 | 1.6 | 4438 | 62 | 71.65 | 2.74 |
 
-Source: arms.csv arm `schedule_397` (fail_pct, L100_p50); l* of the default schedule from q2_regimes; M2 from results/schedule-authority/cells.csv (397c, run 8 settings, x 10, as built; a dash where 397c did not run the shape). Spearman rank correlation of breach with L100 / l*: -0.985 (36 cells). l* uses the default schedule's take; a shape changes the take, so the ratio is a placement, not an exact test.
+Source: arms.csv arm `schedule_397` (fail_pct, L100_p50); l* of the default schedule from q2_regimes; M2 from results/397c-schedule-authority/cells.csv (397c, run 8 settings, x 10, as built; a dash where 397c did not run the shape). Spearman rank correlation of breach with L100 / l*: -0.985 (36 cells). l* uses the default schedule's take; a shape changes the take, so the ratio is a placement, not an exact test.
 
 **Where the paths sit at the reference point (x 10, N1, unreactive, default schedule, 10,000 paths a situation): the lowest runway from year 50**
 

@@ -35,7 +35,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-DATA = ROOT / 'results' / 'reserve-diagnostic'   # outputs and stored tables stay here until 163c
+DATA = ROOT / 'results' / '166c-reserve-diagnostic'   # outputs and stored tables stay here until 163c
 OUT = DATA
 sys.path.insert(0, str(ROOT / 'model'))
 sys.path.insert(0, str(ROOT / 'model' / 'studies' / 'f1-household'))

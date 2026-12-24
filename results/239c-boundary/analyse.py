@@ -10,7 +10,7 @@ from scipy.interpolate import PchipInterpolator
 
 OUT, B, LEVEL, Z = 'results/239c-boundary', 4000, 0.75, 1.959964
 d = json.load(open(f'{OUT}/boundary_points.json')); P = np.load(f'{OUT}/boundary_paths.npz')
-old = json.load(open('results/screening/household_2_X_points.json'))['points']
+old = json.load(open('results/217c-screening/household_2_X_points.json'))['points']
 SEEDS = d['meta']['seeds']; NP = d['meta']['paths']
 pts = d['points']
 XS0 = sorted({v['settings']['x'] for v in pts.values() if v['settings']['case'] == 0}); XS1 = sorted({v['settings']['x'] for v in pts.values() if v['settings']['case'] == 1})

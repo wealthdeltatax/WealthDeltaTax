@@ -50,7 +50,7 @@ Charges, the part A survey rerun at 20 paths (`charges_20.csv` is part A; `new_c
 Not changed. Brief rule: add `wo` only if the 148c half is shown on today's code to be a pure accounting omission with the same value. It is not: in the 148c command's two points at 200 paths (54 walks, `wo_probe.csv`) there are 7 line-years with a write-off `wo` above 1e-12; for 6 the residual is already 0 (the floor term offsets `wo`, `wo` up to 4.2e-4) and for 1 it equals `wo` (1.5e-9). Adding `wo` would put a residual of up to 4.2e-4 on the six. The residual stays at most 1.5e-9 everywhere. A case-wise rule (add `wo` only for a restart) is a different change: the sample separates it no better (3 of 4 restart line-years have residual 0). Open, with the guru.
 
 ## 6. Time
-Same machine, `NPY_DISABLE_CPU_FEATURES=X86_V4`, one run each: household `rough` 16 s to 17 s; household `quick` 788 s to 805 s (1.02). Ledger row in `results/speedup/ledger.md`. The `quick` Actions budget was not measured here.
+Same machine, `NPY_DISABLE_CPU_FEATURES=X86_V4`, one run each: household `rough` 16 s to 17 s; household `quick` 788 s to 805 s (1.02). Ledger row in `results/192c-speedup/ledger.md`. The `quick` Actions budget was not measured here.
 
 ## 7. Verification
 Final tree: model_v3 `-m "not converge and not split"` 571 passed; `tests/project` 78 (unchanged by this brief); tripwire passes; the new tests 3. CI on the pull request is the pre-merge run.

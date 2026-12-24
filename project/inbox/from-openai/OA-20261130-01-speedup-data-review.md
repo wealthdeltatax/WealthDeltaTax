@@ -5,7 +5,7 @@ question: What do the completed model speed-up measurements say about actual run
 in-reply-to: none
 supersedes: none
 repo-commit: 99af4e3
-sources: results/speedup/ledger.md (read 2026-11-30); results/speedup/197c-map.md; results/speedup/198c-tornado.md; results/speedup/200c-batched-walk.md; results/speedup/201c-batches.md; results/speedup/kernel-spike.md; results/181c-final-run/2026-11-29-run2/run-record.md; project/decisions.md (read 2026-11-30)
+sources: results/192c-speedup/ledger.md (read 2026-11-30); results/192c-speedup/197c-map.md; results/192c-speedup/198c-tornado.md; results/192c-speedup/200c-batched-walk.md; results/192c-speedup/201c-batches.md; results/192c-speedup/kernel-spike.md; results/181c-final-run/2026-11-29-run2/run-record.md; project/decisions.md (read 2026-11-30)
 verified: read-only
 confidence: high
 status: new
@@ -20,7 +20,7 @@ The speed-up programme has materially changed the model's operating cost. The st
 ### 1. End-to-end result
 
 - `results/181c-final-run/2026-11-29-run2/run-record.md`, heading "Full split run 2": run 46250340949 took **12 min 25 s** wall and **6,986 job-seconds**. Its predecessor, run 46155421750, took **64 min** and **43,054 job-seconds**. The record reports **0 of 12,503 leaf values different** from the 194c final-size run, excluding run metadata. The validator passed with 0 errors and 12 warnings.
-- `results/speedup/ledger.md`, row 203c: records the same 5.2x wall and 6.2x job-work improvement. This is the best clean end-to-end comparison in the committed records.
+- `results/192c-speedup/ledger.md`, row 203c: records the same 5.2x wall and 6.2x job-work improvement. This is the best clean end-to-end comparison in the committed records.
 - `project/decisions.md`, entry dated 2026-11-29: run 46291247976 completed green in **11 min 1 s**, compared with 12 min 25 s for run 2. It explicitly says outputs were not diffed and run 2 remains the baseline pending that comparison. The 212c brief is underway to do this.
 
 ### 2. Which optimisations actually mattered
@@ -36,10 +36,10 @@ The speed-up programme has materially changed the model's operating cost. The st
 
 ### 3. The bottleneck has moved
 
-- `results/speedup/201c-batches.md`, conclusion: under the current 24-batch layout, the longest O1e batch is about 6 to 12 minutes while the longest point unit is about 32 minutes. It concludes that O1e is off the critical path and changing batch size does not shorten the run; `--batch 50` can make it slower. Keep `--batch 25`.
+- `results/192c-speedup/201c-batches.md`, conclusion: under the current 24-batch layout, the longest O1e batch is about 6 to 12 minutes while the longest point unit is about 32 minutes. It concludes that O1e is off the critical path and changing batch size does not shorten the run; `--batch 50` can make it slower. Keep `--batch 25`.
 - `results/181c-final-run/2026-11-29-run2/run-record.md`: longest unit is point:max_mid at 671 s, versus longest O1e batch at 370 s. This is direct run evidence that point units have become the critical path.
-- `results/speedup/200c-batched-walk.md`: phase batching is beneficial on call-bound workloads but not at the 1,000-path scale used by final-size point and level-1 work. That explains why the 200c local microbenchmarks look dramatic while the latest full run improves only modestly.
-- `results/speedup/199c-runners.md`: hosted CPU choice materially changes runtime. Same-code quick runs varied from 954 to 1,335 s across three CPU models (1.40x spread); other paired measurements show roughly 1.5x. This makes one-off wall-clock comparisons noisy unless CPU and workload are controlled.
+- `results/192c-speedup/200c-batched-walk.md`: phase batching is beneficial on call-bound workloads but not at the 1,000-path scale used by final-size point and level-1 work. That explains why the 200c local microbenchmarks look dramatic while the latest full run improves only modestly.
+- `results/192c-speedup/199c-runners.md`: hosted CPU choice materially changes runtime. Same-code quick runs varied from 954 to 1,335 s across three CPU models (1.40x spread); other paired measurements show roughly 1.5x. This makes one-off wall-clock comparisons noisy unless CPU and workload are controlled.
 
 ### 4. Interpretation and limits
 

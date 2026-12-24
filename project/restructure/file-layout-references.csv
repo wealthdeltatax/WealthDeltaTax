@@ -90,7 +90,7 @@ STATUS.md,6,site/web,other,
 STATUS.md,18,model_v3/runner/arm.py,file,model/model_v3/runner/arm.py
 STATUS.md,18,model_v3/runner/switches.py,file,model/model_v3/runner/switches.py
 STATUS.md,26,docs/model-v3/feasibility-map.md,file,results/089c-feasibility-map/feasibility-map.md
-STATUS.md,38,docs/model-v3/run-cost.md,file,results/run-cost/run-cost.md
+STATUS.md,38,docs/model-v3/run-cost.md,file,results/150c-run-cost/run-cost.md
 STATUS.md,39,docs/model-v3/death-phases.md,file,results/140c-death-phases/death-phases.md
 STATUS.md,39,docs/model-v3/computational-architecture-hypothesis.md,file,model-specs/computational-architecture-hypothesis.md
 STATUS.md,46,docs/research/readable/,folder,
@@ -139,7 +139,7 @@ STATUS.md,129,pipeline/check_gate.py,file,model/tools/check_gate.py
 STATUS.md,132,docs/model-v3/stage-c-decisions.md,file,model-specs/stage-c-decisions.md
 STATUS.md,133,docs/restructure/order.md,file,website/notes/order.md
 STATUS.md,133,docs/model-v3/judgement-decisions.md,file,model-specs/judgement-decisions.md
-STATUS.md,134,docs/model-v3/tornado.md,file,results/tornado/tornado.md
+STATUS.md,134,docs/model-v3/tornado.md,file,results/055c-tornado/tornado.md
 STATUS.md,134,docs/restructure/site.md,file,website/notes/site.md
 STATUS.md,135,docs/model-v3/stock-floor-hypothesis.md,file,model-specs/stock-floor-hypothesis.md
 STATUS.md,136,docs/model-v3/stock-floor-hypothesis.md,file,model-specs/stock-floor-hypothesis.md
@@ -449,8 +449,8 @@ docs/briefs/057c-v3-12-run-script-and-acceptance.md,57,tests/model_v3/accept.sh,
 docs/briefs/057c-v3-12-run-script-and-acceptance.md,59,docs/decisions.md,file,project/decisions.md
 docs/briefs/057c-v3-12-run-script-and-acceptance.md,64,tests/model_v3/accept.sh,other,
 docs/briefs/057c-v3-12-run-script-and-acceptance.md,64,pipeline/check_gate.py,file,model/tools/check_gate.py
-docs/briefs/057c-v3-12-run-script-and-acceptance.md,84,docs/model-v3/run-cost.md,file,results/run-cost/run-cost.md
-docs/briefs/151c-headline-only-evaluation.md,6,docs/model-v3/run-cost.md,file,results/run-cost/run-cost.md
+docs/briefs/057c-v3-12-run-script-and-acceptance.md,84,docs/model-v3/run-cost.md,file,results/150c-run-cost/run-cost.md
+docs/briefs/151c-headline-only-evaluation.md,6,docs/model-v3/run-cost.md,file,results/150c-run-cost/run-cost.md
 docs/briefs/151c-headline-only-evaluation.md,6,docs/agents/code.md,file,project/agents/agent-code.md
 docs/briefs/151c-headline-only-evaluation.md,6,model_v3/runner/runner.py,file,model/model_v3/runner/runner.py
 docs/briefs/151c-headline-only-evaluation.md,6,model_v3/runner/sweeps.py,file,model/model_v3/runner/sweeps.py
@@ -458,12 +458,12 @@ docs/briefs/151c-headline-only-evaluation.md,6,model_v3/runner/pool.py,file,mode
 docs/briefs/151c-headline-only-evaluation.md,6,docs/model-v3/run-cost/timing.py,file,model/studies/run-cost/timing.py
 docs/briefs/151c-headline-only-evaluation.md,6,docs/model-v3/computational-architecture-hypothesis.md,file,model-specs/computational-architecture-hypothesis.md
 docs/briefs/151c-headline-only-evaluation.md,22,docs/agents/code.md,file,project/agents/agent-code.md
-docs/briefs/151c-headline-only-evaluation.md,25,docs/model-v3/run-cost.md,file,results/run-cost/run-cost.md
+docs/briefs/151c-headline-only-evaluation.md,25,docs/model-v3/run-cost.md,file,results/150c-run-cost/run-cost.md
 docs/briefs/151c-headline-only-evaluation.md,30,model_v3/runner/runner.py,file,model/model_v3/runner/runner.py
 docs/briefs/151c-headline-only-evaluation.md,30,model_v3/runner/sweeps.py,file,model/model_v3/runner/sweeps.py
 docs/briefs/151c-headline-only-evaluation.md,30,model_v3/run.py,other,
 docs/briefs/151c-headline-only-evaluation.md,30,tests/model_v3/,folder,
-docs/briefs/151c-headline-only-evaluation.md,30,docs/model-v3/run-cost.md,file,results/run-cost/run-cost.md
+docs/briefs/151c-headline-only-evaluation.md,30,docs/model-v3/run-cost.md,file,results/150c-run-cost/run-cost.md
 docs/briefs/151c-headline-only-evaluation.md,30,docs/model-v3/architecture.md,file,model-specs/architecture.md
 docs/briefs/160c-move-data-literature-research.md,6,docs/briefs/044c-file-layout-move.md,file,project/briefs/open/044c-file-layout-move.md
 docs/briefs/160c-move-data-literature-research.md,6,docs/restructure/file-layout-map.md,file,project/restructure/file-layout-map.md
@@ -577,7 +577,7 @@ docs/model-audit/synthesis.md,38,docs/model-v3/metrics.md,file,model-specs/metri
 docs/model-audit/synthesis.md,46,docs/decisions.md,file,project/decisions.md
 docs/model-audit/synthesis.md,85,source/8_Rates_and_Revenue.md,file,papers/legacy/8_Rates_and_Revenue.md
 docs/model-audit/synthesis.md,88,Rates Data/JSTdatasetR6.xlsx,file,data/rates/JSTdatasetR6.xlsx
-docs/model-audit/synthesis.md,105,docs/model-v3/tornado.md,file,results/tornado/tornado.md
+docs/model-audit/synthesis.md,105,docs/model-v3/tornado.md,file,results/055c-tornado/tornado.md
 docs/model-audit/v1-errors.md,3,docs/model-lessons/drift-register.md,file,research/model-lessons/drift-register.md
 docs/model-audit/v1-errors.md,3,docs/model-audit/,folder,
 docs/model-audit/v1-inventory.md,10,docs/brief-suggestions.md,file,project/brief-suggestions.md
@@ -688,7 +688,7 @@ docs/model-v3/death-phases/death_phases.py,12,docs/model-v3/death-phases/death_p
 docs/model-v3/death-phases/death_phases.py,13,docs/model-v3/death-phases/death_phases.py,file,model/studies/death-phases/death_phases.py
 docs/model-v3/death-phases/death_phases.py,93,docs/model-v3/f1-diagnostic/report.md,file,results/083c-f1-diagnostic/f1-diagnostic-report.md
 docs/model-v3/drivers.md,3,docs/model-audit/synthesis.md,file,research/model-audit/synthesis.md
-docs/model-v3/drivers.md,43,docs/model-v3/tornado.md,file,results/tornado/tornado.md
+docs/model-v3/drivers.md,43,docs/model-v3/tornado.md,file,results/055c-tornado/tornado.md
 docs/model-v3/drivers.md,50,docs/model-v3/stage-c-decisions.md,file,model-specs/stage-c-decisions.md
 docs/model-v3/f1-diagnostic/f1_gap.py,8,docs/model-v3/f1-diagnostic/f1_gap.py,file,model/studies/f1-diagnostic/f1_gap.py
 docs/model-v3/f1-diagnostic/report.md,5,docs/model-v3/f1-diagnostic/f1_gap.py,file,model/studies/f1-diagnostic/f1_gap.py
@@ -1107,7 +1107,7 @@ docs/model-v3/source-map.md,168,docs/model-v3/inputs.md,file,model-specs/inputs.
 docs/model-v3/source-map.md,168,registry/inputs.json,file,data/input-register/inputs.json
 docs/model-v3/source-map.md,168,pipeline/build_inputs.py,file,model/tools/build_inputs.py
 docs/model-v3/source-map.md,188,docs/model-v3/judgement-decisions.md,file,model-specs/judgement-decisions.md
-docs/model-v3/source-map.md,188,docs/model-v3/tornado.md,file,results/tornado/tornado.md
+docs/model-v3/source-map.md,188,docs/model-v3/tornado.md,file,results/055c-tornado/tornado.md
 docs/model-v3/source-map.md,188,docs/model-v3/tornado/,folder,
 docs/model-v3/source-map.md,188,docs/model-v3/added/supporting.md,file,model-specs/added/supporting.md
 docs/model-v3/source-map.md,188,docs/model-v3/outputs.yml,file,model-specs/outputs.yml
@@ -1152,14 +1152,14 @@ docs/research/093r-consumption-depletion-evidence.md,3,docs/hypotheses/household
 docs/research/093r-consumption-depletion-evidence.md,18,docs/VAL_generational_model_plan.md,file,research/legacy-model-plans/VAL_generational_model_plan.md
 docs/research/093r-consumption-depletion-evidence.md,20,docs/model-v3/inputs.md,file,model-specs/inputs.md
 docs/research/093r-consumption-depletion-evidence.md,21,model_v3/core/kernel.py,file,model/model_v3/core/kernel.py
-docs/research/093r-consumption-depletion-evidence.md,23,docs/model-v3/wealth-ratio-diagnostic/report.md,file,results/wealth-ratio-diagnostic/wealth-ratio-diagnostic-report.md
+docs/research/093r-consumption-depletion-evidence.md,23,docs/model-v3/wealth-ratio-diagnostic/report.md,file,results/090c-wealth-ratio-diagnostic/wealth-ratio-diagnostic-report.md
 docs/research/093r-consumption-depletion-evidence.md,24,model_v3/core/kernel.py,file,model/model_v3/core/kernel.py
 docs/research/093r-consumption-depletion-evidence.md,25,docs/decisions.md,file,project/decisions.md
 docs/research/093r-consumption-depletion-evidence.md,25,docs/decisions.md,file,project/decisions.md
 docs/research/093r-consumption-depletion-evidence.md,130,docs/VAL_generational_model_plan.md,file,research/legacy-model-plans/VAL_generational_model_plan.md
 docs/research/093r-consumption-depletion-evidence.md,130,model_v3/core/kernel.py,file,model/model_v3/core/kernel.py
 docs/research/093r-consumption-depletion-evidence.md,130,docs/model-v3/inputs.md,file,model-specs/inputs.md
-docs/research/093r-consumption-depletion-evidence.md,130,docs/model-v3/wealth-ratio-diagnostic/report.md,file,results/wealth-ratio-diagnostic/wealth-ratio-diagnostic-report.md
+docs/research/093r-consumption-depletion-evidence.md,130,docs/model-v3/wealth-ratio-diagnostic/report.md,file,results/090c-wealth-ratio-diagnostic/wealth-ratio-diagnostic-report.md
 docs/research/093r-consumption-depletion-evidence.md,130,docs/decisions.md,file,project/decisions.md
 docs/research/094r-kernel-map-and-household-accounts.md,3,docs/briefs/094r-kernel-map-and-household-accounts.md,other,
 docs/research/094r-kernel-map-and-household-accounts.md,3,docs/research/093r-consumption-depletion-evidence.md,file,research/notes/093r-consumption-depletion-evidence.md
@@ -1177,9 +1177,9 @@ docs/research/094r-kernel-map-and-household-accounts.md,32,docs/VAL_generational
 docs/research/094r-kernel-map-and-household-accounts.md,38,docs/VAL_generational_model_plan.md:76,other,
 docs/research/094r-kernel-map-and-household-accounts.md,73,docs/model-v3/f1-diagnostic/report.md,file,results/083c-f1-diagnostic/f1-diagnostic-report.md
 docs/research/094r-kernel-map-and-household-accounts.md,73,docs/briefs/090c-wealth-ratio-diagnostic.md,other,
-docs/research/094r-kernel-map-and-household-accounts.md,74,docs/model-v3/wealth-ratio-diagnostic/report.md,file,results/wealth-ratio-diagnostic/wealth-ratio-diagnostic-report.md
+docs/research/094r-kernel-map-and-household-accounts.md,74,docs/model-v3/wealth-ratio-diagnostic/report.md,file,results/090c-wealth-ratio-diagnostic/wealth-ratio-diagnostic-report.md
 docs/research/094r-kernel-map-and-household-accounts.md,75,docs/research/093r-consumption-depletion-evidence.md,file,research/notes/093r-consumption-depletion-evidence.md
-docs/research/094r-kernel-map-and-household-accounts.md,76,docs/model-v3/tornado.md,file,results/tornado/tornado.md
+docs/research/094r-kernel-map-and-household-accounts.md,76,docs/model-v3/tornado.md,file,results/055c-tornado/tornado.md
 docs/research/094r-kernel-map-and-household-accounts.md,77,tests/model_v3/test_groups.py:11,other,
 docs/research/094r-kernel-map-and-household-accounts.md,78,model_v3/out/,folder,
 docs/research/094r-kernel-map-and-household-accounts.md,78,docs/briefs/057c-v3-12-run-script-and-acceptance.md,file,project/briefs/open/057c-v3-12-run-script-and-acceptance.md

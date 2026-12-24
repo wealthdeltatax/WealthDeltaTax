@@ -1,5 +1,5 @@
 """303c: the beneficiary bloc (M16) and the transition burden (M17) along a descending threshold, on 268c's council case (situation a, scenario none). Reuses 296c's and 300c's walk and calls
-(results/296c-beneficiary-bloc/run.py, results/transition-burden/run.py) and 298c's lever setting (results/threshold-path/run.py): `support.bloc` and `support.burden` now take the payer flag of each year.
+(results/296c-beneficiary-bloc/run.py, results/300c-transition-burden/run.py) and 298c's lever setting (results/298c-threshold-path/run.py): `support.bloc` and `support.burden` now take the payer flag of each year.
 Run from the repo root:  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/303c-path-aware-support/run.py --workers 4 --paths 200 --out out    (--smoke: 40 paths)
 Cases: `fixed` and `descending` (log_linear) from 67 and from 20 times the end threshold over N = 20 and 60 years. The flag of a year is W0 >= w_min x idx x phase(t), from the walk's start-of-year wealth.
 Checks (checks.json): the fixed run with the launch flag equals the pre-303c reading (the flag and the payer group written out as before), cell for cell; the flag's adult share equals the walk's own payer

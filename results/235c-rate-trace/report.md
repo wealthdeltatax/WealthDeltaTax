@@ -2,7 +2,7 @@
 
 Analysis only; nothing under `model/` changed. Driver `results/235c-rate-trace/trace.py`; tables are the CSVs beside it (`factors_by_decade`, `rate_distribution`, `rate_decomposition`, `growth_by_decade`, `lumpiness_decades`, `lumpiness_mod3`, `other_receipts`, `receipts_when_L_zero`) and `summary.json`. Run from the repo root: `NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/235c-rate-trace/trace.py` (about 1 min).
 
-Setup: household arm, `median_mid`, seed 20261118, 200 paths, schedule k_ln 1, tau_0 0.04, tau_m 0.9, ratio 0.5 (`results/screening/sweep.py` lines 16 and 39 to 46), n 3, E0, p 0.75, o 20 bp, at x 1%, 5%, 10%, each through `core_run(..., full=True)`. The fresh base point reproduces the saved `household_series.npz` (M1a decade means identical).
+Setup: household arm, `median_mid`, seed 20261118, 200 paths, schedule k_ln 1, tau_0 0.04, tau_m 0.9, ratio 0.5 (`results/217c-screening/sweep.py` lines 16 and 39 to 46), n 3, E0, p 0.75, o 20 bp, at x 1%, 5%, 10%, each through `core_run(..., full=True)`. The fresh base point reproduces the saved `household_series.npz` (M1a decade means identical).
 
 ## Answer
 

@@ -2,7 +2,7 @@
 import json, os, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-D = os.path.join(ROOT, 'results/return-size-drift')
+D = os.path.join(ROOT, 'results/423c-return-size-drift')
 
 
 def axes(p):

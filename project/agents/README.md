@@ -12,7 +12,7 @@ Start with `project/START_HERE.md` at the repo root.
 | References, bibliography, literature coverage | `agent-research.md`, then `reference/research/reference-workflow.md` |
 | Site build, deploy, rendering problems | `agent-web.md`, then `reference/web/preprocessing.md` or `reference/web/citation-keys.md` as the task needs |
 | OpenAI agent (notes only; reads main, pushes new markdown files to a branch) | `openai-session-start.md` every session, then `agent-openai.md` and `../inbox/README.md` |
-| A speed-up (faster path, caching, workers, a size) | `reference/code/speedup.md`, then `results/speedup/ledger.md` for what is done and closed |
+| A speed-up (faster path, caching, workers, a size) | `reference/code/speedup.md`, then `results/192c-speedup/ledger.md` for what is done and closed |
 | Finish a task | `AGENTS.md` Finishing a brief, then `change-report.md` |
 | Stop mid-task, or resume one | `handover.md` |
 | An instruction or tool failed you | `friction-log.md` (append an entry) |

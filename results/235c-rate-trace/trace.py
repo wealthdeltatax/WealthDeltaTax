@@ -1,10 +1,10 @@
 """235c rate trace: why the effective rate on gains falls (no model change). ANALYSIS ONLY: reads core_run's record, writes tables.
 Re-runs the 217c base point (x 5%, n 3, case E0, p 0.75, o 20 bp; household arm, median_mid, seed 20261118, 200 paths) and x 1% and x 10%, each through
-`core_run(..., full=True)` exactly as results/screening/sweep.py `one` does (the fresh base point reproduces the saved household_series.npz bit for bit).
+`core_run(..., full=True)` exactly as results/217c-screening/sweep.py `one` does (the fresh base point reproduces the saved household_series.npz bit for bit).
 Run from the repo root:  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/235c-rate-trace/trace.py [--out results/235c-rate-trace]
 Writes: factors_by_decade.csv (item 1). Later blocks add rate_distribution.csv, growth_law.csv, lumpiness.csv, other_receipts.csv and summary.json."""
 import sys, csv, json, argparse
-sys.path.insert(0, 'model'); sys.path.insert(0, 'results/screening')
+sys.path.insert(0, 'model'); sys.path.insert(0, 'results/217c-screening')
 from model_v3 import numerics  # noqa: F401  (must come before numpy: the numerics path, 169c)
 from dataclasses import replace
 import numpy as np

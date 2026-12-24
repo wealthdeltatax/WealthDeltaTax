@@ -188,7 +188,7 @@ Longer UK history; asset-class generators; GARCH or other state-dependent volati
 The fund earns a fixed 4.74% at any size. This section says how large it gets against what it could own, and why its return should then fall. The asset sizes below were read from the web for this argument; none is a register row.
 
 ### 12.1 How large the fund is
-Fund (S + L) at the fixed return, 401c's reference (x 10, N1, median; `results/return-size/report.md`): 18.1 times UK GDP (a) and 31.4 (b) at year 100; 1,839 and 4,456 times at year 300.
+Fund (S + L) at the fixed return, 401c's reference (x 10, N1, median; `results/401c-return-size/report.md`): 18.1 times UK GDP (a) and 31.4 (b) at year 100; 1,839 and 4,456 times at year 300.
 
 | Asset base, 2025 | US$ tn | x world GDP | x UK GDP |
 |---|---|---|---|

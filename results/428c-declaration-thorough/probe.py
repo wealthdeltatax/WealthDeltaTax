@@ -5,7 +5,7 @@ Run from the repo root:  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/428c-
 import sys, json, importlib.util
 sys.path.insert(0,'model')
 _a, sys.argv = sys.argv, ['x','--arm','household']
-s=importlib.util.spec_from_file_location('sw','results/screening/sweep.py'); sw=importlib.util.module_from_spec(s); sys.modules['sw']=sw; s.loader.exec_module(sw)
+s=importlib.util.spec_from_file_location('sw','results/217c-screening/sweep.py'); sw=importlib.util.module_from_spec(s); sys.modules['sw']=sw; s.loader.exec_module(sw)
 import numpy as np
 from model_v3.core import kernel as K, schedule as sc, support as U
 from model_v3.runner import runner as R

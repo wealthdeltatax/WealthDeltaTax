@@ -20,8 +20,8 @@ import sys, json, time, argparse, importlib.util, subprocess, types, multiproces
 sys.path.insert(0, 'model'); sys.argv, _argv = ['x', '--arm', 'household'], sys.argv
 def _load(name, path):
     s = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(s); sys.modules[name] = m; s.loader.exec_module(m); return m
-sw = _load('sw', 'results/screening/sweep.py')
-s4 = _load('s4', 'results/screening/sweep_series4.py')
+sw = _load('sw', 'results/217c-screening/sweep.py')
+s4 = _load('s4', 'results/217c-screening/sweep_series4.py')
 from dataclasses import replace
 import numpy as np
 from model_v3.core import replacement as rp, revenue as rv, schedule as sched
@@ -238,7 +238,7 @@ def checks(ctx, th, gr, gd):
     eq = lambda a, b: int(not np.array_equal(a, b, equal_nan=True))
     d1, cmp, paths_bad, agg_bad, seen = {}, 0, {}, {}, set()
     for fname, pname in (('household_paths.npz', 'household_points.json'), ('household_2_X_paths.npz', 'household_2_X_points.json')):
-        old, pts = np.load('results/screening/' + fname), json.load(open('results/screening/' + pname))['points']
+        old, pts = np.load('results/217c-screening/' + fname), json.load(open('results/217c-screening/' + pname))['points']
         for x in XS:
             kk = sw.key(dict(x=x, n=3, case=0, p=0.75, o=20.0))
             if kk not in pts or x in seen:

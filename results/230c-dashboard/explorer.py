@@ -1,12 +1,12 @@
 """The explorer of the results dashboard (brief 374c S2, S3): python -I results/230c-dashboard/explorer.py [--page results/230c-dashboard/explorer.html]
-One static page from two committed files behind a study switch: the grid of 385c (results/threshold-grid/cells.csv, 228 computed cells) and the schedule study of 397c (results/schedule-authority/cells.csv, 182 computed cells and one that did not converge, listed and not drawn). No model, no network, the same input gives the same bytes.
+One static page from two committed files behind a study switch: the grid of 385c (results/385c-threshold-grid/cells.csv, 228 computed cells) and the schedule study of 397c (results/397c-schedule-authority/cells.csv, 182 computed cells and one that did not converge, listed and not drawn). No model, no network, the same input gives the same bytes.
 Each cell is a line across the study's lever axes and three outcome axes, the three failure axes of 382c (severity, persistence, lowest runway from year 50); an outcome axis shows the share of paths in one tier of its failure axis, or in any breach (the author's opening, 2026-12-13); one axis colours the lines, with a legend of the stated bands and four stated share bins.
 The page computes no outcome: it reads a column, draws it, filters cells by lever value, and bins a share only to choose a colour. Only computed cells are reachable: a lever value that no remaining cell carries is disabled; there is no interpolation. The two studies have different levers, so each has its own column set; the outcome columns have the same names in both files."""
 import argparse, csv, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-SRC = 'results/threshold-grid/cells.csv'                                                            # the first study's file (the tests and the checks name it)
+SRC = 'results/385c-threshold-grid/cells.csv'                                                            # the first study's file (the tests and the checks name it)
 ANY = ('breach_pct', 'any breach')                                                                  # the opening tier of every outcome axis (author ruling 2026-12-13): no tier privileged
 OUT_COLS = ('breach_pct', 'still_in_breach_at_horizon_pct', 'max_gap_p90_all', 'six_median', 'six_never_pct', 'nine_median', 'nine_never_pct', 'L100_pct_gdp_median', 'maj50_first_year_median', 'seeds', 'paths')
 OUT_LAB = {'breach_pct': 'paths in breach, %', 'still_in_breach_at_horizon_pct': 'still in breach at the horizon, %', 'max_gap_p90_all': 'largest shortfall, P90 over all paths, % of GDP', 'six_median': 'six taxes replaced, median year',
@@ -22,7 +22,7 @@ STUDIES = (
          refnote='The strong line is the reference cell (x 10, N1, the fixed £150,000 threshold); a dashed one is its 10,000-path point.',
          note='A map of computed cells, not a forecast and not a probability. Every cell is a run of the headline model at the settings shown (385c); nothing between cells is estimated. '
               'The outcome axes show the share of paths in one chosen tier of a failure axis; the tiers are stated thresholds, not verdicts, and no tier is the default colour.'),
-    dict(id='schedule', name='Schedule authority (397c)', src='results/schedule-authority/cells.csv', key='sch', on=True,
+    dict(id='schedule', name='Schedule authority (397c)', src='results/397c-schedule-authority/cells.csv', key='sch', on=True,
          levers=(('situation', 'situation'), ('kind', 'scored as'), ('target_M2', 'matched to M2'), ('family', 'curve'), ('tau_0', 'anchor tau 0, the rate at the threshold'), ('tau_m', 'ceiling tau m, the top rate'), ('k_ln', 'steepness k'),
                  ('end_gbp', 'end threshold, GBP an adult')),
          filters=(), extra=('status',), where=('status', 'ok'),                                          # the one cell that did not converge has no run: listed, not drawn

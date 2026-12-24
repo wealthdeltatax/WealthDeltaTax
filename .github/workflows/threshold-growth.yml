@@ -1,4 +1,4 @@
-# 335c: why the lowest wealth lines grow faster than the threshold (results/threshold-growth/). A study run: starts by dispatch or a [run] commit.
+# 335c: why the lowest wealth lines grow faster than the threshold (results/335c-threshold-growth/). A study run: starts by dispatch or a [run] commit.
 # A push runs both stages in parallel; a dispatch takes one stage.
 name: 335c threshold-growth study
 run-name: 335c ${{ inputs.by || 'code' }} threshold-growth ${{ inputs.stage || 'contrib replace' }}
@@ -24,8 +24,8 @@ jobs:
     with:
       brief: 335c
       role: ${{ inputs.by || 'code' }}
-      driver: results/threshold-growth/run.py --workers {nproc} --stage ${{ matrix.stage }} --out out
-      tables: results/threshold-growth/tables.py out
+      driver: results/335c-threshold-growth/run.py --workers {nproc} --stage ${{ matrix.stage }} --out out
+      tables: results/335c-threshold-growth/tables.py out
       out_dir: out
       artifact: ${{ format('threshold-growth-{0}-{1}', matrix.stage, github.run_id) }}
       print: tables.md contrib.json replace.json meta_contrib.json meta_replace.json

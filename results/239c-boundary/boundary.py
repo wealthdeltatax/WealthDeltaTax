@@ -1,12 +1,12 @@
 """239c: locate the political-success boundary (the 75% line) in x, household arm, 1,000 paths, three seeds. EXPLORATORY, like 217c: one schedule, `median_mid`, no model change.
-Every point calls `core_run` exactly as `results/screening/sweep.py` does (imported unchanged; only its seed global is set). The household arm, n 3, p 0.75, o 20 bp, the 217c schedule (tau_0 0.04, tau_m 0.9, k_ln 1, ratio 0.5).
+Every point calls `core_run` exactly as `results/217c-screening/sweep.py` does (imported unchanged; only its seed global is set). The household arm, n 3, p 0.75, o 20 bp, the 217c schedule (tau_0 0.04, tau_m 0.9, k_ln 1, ratio 0.5).
 Points per seed: E0 at x = 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 10 and E1 (the limit case) at x = 1, 1.5, 2. Seeds: 20261118 (the 217c seed), 20261125, 20261202 (independent: SeedSequence(seed).spawn).
 Writes under --out: `boundary_points.json` (settings, aggregate measures, seconds per point and per seed), `boundary_paths.npz` (per-path records, reduced set KEEP, float32), `boundary_series.npz`
 (`s<seed>/<point>/<name>`: (3, 100) p10, median, p90 by year for the 217c, 231c and 233c series; the three flag shares (100,); `scalar/...` the 233c first-event scalars; `full/...` the thinned per-path series of one point).
-`--repro` instead reruns the 217c household points (200 paths, seed 20261118, E0, x in 1, 2, 3, 4, 5, 10) and counts differences against `results/screening/household_2_X_points.json`: the wiring check.
+`--repro` instead reruns the 217c household points (200 paths, seed 20261118, E0, x in 1, 2, 3, 4, 5, 10) and counts differences against `results/217c-screening/household_2_X_points.json`: the wiring check.
 Run from the repo root:  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/239c-boundary/boundary.py [--workers 2] [--paths 1000] [--repro]"""
 import sys, json, time, argparse, importlib.util, subprocess, multiprocessing as mp
-sys.path.insert(0, 'model'); sys.path.insert(0, 'results/screening')
+sys.path.insert(0, 'model'); sys.path.insert(0, 'results/217c-screening')
 _argv, sys.argv = sys.argv, ['x', '--arm', 'household']
 
 
@@ -14,7 +14,7 @@ def _load(name, path):
     s = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(s); sys.modules[name] = m; s.loader.exec_module(m); return m
 
 
-sw = _load('sw', 'results/screening/sweep.py'); s2 = _load('s2', 'results/screening/sweep_series2.py'); s3 = _load('s3', 'results/screening/sweep_series3.py')
+sw = _load('sw', 'results/217c-screening/sweep.py'); s2 = _load('s2', 'results/217c-screening/sweep_series2.py'); s3 = _load('s3', 'results/217c-screening/sweep_series3.py')
 sys.argv = _argv
 from dataclasses import replace
 import numpy as np
@@ -83,7 +83,7 @@ if __name__ == '__main__':
             if full:
                 series |= {f'full/{g}/{n}': np.asarray(v, np.float32) for n, v in full.items()}
             if a.repro:
-                old = json.load(open('results/screening/household_2_X_points.json'))['points'][k]['measures']
+                old = json.load(open('results/217c-screening/household_2_X_points.json'))['points'][k]['measures']
                 points[g]['differs_from_217c'] = int(json.dumps(meas) != json.dumps(old))
         print(f'seed {sd}: {len(res)} points, setup {t_setup:.0f} s, points {secs[sd]["points"]:.0f} s', flush=True)
     meta = dict(commit=commit, paths=200 if a.repro else a.paths, seeds=list(seeds), arm='household', point=sw.POINT, schedule=sw.SPEC, taxes=sw.TAXES, workers=a.workers, seconds_total=round(time.time() - T0, 1),

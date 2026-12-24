@@ -91,7 +91,7 @@ def index_page():
 STUDIES = {
     'grid': dict(name='Threshold grid', file=db.FILES['thr'], key='thr', lev=('situation', 'x', 'levy', 'end_gbp', 'start_gbp', 'years', 'shape', 'kind'), n=228, refs=4, where=None,
                  chain=(('x', '5'), ('levy', 'N2'), ('situation', 'b'), ('end_gbp', '150000'), ('start_gbp', '10000000'))),
-    'schedule': dict(name='Schedule authority', file='results/schedule-authority/cells.csv', key='sch', lev=('situation', 'kind', 'target_M2', 'family', 'tau_0', 'tau_m', 'k_ln', 'end_gbp'), n=182, refs=2, where=('status', 'ok'),
+    'schedule': dict(name='Schedule authority', file='results/397c-schedule-authority/cells.csv', key='sch', lev=('situation', 'kind', 'target_M2', 'family', 'tau_0', 'tau_m', 'k_ln', 'end_gbp'), n=182, refs=2, where=('status', 'ok'),
                      chain=(('kind', 'matched'), ('situation', 'a'), ('family', 'logistic_ln'), ('end_gbp', '150000'), ('k_ln', '1'))),
 }
 

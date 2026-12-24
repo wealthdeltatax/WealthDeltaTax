@@ -27,7 +27,7 @@ def _load(name, path):
     return m
 
 
-s4 = _load('s4', 'results/screening/sweep_series4.py')
+s4 = _load('s4', 'results/217c-screening/sweep_series4.py')
 sw, s3, s2 = s4.sw, s4.s3, s4.s2
 from model_v3.core import replacement as rp, kernel as K, revenue as rv
 from model_v3.runner import runner as R, fund_switches as fs
@@ -118,8 +118,8 @@ def main():
     ctx, th, gr, gd = sw.setup('household', ARGS.paths)
     res, paths, series = {}, {}, {}
     eq = dict(measures=0, paths=0, series_217=0, series_233=0, size_240=0, compared=dict(measures=0, paths=0, series_217=0, series_233=0, size_240=0))
-    old = dict(points=json.load(open('results/screening/household_2_X_points.json'))['points'], paths=np.load('results/screening/household_2_X_paths.npz'), series=np.load('results/screening/household_2_X_series.npz'),
-               series3=np.load('results/screening/household_2_X_series3.npz'), series4=np.load('results/screening/household_2_X_series4.npz'))
+    old = dict(points=json.load(open('results/217c-screening/household_2_X_points.json'))['points'], paths=np.load('results/217c-screening/household_2_X_paths.npz'), series=np.load('results/217c-screening/household_2_X_series.npz'),
+               series3=np.load('results/217c-screening/household_2_X_series3.npz'), series4=np.load('results/217c-screening/household_2_X_series4.npz'))
     same = lambda a, b: bool(np.array_equal(a, b, equal_nan=True))
     for case in CASES:
         for x in XS:

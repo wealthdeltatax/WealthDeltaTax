@@ -24,7 +24,7 @@ By `code`, 2026-12-13. **No run is started. The guru approves the grid (and the 
 At 22.5 s a weight: four parts of 519 weight, about 3.2 hours each (cap 5.9); six parts of 346, about 2.2 hours. One part first as the checkpoint, as in run 8.
 
 ## 4. Cases dropped or merged
-- **Dropped:** the other 385c descents (the 122 of 128 cells that were not better than fixed, `results/threshold-grid/report.md`); council at N2, N3 and constant (364c's failure collapse held in all 24 cells at N1 to N3, so N1 carries the council arm; the levy axis stays on the unreactive grid); the council at x 5 is kept (cheap, it tests the "nothing fails either way" line).
+- **Dropped:** the other 385c descents (the 122 of 128 cells that were not better than fixed, `results/385c-threshold-grid/report.md`); council at N2, N3 and constant (364c's failure collapse held in all 24 cells at N1 to N3, so N1 carries the council arm; the levy axis stays on the unreactive grid); the council at x 5 is kept (cheap, it tests the "nothing fails either way" line).
 - **Merged:** the 364c unreactive cell and run 8's unreactive grid are the same cell at different path counts; run 9 keeps run 8's 10,000-path unreactive point and adds the 3-seed cell only for pairing.
 - **Not in the run:** the 20-year line (the six first-retired take at least 6 x ceil(100 / x) years; x 40 gives 18 and x 34 gives 18, so the line is drawn from the output, not run).
 - **Lean option (1,704 weight, about 2.7 hours a part on four):** the new x at N1 only (6 grid cases and 36 cube cells instead of 24 cases and 90 cells): saves 373 weight.

@@ -27,7 +27,7 @@ Four parts of about 560 weight (559.8): about 210 minutes (3.5 h) a part at 22.5
 | `rate_control` | 399c's lever (`rate_control`) on the pace control at lag 1: N1, both situations, x 10, 20, 30, at the lever's defaults (below); the unreactive pair is `unreactive_pair` | 6 |
 
 ## The 397c cell list (for the guru to read)
-Rule from the ruling: from 397c's control-authority table keep the cells that moved the breach share most (`k_ln` and the threshold; `tau_m` is not worth a cell), on the flat-0.1 and as-built curves, N1, both situations, x 10 and 20, at most 150 weight, no steps. Shape ids are 397c's (`results/schedule-authority/run.py` `shapes()`); breach shares are 397c's 3,000-path reads at x 10, as built, in situation (a), for orientation (in (b) every as-built cell is under 2%, so those cells test the failure-free side).
+Rule from the ruling: from 397c's control-authority table keep the cells that moved the breach share most (`k_ln` and the threshold; `tau_m` is not worth a cell), on the flat-0.1 and as-built curves, N1, both situations, x 10 and 20, at most 150 weight, no steps. Shape ids are 397c's (`results/397c-schedule-authority/run.py` `shapes()`); breach shares are 397c's 3,000-path reads at x 10, as built, in situation (a), for orientation (in (b) every as-built cell is under 2%, so those cells test the failure-free side).
 
 | Shape id | Curve | What changes against the default | Breach % in (a), x 10 |
 |---|---|---|---|

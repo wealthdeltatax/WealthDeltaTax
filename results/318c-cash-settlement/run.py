@@ -1,7 +1,7 @@
 """318c: what "worse off" looks like in cash: a bill, a sale or a deferral. ANALYSIS ONLY: nothing under `model/` changes.
 Run from the repo root (Actions only):  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/318c-cash-settlement/run.py --workers N --out DIR     (--smoke: 20 paths, 40 years, one cell)
 
-The five households of 305c (results/stylised-households/run.py: income decile, wealth, the model line nearest their wealth) on the council runs of 305c, both situations, the fixed threshold and
+The five households of 305c (results/305c-stylised-households/run.py: income decile, wealth, the model line nearest their wealth) on the council runs of 305c, both situations, the fixed threshold and
 the central descent (299c's `MIDDLE`), end threshold GBP 150,000 an adult, incidence `etb` (315c merged). Every cell is run in the three Route B modes of the kernel: `sale` (the central, I-D13e),
 `lien` (the tax is added to a deferred balance at r_def = 2% real, I-D1m, settled at death or sale) and `income` (paid from external income up to a cap, the shortfall by sale; the cap is an
 ASSUMPTION of this study, 10% of the line's income a year, v2's `income_cap` is null).
@@ -27,7 +27,7 @@ if A.smoke:
     A.paths, A.horizon = 20, 40
 _argv = sys.argv
 sys.argv = ['x', '--stage', 'today', '--paths', str(A.paths), '--horizon', str(A.horizon), '--seed', str(A.seed)]      # 305c's parser runs at import; its stages sit under __main__
-_s = importlib.util.spec_from_file_location('sh305', 'results/stylised-households/run.py')
+_s = importlib.util.spec_from_file_location('sh305', 'results/305c-stylised-households/run.py')
 SH = importlib.util.module_from_spec(_s)
 sys.modules['sh305'] = SH
 _s.loader.exec_module(SH)

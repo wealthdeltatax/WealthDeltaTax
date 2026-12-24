@@ -16,7 +16,7 @@ def _load(name, path):
     return m
 
 
-sw = _load('sw', 'results/screening/sweep.py')
+sw = _load('sw', 'results/217c-screening/sweep.py')
 from model_v3.runner import runner as R, arm as AB
 from model_v3.core import household as hh
 from dataclasses import replace  # noqa: F401

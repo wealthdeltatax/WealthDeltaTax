@@ -84,15 +84,15 @@ def main():
                                      for c, q in (('safe return held', hd), ('safe return moves', fm))])
 
     # equality of s = 0 with 217c (the saved screening run): headline measures, the shared summary series and the per-path arrays
-    s0, old = ser(0), np.load('results/screening/household_2_X_series.npz')
+    s0, old = ser(0), np.load('results/217c-screening/household_2_X_series.npz')
     sd = {}
     for pre in ('q', 'mean'):                                                       # the same summary arrays in both files (quantiles (3, 100), means (100,)), float32
         ks = [k for k in s0.files if k.startswith(pre + '/') and k in old.files]
         sd[pre] = dict(compared=len(ks), identical=sum(bool(np.array_equal(s0[k], old[k], equal_nan=True)) for k in ks), not_in_old=len([k for k in s0.files if k.startswith(pre + '/') and k not in old.files]))
-    po, pf = np.load('results/screening/household_2_X_paths.npz'), np.load(f'{D}/s0_paths.npz')
+    po, pf = np.load('results/217c-screening/household_2_X_paths.npz'), np.load(f'{D}/s0_paths.npz')
     kp = [k for k in pf.files if k in po.files]
     sd['paths'] = dict(compared=len(kp), identical=sum(bool(np.array_equal(pf[k], po[k], equal_nan=True)) for k in kp), not_in_old=len([k for k in pf.files if k not in po.files]))
-    ptsold = json.load(open('results/screening/household_2_X_points.json'))['points']
+    ptsold = json.load(open('results/217c-screening/household_2_X_points.json'))['points']
     md = sum(1 for x in range(1, 11) for k, v in P[0]['points'][K(x)]['measures'].items() if v != ptsold[K(x)]['measures'].get(k))
     nm = sum(len(P[0]['points'][K(x)]['measures']) for x in range(1, 11))
     json.dump(dict(headline_measures_compared=nm, headline_measures_differing=md, **sd), open(f'{D}/equality.json', 'w'), indent=1)

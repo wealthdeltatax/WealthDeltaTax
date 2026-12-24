@@ -5,7 +5,7 @@ question: Do Run 11 outputs support a graphic or interactive feasibility-space m
 in-reply-to: none
 supersedes: none
 repo-commit: f205860
-sources: project/agents/openai-session-start.md (2026-12-19); project/agents/agent-openai.md (2026-12-19); project/briefs/open/442c-run-11-the-confirmation-run-provisional.md (2026-12-19); results/run10/design.md (2026-12-18); results/run10/report.md (2026-12-18); results/230c-dashboard/index.html (main, 2026-12-19)
+sources: project/agents/openai-session-start.md (2026-12-19); project/agents/agent-openai.md (2026-12-19); project/briefs/open/442c-run-11-the-confirmation-run-provisional.md (2026-12-19); results/415c-run10/design.md (2026-12-18); results/415c-run10/report.md (2026-12-18); results/230c-dashboard/index.html (main, 2026-12-19)
 verified: read-only
 confidence: high
 status: new
@@ -21,7 +21,7 @@ This is an output/reporting requirement, not a change to the model or the run's 
 
 ## What Run 10 already stores
 
-From `results/run10/design.md`:
+From `results/415c-run10/design.md`:
 
 - Each cell and seed stores a vector of outcomes: six and nine replacement status/timing, refund performance, fund multiples of GDP and asset base at years 100/200/300, revenue coverage, payer/non-payer shares.
 - It stores the combined-funding condition (T_t+p_tF_t\geq D_t), break-even fund, and the rule used for p.
@@ -30,7 +30,7 @@ From `results/run10/design.md`:
 - The design is a set of labelled axes, and explicitly says a region outside the computed grid is unknown, not failed or passed.
 - The payer-share extract is limited to U and C at paces 10, 30 and 100. It must not be presented as if payer incidence is mapped over every cell.
 
-From `results/run10/report.md`, the current interpretation separates the proactive council reference arm from unreactive and sensitivity arms, and separates refund breach from failure to complete replacement. Preserve those distinctions in the map.
+From `results/415c-run10/report.md`, the current interpretation separates the proactive council reference arm from unreactive and sensitivity arms, and separates refund breach from failure to complete replacement. Preserve those distinctions in the map.
 
 ## Recommended Run 11 output contract
 

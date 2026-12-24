@@ -7,7 +7,7 @@ k 3 or 5, q 0.10 or 0.25) | gap:k (also a pause when M1 has been negative for k 
 Run from the repo root:  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/238c-commitment-brake/brake.py [--paths 200] [--xs 1,2,...,10]"""
 import sys, json, time, argparse, importlib.util, subprocess
 sys.path.insert(0, 'model'); sys.argv_saved = sys.argv; sys.argv = ['x', '--arm', 'household']
-spec = importlib.util.spec_from_file_location('sw', 'results/screening/sweep.py'); sw = importlib.util.module_from_spec(spec); spec.loader.exec_module(sw)
+spec = importlib.util.spec_from_file_location('sw', 'results/217c-screening/sweep.py'); sw = importlib.util.module_from_spec(spec); spec.loader.exec_module(sw)
 from dataclasses import replace
 import numpy as np
 from model_v3.core import replacement as rp, waterfall as wf, fund_design as fd, kernel as K, revenue as rv
@@ -157,7 +157,7 @@ if __name__ == '__main__':
             store |= {f'{name}/x{x}/{k}': v for k, v in rec.items()} | {f'{name}/x{x}/ex_{k}': np.asarray(v) for k, v in ex.items()}
         print(name, f'{time.time() - t0:.0f} s', flush=True)
     # the equality check: the no-rule point against the 217c per-path records (household, n 3, E0, p 0.75, o 20)
-    old, diff, cmp = np.load('results/screening/household_paths.npz'), 0, 0
+    old, diff, cmp = np.load('results/217c-screening/household_paths.npz'), 0, 0
     eq = {}
     for x in (1, 2, 5, 10):
         if x not in xs:

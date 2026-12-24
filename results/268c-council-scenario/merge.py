@@ -56,7 +56,7 @@ def write(name, rows):
 
 def welfare_module():
     argv, sys.argv = sys.argv, ['x']
-    sp = importlib.util.spec_from_file_location('risk', 'results/welfare-risk/risk.py')
+    sp = importlib.util.spec_from_file_location('risk', 'results/271c-welfare-risk/risk.py')
     m = importlib.util.module_from_spec(sp)
     sys.modules['risk'] = m
     sp.loader.exec_module(m)

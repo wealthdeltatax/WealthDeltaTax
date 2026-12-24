@@ -1,4 +1,4 @@
-# 415c: run 10, the viability map (results/run10/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with a tag in the head commit message: [dry] (one cell-seed of every arm kind, timed, and the checks), [run] (the four parts), [p2] (the refinement cells of results/run10/p2_cells.json, after the coarse sweep is read). Reading the finished run needs no workflow of yours: dispatch .github/workflows/read.yml (291c).
+# 415c: run 10, the viability map (results/415c-run10/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with a tag in the head commit message: [dry] (one cell-seed of every arm kind, timed, and the checks), [run] (the four parts), [p2] (the refinement cells of results/415c-run10/p2_cells.json, after the coarse sweep is read). Reading the finished run needs no workflow of yours: dispatch .github/workflows/read.yml (291c).
 name: 415c run 10 viability map
 run-name: ${{ inputs.by || 'code' }} 415c run 10 viability map ${{ inputs.mode || (contains(github.event.head_commit.message, '[dry]') && 'dry') || (contains(github.event.head_commit.message, '[p2]') && 'p2') || (contains(github.event.head_commit.message, '[run]') && 'run') || '' }}
 on:
@@ -19,7 +19,7 @@ jobs:
     with:
       brief: 415c
       role: ${{ inputs.by || 'code' }}
-      driver: results/run10/run.py --dry --workers {nproc} --out out
+      driver: results/415c-run10/run.py --dry --workers {nproc} --out out
       out_dir: out
       artifact: run10-dry
       timeout: 120
@@ -35,7 +35,7 @@ jobs:
     with:
       brief: 415c
       role: ${{ inputs.by || 'code' }}
-      driver: results/run10/run.py --confirm-full 415c --parts 4 --part ${{ matrix.part }} --workers {nproc} --out out
+      driver: results/415c-run10/run.py --confirm-full 415c --parts 4 --part ${{ matrix.part }} --workers {nproc} --out out
       out_dir: out
       artifact: ${{ format('run10-part-{0}-{1}', matrix.part, github.run_id) }}
       timeout: 350
@@ -47,7 +47,7 @@ jobs:
     with:
       brief: 415c
       role: ${{ inputs.by || 'code' }}
-      driver: results/run10/run.py --confirm-full 415c --p2 --parts 1 --part 0 --workers {nproc} --out out
+      driver: results/415c-run10/run.py --confirm-full 415c --p2 --parts 1 --part 0 --workers {nproc} --out out
       out_dir: out
       artifact: ${{ format('run10-p2-{0}', github.run_id) }}
       timeout: 200

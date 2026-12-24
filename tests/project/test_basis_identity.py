@@ -23,7 +23,7 @@ def load(name, rel):
 
 
 bi = load('basis_identity', 'results/427c-pre-run-10/basis_identity.py')
-ext = load('welfare_ext', 'results/welfare-extension/ext.py')
+ext = load('welfare_ext', 'results/281c-welfare-extension/ext.py')
 PHIS = (0.0, 0.25, 0.5, 1.0)
 
 

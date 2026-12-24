@@ -28,8 +28,8 @@ from model_v3 import numerics  # noqa: F401,E402  (before numpy: the numerics pa
 
 def _load(name, path):
     s = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(s); sys.modules[name] = m; s.loader.exec_module(m); return m
-sw = _load('sw', 'results/screening/sweep.py')
-s4 = _load('s4', 'results/screening/sweep_series4.py')
+sw = _load('sw', 'results/217c-screening/sweep.py')
+s4 = _load('s4', 'results/217c-screening/sweep_series4.py')
 from dataclasses import replace  # noqa: E402
 import numpy as np  # noqa: E402
 from model_v3.core import replacement as rp, revenue as rv, schedule as sched, fund_design as fd  # noqa: E402
@@ -385,8 +385,8 @@ def checks(ctx, th, gr, gd):
     out['equality_247c_s85'] = 'no stored s = 85 point exists (the 247c grid has s of 0 to 100 in tens, saved for s <= 50 only); the s = 85 base is checked by the neutral-rule checks below'
     set_s(0, ctx)
     kk = sw.key(dict(x=5, n=3, case=0, p=0.75, o=20.0))
-    pts217 = json.load(open('results/screening/household_points.json'))['points']
-    old217 = np.load('results/screening/household_paths.npz')
+    pts217 = json.load(open('results/217c-screening/household_points.json'))['points']
+    old217 = np.load('results/217c-screening/household_paths.npz')
     if kk in pts217:
         rec = sw.per_path(core(ctx, th, gr, gd, 5, council={}).r)
         out['equality_217c_s0_x5_fields_differing'] = {fl: int((old217[f'{kk}/{fl}'] != v).reshape(len(v), -1).any(axis=1).sum()) for fl, v in rec.items() if eq(old217[f'{kk}/{fl}'], v)}

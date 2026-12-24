@@ -1,4 +1,4 @@
-# 410c: required taxes that fall as a share of GDP (results/required-tax-sweep/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size; [run] runs the study; or dispatch.
+# 410c: required taxes that fall as a share of GDP (results/410c-required-tax-sweep/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size; [run] runs the study; or dispatch.
 name: 410c required-tax sweep study
 run-name: 410c ${{ inputs.by || 'code' }} required-tax sweep ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || 'study' }}
 on:
@@ -18,8 +18,8 @@ jobs:
     with:
       brief: 410c
       role: ${{ inputs.by || 'code' }}
-      driver: results/required-tax-sweep/run.py --smoke --workers {nproc} --out out
-      tables: results/required-tax-sweep/tables.py out
+      driver: results/410c-required-tax-sweep/run.py --smoke --workers {nproc} --out out
+      tables: results/410c-required-tax-sweep/tables.py out
       out_dir: out
       artifact: required-tax-sweep-dry
       timeout: 60
@@ -30,8 +30,8 @@ jobs:
     with:
       brief: 410c
       role: ${{ inputs.by || 'code' }}
-      driver: results/required-tax-sweep/run.py --no-expect-reproduction --workers {nproc} --out out
-      tables: results/required-tax-sweep/tables.py out
+      driver: results/410c-required-tax-sweep/run.py --no-expect-reproduction --workers {nproc} --out out
+      tables: results/410c-required-tax-sweep/tables.py out
       out_dir: out
       artifact: required-tax-sweep-results
       timeout: 350

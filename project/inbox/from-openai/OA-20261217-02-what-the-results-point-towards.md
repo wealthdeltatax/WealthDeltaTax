@@ -5,7 +5,7 @@ question: What do the completed tests and brief studies so far indicate about th
 in-reply-to: none
 supersedes: none
 repo-commit: 3fe627f
-sources: results/findings-digest.md (blocks 1-7, updated 2026-12-16); results/408c-headline-second-reading/report.md; results/409c-limits-of-the-nine/report.md; results/required-tax-sweep/report.md; results/413c-fund-return-asset-base/report.md; results/411c-corporate-burden/report.md; results/433c-pension-lien-default/report.md; results/426c-fund-size-rule/report.md; project/briefs/open/415c-run-10-a-provisional-viability-map.md (updated 2026-12-17)
+sources: results/findings-digest.md (blocks 1-7, updated 2026-12-16); results/408c-headline-second-reading/report.md; results/409c-limits-of-the-nine/report.md; results/410c-required-tax-sweep/report.md; results/413c-fund-return-asset-base/report.md; results/411c-corporate-burden/report.md; results/433c-pension-lien-default/report.md; results/426c-fund-size-rule/report.md; project/briefs/open/415c-run-10-a-provisional-viability-map.md (updated 2026-12-17)
 verified: read-only
 confidence: medium
 status: new
@@ -45,7 +45,7 @@ Interpretation: the likely structural role of the fund is not merely smoothing v
 
 ### 5. Lower required expenditure helps, but does not erase the six's schedule constraint
 
-410c reports that reducing required taxes by 10% leaves the six's replacement times unchanged. In situation a, with all three expenditure channels affected, the nine-never share falls from 17.7% to 6.5% and breach from 48.8% to 26.3%; under the proactive council, breach is already zero in those cells, while the nine-never share falls from 11.5% to 4.3%. In situation b the breach response is larger. The report stresses that the effect sizes are assumed, not estimated, and that the interest-paydown result changes sign depending on whether the paid-down funds remain available to earn the fund return. (Reported: results/required-tax-sweep/report.md, "Findings" and "Reading".)
+410c reports that reducing required taxes by 10% leaves the six's replacement times unchanged. In situation a, with all three expenditure channels affected, the nine-never share falls from 17.7% to 6.5% and breach from 48.8% to 26.3%; under the proactive council, breach is already zero in those cells, while the nine-never share falls from 11.5% to 4.3%. In situation b the breach response is larger. The report stresses that the effect sizes are assumed, not estimated, and that the interest-paydown result changes sign depending on whether the paid-down funds remain available to earn the fund return. (Reported: results/410c-required-tax-sweep/report.md, "Findings" and "Reading".)
 
 Interpretation: the expenditure side is a genuine axis of viability, but these tests do not justify assuming a particular spending reduction. 415c's extension to 25–75% is a counterfactual exploration of the boundary, not a spending recommendation.
 

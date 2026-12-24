@@ -44,7 +44,7 @@ def load():
     (out / 'frag').mkdir(parents=True, exist_ok=True)
     old, sys.argv = sys.argv, ['x', '--confirm-full', '415c', '--out', str(out)] + (['--paths', '50', '--horizon', '60'] if A_.smoke else [])
     try:
-        s = importlib.util.spec_from_file_location('run10', 'results/run10/run.py')
+        s = importlib.util.spec_from_file_location('run10', 'results/415c-run10/run.py')
         R10 = importlib.util.module_from_spec(s)
         sys.modules['run10'] = R10
         s.loader.exec_module(R10)

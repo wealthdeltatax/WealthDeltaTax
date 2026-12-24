@@ -91,7 +91,7 @@ class Run9:
 
     def schedule_cells(self) -> pd.DataFrame:
         """397c's cells (run 8 settings, x 10): only for the M2 of a shape, never for a run 9 figure."""
-        return pd.read_csv(ROOT / 'results/schedule-authority/cells.csv')
+        return pd.read_csv(ROOT / 'results/397c-schedule-authority/cells.csv')
 
 
 def arm_key(df: pd.DataFrame) -> pd.Series:

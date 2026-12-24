@@ -132,14 +132,14 @@ Entry format, newest at the bottom:
 
 ### 179c: level 1 is array-bound; `builtins.sum` and the per-year `asarray` calls are the first targets
 - Found by: code / 179c, 2026-11-28
-- Where: `results/speedup/profile-after-154c.md` (profile table); `builtins.sum` is 536,000 calls per evaluation and 12% of own time at 1,000 paths (13.8 s of 117 s); `asarray` 1.03 million calls (median size 14), `where` 1.44 million; callers in `kernel.py`, `household.py` (`apply_payment`, `household_step`) and `burden.py` (`m2`, `_cash`)
+- Where: `results/192c-speedup/profile-after-154c.md` (profile table); `builtins.sum` is 536,000 calls per evaluation and 12% of own time at 1,000 paths (13.8 s of 117 s); `asarray` 1.03 million calls (median size 14), `where` 1.44 million; callers in `kernel.py`, `household.py` (`apply_payment`, `household_step`) and `burden.py` (`m2`, `_cash`)
 - Problem: level 1 (75% of `quick`) runs at 1,000-path chunks, 9% fixed time, 1.4x the floor of its numpy calls, so a compiled year loop (180c) will not help it. Python's built-in `sum` over numpy arrays or small lists is the one visible function over 10% of own time; replacing it with `np.sum` or a stacked array changes summation order, so each change needs a tolerance or byte-identity proof (171c).
 - Suggested lane: c (a brief for `builtins.sum` callers first, then 152c for the 24% that runs at 20 to 50 paths)
 - Status: open
 
 ### 189c: the single-operation rewrites of the level 1 year loop gain under noise; the lever is the number of passes
 - Found by: code / 189c, 2026-11-28
-- Where: `results/speedup/array-passes-189c.md`; `core/kernel.py` `_div`, `core/household.py` `apply_payment`, `core/burden.py` `m2`
+- Where: `results/192c-speedup/array-passes-189c.md`; `core/kernel.py` `_div`, `core/household.py` `apply_payment`, `core/burden.py` `m2`
 - Problem: `builtins.sum`'s own time is the numpy adds inside it (a left-to-right replacement gains at most about 3%); fusing `_div` is 22% faster at 20 paths and 11% slower at 1,000; `m2` with fewer masks is 6% faster but not byte-identical. None is worth a commit on its own.
 - Suggested lane: c (152c, the shared year loop, first; then a brief that skips work for lines that cannot pay, which needs the author's view on byte-identity)
 - Status: dropped (superseded by the shared loop 152c and the batched walk 197c; 345c triage)
@@ -245,7 +245,7 @@ Entry format, newest at the bottom:
 
 ### The run record's `fund['S']` is the whole stock, not the short reserve
 - Found by: code / 233c, 2026-12-02
-- Where: `model/model_v3/core/waterfall.py` line 163 (`waterfall_view` renames `stock` to `S` and the short reserve to `S_short`); `results/screening/sweep.py` `series` (217c `S_pct_gdp`) and `sweep_series2.py` (231c `cover_S`, `cover_SL`)
+- Where: `model/model_v3/core/waterfall.py` line 163 (`waterfall_view` renames `stock` to `S` and the short reserve to `S_short`); `results/217c-screening/sweep.py` `series` (217c `S_pct_gdp`) and `sweep_series2.py` (231c `cover_S`, `cover_SL`)
 - Problem: the same key `S` means the short reserve inside `waterfall_fund` and the whole stock S + L in the run record, which caused three mislabelled screening series (217c `S_pct_gdp` = S + L; 231c `cover_S` = (S + L)/due; `cover_SL` = (S + 2L)/due). Corrected series are in `*_series3.npz` (`S_short_pct_gdp`, `cover_S_fix`, `cover_SL_fix`). The page brief 230c must read the corrected names. A rename of the view key, or a docstring and test naming the difference, would stop a repeat.
 - Suggested lane: g
 - Status: briefed 352c (hold)
@@ -266,7 +266,7 @@ Entry format, newest at the bottom:
 
 ### Register wording for political failure by the size of the shortfall (P14a to P14d)
 - Found by: code / 240c, 2026-12-02
-- Where: `model-specs/metrics.md` (P3, P11; the author's file, not edited); numbers in `results/screening/report_series4.md`
+- Where: `model-specs/metrics.md` (P3, P11; the author's file, not edited); numbers in `results/217c-screening/report_series4.md`
 - Problem: P11 is binary (any unmet replacement in 100 years) and saturates: 331 of 400 distinct screening settings have 90% or more of paths failing, with the mean unmet share of committed replacement from 35% to 60%. P3 in `metrics.md` still carries the pre-waterfall wording; in the code `P3` is the cumulative unmet replacement in percent of GDP-years. Proposed: keep P11 as the headline and add P14 beside it, each reported as p10, median, p90 over failing paths and over all paths, plus the never-share (1 - P11). P14a unmet years: sum_t 1[U_t > 0], years 0 to 100. P14b unmet share of committed: sum U_t / sum D_t, share 0 to 1. P14c cumulative shortfall: sum_t 100 U_t / GDP_t (the code's P3), percent of GDP-years. P14d timing: first unmet year min{t : U_t > 0}, and the share of years 71 to 100 with U_t > 0. U_t = `fund['unmet']`, D_t = replacement due `fund['D']`. No new line is proposed; whether a size line is wanted is the author's decision.
 - Suggested lane: g
 - Status: done (guru, 2026-12-03: P14a to P14d added to `model-specs/metrics.md` after P13, P3 reworded to the cumulative unmet replacement in % of GDP-years; `data/input-register/metrics.json` regenerated with `model/tools/build_metrics.py` (56 metrics); the count in `tests/model/data/test_build_metrics.py` changed from 52 to 56; the manifest `outputs.yml` is not changed, so P14 is cited by no output yet)
@@ -281,7 +281,7 @@ Entry format, newest at the bottom:
 
 ### Saved household series are stale after 241c
 - Found by: code / brief 248c, 2026-12-03
-- Where: `results/screening/household_series{,2,3,4}.npz` and the equality checks that read them
+- Where: `results/217c-screening/household_series{,2,3,4}.npz` and the equality checks that read them
 - Problem: the unpatched model on main differs from the saved series in 20 of 48 fields at x 5% and at x 1% (at most 7 of 20,000 path-years each: S, L, relief, refunds). Cause: commit aa8458a (241c), merged after the series were saved. At aa8458a~1 the same driver matches 96 of 96 fields exactly. Any brief that expects 0 differences against the saved series will fail on main.
 - Suggested lane: c (regenerate the four series on current main and re-state the equality checks)
 - Status: folded into the next entry (345c triage)
@@ -289,7 +289,7 @@ Entry format, newest at the bottom:
 
 ### The stored 217c household points are one path out of date after 241c
 - Found by: code / 249c, 2026-12-03
-- Where: `results/screening/household_paths.npz`, `household_2_X_paths.npz` and the matching `*_points.json`; `model/model_v3` since 241c (`aa8458a`)
+- Where: `results/217c-screening/household_paths.npz`, `household_2_X_paths.npz` and the matching `*_points.json`; `model/model_v3` since 241c (`aa8458a`)
 - Problem: a run of the unchanged screen path at the 217c point differs from the stored per-path records in four fields (`dL_S`, `dL_repl`, `cost_paid`, `D_over_3A_max`) on one path of 200, at every x tested; every aggregate measure is identical except `D_over_3A_max_median` at x = 5. The commit before 241c reproduces the stored file with 0 differences. Any later study that states "equals 217c, 0 differences" cannot, until the points are regenerated or the check is written against the aggregate measures. Also: a brief that scales the wealth tax rate by a multiplier should cap it at 1/tau_m (1.111 here), not 1.5: above that the top marginal rate exceeds 100% of the gain and I1 fails (249c).
 - Suggested lane: g
 - Status: briefed 352c (hold; with the saved series)
@@ -302,7 +302,7 @@ Entry format, newest at the bottom:
 - Status: dropped (moot after 341c; 345c triage)
 
 ### 2026-12-04 · from 259c
-- Price the state's risk in the welfare comparison: equal expected revenue gives risk-sharing to the taxpayer for free, and at market-price valuation the ranking reverses (results/welfare-check/report.md section 2). Candidate brief: state risk premium or revenue stabilisation cost for the six systems.
+- Price the state's risk in the welfare comparison: equal expected revenue gives risk-sharing to the taxpayer for free, and at market-price valuation the ranking reverses (results/259c-welfare-check/report.md section 2). Candidate brief: state risk premium or revenue stabilisation cost for the six systems.
 - LDW says roughly 99% never cross the threshold; I-D4b says 52.4% of adults do (non-payers 47.6%). Check against the W_min of £2m the old paper used; author decision on the paper side.
 - Model non-payer wealth and saving paths by age (WAS shares) in the household arm, to test how many cross W_min over 30 years.
 - Paper-side corrections the author may want briefed: 1.74 and 13.31 bp not 17.4 and 133.1; the input series label (nominal capital total return, not equity capital gains); stock-tax concentration equal to no tax.
@@ -348,7 +348,7 @@ Entry format, newest at the bottom:
 - Found by: code, 319c, 2026-12-08
 - Where: `model/model_v3/core/base.py` (`BANDS`, `IDS['income']`, `_share`; `build_base` raises when a line at or above W_min has nan income or liquid assets); register rows I-D9a to d (D4 and above only); `data/country-packs/GBR/wealth_distribution.csv` (`net_financial_share` has no D1 to D3 band)
 - Problem: any end threshold at or below the D3 line (about GBP 45,000 an adult) raises `BaseError`, so 319c's "all adults" end cannot run. The brief expected a one-line change in `threshold.py`; the refusal is in `base.py` and needs data. `band_composition.csv` gives net financial 0% for D1-3 (liquid = 0); the income of D1-3 has no source. Author ruled (2026-12-08): add D1-3 rows; the research role derives the income by the 012r method from Table 2.6 (`data/rates/totalwealthtables.xlsx`), as a judgement row (low, central, high).
-- Suggested lane: r (the row), then c (`base.py`: band D1-3 in `BANDS` and `IDS`, default unchanged, test, the register checklist in `session-rules.md`, `ALL_END_GBP` in `results/threshold-map/run.py`)
+- Suggested lane: r (the row), then c (`base.py`: band D1-3 in `BANDS` and `IDS`, default unchanged, test, the register checklist in `session-rules.md`, `ALL_END_GBP` in `results/319c-threshold-map/run.py`)
 - Status: 337r merged (rows proposed); 319c stage S0 enters the rows and does the `base.py` change
 
 ### `effect_note` in levers.json still states the old ranges of T1, S1 and S1d
@@ -444,7 +444,7 @@ Entry format, newest at the bottom:
 - Status: open
 ### 370c follow-up: the 1e-9 label and "not by year N" in the other printers and in the metric definitions
 - Found by: code / 370c, 2026-12-12
-- Where: `data/input-register/metrics.json` rows P10 and P11 (the source of `model-specs/metrics.md`, which `model/tools/build_metrics.py` generates and `tests/model/data` compares, so a hand edit of the .md fails); the other table printers that print "never": `results/306c-pace-of-replacement/tables.py` (25 lines), `results/311c-effects-stage-one/tables.py` (15), `results/transition-burden/tables.py` (9), `results/threshold-map/tables.py`, `results/threshold-growth/tables.py`, `results/349c-fund-calibration/tables.py`, `results/313c-promise-floor/tables.py`, `results/339c-promise-regimes/tables.py`, `results/341c-line-anchor/tables.py`, `results/207c-fund-cap/tables.py`, `results/321c-effects-spending/tables.py`, `results/362c-ledger-sizes/tables.py`, `results/293c-corporate-levy-tranche/tables.py`, `results/268c-council-scenario/pace_map_tables.py`
+- Where: `data/input-register/metrics.json` rows P10 and P11 (the source of `model-specs/metrics.md`, which `model/tools/build_metrics.py` generates and `tests/model/data` compares, so a hand edit of the .md fails); the other table printers that print "never": `results/306c-pace-of-replacement/tables.py` (25 lines), `results/311c-effects-stage-one/tables.py` (15), `results/300c-transition-burden/tables.py` (9), `results/319c-threshold-map/tables.py`, `results/335c-threshold-growth/tables.py`, `results/349c-fund-calibration/tables.py`, `results/313c-promise-floor/tables.py`, `results/339c-promise-regimes/tables.py`, `results/341c-line-anchor/tables.py`, `results/207c-fund-cap/tables.py`, `results/321c-effects-spending/tables.py`, `results/362c-ledger-sizes/tables.py`, `results/293c-corporate-levy-tranche/tables.py`, `results/268c-council-scenario/pace_map_tables.py`
 - Problem: 370c relabelled only the headline printer (`results/292c-headline/dry_tables.py`: the 1e-9 flags "numerical, not material", "never %" now "not by year N, %"). The metric definitions (P10, P11) and about 14 older printers still print the 1e-9 flags unlabelled and "never" where the cutoff is the horizon (100 years in the older studies, 300 in the newer); `never_share` is also a data key read by other scripts, so only the printed text should change
 - Suggested lane: c
 - Status: partly answered by 388c (2026-12-12): the headline printer, the headline page generator (`results/292c-headline/tables.py`) and the dashboard now label the flags numerical diagnostics and say "not by the horizon"; the 14 older study printers and the P10 and P11 rows were outside 388c's Touches; 403c (2026-12-13) labels the failure columns "(diagnostic)" and prints a "no axes" line in each of 16 printers, and rewrites P10 and P11 in `model-specs/metrics.md` (the source of `metrics.json`) as diagnostics with P15 to P17 as the axes. The word "never" stays in the cell text of those printers; the note says it means not by the horizon. The drivers' own log lines are not changed

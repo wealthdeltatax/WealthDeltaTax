@@ -19,7 +19,7 @@ Read: adults 16+ grow 9% to 2049, flat to 2074, then fall to about the 2024 leve
 
 ## What was run
 
-- Driver `results/227c-population/driver.py` (calls `core_run` as `results/screening/sweep.py` does: its `setup`, `per_path`, `agg`, `series`; no model file touched); results `results.json` (every measure, every case, both arms); tables `tables.py` -> `tables.md`.
+- Driver `results/227c-population/driver.py` (calls `core_run` as `results/217c-screening/sweep.py` does: its `setup`, `per_path`, `agg`, `series`; no model file touched); results `results.json` (every measure, every case, both arms); tables `tables.py` -> `tables.md`.
 - The one 217c point: x 2%, n 3, E0, p 0.75, o 20 bp, `median_mid` (household arm), 200 paths, seed 20261118, the sweep's schedule (tau_0 0.04, tau_m 0.9, k_ln 1.0, ratio 0.5) and phase-two taxes. Both arms. Run time 59 s for both arms (11 cases each). Commit of the run: the one this report is in.
 - **How population enters the model.** Only through the pack: household counts (thousands), wealth totals and GDP (GBP bn) in `wealth_distribution`, read by `core/base.py` `build_base` (`adults_k`, `weights`) and `runner.context` (`gdp0`). Everything else is a ratio or per adult. `adults_k` is one fixed stock for all 100 years; there is no age on a payer line and no entry flow (`kernel-wiring-design.md`: the generation clock `G = 30` is not an age).
 - The cases edit a copy of the pack (and `ctx.gdp0`, and for one variant two register rows) and nothing else.
@@ -114,7 +114,7 @@ Cells: median year over paths that reach it (share that never reach it by year 1
 - **Dilution by zero-wealth adults (a bound, static) does not move timing or failure shares** in either arm at this point; it moves the per-adult fund by the dilution factor, up to -29%, and the new arm's L backstop draw by up to 14%.
 - **The distance to the line is larger than these shifts.** At this point the old arm is at political failure 34.0% (closed share 66.0%, under the 75% line) and the new arm 18.5% (81.5%, over it). The largest shift seen in a failure share is 1.0 pp.
 - **Ageing and a true migrant flow are untested.** They are the two things the held evidence says move: the 65+ share of adults rises from 23% to 34% by 2074 and the 80+ share from 6% to 14% (Block 1), and net migration is the only source of projected growth (226r). The model cannot express either with present inputs, so whether population matters through composition is open; the tests that could be run say that adult headcount does not, at this point and to the sizes above.
-- Not a probability statement: 200 paths, one schedule, one point (x 2%), exploratory; the stage 1 and 2 caveats of `results/screening/report.md` apply.
+- Not a probability statement: 200 paths, one schedule, one point (x 2%), exploratory; the stage 1 and 2 caveats of `results/217c-screening/report.md` apply.
 
 ## What this does not say
 

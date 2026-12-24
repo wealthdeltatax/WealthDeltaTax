@@ -5,7 +5,7 @@ question: Is the CGT cost-basis update after partial realisation consistent with
 in-reply-to: none
 supersedes: none
 repo-commit: 6879d6d
-sources: results/welfare-extension/ext.py (function uplift); results/welfare-fair/findings-s1.md (sections Verdict and Each rule against its real counterpart); results/welfare-fair/report.md (Headline and What the result depends on)
+sources: results/281c-welfare-extension/ext.py (function uplift); results/429c-welfare-fair/findings-s1.md (sections Verdict and Each rule against its real counterpart); results/429c-welfare-fair/report.md (Headline and What the result depends on)
 verified: read-only
 confidence: medium
 status: new
@@ -17,7 +17,7 @@ The partial-realisation CGT code appears to overstate the remaining cost basis i
 
 ## Evidence
 
-In `results/welfare-extension/ext.py`, function `uplift`, the code calculates:
+In `results/281c-welfare-extension/ext.py`, function `uplift`, the code calculates:
 
 ```python
 T = par * phi * np.maximum(Wg - basis, 0.0)
@@ -35,7 +35,7 @@ If the realised fraction is sold and the net proceeds are reinvested into the sa
 
 The difference is `(1 - phi) * T`: the current formula leaves that amount in basis even though it has been paid away as tax. This is an inference from the code and the stated reinvestment interpretation, not a verified accounting convention for the model.
 
-The repository's own `results/welfare-fair/findings-s1.md`, section "Verdict", already flags this issue as carried from 259c into 281c. It reports that correcting the basis lowers the revenue-equivalent rate in the 3% uplift case from 58% to 51% at theta 0, and moves certainty-equivalent wealth by -1 to +5 bp at theta 0 and +3 to +8 bp at theta 0.5. Those are reported figures from that findings note, not independently recomputed here. It says the tested rankings against flat WDT do not change in those cells.
+The repository's own `results/429c-welfare-fair/findings-s1.md`, section "Verdict", already flags this issue as carried from 259c into 281c. It reports that correcting the basis lowers the revenue-equivalent rate in the 3% uplift case from 58% to 51% at theta 0, and moves certainty-equivalent wealth by -1 to +5 bp at theta 0 and +3 to +8 bp at theta 0.5. Those are reported figures from that findings note, not independently recomputed here. It says the tested rankings against flat WDT do not change in those cells.
 
 ## What I could not check
 

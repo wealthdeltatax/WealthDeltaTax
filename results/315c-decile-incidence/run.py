@@ -18,7 +18,7 @@ ARGS = ap.parse_args()
 
 _argv = sys.argv
 sys.argv = ['x', '--stage', 'today']                                             # 305c's parser runs at import; nothing of its stages runs (they sit under __main__)
-_s = importlib.util.spec_from_file_location('sh', 'results/stylised-households/run.py')
+_s = importlib.util.spec_from_file_location('sh', 'results/305c-stylised-households/run.py')
 sh = importlib.util.module_from_spec(_s)
 sys.modules['sh'] = sh
 _s.loader.exec_module(sh)

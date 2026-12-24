@@ -47,7 +47,7 @@ Brief 406w, 2026-12-13; updated by brief 414w, 2026-12-16 and brief 437w, 2026-1
 
 The council does not speed or slow the six (within 0.5 years of unreactive). The six flatten near 22 to 25 years because the first step comes in year 8 and then a floor binds; the model gives at most 4 more years off at x 100 (a bound, not a run). In (a) from x 20 the council leaves 36 to 47% of paths short of the nine at year 300.
 
-**The wealth base.** The run starts at household wealth of 5.65 x GDP, not the register's 6.14. The base is taken after a 12% launch loss on the payer lines, with a 5% top-wealth add-on. Read every "L against household wealth" figure against this post-loss base (the author's ruling). Source: `results/wealth-reconcile/report.md`, `project/decisions.md`.
+**The wealth base.** The run starts at household wealth of 5.65 x GDP, not the register's 6.14. The base is taken after a 12% launch loss on the payer lines, with a 5% top-wealth add-on. Read every "L against household wealth" figure against this post-loss base (the author's ruling). Source: `results/390c-wealth-reconcile/report.md`, `project/decisions.md`.
 
 ## 2. Where the money comes from over time
 
@@ -89,7 +89,7 @@ In (a) the take falls although payers' wealth over GDP rises from 5.05 to 16.98 
 
 **The shape of a failure** (same basis, (a)). It is a slow drain. L peaks around year 100 to 120. Of 1,586 breaching paths, 1,432 first breach after year 100 and are still in breach at year 300. The runway falls under 30, 20, 10 and 5 years a median 36, 23, 10 and 4 years before the first breach, so it works as a warning. Source: `results/382c-failure-archetypes/report.md`.
 
-**Pace and levy decide most of it.** Basis: unreactive, fixed end threshold £150,000, three seeds, 3,000 paths a cell; share of paths that breach, %. Source: `results/threshold-grid/report.md`.
+**Pace and levy decide most of it.** Basis: unreactive, fixed end threshold £150,000, three seeds, 3,000 paths a cell; share of paths that breach, %. Source: `results/385c-threshold-grid/report.md`.
 
 | x | 5 | 10 | 20 | 30 |
 |---|---|---|---|---|
@@ -98,7 +98,7 @@ In (a) the take falls although payers' wealth over GDP rises from 5.05 to 16.98 
 
 In (a), a larger levy lowers the breach share: at x 10, 8.1 at N2 and 5.0 at N3; at x 20, 51.3 and 41.3.
 
-**On the rebased pack.** Political failure falls in 27 of the 32 grid cases and rises in none (mean 0.9 points); the fixed-return cell moves from 15.8 to 15.1% in (a) and 0.6 to 0.5% in (b). Source: `results/389c-pack-rebase/report.md`, `results/return-size-drift/report.md`.
+**On the rebased pack.** Political failure falls in 27 of the 32 grid cases and rises in none (mean 0.9 points); the fixed-return cell moves from 15.8 to 15.1% in (a) and 0.6 to 0.5% in (b). Source: `results/389c-pack-rebase/report.md`, `results/423c-return-size-drift/report.md`.
 
 **Run 9, unreactive and council.** Basis: N1, three seeds, rebased pack; share of paths that breach, %. Source: `results/408c-headline-second-reading/report.md`.
 
@@ -174,7 +174,7 @@ The proactive council holds breach down but not the share that never completes t
 
 **The fund against an external asset base.** The fund's return falls as its share of the base rises, at an elasticity z. The results stay within 2 points of the fixed-return case up to a year-100 share of about 20% (a) and 35% (b) at z 5, and 10% and 17% at z 1; at z 0.2 they move even below 3% and 5%. In the worst cell (a) breaches on 94% of paths unreactive, 16% proactive. The base sizes are web reads and z has no evidence at this horizon. Source: `results/413c-fund-return-asset-base/report.md`, `map.md`.
 
-**A return that falls with fund size** is a stress, not a forecast. The table below is on the pack before 389c (its fixed column would now read about 15.1 and 0.5 unreactive). Basis: x 10, N1, 1,000 paths, seed 20261118, 300 years. The return falls toward a floor of 1.46% or 3.10% as the fund passes M x GDP; q sets how sharply (1 / 2 in each cell). Share of paths in breach. Source: `results/return-size/report.md`.
+**A return that falls with fund size** is a stress, not a forecast. The table below is on the pack before 389c (its fixed column would now read about 15.1 and 0.5 unreactive). Basis: x 10, N1, 1,000 paths, seed 20261118, 300 years. The return falls toward a floor of 1.46% or 3.10% as the fund passes M x GDP; q sets how sharply (1 / 2 in each cell). Share of paths in breach. Source: `results/401c-return-size/report.md`.
 
 | situation, council | fixed | floor 1.46%, M 0.84 | floor 1.46%, M 11.3 | floor 3.10%, M 0.84 | floor 3.10%, M 5.65 |
 |---|---|---|---|---|---|
@@ -187,11 +187,11 @@ Both the failure pattern and the size of L depend strongly on the fixed return. 
 
 ## 7. The schedule and threshold levers
 
-**Starting high and lowering the threshold.** Basis: unreactive, N1, three seeds, 3,000 paths; descents start at £10m and reach the end threshold over 20 to 200 years. Source: `results/threshold-grid/report.md`.
+**Starting high and lowering the threshold.** Basis: unreactive, N1, three seeds, 3,000 paths; descents start at £10m and reach the end threshold over 20 to 200 years. Source: `results/385c-threshold-grid/report.md`.
 
 Of 128 descent cells, 6 lower the breach share by more than 2 points against the fixed threshold; the rest are equal within sampling error or worse. In (a), x 10, end £150,000: fixed 15.4%; descents over 20, 50, 100 and 200 years 26.7, 41.5, 40.5 and 32.9%. The best case in (a) is the 200-year descent to £600,000 at x 10: 24.6% against 35.3% fixed.
 
-**What the schedule can move.** Basis: unreactive, x 10, N1, three seeds, 3,000 paths a cell; the default breaches in 14.6% in (a) (this study's seeds). Source: `results/schedule-authority/report.md`.
+**What the schedule can move.** Basis: unreactive, x 10, N1, three seeds, 3,000 paths a cell; the default breaches in 14.6% in (a) (this study's seeds). Source: `results/397c-schedule-authority/report.md`.
 
 | lever | (a) breach, % | (b) breach, % |
 |---|---|---|
@@ -204,7 +204,7 @@ In (a) the threshold and the size of the take decide failure; in (b) every as-bu
 
 **Why the schedule moves breach so much.** Breach turns on where the median fund sits against the level that carries the replaced revenue on its own return. Near that level a schedule change moves breach by tens of points (spread over nine shapes at x 20: 59.9 in (a), 55.9 in (b)); far above it, little (2.6 in (b) at x 10). A lever's authority therefore depends on the pace. This is a relation of medians, not of paths. Source: `results/408c-headline-second-reading/report.md`.
 
-**Threshold indexation.** Basis: (a), coupled levy, x 10, one seed, 1,000 paths. It is a council decision; each is a scenario. Source: `results/threshold-index/report.md`.
+**Threshold indexation.** Basis: (a), coupled levy, x 10, one seed, 1,000 paths. It is a council decision; each is a scenario. Source: `results/424c-threshold-index/report.md`.
 
 | payment threshold follows | GDP per head (default) | asset values | held in pounds |
 |---|---|---|---|
@@ -214,7 +214,7 @@ In (a) the threshold and the size of the take decide failure; in (b) every as-bu
 
 The same gain lowers the fund's share of GDP (11% under the default) because GDP grows more than the fund does in pounds. Source: `results/419c-productivity-trace/report.md`.
 
-**Required taxes that fall as a share of GDP** (assumed sizes, none estimated; constant levy, x 23.7 in (a) and 49.4 in (b), 600 paths a cell). The six do not move. In (a), unreactive, a 10% cut on each of three channels (together about 28% of required taxes) takes breach from 48.8 to 26.3% and never-nine from 17.7 to 6.5%; in (b) breach falls from 23.0 to 1.8%. The proactive council already has no breach there. Paying down debt helps or harms according to how it affects the fund, which the model does not decide. Source: `results/required-tax-sweep/report.md`.
+**Required taxes that fall as a share of GDP** (assumed sizes, none estimated; constant levy, x 23.7 in (a) and 49.4 in (b), 600 paths a cell). The six do not move. In (a), unreactive, a 10% cut on each of three channels (together about 28% of required taxes) takes breach from 48.8 to 26.3% and never-nine from 17.7 to 6.5%; in (b) breach falls from 23.0 to 1.8%. The proactive council already has no breach there. Paying down debt helps or harms according to how it affects the fund, which the model does not decide. Source: `results/410c-required-tax-sweep/report.md`.
 
 **Corporate levy coupled to the retirement of corporation tax and business rates** (assumed effects, one seed). Native companies' bill falls 3.8% of profit in years 1 to 100 and 20.6% after, in (a). The fund pays: at year 100 it is 2,707% of GDP against 3,196% with a fixed levy, and breach in (a) is 22.7 against 17.9%. Source: `results/411c-corporate-burden/report.md`.
 
@@ -222,23 +222,23 @@ The same gain lowers the fund's share of GDP (11% under the default) because GDP
 
 The pack is on the OBR October 2026 outturn (National Accounts): nine taxes 30.958% of GDP, six 7.701%. Source: `results/389c-pack-rebase/report.md`. Five further lines moved to the same vintage later; the failure axes of the two reference cases are identical byte for byte, and some bloc and decile measures move by under half a point. Source: `results/389c-pack-rebase/report-404c.md`.
 
-The ONS Round 8 wealth workbook held is the version before the 3 December 2026 correction notice. The cells to re-read are mapped; the corrected workbook was not yet published when the map was written. Source: `results/round8-correction/map.md`.
+The ONS Round 8 wealth workbook held is the version before the 3 December 2026 correction notice. The cells to re-read are mapped; the corrected workbook was not yet published when the map was written. Source: `results/405c-round8-correction/map.md`.
 
 ## 9. What is not known
 
 - **Where the inputs come from.** Of 457 provenance rows, 142 are data, 75 literature, 185 assumption and 55 not evidenced. Of the 55, 20 are ranked by what they move, 8 do not move the failure axes and 27 are unranked. Source: `model-specs/parameter-provenance.md`.
-- **Seeds.** Run 8's point has one seed; so do the decomposition, cap and return studies. Source: `results/181c-final-run/2026-12-11-run8/run-record.md`, `results/398c-funding-decomposition/report.md`, `results/return-size/report.md`, `results/391c-fund-cap-council/report.md`.
+- **Seeds.** Run 8's point has one seed; so do the decomposition, cap and return studies. Source: `results/181c-final-run/2026-12-11-run8/run-record.md`, `results/398c-funding-decomposition/report.md`, `results/401c-return-size/report.md`, `results/391c-fund-cap-council/report.md`.
 - **Per-path council results.** Run 9 does not store them, so which paths fail to complete the nine, and why, cannot be read. Source: `results/408c-headline-second-reading/report.md`.
 - **The long horizon.** Late breaches are censored at 300 years, and the year-300 wealth ratio in (b) is a mechanical extrapolation. Source: `results/382c-failure-archetypes/report.md`, `results/181c-final-run/2026-12-11-run8/headline.json`.
 - **The fund's allocation.** The model has no equity allocation of L. Source: `results/383c-fund-size/report.md`.
-- **The ONS correction.** The held Round 8 workbook predates the 3 December 2026 correction; each 1% change in the wealth total would move the base by about 0.057 x GDP. Source: `results/wealth-reconcile/report.md`.
+- **The ONS correction.** The held Round 8 workbook predates the 3 December 2026 correction; each 1% change in the wealth total would move the base by about 0.057 x GDP. Source: `results/390c-wealth-reconcile/report.md`.
 - **The majority block (430c) is a legacy-arm cross-section.** 85 to 100% of households pay less with the nine retired, the share set by the fund; it has no household hook, pension lien or death settlement and assumes wealth and income independent, so it is not comparable with household-arm results (428c, run 10). The WDT alone cannot raise the nine: at the 0.9 cap it raises 13.8 to 15.4% of GDP (90% of the gains base, about 17 to 20% of GDP). 434c rebuilds it on the household arm with the cap lifted (labelled); 432c reruns it after run 10. Source: `results/430c-ldw-majority/report.md`.
 
 ## 10. Run 10 and the studies after it (437w)
 
 Every row is in `results/437w-feasibility/claims-ledger.csv` with its run id and base. Common base unless stated: proactive council at lag 1, pension-gain lien on (net), three seeds, 1,000 paths, 300 years. Compare within a bullet, not across.
 
-**The map.** Source: `results/run10/report.md` (415c; runs 50245027398 and 50288302499).
+**The map.** Source: `results/415c-run10/report.md` (415c; runs 50245027398 and 50288302499).
 - Breach is at most 1.0% of paths in every cell from x 5 to 100 under the council; unreactive 0.4 to 98.8% (a), 0.0 to 97.5% (b).
 - The six: median year 177 / 96 / 54 / 21 at x 5 / 10 / 20 / 100 (a); 148 / 79 / 45 / 19 (b); the council does not change them.
 - The nine: never complete in 14% of paths at x 10 and 22 to 39% at x 15 to 100 in (a), peak 38.7% at x 30; at most 0.2% in (b) from x 10.
@@ -254,7 +254,7 @@ Every row is in `results/437w-feasibility/claims-ledger.csv` with its run id and
 - A cap shortens the nine and breaches (cap 5, (a) x 34: 0.9%; (b) x 34: 24%; x 10: 72% and 65%). The gate has no breach and a larger fund (527 against 225).
 - No setting brings the fund within twice its identity without breach in all 18 cells.
 
-**Declaration and route mix.** Source: `results/428c-declaration-thorough/report.md` (428c), `results/route-split/report.md` (440c; run 50272352774).
+**Declaration and route mix.** Source: `results/428c-declaration-thorough/report.md` (428c), `results/440c-route-split/report.md` (440c; run 50272352774).
 - Understating is self-defeating; overstating comes mainly through the grandfathered opening value; revenue within 0.950 to 1.012 of honest over 300 years. "No enforcement" is a logical conclusion, not simulated.
 - Across UK-anchored route mixes: tax in years 1 to 30 is 4.1 to 5.1% of GDP (a), 5.9 to 7.1% (b); the nine's year at x 34 is 212 to 234 (a), 104 to 114 (b); fund at year 100 207 to 236 (a); Rich List against the current system 0.15 to 0.36.
 

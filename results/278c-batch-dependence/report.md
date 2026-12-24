@@ -62,7 +62,7 @@ Confirmed for one branch, `arm.py` `settle`. The other batch-wide branches on th
 
 ## Split run against unsplit run
 
-No conflict. The phase loop and the phase batch call `settle` on the same block (one phase, all paths), so they gate alike (`counts.json`: 200 loop against 200 batched, 0 paths differ in any bit). The split run's units are grid points and batches of O1e draws, never subsets of a path set (`results/split-run/design.md` items 1 and 7), so split and unsplit walk the same path batches. The byte proof says nothing about a change of batch: studies that cut paths into chunks (268c) are exposed.
+No conflict. The phase loop and the phase batch call `settle` on the same block (one phase, all paths), so they gate alike (`counts.json`: 200 loop against 200 batched, 0 paths differ in any bit). The split run's units are grid points and batches of O1e draws, never subsets of a path set (`results/182c-split-run/design.md` items 1 and 7), so split and unsplit walk the same path batches. The byte proof says nothing about a change of batch: studies that cut paths into chunks (268c) are exposed.
 
 ## Proposed fixes (for the guru; nothing applied)
 

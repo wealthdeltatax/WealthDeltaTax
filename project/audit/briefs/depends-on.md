@@ -173,7 +173,7 @@
 | 179c | done | 151c, 154c, 176c | done, merged 2026-11-28 |
 | 180c | done | 176c (bench). Stage A does not wait for 179c: if its profile has landed, read it; if not, a 10-minute `cProfile` of `eva | done, stopped after stage A (author: stop), merged 2026-11-27 (report  |
 | 181c | done | 183c (split run on Actions), 171c (zero tolerance), 151c and 154c (byte-identical levers; merged first so the baseline c | done, merged 2026-11-28 (provisional baseline, not the first official  |
-| 182c | done | none. Reads `run.py` as it is on main; 154c and 178c change it later, so the design names the seams, not line numbers. | done, merged 2026-11-27 (design in `results/split-run/design.md`; open |
+| 182c | done | none. Reads `run.py` as it is on main; 154c and 178c change it later, so the design names the seams, not line numbers. | done, merged 2026-11-27 (design in `results/182c-split-run/design.md`; open |
 | 183c | done | 182c (design), 154c and 178c (both change `run.py`; build on top of them, not beside them) | done, merged 2026-11-28 (stages A to D; stage E dropped, 181c is the c |
 | 184c | done | none (touches `project/tools/`, the open briefs' header lines, `project/lane-plan.html` and `project/STATUS.md`, none of | done, merged 2026-11-27 |
 | 185r | done | none (the agent's first brief; also a test of the inbox and the note format) | done, closed 2026-11-27 |
@@ -219,12 +219,12 @@
 | 225c | done | 222c | done; retired 2026-12-02 (guru review: criteria met; diff and CI resul |
 | 226r | done | none | done; retired 2026-12-02 (guru review: evidence note met; the adult co |
 | 227c | done | 226r, 217c (stage 1 report and driver) | done; retired 2026-12-02 (guru review: criteria met as the brief allow |
-| 228c | done | 217c (retired; on `main` in `results/screening/`: stages 1 and 2, 400 points per arm, per-path records and yearly series | done; retired 2026-12-02 (guru review: criteria met as the brief allow |
-| 229c | done | 217c (retired; data in `results/screening/`) | done; retired 2026-12-02 (guru review: criteria met; report read, no r |
-| 230c | done | 228c (retired; `results/230c-dashboard/`), 217c data in `results/screening/` | done; retired 2026-12-02 (guru review: criteria met; the 233c-based bu |
+| 228c | done | 217c (retired; on `main` in `results/217c-screening/`: stages 1 and 2, 400 points per arm, per-path records and yearly series | done; retired 2026-12-02 (guru review: criteria met as the brief allow |
+| 229c | done | 217c (retired; data in `results/217c-screening/`) | done; retired 2026-12-02 (guru review: criteria met; report read, no r |
+| 230c | done | 228c (retired; `results/230c-dashboard/`), 217c data in `results/217c-screening/` | done; retired 2026-12-02 (guru review: criteria met; the 233c-based bu |
 | 231c | done | 217c (retired) | done; retired 2026-12-02 (guru review: criteria met; 0 differences aga |
 | 232c | done | 221c part B (the headline household run with market paths), 228c and 230c (the page) | done; retired 2026-12-02 (guru review: criteria met; headline tab from |
-| 233c | done | 231c (retired; `results/screening/sweep_series2.py`), 230c (the page that reads these) | done; retired 2026-12-02 (guru review: criteria met; 0 differences; fo |
+| 233c | done | 231c (retired; `results/217c-screening/sweep_series2.py`), 230c (the page that reads these) | done; retired 2026-12-02 (guru review: criteria met; 0 differences; fo |
 | 234c | done | 221c part B (market paths in the headline run) | done; retired 2026-12-02 (guru review: criteria met; pull request 24 m |
 | 235c | done | 217c data; the guru base-point read (below) | done; retired 2026-12-02 (guru review: criteria met; answer (b) with ( |
 | 236r | done | 235c is the model side; this is the evidence | done; retired 2026-12-02 (OpenAI note OA-20261202-03 ingested to `rese |

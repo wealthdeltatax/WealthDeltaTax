@@ -1,6 +1,6 @@
 # 446c S1: assessment windows, definitions and predictions (read only; nothing run)
 
-Sources read: VAL §3.1, §3.2, §8 and the RATES exclusion (`papers/legacy/5_Valuing_Wealth.md`); VAL.A variable table and §E route tables, limitations note (`5a`); `5b` (windows appear only as a proxy); the OpenAI note OA-20261218-10; `model/model_v3/core/burden.py`, `core/revenue.py`, `core/waterfall.py`; `model-specs/comparator.md`, `limitations.md`, `assumptions-ledger.md`; the 440c and fund-rules reports (`results/route-split`, `results/436c-fund-rules`).
+Sources read: VAL §3.1, §3.2, §8 and the RATES exclusion (`papers/legacy/5_Valuing_Wealth.md`); VAL.A variable table and §E route tables, limitations note (`5a`); `5b` (windows appear only as a proxy); the OpenAI note OA-20261218-10; `model/model_v3/core/burden.py`, `core/revenue.py`, `core/waterfall.py`; `model-specs/comparator.md`, `limitations.md`, `assumptions-ledger.md`; the 440c and fund-rules reports (`results/440c-route-split`, `results/436c-fund-rules`).
 
 ## 1. The settlement equations the papers give, and where they are silent
 

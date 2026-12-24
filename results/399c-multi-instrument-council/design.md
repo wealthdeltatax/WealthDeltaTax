@@ -67,6 +67,6 @@ Reference cells as 386c: situations a and b, x 10, 20, 30 (variants 10, 20), lev
 
 **Variants** (all three together, one change at a time): the rate's range (0.75 to 1 only; 1 to the cap only; 0.5 to the cap), steps 2 and 12, lag 3, dwell 5, one-way, the pace at 3 and 9 levels.
 
-**The rate's range is the evidence, not a choice.** 397c's report (results/schedule-authority) shows that a top rate above 1.0 changes little at a given take and that the take itself moves failure little in situation (b); the variants run the three ranges it bounds and the report reads what each buys. The default (0.75 to the cap, six steps) stays as built until the guru rules.
+**The rate's range is the evidence, not a choice.** 397c's report (results/397c-schedule-authority) shows that a top rate above 1.0 changes little at a given take and that the take itself moves failure little in situation (b); the variants run the three ranges it bounds and the report reads what each buys. The default (0.75 to the cap, six steps) stays as built until the guru rules.
 
 Read per cell: the three failure axes, the retired share, the six and the nine, the use of each instrument (steps each way, direction changes, years at the ends, the rate's multiplier at years 50, 100 and the end), passes and unsettled paths, stable and settled. No setting is chosen.

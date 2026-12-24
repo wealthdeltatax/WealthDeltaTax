@@ -1,9 +1,9 @@
 """227c population sensitivity driver. EXPLORATORY. No model file is touched: population enters the model only through the pack (household counts, wealth totals and GDP in pounds billions,
-read by core/base.py `build_base` and runner `context`), so each case below edits a copy of the pack (and ctx.gdp0) and calls `core_run` exactly as results/screening/sweep.py does.
+read by core/base.py `build_base` and runner `context`), so each case below edits a copy of the pack (and ctx.gdp0) and calls `core_run` exactly as results/217c-screening/sweep.py does.
 One 217c point: x 2%, n 3, E0, p 0.75, o 20 bp, median_mid (household arm), 200 paths, seed 20261118, the sweep's schedule and taxes.
 Run from the repo root:  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/227c-population/driver.py [--paths 200] [--out results/227c-population]"""
 import sys, json, copy, argparse
-sys.path.insert(0, 'model'); sys.path.insert(0, 'results/screening')
+sys.path.insert(0, 'model'); sys.path.insert(0, 'results/217c-screening')
 from dataclasses import replace
 import numpy as np
 import sweep as SW

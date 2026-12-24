@@ -458,7 +458,7 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 - Status: fixed (checklist: a brief that lengthens a run lists the absolute tolerances of the yearly checks; tolerances made relative in 295c)
 
 ### 2026-12-07 · 298c · code
-- Instruction: brief 298c Touches, a list of model files, `levers.json`, the budget row, tests and `results/threshold-path/`; "Checks to run: the new tests through `standard-checks`".
+- Instruction: brief 298c Touches, a list of model files, `levers.json`, the budget row, tests and `results/298c-threshold-path/`; "Checks to run: the new tests through `standard-checks`".
 - Happened: a new `core` module and a new lever broke four gates the Touches list does not name: the layer table in `tests/model/model_v3/conftest.py` (and its line in `architecture.md`), the country rule on a currency symbol in a docstring, the move tripwire's `levers_sha256` (`project/restructure/move-tripwire-baseline.json`), and a loop variable that reused the new parameter's name in `_walk_batched`. The last one a local run of the changed test file would have found.
 - Cost: four red `standard-checks` runs (3 to 10 minutes each) and four fix commits; the last two (tripwire hash, merge of main moving it again) were mechanical.
 - Suggest: a brief that adds a module or a lever names the layer table, the budget table and the tripwire baseline in Touches, and says "run the changed test file locally before the first push" (the rule that no test runs locally cost three rounds here).

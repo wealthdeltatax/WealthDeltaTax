@@ -1,6 +1,6 @@
 # 245c: inventory of runs, jobs, inputs and test groups
 
-Written from the code and from recent runs (Actions API, 60 newest runs of `model-checks.yml` on 2026-12-03; `results/speedup/ledger.md`), not from the old descriptions. "Gates" means a merge waits for it (`AGENTS.md` Tests rule 5: only the standard checks job). "Starts" is who starts it in practice.
+Written from the code and from recent runs (Actions API, 60 newest runs of `model-checks.yml` on 2026-12-03; `results/192c-speedup/ledger.md`), not from the old descriptions. "Gates" means a merge waits for it (`AGENTS.md` Tests rule 5: only the standard checks job). "Starts" is who starts it in practice.
 
 ## 1. Run sizes (`model/model_v3/run.py`, `SIZES`: paths, tornado paths, O1e draws, break-even tolerance, grid points)
 

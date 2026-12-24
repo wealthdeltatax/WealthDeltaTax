@@ -1,7 +1,7 @@
 """427c item 6 (a): the cost-basis identity of a gains tax that realises a share phi of the holding a year and reinvests the net proceeds in the same holding
 (author, 2026-12-16; OA-20261216-03, a known defect from 429c S1). The one rule: opening basis B, grown value Wg, realised share phi, tax T = par x phi x max(Wg - B, 0);
 sold: phi Wg of value, phi B of basis; reinvested: phi Wg - T; closing basis = (1 - phi) B + phi Wg - T; closing value Wg - T. Invariant: the gain left is (1 - phi) (Wg - B), the unsold share of the gain.
-The welfare scripts' `uplift` (results/welfare-extension/ext.py) writes basis = (1 - phi) B + phi (Wg - T): the same at phi 0 and 1, higher by (1 - phi) T between (it taxes less later).
+The welfare scripts' `uplift` (results/281c-welfare-extension/ext.py) writes basis = (1 - phi) B + phi (Wg - T): the same at phi 0 and 1, higher by (1 - phi) T between (it taxes less later).
 The fault is reported, not fixed (the old papers are not updated). Run: python -I results/427c-pre-run-10/basis_identity.py"""
 import numpy as np
 
@@ -17,7 +17,7 @@ def step(B, Wg, par, phi):
 
 
 def uplift_correct(R, par, phi, W0=1.0):
-    """results/welfare-extension/ext.py `uplift` with the closing basis of the identity above."""
+    """results/281c-welfare-extension/ext.py `uplift` with the closing basis of the identity above."""
     W = np.broadcast_to(np.asarray(W0, float), (R.shape[0],)).copy()
     basis, T_all = W.copy(), np.zeros(R.shape)
     for t in range(R.shape[1]):
@@ -31,7 +31,7 @@ def uplift_correct(R, par, phi, W0=1.0):
 
 if __name__ == '__main__':
     import importlib.util
-    s = importlib.util.spec_from_file_location('ext', 'results/welfare-extension/ext.py')
+    s = importlib.util.spec_from_file_location('ext', 'results/281c-welfare-extension/ext.py')
     ext = importlib.util.module_from_spec(s)
     import sys
     sys.argv = sys.argv[:1]
