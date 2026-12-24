@@ -1,7 +1,8 @@
-"""496c stage 1: tables.md from rows.csv, series.csv.gz and paths.csv.gz (merged from the 46 job logs of run 51542551037 with project/tools/decode_read.py; computes no model).
+"""496c: tables.md (stage 1) and tables-stage2.md from rows, series and paths (stage 1: 46 job logs of run 51542551037; stage 2: 22 of run 51575117163, files *-stage2; merged with project/tools/decode_read.py; computes no model).
 Shares and ratios are means over the three seeds; years are medians over seeds (9999: over 300). Paired columns compare each path with the control path of the same scenario and seed. ANALYSIS ONLY.
-  python -I results/496c-behaviour/tables.py"""
+  python -I results/496c-behaviour/tables.py [2]"""
 import importlib.util
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -15,7 +16,9 @@ def arm_of(d):
     return pd.concat([d.drop(columns=['arm', 'scen'], errors='ignore'), d['cell'].str.split('|', expand=True).set_axis(['arm', 'scen'], axis=1)], axis=1)
 
 
-rows, series, paths = (arm_of(pd.read_csv(HERE / f)) for f in ('rows.csv', 'series.csv.gz', 'paths.csv.gz'))
+STAGE = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+TAG, RUN = ('', '51542551037') if STAGE == 1 else ('-stage2', '51575117163')
+rows, series, paths = (arm_of(pd.read_csv(HERE / f.replace('.', TAG + '.', 1))) for f in ('rows.csv', 'series.csv.gz', 'paths.csv.gz'))
 spec = importlib.util.spec_from_file_location('run496', HERE / 'run.py')
 run = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(run)                                                        # the arm order (ARMS)
@@ -40,10 +43,10 @@ def one(arm, sn):
 
 FMT = {'receipts y1-30': '{:.3f}', 'y31-100': '{:.3f}', 'realised/legislated y31-100': '{:.3f}', 'retired P50': '{:.0f}', 'fund y100 % GDP': '{:.0f}', 'fund y100 paired': '{:.3f}', 'wealth y100 % GDP': '{:.0f}',
        'top 1% share y100': '{:.3f}', 'top 10% y100': '{:.3f}'}
-out = ['# 496c stage 1: each response against the control', '', 'Run 51542551037, brief 496c, commit of the run in `report.md`. Fast T2, band 40 to 80; 3 seeds of 1,000 paths, 300 years. `receipts` and `fund y100 paired` are the median over paths of',
+out = [f'# 496c stage {STAGE}: each response against the control', '', f'Run {RUN}, brief 496c, commit of the run in `report.md`. Fast T2, band 40 to 80; 3 seeds of 1,000 paths, 300 years. `receipts` and `fund y100 paired` are the median over paths of',
        'the arm divided by the control on the same path (M1a, % of GDP). Model results under named scenarios, not forecasts.']
 for sn in sorted(rows.scen.unique()):
     t = [dict(arm=a, **one(a, sn)) for a in order]
     out += ['', f'## {sn}', '', '| ' + ' | '.join(t[0]) + ' |', '|' + '---|' * len(t[0])]
     out += ['| ' + ' | '.join(v if k == 'arm' else FMT.get(k, '{:.2f}').format(v) for k, v in x.items()) + ' |' for x in t]
-(HERE / 'tables.md').write_text('\n'.join(out) + '\n')
+(HERE / f'tables{TAG}.md').write_text('\n'.join(out) + '\n')
