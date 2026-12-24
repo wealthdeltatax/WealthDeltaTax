@@ -266,7 +266,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "" },
     { id: "3", name: "Agent 3", note: "478c (The tolerant zone and the declaration reve…)" },
-    { id: "4", name: "Agent 4", note: "489c (The council design, Run 5)" },
+    { id: "4", name: "Agent 4", note: "489c (The council design, Run 5), then 498c" },
     { id: "5", name: "Agent 5", note: "496c (Run 13, behavioural responses)" },
     { id: "6", name: "Agent 6", note: "497c (The safe rate on S becomes the default), then 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
@@ -285,7 +285,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "478c", lane: "3", at: 0, len: 3, st: "ready", t: "The tolerant zone and the declaration revenue distortion, repinned to the model of record", needs: [], why: "", files: "" },
     { id: "489c", lane: "4", at: 0, len: 3, st: "ready", t: "The council design, Run 5: 10,000 paths on the worst scenarios", needs: [], why: "", files: "" },
     { id: "496c", lane: "5", at: 0, len: 3, st: "ready", t: "Run 13, behavioural responses: build and run", needs: [], why: "Show what each behavioural response would be worth to the recommended policies, both ways.", files: "model/model_v3/core/effects.py, the runner and levers.json f…" },
-    { id: "497c", lane: "6", at: 0, len: 2, st: "ready", t: "The safe rate on S becomes the default", needs: [], why: "The author ruled (2026-12-24) that S earning a safe 1.46% real is the model's default.", files: "model/model_v3/core/revenue.py, levers.json, runner/fund_swi…" }
+    { id: "497c", lane: "6", at: 0, len: 2, st: "ready", t: "The safe rate on S becomes the default", needs: [], why: "The author ruled (2026-12-24) that S earning a safe 1.46% real is the model's default.", files: "model/model_v3/core/revenue.py, levers.json, runner/fund_swi…" },
+    { id: "498c", lane: "4", at: 0, len: 2, st: "ready", t: "Size the short reserve so that refunds rarely reach the long one", needs: [], why: "Tier 1 (L pays a refund, nothing unpaid) happens in 27 to 73% of paths in 488c and 489c.", files: "results/498c-reserve-size/, a workflow named 498c-*. No mode…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

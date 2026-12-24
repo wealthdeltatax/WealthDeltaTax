@@ -12,7 +12,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | free |  |
 | Agent 3 | 478c (The tolerant zone and the declaration reve…) |  |
-| Agent 4 | 489c (The council design, Run 5) |  |
+| Agent 4 | 489c (The council design, Run 5) | 498c |
 | Agent 5 | 496c (Run 13, behavioural responses) |  |
 | Agent 6 | 497c (The safe rate on S becomes the default) | 438c |
 | OpenAI agent (notes only) | free |  |
