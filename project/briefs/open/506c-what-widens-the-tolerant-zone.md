@@ -1,7 +1,7 @@
 # 506: What widens the tolerant zone for the wealthiest
 
-- **Status:** ready after 505c is merged and retired; agent 2
-- **Agent:** 2
+- **Status:** ready; agent 4 (author, 2026-12-25); waits for its Needs
+- **Agent:** 4
 - **Needs:** 505c, ~499c, ~500c
 - **Length:** 2
 - **Asks:** none
