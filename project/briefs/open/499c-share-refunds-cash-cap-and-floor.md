@@ -1,8 +1,8 @@
 # 499: Refunds in fund units: the cap and the floor
 
-- **Status:** ready; agent 6 (rewritten 2026-12-25)
-- **Agent:** 6
-- **Needs:** ~500c
+- **Status:** ready; agent 2 (author, 2026-12-25)
+- **Agent:** 2
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-24; rewritten 2026-12-25

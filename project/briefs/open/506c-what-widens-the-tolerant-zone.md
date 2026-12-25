@@ -1,8 +1,8 @@
 # 506: What widens the tolerant zone for the wealthiest
 
-- **Status:** ready; agent 4 (author, 2026-12-25); waits for its Needs
+- **Status:** ready; agent 4 (S1 now; S2 after 499c)
 - **Agent:** 4
-- **Needs:** ~499c, ~500c
+- **Needs:** ~499c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-24

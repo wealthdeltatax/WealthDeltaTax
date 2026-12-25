@@ -1,6 +1,6 @@
 # 500: Route D resets and Route B liens
 
-- **Status:** ready; agent 3 (rewritten 2026-12-25)
+- **Status:** done; PR 323 merged and retired 2025-12-25
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
