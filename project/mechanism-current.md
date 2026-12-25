@@ -16,7 +16,8 @@ The current design where it has moved past the legacy papers, which are not edit
 - All existing debts, unpaid Route B liens (the pension lien is one) among them, reduce net worth. The bill being assessed is not subtracted first. Refunds reduce a lien first.
 
 ## Refunds (built, off, 499c)
-- Route C and D refunds are in fund units; Route A and B holders choose cash or units.
+- The form follows how the value was established. Route A and B holders choose cash or units. Route C is refunded in units only.
+- Route D: after a sale, a hard reset or a death auction, the holder chooses; after a soft reset, units only (not yet built, 507c; 499c pays all of D in units). A corrective auction that lowers a value refunds nothing.
 - **Cap:** never more than the fund received from that holder; shares count at their value when received.
 - **Floor:** the fund keeps at least F(wealth + tax paid and not refunded) - F(start), F the area under the rate curve.
 - **Start:** the earlier low (of declared wealth plus what the fund holds).
