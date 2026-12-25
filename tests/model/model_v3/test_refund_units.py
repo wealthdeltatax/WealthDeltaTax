@@ -49,3 +49,15 @@ def test_heir_keeps_the_units_and_starts_the_floor_afresh():
 def test_needs_the_area_rule():
     with pytest.raises(ValueError):
         K.step_year(K.Book(1, {'A': 10.0}, refund_units=True), sc.rate_function(*PARAMS), 1.0, 0.1, 0.0)
+
+
+@pytest.mark.parametrize('start', ['entry', 'low'])
+def test_a_declared_spike_gains_nothing_on_a_rise(start):
+    def end(growth, multiple):
+        book = K.Book(1, {'C': 5.0}, refund_units=True, unit_start=start)
+        K.step_year(book, rate(), 1.0, growth - 1.0, 0.0, alpha_C=multiple, t=1)
+        K.step_year(book, rate(), 1.0, 0.0, 0.0, alpha_C=1.0, t=2)
+        return float(book.family_true()[0] + K.unit_value(book)[0])
+    for growth in (0.8, 1.25, 2.0, 4.0):
+        for multiple in (1.5, 3.0, 10.0, 30.0):
+            assert end(growth, multiple) <= end(growth, 1.0) + 1e-9

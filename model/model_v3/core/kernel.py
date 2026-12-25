@@ -23,7 +23,7 @@ gain, L = rate x delta for either sign. (v2 multiplied a loss by W_new / W_prev;
 read at the new declared wealth, as in v2.
 Area rule (505c): a rate_fn that carries `area` (schedule.with_area, F(x) the area under the rate up to x) is charged L = idx x (F(W_new / idx) - F(W_prev / idx)) instead: a loss is refunded by the same area, under the same caps.
 Refunds in fund units (499c, `refund_units`; area rule only): a refund passes units to the holder at the unit price instead of moving value back. Routes C and D always; A and B take the share `unit_share` as units, the
-rest in cash. The cap is what the fund received from the holder (E_cash + EC, pooled; shares at their true value when received), not the value of the state's units, and the fund keeps at least F(W_new) - F(start), start being the
+rest in cash. The cap is what the fund received from the holder (E_cash + EC, pooled; shares at their true value when received), not the value of the state's units, and the fund keeps at least F(W_new + held) - F(start) (held: paid and not refunded), start being the
 opening total declared wealth (`unit_start` entry) or the lowest assessed since (low); an heir's start is zero. Units count in net worth at the price, which moves with the path's return g; they pay the holder's later tax before
 any route does, and that brings in no value. Route C shares paid are not returned. The state's supply of units is not capped here (507c keeps the fund's side).
 Envelope resets at death (C1 item 10): the refund envelopes E_cash, EC, uo and the income envelope reset at
@@ -467,8 +467,8 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
         if book.start is None:
             book.start = W_prev.copy()
         if book.unit_start == 'low':
-            book.start = np.minimum(book.start, W_new)
-        book.keep = np.maximum(area_tax(rate_fn, idx, W_new, book.start), 0.0)
+            book.start = np.minimum(book.start, W_new + np.maximum(book.E_cash + book.EC, 0.0))
+        book.keep = np.maximum(area_tax(rate_fn, idx, W_new + np.maximum(book.E_cash + book.EC, 0.0), book.start), 0.0)   # what he has paid and not had back still counts in F(now)
         pay = np.minimum(np.maximum(L, 0.0), unit_value(book))                     # units pay the bill first; they come back to the state
         book.U = book.U - _div(pay, book.price)
         book.u_paid, book.paid, book.E_cash = book.u_paid + pay, book.paid + pay, book.E_cash + pay
