@@ -35,6 +35,13 @@ def cells():
     return out
 
 
+def window_cells():
+    """The two window bases (brief 505c, windows): none of the eight scenarios sets a window of its own that the base can be changed on, so the first central takes the even staggered mix (W2), each rule on each base."""
+    have = {c['cell']: c for c in C.cells()}
+    c = have[f'{T.POLICY}|{CENTRALS[0]}']
+    return [dict(c, cell=f'{r}-{b}|W2-{CENTRALS[0]}', window='W2', seeds=list(E.SEEDS), rule=r, base=b) for r in ('endpoint', 'area') for b in ('overlay', 'delta')]
+
+
 def design_levers(c):
     lv = LEVERS(c)
     if c.get('base'):
@@ -63,6 +70,7 @@ E.design_levers, E.setup = design_levers, setup
 
 if __name__ == '__main__':
     C.M.selftest()
-    a = E.args_parser().parse_args()
+    windows = '--windows' in sys.argv
+    a = E.args_parser().parse_args([x for x in sys.argv[1:] if x != '--windows'])
     print('505c scenarios:', ' '.join(scenarios()), flush=True)
-    E.main('505c', cells(), a, lambda j: 150.0)
+    E.main('505c', window_cells() if windows else cells(), a, lambda j: 150.0)
