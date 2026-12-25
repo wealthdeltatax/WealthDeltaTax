@@ -35,6 +35,7 @@ jel:
 | 1.00      | 15 August 2026  | Published to website |
 | 1.01      | 20 September 2026 | Crosslinks added: §6.3 Agrawal cross-base externality footer note now cites (BEHAV.A §D) alongside (BEHAV §9.2); §7 conclusion extended with forward pointer to (FAL) as the falsification counterpart to the Phase One empirical cluster agenda |
 | 1.02 | 30 September 2026 | Bridging facility renamed closure bond facility (§3, §4.3, §5.3, §6.3); governance calibration items and Phase One observables added (§6.5). |
+| 1.03 | 25 December 2026 | Route D: cash payment, not calculation, waits for realisation. |
 
 \newpage
 
@@ -142,7 +143,7 @@ Open question #28 (behavioural adoption rates across the four valuation routes a
 
 The assessment window premium illustrates why. RATES excludes the premium from its reference revenue model because calibrating it requires Phase One election data that does not yet exist. The premium has two components: a deferral charge anchored to sovereign borrowing cost, which can be set from first principles, and a flexibility levy calibrated against observed election patterns, which cannot. Phase One election data converts that arbitrary parameter into a data-driven one.
 
-Route adoption matters for a related but distinct reason. The four routes differ substantially in administrative burden, deterrence properties, and revenue timing. Routes A and B generate revenue on the standard annual cycle; Route C generates revenue through the must-transfer mechanism's continuous self-correction; Route D defers all taxation to realisation, meaning Phase One revenue from Route D taxpayers will be lower than the cohort model suggests until the first realisation events occur. The distribution across routes therefore affects both the aggregate revenue figure and its timing.
+Route adoption matters for a related but distinct reason. The four routes differ substantially in administrative burden, deterrence properties, and revenue timing. Routes A and B generate revenue on the standard annual cycle; Route C generates revenue through the must-transfer mechanism's continuous self-correction; Route D defers all cash payment to realisation, meaning Phase One revenue from Route D taxpayers will be lower than the cohort model suggests until the first realisation events occur. The distribution across routes therefore affects both the aggregate revenue figure and its timing.
 
 The default-long window election creates an interaction with (PHASE1 §4.5): if it produces widespread uptake of longer windows, the Governing Council's calibration problem for the flexibility levy changes in character. The (PHASE1 §5.4) measurement design tracks not only raw election distributions but whether the default is driving them, because the policy implications of default-induced inertia and revealed preference differ.
 

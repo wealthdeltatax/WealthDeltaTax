@@ -41,6 +41,7 @@ jel:
 | 1.06 | 11 September 2026 | §B.3 parameter table: N baseline corrected from 29 to 30 (canonical holding period — average time spent as a WDT taxpayer in the Balanced scenario). §C tables replaced with N = 30 output (C.1–C.12), resolving the N = 29 error from v1.03–v1.05. §C preamble updated to state N = 30 as canonical with rationale. §C.10 start-year corrected from 2006/2007 to 2000; C.10.2 crash-entry N references corrected. §C.1 structural claim: note added on theoretical plateau inflection at g $\approx$ 17.3% vs observed $\approx$ 19.1% at N = 30. |
 | 1.07 | 12 September 2026 | §A.2.5 (Finding 5), §A.5.4 (Proposition 4), §A.5.6 (Propositions 4 and 6), §A.6 (Declaration Equilibrium), §C.1 (structural claim): reframed throughout to replace mild-overstatement-as-equilibrium with tolerant-zone / asymmetry / conditional-bias structure. (i) Tolerant zone ($\alpha$ $\approx$ 0.8–1.5) established as the primary result. (ii) Asymmetry within the zone made explicit — understatement loses refund protection in loss years (C.6), overstatement preserves it. (iii) Mild upward declaration bias ($\alpha$ $\approx$ 1.1) characterised as a conditional model-implied prediction, not a population equilibrium. (iv) $\alpha$ = 1.2 and $\alpha$ = 1.5 recharacterised as illustrative points on the overstatement side of the tolerant zone, not as equilibrium values. (v) Stale C.1 claim corrected — at N = 30 all four overstater levels cross into nominal net-cost territory at approximately g $\approx$ 7%, including $\alpha$ = 1.2 and $\alpha$ = 1.5, consistent with Figure 7.6 annotations. (vi) Proposition 6 rewritten. (vii) 'Population equilibrium' language replaced with 'model-implied behavioural centre' or 'conditional mild upward declaration bias' throughout. |
 | 1.08 | 20 September 2026 | §B.5 extended with reciprocal pointer to (WFR 6.1.3) Category 3 valuation friction cost, noting the simulation's upper-bound gaming payoff as the input to WFR's cost identification |
+| 1.09 | 25 December 2026 | Section A.3.4: WDT payments and refunds left out of the taxable change. Section E.2, Section E.4, Section F.3: Route D window bills; write-off at the threshold. |
 
 \newpage
 \tableofcontents
@@ -180,7 +181,7 @@ Declared net worth at t+1 reflects total holdings at that date, incorporating as
 
 $W_{(t+1)} = W_{t} + \Delta(assets)_{(t,t+1)} - L_{t} + R_{t} + otherflows$ (A.3.7)
 
-For Route D assets, no $L_t$ or $R_t$ flows arise during the holding period.
+WDT payments and refunds move holdings but are left out of the taxable change: the delta excludes $-L_{t} + R_{t}$. For Route D assets, $L_t$ is calculated each window and recorded, and no cash moves until sale.
 
 ## A.4 Multi-Period Incentive Model
 
@@ -994,8 +995,8 @@ Full technical specification for each of the four valuation routes. Cross-refere
 | **Asset type** | Non-fungible assets: art, jewellery, distinctive real estate, collectibles, and similar |
 | **Assessment** | Independent professional assessment through competitive tender at the end of the assessment window, governed by the Valuation Code |
 | **Risk allocation** | Valuation risk sits with the valuator |
-| **Settlement** | Cash or professionally valued assets. No self-declared assets in settlement. Deferred settlement available: where the taxpayer does not settle immediately, the liability accrues to a running deferred balance carrying the deferral charge, secured as a lien against the asset. Settlement is forced at every change of ownership |
-| **Lien rationale** | Route B carries a lien because periodic professional assessment generates real periodic liabilities that must remain collectable. Route D accrues no periodic liability and so requires no lien during the holding period |
+| **Settlement** | Cash or professionally valued assets. No self-declared assets in settlement. Deferred settlement available: where the taxpayer does not settle immediately, the liability accrues to a running deferred balance carrying the deferral charge, secured as a lien against the asset. Settlement is forced at every change of ownership. The balance is taken only until net worth reaches the exemption threshold; the rest is written off |
+| **Lien rationale** | Route B carries a lien because periodic professional assessment generates real periodic liabilities that must remain collectable. Route D's recorded bills carry no lien in this specification |
 | **Assessment window premium** | As Route A |
 | **Route D auction mechanism** | Not applicable |
 | **Loss year treatment** | As Route A |
@@ -1017,12 +1018,12 @@ Full technical specification for each of the four valuation routes. Cross-refere
 | **Field** | **Specification** |
 |:---|:---|
 | **Asset type** | Non-fungible assets |
-| **Assessment** | No periodic formal assessment. No annual delta calculation. No liability accrues during the holding period. Annual reporting obligations continue throughout, serving fraud detection and ownership tracking |
-| **Risk allocation** | Taxpayer carries full valuation risk at the entry declaration. Entry basis is self-declared and grandfathered. No liability arises from the holding period between entry and realisation |
-| **Settlement** | At realisation only. WDT liability calculated as the marginal rate applied to the full gain from entry basis to realisation value. Payment in cash from proceeds of sale or from other liquid resources |
+| **Assessment** | Self-valued each window and checked only as a statistical outlier. The bill on each window's change is calculated and recorded; no professional assessment. Annual reporting obligations continue throughout, serving fraud detection and ownership tracking |
+| **Risk allocation** | Taxpayer carries full valuation risk at the entry declaration. Entry basis is self-declared and grandfathered. No payment is due between entry and realisation |
+| **Settlement** | At realisation only. The recorded window bills plus the bill on any change since the last declaration. Payment in cash from sale proceeds or other liquid resources, only until net worth reaches the exemption threshold; the rest is written off |
 | **Voluntary settlement** | Soft basis reset: taxpayer self-declares a current value and pays the WDT liability on the gain from entry basis to that value; basis resets. Hard basis reset: taxpayer commissions a public auction to establish market value; pays liability on gain from prior basis to the auction price; retains asset; auction price becomes new recognised basis |
-| **Symmetric refund** | Route D does not generate periodic liabilities during the holding period, so there is no periodic symmetric refund entitlement. Taxpayers who make voluntary periodic settlements build a contribution history that generates refund entitlements in the normal way. Where a soft basis reset has been made, the declared value serves as the basis for future refund calculations — an acknowledged gap |
-| **Assessment window** | Not applicable. Annual reporting continues. The effective assessment window is the full holding period from entry to realisation |
+| **Symmetric refund** | A fall in a window cancels recorded bills first. Taxpayers who make voluntary periodic settlements build a contribution history that generates refund entitlements in the normal way. Where a soft basis reset has been made, the declared value serves as the basis for future refund calculations — an acknowledged gap |
+| **Assessment window** | The elected window sets when the asset is self-valued and its bill calculated. Annual reporting continues |
 | **Assessment window premium** | Not applicable |
 | **Route D auction mechanism** | Available for confirmed outlier entry declarations or egregious soft basis reset declarations, as specified in (GOV.B §G) |
 
@@ -1031,6 +1032,7 @@ Full technical specification for each of the four valuation routes. Cross-refere
 | **Event** | **Tax Trigger?** | **Basis Updated?** |
 |:---|:---|:---|
 | **Annual reporting** | No | No |
+| **Window self-valuation** | Bill recorded, charged at sale | Yes |
 | **Sale** | Yes | Yes |
 | **Soft basis reset** | Yes | Yes |
 | **Hard basis reset** | Yes | Yes |
@@ -1063,7 +1065,7 @@ The interaction between individual-level reporting and the corporate withholding
 
 ## F.3 Route D Asset Reporting
 
-For Route D assets held between entry and realisation, the annual report includes the asset's existence, its estimated current value, and any material changes affecting its condition or ownership. These reports do not generate liabilities or formal assessment events; they feed the public register, support fraud detection, and maintain the ownership trail.
+For Route D assets held between entry and realisation, the annual report includes the asset's existence, its estimated current value, and any material changes affecting its condition or ownership. The reports require no payment and are not professional assessments; they feed the public register, support fraud detection, and maintain the ownership trail.
 
 ## F.4 Public Register Interaction
 

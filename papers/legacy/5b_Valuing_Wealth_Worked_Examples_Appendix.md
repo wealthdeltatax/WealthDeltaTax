@@ -34,6 +34,7 @@ jel:
 | 1.02 | 29 August 2026 | §M.1 clarifying paragraph added distinguishing voluntary hard-reset from corrective auction and stating lock-point rule; §M.3 no-bid outcome paragraph added for voluntary hard-reset pathway; §M.6 final sentence replaced to distinguish corrective and voluntary pathways and their respective refund treatment; §O summary table §M row updated to reflect three-pathway classification |
 | 1.03 | 30 August 2026 | TW refined to TW_settled throughout (post-sale oscillation now included in terminal figure); Table J.1, K.1, N.1 row headers and captions updated; §N.3.2 prose updated to reflect Founder C's +4.97% TW_settled outcome correctly; §N.4 revised to distinguish Founder B (forecast wrong, worse outcome) from Founder C (forecast-consistent at low growth, better outcome) and note consistency with VAL.A §A.6 mild-overstatement equilibrium |
 | 1.04 | 25 September 2026 | Crosslinks added: §L note added after inheritance auction fires pointing to (CLOSE §4.1) for full death settlement sequence and marginal rate dependency; §M Option C extended with death auction waiver pointer to CLOSE §4.1.1; §O summary table §M row extended with CLOSE§4.1 reference |
+| 1.05 | 25 December 2026 | Section L.3: note that the figures predate Route D window bills. |
 
 \newpage
 
@@ -217,7 +218,9 @@ The taxpayer has no liquid assets proportional to the liability. The collection 
 
 Under Route D, with the same taxpayer, collection, and growth rate:
 
-No formal assessment occurs during the holding period. Annual reports are filed each year stating the collection's existence, estimated current value, and any material changes. No liability accrues and no cash payment is required.
+The figures below charge one rate on the whole gain at sale. The settled rule calculates a bill at each window on self-declared values and charges the recorded bills at sale, so the amounts can differ.
+
+No professional assessment occurs during the holding period. Annual reports are filed each year stating the collection's existence, estimated current value, and any material changes. No cash payment is required.
 
 The taxpayer holds the collection for fifteen years and dies. The estate triggers the inheritance auction. The auction establishes a value of £16.631m.
 

@@ -38,6 +38,7 @@ jel:
 | 1.02      | 20 September 2026 | Crosslinks to BEHAV.A §D added: §1.2 and §3 Agrawal cross-base externality passages now point to full seven-part response in (BEHAV.A §D); §4.4 bankruptcy section extended with GOV.B §E mandate gap note for bankruptcy refund procedure |
 | 1.03 | 25 September 2026 | §4.1 substantially expanded: full death settlement sequence, marginal rate dependency problem, provisional $\tau_{Wdeath}$ mechanism, hard reset waiver, soft reset effects, heir basis mechanics, estate administration mandate gap; §5 renamed and generalised to closure bond facility covering death, exit and bankruptcy as procedural variants of one instrument; Glossary updated throughout; §9.5 extended; §10 conclusion updated. Added §4.5: incarceration and criminal forfeiture as a unified treatment; glossary entries for custodial suspension, forfeiture closure, and forfeiture resolution award; §9.3 and §9.5 updated |
 | 1.04 | 30 September 2026 | Bridging facility wording corrected to closure bond facility (keywords, §4.2, §4.4, §8.1); death and bankruptcy documentation gaps restated as implementation matters for the Custodian's administrative department per GOV.B §E.3 (§4.1, §4.4, §5.2, §5.4). |
+| 1.05 | 25 December 2026 | Section 4.4: no debt for a WDT bill. |
 
 \newpage
 
@@ -216,6 +217,8 @@ A first-time entrant is grandfathered because the mechanism has no prior basis t
 Bankruptcy triggers the same terminal settlement machinery as the other closure event types. The position closes. Route D assets are auctioned. Routes A, B, and C settle through their standard mechanisms. The final delta is calculated. The mechanism's refund obligation is honoured if the final delta is negative.
 
 Two features distinguish the bankruptcy case procedurally. First, the taxpayer no longer controls their assets: once insolvency proceedings open, an insolvency practitioner administers the estate. The position closure machinery runs under the practitioner's direction; the practitioner provides asset declarations, cooperates with the Route D auction process, and settles outstanding WDT obligations from estate proceeds. The taxpayer's own elections and voluntary revaluations are no longer available. Second, the priority order of claims places creditors ahead of the WDT's tax claim. The WDT follows jurisdiction-specific insolvency priority rules rather than asserting super-priority.
+
+No one goes into debt for a WDT bill. Tax is taken only until net worth reaches the exemption threshold, and the rest is written off.
 
 The rationale for creditor priority: an individual entering bankruptcy has characteristically experienced sustained losses. In many bankruptcy cases the lifetime envelope will have been substantially drawn down by prior-period refunds. The WDT's interest in the estate (tax owed on any positive delta remaining) is likely modest relative to creditor claims, and the mechanism's purpose is taxing gains, not competing with creditors for the residue of a failed estate. Asserting super-priority would be small in revenue terms and inconsistent with the cooperative architecture.
 

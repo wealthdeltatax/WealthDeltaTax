@@ -43,6 +43,7 @@ jel:
 | 1.08 | 20 September 2026 | Crosslinks added: §13 extended with three-instrument SWF overview pointing to (GOV.B E.3) bridging facility and (CORP 6) corporate equity settlement facility; §14.1 extended with reciprocal pointer to (WFR 6.1.3) Category 3 cost list |
 | 1.07 | 12 September 2026 | Abstract, §7.1, §7.3, §9, §14.2, §15 reframed throughout: (i) tolerant zone ($\alpha$ $\approx$ 0.8–1.5) promoted as the primary result — the mechanism creates a broad forgiving centre with genuine penalties only at the tails; (ii) the mild upward declaration bias ($\alpha$ $\approx$ 1.1) characterised as a conditional model-implied behavioural prediction driven by refund-protection asymmetry under valuation uncertainty, not as a 'population equilibrium' or dominant strategy; (iii) the overstatement side of the tolerant zone ($\alpha$ = 1.2, 1.5) characterised as illustrative points within the zone, not as evidence for a wealth-maximising equilibrium; (iv) §7.1 rewritten to lead with the three-layer structure (tolerant zone → tail penalties → asymmetry within the zone) rather than payoff-profile framing; (v) §7.3 corrected on C.1 boundary: at N=30 all four overstater levels cross into nominal net-cost territory above g$\approx$7%, including $\alpha$=1.2 and $\alpha$=1.5, contrary to the prior stale claim that they stayed negative across the full tested range; (vi) 'population equilibrium' language replaced throughout with 'model-implied behavioural centre' or 'predicted mild upward declaration bias'. |
 | 1.09 | 25 September 2026 | Crosslinks updated to reflect closure bond facility generalisation and expanded inheritance mechanics: glossary hard basis reset entry extended with death auction waiver pointer to (CLOSE §4.1.1); §6.4 extended with death auction waiver pointer; §6.5 extended with forward pointer to (CLOSE §4.1) as sequencing authority for death closure; §11.5 extended with death auction waiver pointer; §13 bridging facility reference updated to closure bond facility (CLOSE §5); §14.3 extended with forward pointer to (CLOSE §4.1.1) for full death settlement sequence |
+| 1.10 | 25 December 2026 | Route D (glossary, Section 3.2, Section 4.4, Section 6): self-valued each window, bill calculated then and charged at sale; written off below the threshold. |
 
 \newpage
 
@@ -88,7 +89,7 @@ The remaining questions are empirical. Assessment window elections, behavioural 
 
 **Non-fungible asset:** An asset that cannot be fractionally transferred without destroying or materially changing it. Houses, art, jewellery, collectibles, and similar assets fall here. Routes B and D apply to non-fungible assets.
 
-**Realisation event:** A transaction or circumstance that produces an observable market value for an asset, including arm's-length sale, public auction, and the inheritance auction process. For Route D assets, the realisation event is the point at which the WDT liability is calculated and settled.
+**Realisation event:** A transaction or circumstance that produces an observable market value for an asset, including arm's-length sale, public auction, and the inheritance auction process. For Route D assets, the realisation event is the point at which the recorded WDT bills are charged and any gain not yet recognised is calculated.
 
 **Soft basis reset:** Voluntary settlement of a Route D liability using a taxpayer self-declaration to establish the new recognised basis. The taxpayer declares a current value, pays the WDT liability on the gain from entry basis to that value, and the basis resets. The Route D auction mechanism remains available for egregious declarations.
 
@@ -154,7 +155,7 @@ Taxpayers may elect one of five assessment windows: one, two, three, five, or se
 
 Multi-year intervals stagger assessment events across the taxpayer population and reduce the risk of synchronised demand placing pressure on valuation capacity or creating distortions in markets for illiquid assets. The state has a preference for annual assessment, which maximises accuracy, revenue timing certainty, and oversight. Longer windows are an offer the state extends, not a facility it promotes.
 
-Route D assets do not accrue periodic liabilities during the holding period and so do not operate within the elected assessment window in the usual sense. They remain subject to annual reporting. The elected window governs formal assessment and settlement for all other assets in the portfolio.
+Route D assets are self-valued and their bill calculated each window, but nothing is paid until sale. They remain subject to annual reporting. The elected window governs settlement for all other assets in the portfolio.
 
 ## 3.3 Borrowing and Net Worth
 
@@ -185,7 +186,7 @@ Route A applies to fungible assets — company equity, fund units, partnership i
 
 ## 4.2 Route B: Professional Valuation of Non-Fungible Assets
 
-Route B follows the same professional structure as Route A for non-fungible assets. The key structural difference is deferred settlement: where the taxpayer does not settle immediately, the liability accrues to a running deferred balance carrying the deferral charge, secured as a lien against the asset. Settlement is forced at every change of ownership. Route B carries a lien because periodic professional assessment generates real periodic liabilities that must remain collectable; Route D, which accrues no periodic liability, requires no lien during the holding period.
+Route B follows the same professional structure as Route A for non-fungible assets. The key structural difference is deferred settlement: where the taxpayer does not settle immediately, the liability accrues to a running deferred balance carrying the deferral charge, secured as a lien against the asset. Settlement is forced at every change of ownership. The balance, like any WDT bill, is taken only until net worth reaches the exemption threshold; the rest is written off. Route B carries a lien because periodic professional assessment generates real periodic liabilities that must remain collectable; Route D, which accrues no periodic liability, requires no lien during the holding period.
 
 ## 4.3 Route C: Self-Declaration of Fungible Assets
 
@@ -195,9 +196,9 @@ The must-transfer requirement is the self-balancing mechanism. A taxpayer who un
 
 ## 4.4 Route D: Self-Declaration of Non-Fungible Assets
 
-Route D covers non-fungible assets held under self-declaration. No periodic formal assessment occurs and no liability accrues during the holding period. Annual reporting obligations continue throughout, serving fraud detection and ownership tracking, but do not generate settlement obligations.
+Route D covers non-fungible assets held under self-declaration. The taxpayer self-values the asset each window. The bill on the change is calculated then and charged at sale; no professional assessment occurs. Annual reporting obligations continue throughout, serving fraud detection and ownership tracking.
 
-The entry basis is self-declared and grandfathered. Settlement occurs at realisation only, calculated as the marginal rate applied to the full gain from entry basis to realisation value. This deferral to realisation is not a concession to illiquidity; it is the only coherent design for assets that cannot be fractionally transferred, as (VAL §6) argues.
+The entry basis is self-declared and grandfathered. Settlement occurs at realisation only: the recorded window bills, together with the bill on the change from the last declared value to the realisation value. This deferral to realisation is not a concession to illiquidity; it is the only coherent design for assets that cannot be fractionally transferred, as (VAL §6) argues.
 
 A taxpayer who wishes to crystallise their Route D liability before a forced realisation event may do so through a soft basis reset (self-declaration of current value) or a hard basis reset (auction-established price discovery), described in (VAL §6.4). The Route D auction mechanism operates across three distinct pathways — corrective, voluntary, and inheritance — each with its own trigger and tax treatment, specified in full in (VAL §11).
 
@@ -245,25 +246,25 @@ When a fungible asset is sold or transferred, the gap between the recognised bas
 
 ## 6.1 Why Periodic Accrual Is Not Workable for Non-Fungible Assets
 
-Route D has no periodic delta calculation; the tax calculation is deferred to the realisation event. Accepting periodic self-declarations as the basis for cash liabilities has a specific problem: understatement generates a timing advantage that deferral charges cannot reliably eliminate, because the charge is calibrated against the declared amount rather than the true amount. And fractional transfer of a non-fungible asset is not possible, so Route C's self-balancing mechanism does not transfer here. The internal structural incentive that makes Route C work does not exist for Route D.
+Route D calculates a bill each window but collects no cash until realisation. Collecting cash on periodic self-declarations has a specific problem: understatement generates a timing advantage that deferral charges cannot reliably eliminate, because the charge is calibrated against the declared amount rather than the true amount. And fractional transfer of a non-fungible asset is not possible, so Route C's self-balancing mechanism does not transfer here. The internal structural incentive that makes Route C work does not exist for Route D.
 
 Route D therefore modifies, rather than abandons, the wealth-delta principle. The underlying tax base remains the increase in economic value, but settlement is deferred until a point where an observable market value exists that both parties can accept.
 
 ## 6.2 Assessment During the Holding Period
 
-No formal assessment occurs on Route D assets between entry and realisation. The entry basis is established at system entry through self-declaration, or at acquisition through the acquisition price if the asset is purchased after system entry.
+The taxpayer self-values each Route D asset every window. No body assesses that value unless it is a statistical outlier (VAL §11.3). The bill on each window's change is recorded and charged at sale, and a fall cancels recorded bills first. The entry basis is established at system entry through self-declaration, or at acquisition through the acquisition price if the asset is purchased after system entry.
 
-Annual reports continue throughout the holding period. Each year, the taxpayer reports the asset's existence, its estimated current value, and any material changes affecting its condition or ownership. These reports do not generate liabilities. They feed the public register, support fraud detection, and maintain the ownership trail the system depends on.
+Annual reports continue throughout the holding period. Each year, the taxpayer reports the asset's existence, its estimated current value, and any material changes affecting its condition or ownership. The reports require no payment. They feed the public register, support fraud detection, and maintain the ownership trail the system depends on.
 
 ## 6.3 The Realisation Calculation
 
-When a Route D asset is sold at arm's length, the liability is the marginal WDT rate applied to the gain from entry basis to sale price. The full trajectory of appreciation from entry to realisation is taxed in the year of realisation. No prior periodic payments have been made and no prior periodic deductions are available, unless the taxpayer made voluntary periodic settlements, in which case those payments are credited against the realisation liability.
+When a Route D asset is sold at arm's length, the liability is the marginal WDT rate applied to the gain from entry basis to sale price. The bills recorded at each window fall due, with the bill on any change since the last declaration. Voluntary settlements already paid are credited against them. A Route D bill, like any WDT bill, is taken only until net worth reaches the exemption threshold; the rest is written off.
 
 (VAL.A §A.4.4) derives formally that understatement on Route D creates a larger basis gap that appears in full at the post-sale assessment. (VAL.A §A.5.3) (Proposition 3a) establishes that this cost increases with growth rate and holding period.
 
 ## 6.4 Voluntary Settlement
 
-A taxpayer may settle their Route D liability at any time before a forced realisation event. Two options are available.
+A taxpayer may pay their recorded Route D bills at any time before a forced realisation event. Two options are available.
 
 **The soft basis reset is a self-declaration.** The taxpayer declares a current value and pays the WDT liability on the gain from entry basis to that value; the declared value becomes the new recognised basis. No auction process is involved. The risk allocation is unchanged from entry: the declared value is unverified, and the refund entitlement in a subsequent loss year runs from an unverified figure. The design accepts this asymmetry. Requiring a hard basis reset for all voluntary settlements would reduce uptake and undermine the cooperative logic of making voluntary settlement straightforward.
 

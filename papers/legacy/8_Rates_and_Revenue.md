@@ -39,6 +39,7 @@ jel:
 | 1.03      | 13 September 2026  | Updated terminal net worth table and figure (Fig. 3) from N=19 to N=30 canonical horizon; updated table footnote, figure caption, and §2 prose figures accordingly |
 | 1.04      | 20 September 2026  | Crosslinks added: §2 opening notes that burden figures and tier trajectories are used as WFR's revenue-equivalence baseline and four-tier Fagereng calibration (WFR §3–§4, WFR §4.3); §9.1 extended with pointer to WFR for formal welfare comparisons, D-M extension (WFR §3.2, §4.1), and concentration arithmetic (WFR §4.3) |
 | 1.05      | 24 September 2026  | SCOPE redirects added: OQ number references removed from §4 and §9.3–§9.4; §9.2, §9.4, §9.5 redirected to SCOPE §3.1 and SCOPE §5 as appropriate. |
+| 1.06 | 25 December 2026 | Section 7.4: Route D bills are calculated each window. |
 
 \newpage
 
@@ -440,7 +441,7 @@ SRR fill signals that the refund guarantee is credible and that the economic cas
 
 ## 7.4 Route D Deferred Revenue and Capitalisation Window Timing
 
-The TCM models all taxpayers as generating annual delta revenue in each assessment period. This is correct for Routes A, B, and C, where the declared delta produces an annual tax liability or refund. It is not correct for Route D, where all settlement defers to a realisation event (a sale, death, or inheritance trigger) and no annual revenue flows until that event occurs.
+The TCM models all taxpayers as generating annual delta revenue in each assessment period. This is correct for Routes A, B, and C, where the declared delta produces an annual tax liability or refund. It is not correct for Route D, where bills are calculated each window but all payment defers to a realisation event (a sale, death, or inheritance trigger) and no annual revenue flows until that event occurs.
 
 Route D revenue is not lost; it is deferred. A Route D taxpayer who holds a position for twenty years and realises at year twenty contributes nothing to SRR or LRR fill in years one through nineteen and a potentially large lump sum in year twenty. The relevant question is how much Route D revenue falls within the capitalisation window rather than after it.
 
