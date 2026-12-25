@@ -38,7 +38,16 @@ None is chosen. tau_m is already 0.9, so it was not varied.
 
 ## Windows
 
-See the section added from the second run.
+Run 51745093351: central a with the even staggered mix (W2, no deferral charge, no levy), each rule on each base, 3 seeds. None of the eight scenarios had a window base that could be varied, hence the added cells. Rows `rows-windows.csv`.
+
+| cell | M1a 1-30 | 31-100 | 101-300 | refunds/tax % | tier 1 % | short % | retired P50 | unfinished % | fund y100 | D10 31-100 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| area-delta | 2.44 | 3.58 | 6.30 | 19.0 | 52.7 | 0.07 | 91 | 0.0 | 1299 | 0.483 |
+| area-overlay | 2.38 | 3.65 | 6.35 | 18.9 | 53.2 | 0.07 | 91 | 0.0 | 1295 | 0.483 |
+| endpoint-delta | 2.81 | 3.77 | 6.27 | 15.0 | 36.0 | 0.07 | 89 | 0.0 | 1360 | 0.456 |
+| endpoint-overlay | 2.72 | 3.75 | 6.20 | 17.1 | 38.1 | 0.07 | 89 | 0.0 | 1358 | 0.455 |
+
+**Reading.** Under area the two bases are close: receipts within 0.07 point of GDP, the same retirement year and short paths. `delta` gives a little more in years 1 to 30 and a little less later. The area rule's effect against end-point is the same sign on both bases.
 
 ## For the author
 
