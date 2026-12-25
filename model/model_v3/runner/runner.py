@@ -57,10 +57,10 @@ from model_v3.core import window as wn
 from model_v3.runner import arm as ab
 from model_v3.runner import flow_switches as fsw
 from model_v3.runner import fund_switches as fs
-from model_v3.runner import transfers as tx
 from model_v3.runner import line_anchor as la
 from model_v3.runner import line_growth as lg
 from model_v3.runner import switches as sw
+from model_v3.runner import transfers as tx
 from model_v3.runner.groups import GROUPS
 from model_v3.runner.pool import pmap, reps
 
@@ -93,7 +93,6 @@ class Ctx:
     anchor: object = None               # line_anchor.setting(levers) (341c): None (the arm as before) or the anchor, a fraction a year over the index
     anchor_up: bool = False             # line_anchor.up(levers) (435c): true under `raise`, the anchor also lifts a year in which the arm is below it
     arch: object = None                 # architecture.setting(levers) (431c): None (off) | the ring-fence, the gate, the backstop's recovery rule
-    xfer: object = None                 # 503c: transfers.setting(levers): None (off) | the top lines' spending or gift
     area: bool = False                  # 505c: lever assessment_rule 'area': the tax is the area under the rate between the old and the new wealth
     arm: object = 'legacy'              # 'legacy' or 'household' (arm.build: a dict names the scenario): read by core_run
     declare: object = None              # declare.setting(levers) (428c): None (everyone declares true values) or the declaration types
@@ -124,6 +123,7 @@ class Ctx:
     step: object = None                 # stepping.setting(levers) (491c): None (off, the walk-side levels by passes) | True: set year by year in one walk
     thr: object = None                  # threshold.setting (298c): None, a fixed threshold
     window: object = None               # window.setting(levers) (446c): None (off) | dict(mix, shares, stagger, base, rd, phi1, select): each line's cash is its window's settlement
+    xfer: object = None                 # 503c: transfers.setting(levers): None (off) | the top lines' spending or gift
     years: int = 100                    # horizon(levers) (295c): the years level 1 and level 2 draw, 100 to 300
 
 
@@ -186,10 +186,10 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
                scope=incidence_scope(levers),
                shift=scn.shift_setting(levers),
                sret=fs.short_return(levers),
-               xfer=tx.setting(levers),
                step=stp.setting(levers),
                thr=ths.setting(levers),
                window=wn.setting(levers),
+               xfer=tx.setting(levers),
                years=horizon(levers),
                )
 
