@@ -22,6 +22,10 @@ Refund = tau x loss (C1 item 9): a fall in declared wealth is refunded at the ma
 gain, L = rate x delta for either sign. (v2 multiplied a loss by W_new / W_prev; v3 does not.) The rate is
 read at the new declared wealth, as in v2.
 Area rule (505c): a rate_fn that carries `area` (schedule.with_area, F(x) the area under the rate up to x) is charged L = idx x (F(W_new / idx) - F(W_prev / idx)) instead: a loss is refunded by the same area, under the same caps.
+Refunds in fund units (499c, `refund_units`; area rule only): a refund passes units to the holder at the unit price instead of moving value back. Routes C and D always; A and B take the share `unit_share` as units, the
+rest in cash. The cap is what the fund received from the holder (E_cash + EC, pooled; shares at their true value when received), not the value of the state's units, and the fund keeps at least F(W_new + held) - F(start) (held: paid and not refunded), start being the
+opening total declared wealth (`unit_start` entry) or the lowest assessed since (low); an heir's start is zero. Units count in net worth at the price, which moves with the path's return g; they pay the holder's later tax before
+any route does, and that brings in no value. Route C shares paid are not returned. The state's supply of units is not capped here (507c keeps the fund's side).
 Envelope resets at death (C1 item 10): the refund envelopes E_cash, EC, uo and the income envelope reset at
 death, as in v2. The cumulative payer record (paid, refunded, lost_refund) is a lifetime record and does not.
 The heir is taxed on the receipt as a delta from zero (the only heir rule; v2's 'fresh_entrant' is dropped).
@@ -138,7 +142,11 @@ class Book:
 
     def __init__(self, n, V0, alpha0=None, has_cv=False, b_mode='sale', c_cap='units', verify_down='allow',
                  r_def=0.0, inc_allow=0.0, d_timing='annual', d_resets='death', death_waiver='none', waiver_years=5, forced_lien=False, floor=False,
-                 lien_refunds=False):
+                 lien_refunds=False, refund_units=False, unit_share=0.0, unit_start='entry'):
+        if refund_units and b_mode == 'income':
+            raise ValueError("refund_units is not built for b_mode 'income'")
+        if unit_start not in ('entry', 'low') or not 0.0 <= unit_share <= 1.0:
+            raise ValueError(f'unit_start must be entry or low and unit_share in [0, 1], not {unit_start!r}, {unit_share!r}')
         if b_mode not in B_MODES:
             raise ValueError(f'b_mode must be one of {B_MODES}, got {b_mode!r}')
         if c_cap not in C_CAPS:
@@ -192,6 +200,10 @@ class Book:
         self.ledger = None                 # household arm (120c): per line, the state's stake by class, kept by revenue.run_lines; None (the legacy arm) leaves the stake as units
         self.pen, self.penp = z(), z()     # the pension: a class balance in the assessed base, never a unit (it is not sold), and its value at the last assessment
         self.vD = z()                      # share of Route D already auctioned at the true price (hazard lam_D)
+        self.refund_units, self.unit_share, self.unit_start = bool(refund_units), float(unit_share), unit_start
+        self.U, self.price, self.Up = z(), z() + 1.0, z()    # 499c: fund units held, their price, their value at the last assessment
+        self.start, self.keep = None, z()                    # 499c: the floor's starting wealth (set at the first assessment) and what the fund keeps
+        self.u_issued, self.u_paid = z(), z()                # 499c: cumulative value of units passed to the holder and paid back as tax
         self.pg_lien = False               # 425c: the household arm's pension_gain_lien switch (set by the hook): assess hands the tax no route can carry to cap_cb
         self.cap_cb = None                 # household arm (133c): a callback (book, excess) that carries the tax a route cannot pay as a lien; None (the default) records it in unpaid_B
 
@@ -240,9 +252,43 @@ def _credit(book, fl, r, c):
     book.refunded = book.refunded + np.maximum(-c, 0.0)
 
 
+def unit_value(book):
+    """499c: the value of the fund units a line holds, at the price (zeros with refunds as today)."""
+    return book.U * book.price
+
+
+def _room(book):
+    """499c: what may still be refunded: what the fund received, less what the floor keeps."""
+    return np.maximum(book.E_cash + book.EC - book.keep, 0.0)
+
+
+def _spend(book, val):
+    """499c: take a refund off the two envelopes, cash first."""
+    a = np.minimum(val, np.maximum(book.E_cash, 0.0))
+    book.E_cash, book.EC = book.E_cash - a, book.EC - (val - a)
+
+
+def _refund_units(book, rest):
+    """499c: refund `rest` (>= 0) in fund units at the price, within the cap and floor. No value moves."""
+    val = np.minimum(rest, _room(book))
+    book.lost_refund = book.lost_refund + (rest - val)
+    _spend(book, val)
+    book.U = book.U + _div(val, book.price)
+    book.u_issued, book.refunded = book.u_issued + val, book.refunded + val
+
+
 def _refund_cash(book, fl, r, rest):
     """Refund `rest` (>= 0) to the family in units at the true price: capped by the pooled cash envelope and the state's stake."""
     x = book.R[r]
+    if book.refund_units:                                                          # 499c: A and B split the refund, C and D take units; the cash part has no stake cap
+        share = book.unit_share if r in ('A', 'B') else 1.0
+        cash, want = np.minimum(rest * (1.0 - share), _room(book)), rest * (1.0 - share)
+        book.lost_refund = book.lost_refund + (want - cash)
+        _move(book, fl, r, -_div(cash, x['V']))
+        _spend(book, cash)
+        _credit(book, fl, r, -cash)
+        _refund_units(book, rest * share)
+        return
     stake = x['s'] * x['V']
     if book.ledger is not None:                                                    # the ledger's value of the route's stake: the route's share of the state's units value (120c)
         tot = sum(y['s'] * y['V'] for y in book.R.values())
@@ -281,7 +327,7 @@ def _cap(book, Lp, hold):
 
 def net_worth(book):
     """500c: net worth over all routes at true prices, pension included, liens taken off."""
-    return book.family_true() + book.pen - book.LB - book.LD
+    return book.family_true() + book.pen + unit_value(book) - book.LB - book.LD
 
 
 def _floored(book, due, liability=0.0):
@@ -338,6 +384,9 @@ def _route_tax(book, fl, r, Lr):
         book.uo[r] = book.uo[r] + u_pay
         book.EC = book.EC + val
         _credit(book, fl, r, Lp)
+        if book.refund_units:                                  # 499c: the shares are not returned
+            _refund_units(book, Ln)
+            return
         cap_u = _div(book.EC, x['V']) if book.c_cap == 'units_and_value' else np.full(book.n, np.inf)
         u_ref = np.minimum(np.minimum(_div(Ln, x['dd']), book.uo[r]), np.minimum(x['s'], cap_u))
         u_ref = np.maximum(u_ref, 0.0)
@@ -396,6 +445,8 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
         adj_n, adj_p = adj_n + book.LD, adj_p + book.LDp
     W_new = np.maximum(sum(Wn[r] for r in book.routes) + book.pen - adj_n, 0.0)
     W_prev = np.maximum(sum(Wp[r] for r in book.routes) + book.penp - adj_p, 0.0)
+    if book.refund_units:                                                          # 499c: units are part of net worth
+        W_new, W_prev = W_new + unit_value(book), W_prev + book.Up
     rate = np.asarray(rate_fn(W_new / idx), dtype=float)
     delta = W_new - W_prev
     d = {r: Wn[r] - Wp[r] for r in book.routes}
@@ -408,20 +459,33 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
     down = delta < 0.0
     L = area_tax(rate_fn, idx, W_new, W_prev)
     if L is None:
+        if book.refund_units:
+            raise ValueError("refund_units is built for assessment_rule area only")
         L = rate * delta
+    due = L                                                                        # what the routes settle
+    if book.refund_units:
+        if book.start is None:
+            book.start = W_prev.copy()
+        if book.unit_start == 'low':
+            book.start = np.minimum(book.start, W_new + np.maximum(book.E_cash + book.EC, 0.0))
+        book.keep = np.maximum(area_tax(rate_fn, idx, W_new + np.maximum(book.E_cash + book.EC, 0.0), book.start), 0.0)   # what he has paid and not had back still counts in F(now)
+        pay = np.minimum(np.maximum(L, 0.0), unit_value(book))                     # units pay the bill first; they come back to the state
+        book.U = book.U - _div(pay, book.price)
+        book.u_paid, book.paid, book.E_cash = book.u_paid + pay, book.paid + pay, book.E_cash + pay
+        due = L - pay
     w = {r: np.where(up, np.maximum(d[r], 0.0), np.where(down, np.maximum(-d[r], 0.0), 0.0)) for r in book.routes}
     tot = sum(w.values())
-    fb = (tot <= 0.0) & (delta != 0.0) & ((book.pen != 0.0) | (book.penp != 0.0))     # the pension moved the base and no route did: settle by route value shares
+    fb = (tot <= 0.0) & (delta != 0.0) & ((book.pen != 0.0) | (book.penp != 0.0) | (book.U != 0.0) | (book.Up != 0.0))     # the pension moved the base and no route did: settle by route value shares
     if np.any(fb):
         w = {r: np.where(fb, np.maximum(Wn[r], 0.0), w[r]) for r in book.routes}
         tot = sum(w.values())
     fl = Flows(n, rate=rate, delta=delta, W_new=W_new, L=L)
     for r in book.routes:                           # ROUTES order: pooled E_cash / EC depend on it
-        Lr = L * _div(w[r], tot)
+        Lr = due * _div(w[r], tot)
         if np.any(Lr != 0.0):
             _route_tax(book, fl, r, Lr)
     if book.pg_lien and book.cap_cb is not None:    # 425c: a line with no units on any route (tot 0 even after the fallback) is assessed a gain tax no route carries: it was charged to nothing; now it is a lien, as a route's excess is (_cap)
-        un = np.where((tot <= 0.0) & (L > 0.0), L, 0.0)
+        un = np.where((tot <= 0.0) & (due > 0.0), due, 0.0)
         if np.any(un):
             book.cap_cb(book, un)
     book.LBp, book.LDp = book.LB.copy(), book.LD.copy()
@@ -435,6 +499,7 @@ def rebase(book):
         x['Wp'] = x['f'] * x['dd']
         x['ppu'] = x['dd'].copy()
     book.penp = book.pen.copy()
+    book.Up = unit_value(book)
 
 
 # ─────────────────────────────────────────────────────────────
@@ -625,6 +690,7 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
     and the signed flow share the year uses, and post(book, fl), called with the year's assessment after settlement (kernel-wiring-design 3.2).
     """
     ops, share = [], None
+    book.price = book.price * (1.0 + _arr(g, book.n))          # 499c: the unit price moves with the path's return
     if hook is not None:
         g, share = hook.pre(book, t, g)
     book.LB = book.LB * (1.0 + book.r_def)                     # deferred balance accrues (lien)
@@ -697,6 +763,7 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
     book.inc_left = book.inc_allow * idx
     Wn = book.declared()
     book.t_reset = np.full(n, -np.inf)                         # 500c: the heir has made no reset
+    book.Up, book.start = np.zeros(n), None                    # 499c: the heir inherits the units and is taxed on them; the floor starts from zero
     ops.append(('tax_heir', assess(book, rate_fn, thr, Wn, {r: np.zeros(n) for r in book.routes})))
     rebase(book)                                               # post-heir-tax basis
     return ops

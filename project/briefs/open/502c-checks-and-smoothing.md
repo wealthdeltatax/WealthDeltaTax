@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 5 (S1 now; S2 after 499c)
 - **Agent:** 5
-- **Needs:** ~499c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-24
@@ -16,6 +16,8 @@ How much the chance of a check, and the freedom to smooth a jump, favour self-de
 1. Check rates below and above 5% a year. Keep apart: the chance of a check, the chance it catches a given misstatement, the cost when caught, and a sale or death that reveals the value.
 2. Smoothing: a jump declared evenly over several years or windows against the same jump assessed at once (listed assets cannot smooth). Windows 1 to 7. Route D has no periodic bill under 500c's `reset` timing, so there the choice is when to reset.
 3. Strategic timing around sales. Honest declaration is the control. Under today's rules, and under the area rule with 499c's cap and floor. Under the area rule smoothing may gain little: show it.
+
+Added 2026-12-25: `refund_start low`; the S1 design's session rulings (Route C auctions) stand.
 
 ## Touches
 `results/502c-checks-smoothing/`, a workflow named `502c-*`; a study lever only if a case needs one, with its tests and `model-specs/` rows.
