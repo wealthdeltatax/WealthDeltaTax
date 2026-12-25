@@ -1,7 +1,7 @@
 # 499: Refunds in fund units: the cap and the floor
 
-- **Status:** ready; agent 6 (rewritten 2026-12-25)
-- **Agent:** 6
+- **Status:** ready; agent 2 (author, 2026-12-25)
+- **Agent:** 2
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none

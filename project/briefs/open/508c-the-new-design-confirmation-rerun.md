@@ -1,7 +1,7 @@
 # 508: The new design, rerun in full
 
-- **Status:** unassigned; after 499c and 507c
-- **Agent:** none
+- **Status:** ready; agent 6 (after 499c and 507c)
+- **Agent:** 6
 - **Needs:** 499c, 507c
 - **Length:** 3
 - **Asks:** none
