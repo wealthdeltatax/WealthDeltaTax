@@ -1,7 +1,7 @@
 # 506: What widens the tolerant zone for the wealthiest
 
-- **Status:** unassigned; after 505c merges its lever
-- **Agent:** none
+- **Status:** ready after 505c is merged and retired; agent 2
+- **Agent:** 2
 - **Needs:** 505c, ~499c, ~500c
 - **Length:** 2
 - **Asks:** none
@@ -20,7 +20,7 @@ For the rich lines with existing wealth grandfathered, a declared value within a
 2. **S2, one lever at a time** from the recommended policy, then the best two or three together:
    - assessment rule (end point, area); the curve's parameters and threshold, at equal revenue where 505c gives a set;
    - verification and auction rates, including none; verification at death;
-   - refund rule (today's, 499c's) and lifetime refund cap; deferred floor and charge (500c);
+   - refund rule (today's, 499c's units and vesting) and lifetime refund cap; Route D timing, resets and the floor (500c);
    - assessment windows; how long the misdeclaration lasts; asset mix by route; fund return and discount rate.
 3. **Read out** both edges at ε 1, 2 and 5% for grandfathered and honest opening; the pounds of room that is on 10m, 100m and 1bn; revenue inside the zone against honest; and the largest gain any declaration outside it makes.
 4. **A wider zone only counts if it is error tolerance.** Mark every lever that widens it by weakening the penalty or opening a gain, with the size.

@@ -10,11 +10,11 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 505c (The area rule beside the end-point rule) |  |
-| Agent 3 | 500c (Deferred bills) |  |
+| Agent 2 | 505c (The area rule beside the end-point rule) | 506c |
+| Agent 3 | 500c (Route D resets and Route B liens) |  |
 | Agent 4 | 504r (Check the external review's legal and lite…) |  |
-| Agent 5 | 501w (State the settled choices) |  |
-| Agent 6 | 503c (Spending, gifts and family splitting) | 438c |
+| Agent 5 | 503c (Spending, gifts and family splitting) |  |
+| Agent 6 | 499c (Refunds in fund units) | 438c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -23,6 +23,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 ## Runs started (not waited for; author reads them)
 
 ## Recently done
+- 2026-12-25: 505c S1 (PR 320, the area-rule switch) and 504r (PR 319) merged; Route D, liens and refunds in fund units ruled (decisions.md); 499c and 500c rewritten.
 - 2026-12-23: 487c (PR 307) merged and retired; 488c waits only for 494c.
 - 2026-12-23: policies for 488c chosen (Fast T2, Fast T2 at the 40 to 80 band, Light-75 T2); 494c briefed (coverage top-up), agent 5.
 - 2026-12-23: 493c (PR 306) merged and retired: coverage and the council's release are recorded; 488c waits for 487c and the 486c choice.

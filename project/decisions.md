@@ -2,6 +2,14 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-25
+
+- **501w retired unmerged (author).** The legacy papers (`papers/legacy/`) are not edited to follow the new decisions. The work stays on `write/501-settled-choices` (PR 321 closed) for reference.
+- **Liens (author, replaces the earlier "unpaid bills are left out").** All existing debts, including unpaid Route B liens (the pension lien is one), reduce net worth. The bill being assessed is not subtracted before it is calculated. Deferral continues; its risk is the holder's.
+- **Route D (author).** A basis only; no bill until a sale, a soft or hard reset, a flagged auction or death. A voluntary reset bill is due at once: no balance, no deferral charge (this drops the 24 December lever). 500c rewritten.
+- **Death (author).** Forced auction for unreset Route D assets; a hard or soft reset within a council grace period avoids it. The paper (VAL §6.4) lets only a hard reset qualify. A lien on a forced reset is a council option; a liquidity facility sits outside the tax.
+- **Refunds (author).** C and D in fund units, A and B choose cash or units; at the unit price; usable for tax at once, sellable after a council vesting period; counted in net worth; liens first. Route C shares paid are not returned. The cap stays. Arbitrage on a stale price is left to the market. 499c rewritten.
+
 ## 2026-12-24
 
 - **Integrated marginal rate under study (author, not yet switched).** Tax as the area under the marginal-rate curve across the change. 505c builds it as a switch and compares. If switched it replaces the end-point rulings (417c F1, F2 and the accepted speed charge). Recalibrating the rates is acceptable.

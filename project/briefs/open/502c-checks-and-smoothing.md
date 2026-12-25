@@ -14,7 +14,7 @@ How much the chance of a check, and the freedom to smooth a jump, favour self-de
 
 ## Design
 1. Check rates below and above 5% a year. Keep apart: the chance of a check, the chance it catches a given misstatement, the cost when caught, and a sale or death that reveals the value.
-2. Smoothing: a jump declared evenly over several years or windows against the same jump assessed at once (listed assets cannot smooth). Windows 1 to 7.
+2. Smoothing: a jump declared evenly over several years or windows against the same jump assessed at once (listed assets cannot smooth). Windows 1 to 7. Route D has no periodic bill under 500c's `reset` timing, so there the choice is when to reset.
 3. Strategic timing around sales. Honest declaration is the control. Under today's rules, and under the area rule with 499c's cap and floor. Under the area rule smoothing may gain little: show it.
 
 ## Touches
