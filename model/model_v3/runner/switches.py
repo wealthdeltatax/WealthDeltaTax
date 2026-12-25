@@ -160,7 +160,28 @@ def housing_gain(ctx):
 def lien_kw(ctx):
     """The book keywords the household arm adds to the run's `lam`: the lien deferral rate; none for the legacy arm."""
     a = _arm(ctx.arm)
-    return dict(r_def=lien_rate(a, ctx)) if a['arm'] == 'household' else {}
+    return dict(r_def=lien_rate(a, ctx), **(ctx.settle or {})) if a['arm'] == 'household' else {}
+
+
+SETTLE = (('route_d_timing', 'd_timing', ('annual', 'reset')), ('route_d_resets', 'd_resets', ('death', 'soft5', 'hard5', 'fall')), ('death_waiver', 'death_waiver', ('none', 'hard', 'any')),
+          ('forced_reset_lien', 'forced_lien', ('off', 'on')), ('settlement_floor', 'floor', ('off', 'on')), ('lien_refunds', 'lien_refunds', ('off', 'on')), ('route_b_payment', 'b_mode', ('sale', 'lien')))
+
+
+def settlement(levers):
+    """500c: the book keywords of the Route D, lien and floor levers (the first value of each is the default), None when every one is at its default. `waiver_years` is the grace period of `death_waiver`. Household arm only."""
+    out = {}
+    for key, kw, values in SETTLE:
+        v = levers.get(key, values[0])
+        if v not in values:
+            raise ValueError(f'{key} must be one of {values}, not {v!r}')
+        if v != values[0]:
+            out[kw] = True if values == ('off', 'on') else v
+    y = levers.get('waiver_years', 5)
+    if isinstance(y, bool) or not isinstance(y, (int, float)) or y < 0:
+        raise ValueError(f'waiver_years must be 0 or more, not {y!r}')
+    if y != 5:
+        out['waiver_years'] = y
+    return out or None
 
 
 def phase_kw(arm):

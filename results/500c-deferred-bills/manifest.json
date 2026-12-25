@@ -1,0 +1,3108 @@
+{
+ "rows": {
+  "M1_mean_y101_300_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_mean_y101_300_p10"
+  ],
+  "M1_mean_y101_300_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_mean_y101_300_p50"
+  ],
+  "M1_mean_y101_300_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_mean_y101_300_p90"
+  ],
+  "M1_mean_y1_30_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_mean_y1_30_p10"
+  ],
+  "M1_mean_y1_30_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_mean_y1_30_p50"
+  ],
+  "M1_mean_y1_30_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_mean_y1_30_p90"
+  ],
+  "M1_mean_y31_100_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_mean_y31_100_p10"
+  ],
+  "M1_mean_y31_100_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_mean_y31_100_p50"
+  ],
+  "M1_mean_y31_100_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_mean_y31_100_p90"
+  ],
+  "M1_own_mean_y101_300_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_own_mean_y101_300_p10"
+  ],
+  "M1_own_mean_y101_300_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_own_mean_y101_300_p50"
+  ],
+  "M1_own_mean_y101_300_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_own_mean_y101_300_p90"
+  ],
+  "M1_own_mean_y1_30_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_own_mean_y1_30_p10"
+  ],
+  "M1_own_mean_y1_30_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_own_mean_y1_30_p50"
+  ],
+  "M1_own_mean_y1_30_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_own_mean_y1_30_p90"
+  ],
+  "M1_own_mean_y31_100_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_own_mean_y31_100_p10"
+  ],
+  "M1_own_mean_y31_100_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_own_mean_y31_100_p50"
+  ],
+  "M1_own_mean_y31_100_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_own_mean_y31_100_p90"
+  ],
+  "M1a_mean_y101_300_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1a_mean_y101_300_p10"
+  ],
+  "M1a_mean_y101_300_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1a_mean_y101_300_p50"
+  ],
+  "M1a_mean_y101_300_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1a_mean_y101_300_p90"
+  ],
+  "M1a_mean_y1_30_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1a_mean_y1_30_p10"
+  ],
+  "M1a_mean_y1_30_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1a_mean_y1_30_p50"
+  ],
+  "M1a_mean_y1_30_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1a_mean_y1_30_p90"
+  ],
+  "M1a_mean_y31_100_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1a_mean_y31_100_p10"
+  ],
+  "M1a_mean_y31_100_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1a_mean_y31_100_p50"
+  ],
+  "M1a_mean_y31_100_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1a_mean_y31_100_p90"
+  ],
+  "M1b_mean_y101_300_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1b_mean_y101_300_p10"
+  ],
+  "M1b_mean_y101_300_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1b_mean_y101_300_p50"
+  ],
+  "M1b_mean_y101_300_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1b_mean_y101_300_p90"
+  ],
+  "M1b_mean_y1_30_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1b_mean_y1_30_p10"
+  ],
+  "M1b_mean_y1_30_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1b_mean_y1_30_p50"
+  ],
+  "M1b_mean_y1_30_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1b_mean_y1_30_p90"
+  ],
+  "M1b_mean_y31_100_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1b_mean_y31_100_p10"
+  ],
+  "M1b_mean_y31_100_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1b_mean_y31_100_p50"
+  ],
+  "M1b_mean_y31_100_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1b_mean_y31_100_p90"
+  ],
+  "M1c_mean_y101_300_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_mean_y101_300_p10"
+  ],
+  "M1c_mean_y101_300_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_mean_y101_300_p50"
+  ],
+  "M1c_mean_y101_300_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_mean_y101_300_p90"
+  ],
+  "M1c_mean_y1_30_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_mean_y1_30_p10"
+  ],
+  "M1c_mean_y1_30_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_mean_y1_30_p50"
+  ],
+  "M1c_mean_y1_30_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_mean_y1_30_p90"
+  ],
+  "M1c_mean_y31_100_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_mean_y31_100_p10"
+  ],
+  "M1c_mean_y31_100_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_mean_y31_100_p50"
+  ],
+  "M1c_mean_y31_100_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_mean_y31_100_p90"
+  ],
+  "M1c_own_mean_y101_300_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_own_mean_y101_300_p10"
+  ],
+  "M1c_own_mean_y101_300_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_own_mean_y101_300_p50"
+  ],
+  "M1c_own_mean_y101_300_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_own_mean_y101_300_p90"
+  ],
+  "M1c_own_mean_y1_30_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_own_mean_y1_30_p10"
+  ],
+  "M1c_own_mean_y1_30_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_own_mean_y1_30_p50"
+  ],
+  "M1c_own_mean_y1_30_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_own_mean_y1_30_p90"
+  ],
+  "M1c_own_mean_y31_100_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_own_mean_y31_100_p10"
+  ],
+  "M1c_own_mean_y31_100_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_own_mean_y31_100_p50"
+  ],
+  "M1c_own_mean_y31_100_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_own_mean_y31_100_p90"
+  ],
+  "M1d_mean_y101_300_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1d_mean_y101_300_p10"
+  ],
+  "M1d_mean_y101_300_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1d_mean_y101_300_p50"
+  ],
+  "M1d_mean_y101_300_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1d_mean_y101_300_p90"
+  ],
+  "M1d_mean_y1_30_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1d_mean_y1_30_p10"
+  ],
+  "M1d_mean_y1_30_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1d_mean_y1_30_p50"
+  ],
+  "M1d_mean_y1_30_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1d_mean_y1_30_p90"
+  ],
+  "M1d_mean_y31_100_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1d_mean_y31_100_p10"
+  ],
+  "M1d_mean_y31_100_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1d_mean_y31_100_p50"
+  ],
+  "M1d_mean_y31_100_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1d_mean_y31_100_p90"
+  ],
+  "R": [
+   "float64",
+   "key",
+   "%",
+   "fund mean return, always written"
+  ],
+  "block_seconds": [
+   "float64",
+   "cost",
+   "s",
+   "of which the block-share extraction"
+  ],
+  "burden_income_deciles_missing_y101_300": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: burden_income_deciles_missing_y101_300"
+  ],
+  "burden_income_deciles_missing_y1_30": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: burden_income_deciles_missing_y1_30"
+  ],
+  "burden_income_deciles_missing_y31_100": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: burden_income_deciles_missing_y31_100"
+  ],
+  "burden_income_deciles_pct_y101_300_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_income_deciles_pct_y101_300_p10"
+  ],
+  "burden_income_deciles_pct_y101_300_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_income_deciles_pct_y101_300_p50"
+  ],
+  "burden_income_deciles_pct_y101_300_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_income_deciles_pct_y101_300_p90"
+  ],
+  "burden_income_deciles_pct_y1_30_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_income_deciles_pct_y1_30_p10"
+  ],
+  "burden_income_deciles_pct_y1_30_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_income_deciles_pct_y1_30_p50"
+  ],
+  "burden_income_deciles_pct_y1_30_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_income_deciles_pct_y1_30_p90"
+  ],
+  "burden_income_deciles_pct_y31_100_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_income_deciles_pct_y31_100_p10"
+  ],
+  "burden_income_deciles_pct_y31_100_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_income_deciles_pct_y31_100_p50"
+  ],
+  "burden_income_deciles_pct_y31_100_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_income_deciles_pct_y31_100_p90"
+  ],
+  "burden_income_rich_missing_y101_300": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: burden_income_rich_missing_y101_300"
+  ],
+  "burden_income_rich_missing_y1_30": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: burden_income_rich_missing_y1_30"
+  ],
+  "burden_income_rich_missing_y31_100": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: burden_income_rich_missing_y31_100"
+  ],
+  "burden_income_rich_pct_y101_300_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_income_rich_pct_y101_300_p10"
+  ],
+  "burden_income_rich_pct_y101_300_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_income_rich_pct_y101_300_p50"
+  ],
+  "burden_income_rich_pct_y101_300_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_income_rich_pct_y101_300_p90"
+  ],
+  "burden_income_rich_pct_y1_30_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_income_rich_pct_y1_30_p10"
+  ],
+  "burden_income_rich_pct_y1_30_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_income_rich_pct_y1_30_p50"
+  ],
+  "burden_income_rich_pct_y1_30_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_income_rich_pct_y1_30_p90"
+  ],
+  "burden_income_rich_pct_y31_100_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_income_rich_pct_y31_100_p10"
+  ],
+  "burden_income_rich_pct_y31_100_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_income_rich_pct_y31_100_p50"
+  ],
+  "burden_income_rich_pct_y31_100_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_income_rich_pct_y31_100_p90"
+  ],
+  "burden_wealth_deciles_missing_y101_300": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: burden_wealth_deciles_missing_y101_300"
+  ],
+  "burden_wealth_deciles_missing_y1_30": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: burden_wealth_deciles_missing_y1_30"
+  ],
+  "burden_wealth_deciles_missing_y31_100": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: burden_wealth_deciles_missing_y31_100"
+  ],
+  "burden_wealth_deciles_pct_y101_300_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_wealth_deciles_pct_y101_300_p10"
+  ],
+  "burden_wealth_deciles_pct_y101_300_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_wealth_deciles_pct_y101_300_p50"
+  ],
+  "burden_wealth_deciles_pct_y101_300_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_wealth_deciles_pct_y101_300_p90"
+  ],
+  "burden_wealth_deciles_pct_y1_30_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_wealth_deciles_pct_y1_30_p10"
+  ],
+  "burden_wealth_deciles_pct_y1_30_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_wealth_deciles_pct_y1_30_p50"
+  ],
+  "burden_wealth_deciles_pct_y1_30_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_wealth_deciles_pct_y1_30_p90"
+  ],
+  "burden_wealth_deciles_pct_y31_100_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_wealth_deciles_pct_y31_100_p10"
+  ],
+  "burden_wealth_deciles_pct_y31_100_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_wealth_deciles_pct_y31_100_p50"
+  ],
+  "burden_wealth_deciles_pct_y31_100_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_wealth_deciles_pct_y31_100_p90"
+  ],
+  "burden_wealth_rich_missing_y101_300": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: burden_wealth_rich_missing_y101_300"
+  ],
+  "burden_wealth_rich_missing_y1_30": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: burden_wealth_rich_missing_y1_30"
+  ],
+  "burden_wealth_rich_missing_y31_100": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: burden_wealth_rich_missing_y31_100"
+  ],
+  "burden_wealth_rich_pct_y101_300_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_wealth_rich_pct_y101_300_p10"
+  ],
+  "burden_wealth_rich_pct_y101_300_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_wealth_rich_pct_y101_300_p50"
+  ],
+  "burden_wealth_rich_pct_y101_300_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_wealth_rich_pct_y101_300_p90"
+  ],
+  "burden_wealth_rich_pct_y1_30_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_wealth_rich_pct_y1_30_p10"
+  ],
+  "burden_wealth_rich_pct_y1_30_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_wealth_rich_pct_y1_30_p50"
+  ],
+  "burden_wealth_rich_pct_y1_30_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_wealth_rich_pct_y1_30_p90"
+  ],
+  "burden_wealth_rich_pct_y31_100_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_wealth_rich_pct_y31_100_p10"
+  ],
+  "burden_wealth_rich_pct_y31_100_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_wealth_rich_pct_y31_100_p50"
+  ],
+  "burden_wealth_rich_pct_y31_100_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: burden_wealth_rich_pct_y31_100_p90"
+  ],
+  "calendar": [
+   "bool",
+   "key",
+   "-",
+   "threshold calendar on"
+  ],
+  "cash_over_assessed_p10": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: cash_over_assessed_p10"
+  ],
+  "cash_over_assessed_p50": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: cash_over_assessed_p50"
+  ],
+  "cash_over_assessed_p90": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: cash_over_assessed_p90"
+  ],
+  "cash_over_assessed_y101_300_p10": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: cash_over_assessed_y101_300_p10"
+  ],
+  "cash_over_assessed_y101_300_p50": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: cash_over_assessed_y101_300_p50"
+  ],
+  "cash_over_assessed_y101_300_p90": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: cash_over_assessed_y101_300_p90"
+  ],
+  "cash_over_assessed_y1_30_p10": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: cash_over_assessed_y1_30_p10"
+  ],
+  "cash_over_assessed_y1_30_p50": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: cash_over_assessed_y1_30_p50"
+  ],
+  "cash_over_assessed_y1_30_p90": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: cash_over_assessed_y1_30_p90"
+  ],
+  "cash_over_assessed_y31_100_p10": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: cash_over_assessed_y31_100_p10"
+  ],
+  "cash_over_assessed_y31_100_p50": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: cash_over_assessed_y31_100_p50"
+  ],
+  "cash_over_assessed_y31_100_p90": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: cash_over_assessed_y31_100_p90"
+  ],
+  "cell": [
+   "str",
+   "key",
+   "-",
+   "cell id"
+  ],
+  "council_r_high": [
+   "float64",
+   "key",
+   "years",
+   "council runway band, high end"
+  ],
+  "council_r_low": [
+   "float64",
+   "key",
+   "years",
+   "council runway band, low end (strain under it)"
+  ],
+  "cover_d_pct_gdp_p50_y100": [
+   "float64",
+   "coverage",
+   "% GDP",
+   "median D, the replaced revenue of the year, year 100 (NaN past the horizon or without the record)"
+  ],
+  "cover_d_pct_gdp_p50_y200": [
+   "float64",
+   "coverage",
+   "% GDP",
+   "median D, the replaced revenue of the year, year 200 (NaN past the horizon or without the record)"
+  ],
+  "cover_d_pct_gdp_p50_y30": [
+   "float64",
+   "coverage",
+   "% GDP",
+   "median D, the replaced revenue of the year, year 30 (NaN past the horizon or without the record)"
+  ],
+  "cover_d_pct_gdp_p50_y300": [
+   "float64",
+   "coverage",
+   "% GDP",
+   "median D, the replaced revenue of the year, year 300 (NaN past the horizon or without the record)"
+  ],
+  "cover_d_zero_pct_y100": [
+   "float64",
+   "coverage",
+   "% of paths",
+   "paths with D 0 (counted as covered), D the replaced revenue of the year, year 100 (NaN past the horizon or without the record)"
+  ],
+  "cover_d_zero_pct_y200": [
+   "float64",
+   "coverage",
+   "% of paths",
+   "paths with D 0 (counted as covered), D the replaced revenue of the year, year 200 (NaN past the horizon or without the record)"
+  ],
+  "cover_d_zero_pct_y30": [
+   "float64",
+   "coverage",
+   "% of paths",
+   "paths with D 0 (counted as covered), D the replaced revenue of the year, year 30 (NaN past the horizon or without the record)"
+  ],
+  "cover_d_zero_pct_y300": [
+   "float64",
+   "coverage",
+   "% of paths",
+   "paths with D 0 (counted as covered), D the replaced revenue of the year, year 300 (NaN past the horizon or without the record)"
+  ],
+  "cover_full_d_pct_gdp_p50_y100": [
+   "float64",
+   "coverage",
+   "% GDP",
+   "median D, the completed-plan replaced revenue, year 100 (NaN past the horizon or without the record)"
+  ],
+  "cover_full_d_pct_gdp_p50_y200": [
+   "float64",
+   "coverage",
+   "% GDP",
+   "median D, the completed-plan replaced revenue, year 200 (NaN past the horizon or without the record)"
+  ],
+  "cover_full_d_pct_gdp_p50_y30": [
+   "float64",
+   "coverage",
+   "% GDP",
+   "median D, the completed-plan replaced revenue, year 30 (NaN past the horizon or without the record)"
+  ],
+  "cover_full_d_pct_gdp_p50_y300": [
+   "float64",
+   "coverage",
+   "% GDP",
+   "median D, the completed-plan replaced revenue, year 300 (NaN past the horizon or without the record)"
+  ],
+  "cover_full_d_zero_pct_y100": [
+   "float64",
+   "coverage",
+   "% of paths",
+   "paths with D 0 (counted as covered), D the completed-plan replaced revenue, year 100 (NaN past the horizon or without the record)"
+  ],
+  "cover_full_d_zero_pct_y200": [
+   "float64",
+   "coverage",
+   "% of paths",
+   "paths with D 0 (counted as covered), D the completed-plan replaced revenue, year 200 (NaN past the horizon or without the record)"
+  ],
+  "cover_full_d_zero_pct_y30": [
+   "float64",
+   "coverage",
+   "% of paths",
+   "paths with D 0 (counted as covered), D the completed-plan replaced revenue, year 30 (NaN past the horizon or without the record)"
+  ],
+  "cover_full_d_zero_pct_y300": [
+   "float64",
+   "coverage",
+   "% of paths",
+   "paths with D 0 (counted as covered), D the completed-plan replaced revenue, year 300 (NaN past the horizon or without the record)"
+  ],
+  "cover_full_paths_pct_y100": [
+   "float64",
+   "coverage",
+   "% of paths",
+   "paths covered, D the completed-plan replaced revenue, year 100 (NaN past the horizon or without the record)"
+  ],
+  "cover_full_paths_pct_y200": [
+   "float64",
+   "coverage",
+   "% of paths",
+   "paths covered, D the completed-plan replaced revenue, year 200 (NaN past the horizon or without the record)"
+  ],
+  "cover_full_paths_pct_y30": [
+   "float64",
+   "coverage",
+   "% of paths",
+   "paths covered, D the completed-plan replaced revenue, year 30 (NaN past the horizon or without the record)"
+  ],
+  "cover_full_paths_pct_y300": [
+   "float64",
+   "coverage",
+   "% of paths",
+   "paths covered, D the completed-plan replaced revenue, year 300 (NaN past the horizon or without the record)"
+  ],
+  "cover_full_ratio_p50_y100": [
+   "float64",
+   "coverage",
+   "x",
+   "median of (T + p L) / D over paths with D above 0, D the completed-plan replaced revenue, year 100 (NaN past the horizon or without the record)"
+  ],
+  "cover_full_ratio_p50_y200": [
+   "float64",
+   "coverage",
+   "x",
+   "median of (T + p L) / D over paths with D above 0, D the completed-plan replaced revenue, year 200 (NaN past the horizon or without the record)"
+  ],
+  "cover_full_ratio_p50_y30": [
+   "float64",
+   "coverage",
+   "x",
+   "median of (T + p L) / D over paths with D above 0, D the completed-plan replaced revenue, year 30 (NaN past the horizon or without the record)"
+  ],
+  "cover_full_ratio_p50_y300": [
+   "float64",
+   "coverage",
+   "x",
+   "median of (T + p L) / D over paths with D above 0, D the completed-plan replaced revenue, year 300 (NaN past the horizon or without the record)"
+  ],
+  "cover_paths_pct_y100": [
+   "float64",
+   "coverage",
+   "% of paths",
+   "paths covered, D the replaced revenue of the year, year 100 (NaN past the horizon or without the record)"
+  ],
+  "cover_paths_pct_y200": [
+   "float64",
+   "coverage",
+   "% of paths",
+   "paths covered, D the replaced revenue of the year, year 200 (NaN past the horizon or without the record)"
+  ],
+  "cover_paths_pct_y30": [
+   "float64",
+   "coverage",
+   "% of paths",
+   "paths covered, D the replaced revenue of the year, year 30 (NaN past the horizon or without the record)"
+  ],
+  "cover_paths_pct_y300": [
+   "float64",
+   "coverage",
+   "% of paths",
+   "paths covered, D the replaced revenue of the year, year 300 (NaN past the horizon or without the record)"
+  ],
+  "cover_pl_pct_gdp_p50_y100": [
+   "float64",
+   "coverage",
+   "% GDP",
+   "median p L, year 100 (NaN past the horizon or without the record)"
+  ],
+  "cover_pl_pct_gdp_p50_y200": [
+   "float64",
+   "coverage",
+   "% GDP",
+   "median p L, year 200 (NaN past the horizon or without the record)"
+  ],
+  "cover_pl_pct_gdp_p50_y30": [
+   "float64",
+   "coverage",
+   "% GDP",
+   "median p L, year 30 (NaN past the horizon or without the record)"
+  ],
+  "cover_pl_pct_gdp_p50_y300": [
+   "float64",
+   "coverage",
+   "% GDP",
+   "median p L, year 300 (NaN past the horizon or without the record)"
+  ],
+  "cover_ratio_p50_y100": [
+   "float64",
+   "coverage",
+   "x",
+   "median of (T + p L) / D over paths with D above 0, D the replaced revenue of the year, year 100 (NaN past the horizon or without the record)"
+  ],
+  "cover_ratio_p50_y200": [
+   "float64",
+   "coverage",
+   "x",
+   "median of (T + p L) / D over paths with D above 0, D the replaced revenue of the year, year 200 (NaN past the horizon or without the record)"
+  ],
+  "cover_ratio_p50_y30": [
+   "float64",
+   "coverage",
+   "x",
+   "median of (T + p L) / D over paths with D above 0, D the replaced revenue of the year, year 30 (NaN past the horizon or without the record)"
+  ],
+  "cover_ratio_p50_y300": [
+   "float64",
+   "coverage",
+   "x",
+   "median of (T + p L) / D over paths with D above 0, D the replaced revenue of the year, year 300 (NaN past the horizon or without the record)"
+  ],
+  "cover_t_pct_gdp_p50_y100": [
+   "float64",
+   "coverage",
+   "% GDP",
+   "median T, year 100 (NaN past the horizon or without the record)"
+  ],
+  "cover_t_pct_gdp_p50_y200": [
+   "float64",
+   "coverage",
+   "% GDP",
+   "median T, year 200 (NaN past the horizon or without the record)"
+  ],
+  "cover_t_pct_gdp_p50_y30": [
+   "float64",
+   "coverage",
+   "% GDP",
+   "median T, year 30 (NaN past the horizon or without the record)"
+  ],
+  "cover_t_pct_gdp_p50_y300": [
+   "float64",
+   "coverage",
+   "% GDP",
+   "median T, year 300 (NaN past the horizon or without the record)"
+  ],
+  "death_D_bn_y1_100": [
+   "float64",
+   "measure",
+   "bn",
+   "500c: Route D balance or forced-lien settlements at death and horizon (under reset the death bill is in death_tax), years 1 to 100, mean over paths"
+  ],
+  "eff_rate_inlife_pct_D10_mean_y101_300_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D10_mean_y101_300_p10"
+  ],
+  "eff_rate_inlife_pct_D10_mean_y101_300_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D10_mean_y101_300_p50"
+  ],
+  "eff_rate_inlife_pct_D10_mean_y101_300_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D10_mean_y101_300_p90"
+  ],
+  "eff_rate_inlife_pct_D10_mean_y1_30_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D10_mean_y1_30_p10"
+  ],
+  "eff_rate_inlife_pct_D10_mean_y1_30_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D10_mean_y1_30_p50"
+  ],
+  "eff_rate_inlife_pct_D10_mean_y1_30_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D10_mean_y1_30_p90"
+  ],
+  "eff_rate_inlife_pct_D10_mean_y31_100_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D10_mean_y31_100_p10"
+  ],
+  "eff_rate_inlife_pct_D10_mean_y31_100_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D10_mean_y31_100_p50"
+  ],
+  "eff_rate_inlife_pct_D10_mean_y31_100_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D10_mean_y31_100_p90"
+  ],
+  "eff_rate_inlife_pct_D4-5_mean_y101_300_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D4-5_mean_y101_300_p10"
+  ],
+  "eff_rate_inlife_pct_D4-5_mean_y101_300_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D4-5_mean_y101_300_p50"
+  ],
+  "eff_rate_inlife_pct_D4-5_mean_y101_300_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D4-5_mean_y101_300_p90"
+  ],
+  "eff_rate_inlife_pct_D4-5_mean_y1_30_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D4-5_mean_y1_30_p10"
+  ],
+  "eff_rate_inlife_pct_D4-5_mean_y1_30_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D4-5_mean_y1_30_p50"
+  ],
+  "eff_rate_inlife_pct_D4-5_mean_y1_30_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D4-5_mean_y1_30_p90"
+  ],
+  "eff_rate_inlife_pct_D4-5_mean_y31_100_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D4-5_mean_y31_100_p10"
+  ],
+  "eff_rate_inlife_pct_D4-5_mean_y31_100_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D4-5_mean_y31_100_p50"
+  ],
+  "eff_rate_inlife_pct_D4-5_mean_y31_100_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D4-5_mean_y31_100_p90"
+  ],
+  "eff_rate_inlife_pct_D6-7_mean_y101_300_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D6-7_mean_y101_300_p10"
+  ],
+  "eff_rate_inlife_pct_D6-7_mean_y101_300_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D6-7_mean_y101_300_p50"
+  ],
+  "eff_rate_inlife_pct_D6-7_mean_y101_300_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D6-7_mean_y101_300_p90"
+  ],
+  "eff_rate_inlife_pct_D6-7_mean_y1_30_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D6-7_mean_y1_30_p10"
+  ],
+  "eff_rate_inlife_pct_D6-7_mean_y1_30_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D6-7_mean_y1_30_p50"
+  ],
+  "eff_rate_inlife_pct_D6-7_mean_y1_30_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D6-7_mean_y1_30_p90"
+  ],
+  "eff_rate_inlife_pct_D6-7_mean_y31_100_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D6-7_mean_y31_100_p10"
+  ],
+  "eff_rate_inlife_pct_D6-7_mean_y31_100_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D6-7_mean_y31_100_p50"
+  ],
+  "eff_rate_inlife_pct_D6-7_mean_y31_100_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D6-7_mean_y31_100_p90"
+  ],
+  "eff_rate_inlife_pct_D8-9_mean_y101_300_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D8-9_mean_y101_300_p10"
+  ],
+  "eff_rate_inlife_pct_D8-9_mean_y101_300_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D8-9_mean_y101_300_p50"
+  ],
+  "eff_rate_inlife_pct_D8-9_mean_y101_300_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D8-9_mean_y101_300_p90"
+  ],
+  "eff_rate_inlife_pct_D8-9_mean_y1_30_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D8-9_mean_y1_30_p10"
+  ],
+  "eff_rate_inlife_pct_D8-9_mean_y1_30_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D8-9_mean_y1_30_p50"
+  ],
+  "eff_rate_inlife_pct_D8-9_mean_y1_30_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D8-9_mean_y1_30_p90"
+  ],
+  "eff_rate_inlife_pct_D8-9_mean_y31_100_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D8-9_mean_y31_100_p10"
+  ],
+  "eff_rate_inlife_pct_D8-9_mean_y31_100_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D8-9_mean_y31_100_p50"
+  ],
+  "eff_rate_inlife_pct_D8-9_mean_y31_100_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D8-9_mean_y31_100_p90"
+  ],
+  "eff_rate_inlife_pct_none_mean_y101_300_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_none_mean_y101_300_p10"
+  ],
+  "eff_rate_inlife_pct_none_mean_y101_300_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_none_mean_y101_300_p50"
+  ],
+  "eff_rate_inlife_pct_none_mean_y101_300_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_none_mean_y101_300_p90"
+  ],
+  "eff_rate_inlife_pct_none_mean_y1_30_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_none_mean_y1_30_p10"
+  ],
+  "eff_rate_inlife_pct_none_mean_y1_30_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_none_mean_y1_30_p50"
+  ],
+  "eff_rate_inlife_pct_none_mean_y1_30_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_none_mean_y1_30_p90"
+  ],
+  "eff_rate_inlife_pct_none_mean_y31_100_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_none_mean_y31_100_p10"
+  ],
+  "eff_rate_inlife_pct_none_mean_y31_100_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_none_mean_y31_100_p50"
+  ],
+  "eff_rate_inlife_pct_none_mean_y31_100_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_none_mean_y31_100_p90"
+  ],
+  "fast": [
+   "int32",
+   "key",
+   "years",
+   "calendar years moved when hurrying"
+  ],
+  "floor_wo_bn_y1_100": [
+   "float64",
+   "measure",
+   "bn",
+   "500c: written off by the settlement floor, years 1 to 100, mean over paths"
+  ],
+  "fund_drawdown_pct_gdp_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: fund_drawdown_pct_gdp_p10"
+  ],
+  "fund_drawdown_pct_gdp_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: fund_drawdown_pct_gdp_p50"
+  ],
+  "fund_drawdown_pct_gdp_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: fund_drawdown_pct_gdp_p90"
+  ],
+  "fund_drawdown_share_of_peak_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: fund_drawdown_share_of_peak_p10"
+  ],
+  "fund_drawdown_share_of_peak_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: fund_drawdown_share_of_peak_p50"
+  ],
+  "fund_drawdown_share_of_peak_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: fund_drawdown_share_of_peak_p90"
+  ],
+  "fund_negative_income_years_p10": [
+   "float64",
+   "measure",
+   "years",
+   "488c measures.py: fund_negative_income_years_p10"
+  ],
+  "fund_negative_income_years_p50": [
+   "float64",
+   "measure",
+   "years",
+   "488c measures.py: fund_negative_income_years_p50"
+  ],
+  "fund_negative_income_years_p90": [
+   "float64",
+   "measure",
+   "years",
+   "488c measures.py: fund_negative_income_years_p90"
+  ],
+  "fund_pct_gdp_p10_y100": [
+   "float64",
+   "fund",
+   "% GDP",
+   "P10 of the fund at year 100"
+  ],
+  "fund_pct_gdp_p10_y300": [
+   "float64",
+   "fund",
+   "% GDP",
+   "P10 of the fund at year 300"
+  ],
+  "fund_pct_gdp_p50_y100": [
+   "float64",
+   "fund",
+   "% GDP",
+   "P50 of the fund at year 100"
+  ],
+  "fund_pct_gdp_p50_y300": [
+   "float64",
+   "fund",
+   "% GDP",
+   "P50 of the fund at year 300"
+  ],
+  "fund_pct_gdp_p90_y100": [
+   "float64",
+   "fund",
+   "% GDP",
+   "P90 of the fund at year 100"
+  ],
+  "fund_pct_gdp_p90_y300": [
+   "float64",
+   "fund",
+   "% GDP",
+   "P90 of the fund at year 300"
+  ],
+  "group": [
+   "str",
+   "key",
+   "-",
+   "cell kind"
+  ],
+  "horizon": [
+   "int32",
+   "key",
+   "years",
+   "years"
+  ],
+  "identity_residual_max": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: identity_residual_max"
+  ],
+  "lag": [
+   "int32",
+   "key",
+   "years",
+   "council lag"
+  ],
+  "levy_changes": [
+   "float64",
+   "action",
+   "years",
+   "mean over paths: years the levy setting changed"
+  ],
+  "levy_mean_size": [
+   "float64",
+   "action",
+   "rate points (share) added to tau_h",
+   "mean over paths: mean size of a levy change (0 with none)"
+  ],
+  "levy_pct_gdp_y91_100": [
+   "float64",
+   "receipts",
+   "% GDP",
+   "mean levy receipts, years 91 to 100"
+  ],
+  "levy_reversals": [
+   "float64",
+   "action",
+   "count",
+   "mean over paths: levy changes against the direction of the one before"
+  ],
+  "levy_topup": [
+   "bool",
+   "key",
+   "-",
+   "levy top-up on"
+  ],
+  "lien_wo_bn_y1_100": [
+   "float64",
+   "measure",
+   "bn",
+   "500c: pension lien written off (limited recourse and floor), years 1 to 100, mean over paths"
+  ],
+  "net_tax_pct_gdp_y91_100": [
+   "float64",
+   "receipts",
+   "% GDP",
+   "mean wealth tax net of refunds, years 91 to 100"
+  ],
+  "nine_complete_cum_y100": [
+   "float64",
+   "completion",
+   "% of paths",
+   "nine taxes complete by year 100"
+  ],
+  "nine_complete_cum_y200": [
+   "float64",
+   "completion",
+   "% of paths",
+   "nine taxes complete by year 200"
+  ],
+  "nine_complete_cum_y300": [
+   "float64",
+   "completion",
+   "% of paths",
+   "nine taxes complete by year 300"
+  ],
+  "nph": [
+   "int32",
+   "key",
+   "phases",
+   "death-calendar phases, always written"
+  ],
+  "pace_changes": [
+   "float64",
+   "action",
+   "years",
+   "mean over paths: years the pace setting changed"
+  ],
+  "pace_mean_size": [
+   "float64",
+   "action",
+   "share of the cap x",
+   "mean over paths: mean size of a pace change (0 with none)"
+  ],
+  "pace_reversals": [
+   "float64",
+   "action",
+   "count",
+   "mean over paths: pace changes against the direction of the one before"
+  ],
+  "passes": [
+   "int32",
+   "cost",
+   "-",
+   "walk passes"
+  ],
+  "paths": [
+   "int32",
+   "key",
+   "paths",
+   "paths"
+  ],
+  "paths_any_payment_over_income_pct": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: paths_any_payment_over_income_pct"
+  ],
+  "paying_nothing_y1_pct_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: paying_nothing_y1_pct_p10"
+  ],
+  "paying_nothing_y1_pct_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: paying_nothing_y1_pct_p50"
+  ],
+  "paying_nothing_y1_pct_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: paying_nothing_y1_pct_p90"
+  ],
+  "paying_years_over_income_pct_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: paying_years_over_income_pct_p10"
+  ],
+  "paying_years_over_income_pct_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: paying_years_over_income_pct_p50"
+  ],
+  "paying_years_over_income_pct_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: paying_years_over_income_pct_p90"
+  ],
+  "paying_years_over_liquid_pct_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: paying_years_over_liquid_pct_p10"
+  ],
+  "paying_years_over_liquid_pct_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: paying_years_over_liquid_pct_p50"
+  ],
+  "paying_years_over_liquid_pct_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: paying_years_over_liquid_pct_p90"
+  ],
+  "peak_rss_gb": [
+   "float64",
+   "cost",
+   "GB",
+   "peak resident memory of the job's process"
+  ],
+  "policy": [
+   "str",
+   "key",
+   "-",
+   "none (pace only), fast or light"
+  ],
+  "r_high": [
+   "float64",
+   "key",
+   "years",
+   "calendar: hold at or over this runway; 0 off"
+  ],
+  "r_low": [
+   "float64",
+   "key",
+   "years",
+   "calendar: hurry at or under this runway; 0 off"
+  ],
+  "rate": [
+   "bool",
+   "key",
+   "-",
+   "rate control on"
+  ],
+  "rate_changes": [
+   "float64",
+   "action",
+   "years",
+   "mean over paths: years the rate setting changed"
+  ],
+  "rate_floor": [
+   "float64",
+   "key",
+   "x",
+   "rate floor; 0 no policy"
+  ],
+  "rate_mean_size": [
+   "float64",
+   "action",
+   "multiple of the schedule rate",
+   "mean over paths: mean size of a rate change (0 with none)"
+  ],
+  "rate_reversals": [
+   "float64",
+   "action",
+   "count",
+   "mean over paths: rate changes against the direction of the one before"
+  ],
+  "receipts_bn_y1_100": [
+   "float64",
+   "measure",
+   "bn",
+   "500c: tax less refunds plus death, heir and settlement flows, years 1 to 100, mean over paths"
+  ],
+  "receipts_bn_y1_30": [
+   "float64",
+   "measure",
+   "bn",
+   "500c: the same, years 1 to 30"
+  ],
+  "receipts_change_pct_gdp_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: receipts_change_pct_gdp_p10"
+  ],
+  "receipts_change_pct_gdp_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: receipts_change_pct_gdp_p50"
+  ],
+  "receipts_change_pct_gdp_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: receipts_change_pct_gdp_p90"
+  ],
+  "receipts_change_sd_p10": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: receipts_change_sd_p10"
+  ],
+  "receipts_change_sd_p50": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: receipts_change_sd_p50"
+  ],
+  "receipts_change_sd_p90": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: receipts_change_sd_p90"
+  ],
+  "receipts_return_corr_p10": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: receipts_return_corr_p10"
+  ],
+  "receipts_return_corr_p50": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: receipts_return_corr_p50"
+  ],
+  "receipts_return_corr_p90": [
+   "float64",
+   "measure",
+   "-",
+   "488c measures.py: receipts_return_corr_p90"
+  ],
+  "reinstate_changes": [
+   "float64",
+   "action",
+   "years",
+   "mean over paths: years the reinstate setting changed"
+  ],
+  "reinstate_mean_size": [
+   "float64",
+   "action",
+   "percent of GDP brought back",
+   "mean over paths: mean size of a reinstate change (0 with none)"
+  ],
+  "reinstate_reversals": [
+   "float64",
+   "action",
+   "count",
+   "mean over paths: reinstate changes against the direction of the one before"
+  ],
+  "release": [
+   "float64",
+   "key",
+   "share",
+   "release share above target"
+  ],
+  "release_changes": [
+   "float64",
+   "action",
+   "years",
+   "mean over paths: years the release setting changed"
+  ],
+  "release_mean_size": [
+   "float64",
+   "action",
+   "percent of GDP released",
+   "mean over paths: mean size of a release change (0 with none)"
+  ],
+  "release_reversals": [
+   "float64",
+   "action",
+   "count",
+   "mean over paths: release changes against the direction of the one before"
+  ],
+  "res_block": [
+   "float64",
+   "key",
+   "years",
+   "resampled history mean block; 0 off"
+  ],
+  "retired_year_p10": [
+   "float64",
+   "completion",
+   "year",
+   "P10 of the year all nine are retired; 9999 over the horizon"
+  ],
+  "retired_year_p50": [
+   "float64",
+   "completion",
+   "year",
+   "P50 of the year all nine are retired; 9999 over the horizon"
+  ],
+  "retired_year_p90": [
+   "float64",
+   "completion",
+   "year",
+   "P90 of the year all nine are retired; 9999 over the horizon"
+  ],
+  "retired_year_p99": [
+   "float64",
+   "completion",
+   "year",
+   "P99 of the year all nine are retired; 9999 over the horizon"
+  ],
+  "s_gap_mean_y101_300_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: s_gap_mean_y101_300_p10"
+  ],
+  "s_gap_mean_y101_300_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: s_gap_mean_y101_300_p50"
+  ],
+  "s_gap_mean_y101_300_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: s_gap_mean_y101_300_p90"
+  ],
+  "s_gap_mean_y1_30_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: s_gap_mean_y1_30_p10"
+  ],
+  "s_gap_mean_y1_30_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: s_gap_mean_y1_30_p50"
+  ],
+  "s_gap_mean_y1_30_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: s_gap_mean_y1_30_p90"
+  ],
+  "s_gap_mean_y31_100_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: s_gap_mean_y31_100_p10"
+  ],
+  "s_gap_mean_y31_100_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: s_gap_mean_y31_100_p50"
+  ],
+  "s_gap_mean_y31_100_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: s_gap_mean_y31_100_p90"
+  ],
+  "seconds": [
+   "float64",
+   "cost",
+   "s",
+   "wall seconds of the cell-seed"
+  ],
+  "seed": [
+   "int64",
+   "key",
+   "-",
+   "seed"
+  ],
+  "short_return": [
+   "str",
+   "key",
+   "-",
+   "short reserve return lever, % real"
+  ],
+  "shortfall_area_pct_gdp_years_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: shortfall_area_pct_gdp_years_p10"
+  ],
+  "shortfall_area_pct_gdp_years_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: shortfall_area_pct_gdp_years_p50"
+  ],
+  "shortfall_area_pct_gdp_years_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: shortfall_area_pct_gdp_years_p90"
+  ],
+  "shortfall_longest_spell_years_p10": [
+   "float64",
+   "measure",
+   "years",
+   "488c measures.py: shortfall_longest_spell_years_p10"
+  ],
+  "shortfall_longest_spell_years_p50": [
+   "float64",
+   "measure",
+   "years",
+   "488c measures.py: shortfall_longest_spell_years_p50"
+  ],
+  "shortfall_longest_spell_years_p90": [
+   "float64",
+   "measure",
+   "years",
+   "488c measures.py: shortfall_longest_spell_years_p90"
+  ],
+  "shortfall_mean_years_gt_0p01": [
+   "float64",
+   "shortfall",
+   "years",
+   "years above 0.01% of GDP, mean over all paths"
+  ],
+  "shortfall_mean_years_gt_0p1": [
+   "float64",
+   "shortfall",
+   "years",
+   "years above 0.1% of GDP, mean over all paths"
+  ],
+  "shortfall_mean_years_gt_0p5": [
+   "float64",
+   "shortfall",
+   "years",
+   "years above 0.5% of GDP, mean over all paths"
+  ],
+  "shortfall_mean_years_gt_1": [
+   "float64",
+   "shortfall",
+   "years",
+   "years above 1.0% of GDP, mean over all paths"
+  ],
+  "shortfall_mean_years_gt_2": [
+   "float64",
+   "shortfall",
+   "years",
+   "years above 2.0% of GDP, mean over all paths"
+  ],
+  "shortfall_paths_pct_gt_0p01": [
+   "float64",
+   "shortfall",
+   "% of paths",
+   "paths whose peak shortfall exceeded 0.01% of GDP"
+  ],
+  "shortfall_paths_pct_gt_0p1": [
+   "float64",
+   "shortfall",
+   "% of paths",
+   "paths whose peak shortfall exceeded 0.1% of GDP"
+  ],
+  "shortfall_paths_pct_gt_0p5": [
+   "float64",
+   "shortfall",
+   "% of paths",
+   "paths whose peak shortfall exceeded 0.5% of GDP"
+  ],
+  "shortfall_paths_pct_gt_1": [
+   "float64",
+   "shortfall",
+   "% of paths",
+   "paths whose peak shortfall exceeded 1.0% of GDP"
+  ],
+  "shortfall_paths_pct_gt_2": [
+   "float64",
+   "shortfall",
+   "% of paths",
+   "paths whose peak shortfall exceeded 2.0% of GDP"
+  ],
+  "shortfall_peak_p50": [
+   "float64",
+   "shortfall",
+   "% GDP",
+   "P50 over paths of the peak replacement shortfall"
+  ],
+  "shortfall_peak_p90": [
+   "float64",
+   "shortfall",
+   "% GDP",
+   "P90 over paths of the peak replacement shortfall"
+  ],
+  "shortfall_peak_p99": [
+   "float64",
+   "shortfall",
+   "% GDP",
+   "P99 over paths of the peak replacement shortfall"
+  ],
+  "sit": [
+   "str",
+   "key",
+   "-",
+   "situation a or b"
+  ],
+  "six_complete_cum_y100": [
+   "float64",
+   "completion",
+   "% of paths",
+   "six taxes complete by year 100"
+  ],
+  "six_complete_cum_y200": [
+   "float64",
+   "completion",
+   "% of paths",
+   "six taxes complete by year 200"
+  ],
+  "six_complete_cum_y300": [
+   "float64",
+   "completion",
+   "% of paths",
+   "six taxes complete by year 300"
+  ],
+  "slow": [
+   "int32",
+   "key",
+   "years",
+   "calendar years moved when holding"
+  ],
+  "stepped": [
+   "str",
+   "cost",
+   "-",
+   "the council stepping record of the walk (raw.thr[stepping])"
+  ],
+  "stress": [
+   "str",
+   "key",
+   "-",
+   "named stress or off"
+  ],
+  "sum_assessed_bn_p10": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_assessed_bn_p10"
+  ],
+  "sum_assessed_bn_p50": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_assessed_bn_p50"
+  ],
+  "sum_assessed_bn_p90": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_assessed_bn_p90"
+  ],
+  "sum_death_B_bn_p10": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_death_B_bn_p10"
+  ],
+  "sum_death_B_bn_p50": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_death_B_bn_p50"
+  ],
+  "sum_death_B_bn_p90": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_death_B_bn_p90"
+  ],
+  "sum_death_D_bn_p10": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_death_D_bn_p10"
+  ],
+  "sum_death_D_bn_p50": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_death_D_bn_p50"
+  ],
+  "sum_death_D_bn_p90": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_death_D_bn_p90"
+  ],
+  "sum_death_tax_bn_p10": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_death_tax_bn_p10"
+  ],
+  "sum_death_tax_bn_p50": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_death_tax_bn_p50"
+  ],
+  "sum_death_tax_bn_p90": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_death_tax_bn_p90"
+  ],
+  "sum_heir_bn_p10": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_heir_bn_p10"
+  ],
+  "sum_heir_bn_p50": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_heir_bn_p50"
+  ],
+  "sum_heir_bn_p90": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_heir_bn_p90"
+  ],
+  "sum_refund_bn_p10": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_refund_bn_p10"
+  ],
+  "sum_refund_bn_p50": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_refund_bn_p50"
+  ],
+  "sum_refund_bn_p90": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_refund_bn_p90"
+  ],
+  "sum_tax_bn_p10": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_tax_bn_p10"
+  ],
+  "sum_tax_bn_p50": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_tax_bn_p50"
+  ],
+  "sum_tax_bn_p90": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: sum_tax_bn_p90"
+  ],
+  "target": [
+   "str",
+   "key",
+   "-",
+   "T0, T1 or T2"
+  ],
+  "target_k": [
+   "float64",
+   "key",
+   "x",
+   "T2 k; 0 else"
+  ],
+  "target_m": [
+   "float64",
+   "key",
+   "years",
+   "T1 m; 0 else"
+  ],
+  "thr_end_year_p50": [
+   "float64",
+   "path",
+   "year",
+   "first year the threshold is at its end value, median path; 9999 never"
+  ],
+  "threshold_changes": [
+   "float64",
+   "action",
+   "years",
+   "mean over paths: years the threshold setting changed"
+  ],
+  "threshold_mean_size": [
+   "float64",
+   "action",
+   "multiple of the end threshold",
+   "mean over paths: mean size of a threshold change (0 with none)"
+  ],
+  "threshold_reversals": [
+   "float64",
+   "action",
+   "count",
+   "mean over paths: threshold changes against the direction of the one before"
+  ],
+  "tier1_paths_pct": [
+   "float64",
+   "failure",
+   "% of paths",
+   "paths with tier 1"
+  ],
+  "tier2_paths_pct": [
+   "float64",
+   "failure",
+   "% of paths",
+   "paths with tier 2"
+  ],
+  "unfinished_paths_pct": [
+   "float64",
+   "completion",
+   "% of paths",
+   "paths never retired within the horizon"
+  ],
+  "unsettled_paths": [
+   "int32",
+   "cost",
+   "paths",
+   "paths whose council levels still moved at the last pass"
+  ],
+  "window": [
+   "str",
+   "key",
+   "-",
+   "window mix W0 to W5"
+  ],
+  "x": [
+   "float64",
+   "key",
+   "% a tax a year",
+   "pace cap of a retirement step"
+  ],
+  "z_p50_y100": [
+   "float64",
+   "signal",
+   "x",
+   "funding level at year 100, median (policy with target; else 1)"
+  ]
+ },
+ "series": {
+  "M1_own_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_own_p10"
+  ],
+  "M1_own_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_own_p50"
+  ],
+  "M1_own_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_own_p90"
+  ],
+  "M1_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_p10"
+  ],
+  "M1_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_p50"
+  ],
+  "M1_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1_p90"
+  ],
+  "M1a_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1a_p10"
+  ],
+  "M1a_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1a_p50"
+  ],
+  "M1a_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1a_p90"
+  ],
+  "M1b_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1b_p10"
+  ],
+  "M1b_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1b_p50"
+  ],
+  "M1b_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1b_p90"
+  ],
+  "M1c_own_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_own_p10"
+  ],
+  "M1c_own_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_own_p50"
+  ],
+  "M1c_own_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_own_p90"
+  ],
+  "M1c_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_p10"
+  ],
+  "M1c_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_p50"
+  ],
+  "M1c_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1c_p90"
+  ],
+  "M1d_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1d_p10"
+  ],
+  "M1d_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1d_p50"
+  ],
+  "M1d_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: M1d_p90"
+  ],
+  "assessed_bn_p50": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: assessed_bn_p50"
+  ],
+  "block_share_p10": [
+   "float64",
+   "path",
+   "share",
+   "the beneficiary block share"
+  ],
+  "block_share_p50": [
+   "float64",
+   "path",
+   "share",
+   "the beneficiary block share"
+  ],
+  "block_share_p90": [
+   "float64",
+   "path",
+   "share",
+   "the beneficiary block share"
+  ],
+  "death_B_bn_p50": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: death_B_bn_p50"
+  ],
+  "death_D_bn_p50": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: death_D_bn_p50"
+  ],
+  "death_tax_bn_p50": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: death_tax_bn_p50"
+  ],
+  "eff_rate_inlife_pct_D10_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D10_p10"
+  ],
+  "eff_rate_inlife_pct_D10_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D10_p50"
+  ],
+  "eff_rate_inlife_pct_D10_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D10_p90"
+  ],
+  "eff_rate_inlife_pct_D4-5_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D4-5_p10"
+  ],
+  "eff_rate_inlife_pct_D4-5_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D4-5_p50"
+  ],
+  "eff_rate_inlife_pct_D4-5_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D4-5_p90"
+  ],
+  "eff_rate_inlife_pct_D6-7_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D6-7_p10"
+  ],
+  "eff_rate_inlife_pct_D6-7_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D6-7_p50"
+  ],
+  "eff_rate_inlife_pct_D6-7_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D6-7_p90"
+  ],
+  "eff_rate_inlife_pct_D8-9_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D8-9_p10"
+  ],
+  "eff_rate_inlife_pct_D8-9_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D8-9_p50"
+  ],
+  "eff_rate_inlife_pct_D8-9_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_D8-9_p90"
+  ],
+  "eff_rate_inlife_pct_none_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_none_p10"
+  ],
+  "eff_rate_inlife_pct_none_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_none_p50"
+  ],
+  "eff_rate_inlife_pct_none_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_inlife_pct_none_p90"
+  ],
+  "eff_rate_pct_D10_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_pct_D10_p10"
+  ],
+  "eff_rate_pct_D10_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_pct_D10_p50"
+  ],
+  "eff_rate_pct_D10_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_pct_D10_p90"
+  ],
+  "eff_rate_pct_D4-5_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_pct_D4-5_p10"
+  ],
+  "eff_rate_pct_D4-5_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_pct_D4-5_p50"
+  ],
+  "eff_rate_pct_D4-5_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_pct_D4-5_p90"
+  ],
+  "eff_rate_pct_D6-7_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_pct_D6-7_p10"
+  ],
+  "eff_rate_pct_D6-7_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_pct_D6-7_p50"
+  ],
+  "eff_rate_pct_D6-7_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_pct_D6-7_p90"
+  ],
+  "eff_rate_pct_D8-9_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_pct_D8-9_p10"
+  ],
+  "eff_rate_pct_D8-9_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_pct_D8-9_p50"
+  ],
+  "eff_rate_pct_D8-9_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_pct_D8-9_p90"
+  ],
+  "eff_rate_pct_none_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_pct_none_p10"
+  ],
+  "eff_rate_pct_none_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_pct_none_p50"
+  ],
+  "eff_rate_pct_none_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: eff_rate_pct_none_p90"
+  ],
+  "fund_net_purchases_pct_gdp_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: fund_net_purchases_pct_gdp_p50"
+  ],
+  "fund_net_purchases_pct_gdp_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: fund_net_purchases_pct_gdp_p90"
+  ],
+  "fund_net_purchases_pct_gdp_p99": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: fund_net_purchases_pct_gdp_p99"
+  ],
+  "fund_pct_gdp_p10": [
+   "float64",
+   "fund",
+   "% GDP",
+   "the fund"
+  ],
+  "fund_pct_gdp_p50": [
+   "float64",
+   "fund",
+   "% GDP",
+   "the fund"
+  ],
+  "fund_pct_gdp_p90": [
+   "float64",
+   "fund",
+   "% GDP",
+   "the fund"
+  ],
+  "gross_payments_pct_gdp_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: gross_payments_pct_gdp_p50"
+  ],
+  "gross_payments_pct_gdp_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: gross_payments_pct_gdp_p90"
+  ],
+  "gross_payments_pct_gdp_p99": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: gross_payments_pct_gdp_p99"
+  ],
+  "gross_refunds_pct_gdp_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: gross_refunds_pct_gdp_p50"
+  ],
+  "gross_refunds_pct_gdp_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: gross_refunds_pct_gdp_p90"
+  ],
+  "gross_refunds_pct_gdp_p99": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: gross_refunds_pct_gdp_p99"
+  ],
+  "heir_bn_p50": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: heir_bn_p50"
+  ],
+  "levy_pct_gdp_p10": [
+   "float64",
+   "path",
+   "% GDP",
+   "the corporate levy receipts (M1b), top-up included"
+  ],
+  "levy_pct_gdp_p50": [
+   "float64",
+   "path",
+   "% GDP",
+   "the corporate levy receipts (M1b), top-up included"
+  ],
+  "levy_pct_gdp_p90": [
+   "float64",
+   "path",
+   "% GDP",
+   "the corporate levy receipts (M1b), top-up included"
+  ],
+  "levy_topup_points_p10": [
+   "float64",
+   "path",
+   "share",
+   "the top-up added to tau_h"
+  ],
+  "levy_topup_points_p50": [
+   "float64",
+   "path",
+   "share",
+   "the top-up added to tau_h"
+  ],
+  "levy_topup_points_p90": [
+   "float64",
+   "path",
+   "share",
+   "the top-up added to tau_h"
+  ],
+  "nine_complete_cum": [
+   "float64",
+   "path",
+   "% of paths",
+   "nine complete by year"
+  ],
+  "paying_households_pct_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: paying_households_pct_p10"
+  ],
+  "paying_households_pct_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: paying_households_pct_p50"
+  ],
+  "paying_households_pct_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: paying_households_pct_p90"
+  ],
+  "rate_multiplier_p10": [
+   "float64",
+   "path",
+   "x",
+   "the multiple on the schedule rate"
+  ],
+  "rate_multiplier_p50": [
+   "float64",
+   "path",
+   "x",
+   "the multiple on the schedule rate"
+  ],
+  "rate_multiplier_p90": [
+   "float64",
+   "path",
+   "x",
+   "the multiple on the schedule rate"
+  ],
+  "refund_bn_p50": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: refund_bn_p50"
+  ],
+  "refund_over_income_pct_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: refund_over_income_pct_p10"
+  ],
+  "refund_over_income_pct_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: refund_over_income_pct_p50"
+  ],
+  "refund_over_income_pct_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: refund_over_income_pct_p90"
+  ],
+  "refund_over_net_worth_fall_pct_p10": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: refund_over_net_worth_fall_pct_p10"
+  ],
+  "refund_over_net_worth_fall_pct_p50": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: refund_over_net_worth_fall_pct_p50"
+  ],
+  "refund_over_net_worth_fall_pct_p90": [
+   "float64",
+   "measure",
+   "%",
+   "488c measures.py: refund_over_net_worth_fall_pct_p90"
+  ],
+  "s_gap_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: s_gap_p10"
+  ],
+  "s_gap_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: s_gap_p50"
+  ],
+  "s_gap_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: s_gap_p90"
+  ],
+  "shortfall_pct_gdp_p50": [
+   "float64",
+   "shortfall",
+   "% GDP",
+   "replacement shortfall"
+  ],
+  "shortfall_pct_gdp_p90": [
+   "float64",
+   "shortfall",
+   "% GDP",
+   "replacement shortfall"
+  ],
+  "shortfall_pct_gdp_p99": [
+   "float64",
+   "shortfall",
+   "% GDP",
+   "replacement shortfall"
+  ],
+  "six_complete_cum": [
+   "float64",
+   "path",
+   "% of paths",
+   "six complete by year"
+  ],
+  "tax_bn_p50": [
+   "float64",
+   "measure",
+   "bn",
+   "488c measures.py: tax_bn_p50"
+  ],
+  "threshold_multiple_p10": [
+   "float64",
+   "path",
+   "x",
+   "the threshold as a multiple of its end value"
+  ],
+  "threshold_multiple_p50": [
+   "float64",
+   "path",
+   "x",
+   "the threshold as a multiple of its end value"
+  ],
+  "threshold_multiple_p90": [
+   "float64",
+   "path",
+   "x",
+   "the threshold as a multiple of its end value"
+  ],
+  "top10_share_taxed_p10": [
+   "float64",
+   "measure",
+   "share",
+   "488c measures.py: top10_share_taxed_p10"
+  ],
+  "top10_share_taxed_p50": [
+   "float64",
+   "measure",
+   "share",
+   "488c measures.py: top10_share_taxed_p50"
+  ],
+  "top10_share_taxed_p90": [
+   "float64",
+   "measure",
+   "share",
+   "488c measures.py: top10_share_taxed_p90"
+  ],
+  "top10_share_untaxed_p10": [
+   "float64",
+   "measure",
+   "share",
+   "488c measures.py: top10_share_untaxed_p10"
+  ],
+  "top10_share_untaxed_p50": [
+   "float64",
+   "measure",
+   "share",
+   "488c measures.py: top10_share_untaxed_p50"
+  ],
+  "top10_share_untaxed_p90": [
+   "float64",
+   "measure",
+   "share",
+   "488c measures.py: top10_share_untaxed_p90"
+  ],
+  "top1_share_taxed_p10": [
+   "float64",
+   "measure",
+   "share",
+   "488c measures.py: top1_share_taxed_p10"
+  ],
+  "top1_share_taxed_p50": [
+   "float64",
+   "measure",
+   "share",
+   "488c measures.py: top1_share_taxed_p50"
+  ],
+  "top1_share_taxed_p90": [
+   "float64",
+   "measure",
+   "share",
+   "488c measures.py: top1_share_taxed_p90"
+  ],
+  "top1_share_untaxed_p10": [
+   "float64",
+   "measure",
+   "share",
+   "488c measures.py: top1_share_untaxed_p10"
+  ],
+  "top1_share_untaxed_p50": [
+   "float64",
+   "measure",
+   "share",
+   "488c measures.py: top1_share_untaxed_p50"
+  ],
+  "top1_share_untaxed_p90": [
+   "float64",
+   "measure",
+   "share",
+   "488c measures.py: top1_share_untaxed_p90"
+  ],
+  "wealth_pct_gdp_taxed_D10_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_taxed_D10_p10"
+  ],
+  "wealth_pct_gdp_taxed_D10_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_taxed_D10_p50"
+  ],
+  "wealth_pct_gdp_taxed_D10_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_taxed_D10_p90"
+  ],
+  "wealth_pct_gdp_taxed_D4-5_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_taxed_D4-5_p10"
+  ],
+  "wealth_pct_gdp_taxed_D4-5_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_taxed_D4-5_p50"
+  ],
+  "wealth_pct_gdp_taxed_D4-5_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_taxed_D4-5_p90"
+  ],
+  "wealth_pct_gdp_taxed_D6-7_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_taxed_D6-7_p10"
+  ],
+  "wealth_pct_gdp_taxed_D6-7_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_taxed_D6-7_p50"
+  ],
+  "wealth_pct_gdp_taxed_D6-7_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_taxed_D6-7_p90"
+  ],
+  "wealth_pct_gdp_taxed_D8-9_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_taxed_D8-9_p10"
+  ],
+  "wealth_pct_gdp_taxed_D8-9_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_taxed_D8-9_p50"
+  ],
+  "wealth_pct_gdp_taxed_D8-9_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_taxed_D8-9_p90"
+  ],
+  "wealth_pct_gdp_taxed_none_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_taxed_none_p10"
+  ],
+  "wealth_pct_gdp_taxed_none_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_taxed_none_p50"
+  ],
+  "wealth_pct_gdp_taxed_none_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_taxed_none_p90"
+  ],
+  "wealth_pct_gdp_taxed_total_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_taxed_total_p10"
+  ],
+  "wealth_pct_gdp_taxed_total_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_taxed_total_p50"
+  ],
+  "wealth_pct_gdp_taxed_total_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_taxed_total_p90"
+  ],
+  "wealth_pct_gdp_untaxed_D10_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_untaxed_D10_p10"
+  ],
+  "wealth_pct_gdp_untaxed_D10_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_untaxed_D10_p50"
+  ],
+  "wealth_pct_gdp_untaxed_D10_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_untaxed_D10_p90"
+  ],
+  "wealth_pct_gdp_untaxed_D4-5_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_untaxed_D4-5_p10"
+  ],
+  "wealth_pct_gdp_untaxed_D4-5_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_untaxed_D4-5_p50"
+  ],
+  "wealth_pct_gdp_untaxed_D4-5_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_untaxed_D4-5_p90"
+  ],
+  "wealth_pct_gdp_untaxed_D6-7_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_untaxed_D6-7_p10"
+  ],
+  "wealth_pct_gdp_untaxed_D6-7_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_untaxed_D6-7_p50"
+  ],
+  "wealth_pct_gdp_untaxed_D6-7_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_untaxed_D6-7_p90"
+  ],
+  "wealth_pct_gdp_untaxed_D8-9_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_untaxed_D8-9_p10"
+  ],
+  "wealth_pct_gdp_untaxed_D8-9_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_untaxed_D8-9_p50"
+  ],
+  "wealth_pct_gdp_untaxed_D8-9_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_untaxed_D8-9_p90"
+  ],
+  "wealth_pct_gdp_untaxed_none_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_untaxed_none_p10"
+  ],
+  "wealth_pct_gdp_untaxed_none_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_untaxed_none_p50"
+  ],
+  "wealth_pct_gdp_untaxed_none_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_untaxed_none_p90"
+  ],
+  "wealth_pct_gdp_untaxed_total_p10": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_untaxed_total_p10"
+  ],
+  "wealth_pct_gdp_untaxed_total_p50": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_untaxed_total_p50"
+  ],
+  "wealth_pct_gdp_untaxed_total_p90": [
+   "float64",
+   "measure",
+   "% GDP",
+   "488c measures.py: wealth_pct_gdp_untaxed_total_p90"
+  ]
+ }
+}

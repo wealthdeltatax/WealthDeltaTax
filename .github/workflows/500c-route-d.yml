@@ -1,0 +1,29 @@
+# 500c: Route D reset timing, waiver, lien and floor cases (results/500c-deferred-bills/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with [r500] in the head commit message.
+name: 500c route d study
+run-name: ${{ inputs.by || 'code' }} 500c route d study
+on:
+  push:
+    branches: ['code/500*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-500c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r500') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  cells:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r500]')
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 500c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/500c-deferred-bills/run.py --groups 24 --group ${{ matrix.group }} --workers 1 --fresh --out out
+      out_dir: out
+      artifact: ${{ format('500c-cells-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 355
+      print: meta.json manifest.json rows.csv series.csv
+      print_max_kb: 3000
