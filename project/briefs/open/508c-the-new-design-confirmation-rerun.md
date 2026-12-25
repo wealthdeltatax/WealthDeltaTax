@@ -21,7 +21,20 @@ Full reruns to check the updated assumptions are accepted: recent briefs have ch
    From 499c: `refund_start low`, A and B take-up of units half, with none and all as cells; Route D refunds as 507c builds them (the choice applies only to a proven price). From 507c: the ledger, with a loan size the author picks after 507c.
    Report the fund's loss where it refunds after a crash against shares it could not sell (an honest 10, 100, 10 ends above 10, accepted by the author).
 3. **Read out** 488c's frontier and 489c's bounds for both arms, side by side; whether Fast T2 at 40 to 80 is still the recommendation; which levers move the result (one at a time on the central scenarios).
-4. No recalibration of rates; report the receipt gap a recalibration would have to close.
+4. Rates unchanged (tau_0 4%), plus **one matched cell at tau_0 5.5%** on the central scenarios (author, 2026-12-25); report the receipt gap. No other recalibration.
+5. **Behaviour inputs** (guru's proposal, the author may change them), central then extremes, extremes on the two central scenarios only:
+
+| Input | Central | Extremes |
+|---|---|---|
+| Voluntary Route D resets | soft, every 5 years (`soft5`) | `death`, `fall` |
+| Route B bills | `sale` | all `lien` |
+| A and B refunds taken as units | half | none, all |
+| Bills paid in units | half of units held | none, all |
+| Vesting | 5 years | 0, 10 |
+| Redemption after vesting | half | none, all, a rush in a crash |
+| Forced-reset lien | off | on |
+
+The start-up loan's size is the author's pick after 507c; 507c proposes the term, at `debt_real_rate_pct`.
 
 ## Touches
 `results/508c-new-design/`, a workflow named `508c-*`. No model change.
