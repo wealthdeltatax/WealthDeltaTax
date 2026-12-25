@@ -26,6 +26,7 @@ Build and test refunds paid in fund units, with the cap and floor, so that a dec
 1. Lever `refund_form`: `today` (default, byte-identical) or `units` as above, with cap and floor. Built for `assessment_rule area`; say what it does under `endpoint` or refuse it.
 2. Study settings: the share of A and B refunds taken as units (0, half, all); vesting 0, 5, 10 years; unit price moving with the fund's return.
 3. "What the fund got": cash paid; for shares, the sale proceeds, or their value when received while unsold (guru's proposal, test it). Define and report "start" (entry, or the low before a rise), several rises and falls, a fall below the start, part sales, dilution and splits, death and the heir (who inherits the units).
+   The kernel today caps a refund at the current value of the state's units; 500c's hand case 2 shows it pays 7.50 of 15.59 assessed. Under this brief the cap is what the fund received.
 4. A bill paid in units cancels units and brings in no money that year: report receipts in money and in units apart, and the fund's cover with units counted as claims.
 5. **Cases:** true 5 then 8, declared 8, 15, 50, 150 for one year; a real 10, 100, 10; verification 0 and 5%. Then the largest gain over honest declaration on a grid of spike size and true growth. Include a holder at the threshold after a crash, who has no later bill to use units on.
 6. The guru's figures for cash refunds, to check against (reconstructed schedule): uncapped 14.1 (declared 50) and 34.4 (150) against 6.8 honest; cap alone 8.0; cap and floor 6.8.
