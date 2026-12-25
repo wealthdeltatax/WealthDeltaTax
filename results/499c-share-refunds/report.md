@@ -1,6 +1,6 @@
 # 499c: refunds in fund units, with the cap and the floor
 
-Lever `refund_form` (`today` default, every number unchanged; `units`), built for `assessment_rule area` and the household arm; refused otherwise. Hand cases: `hand.py` → `hand.md`. Population study: run 51786244660, **started, not read**.
+Lever `refund_form` (`today` default, every number unchanged; `units`), built for `assessment_rule area` and the household arm; refused otherwise. Hand cases: `hand.py` → `hand.md`. Population study: run 51786244660 (`rows.csv`, `series.csv.gz`, `tables.md`).
 
 ## What the lever does
 - A refund is paid in fund units at the unit price (Route C and D always; Route A and B the share `refund_unit_share`, the rest in cash). Lines in deferred balance are reduced first. Shares paid as tax are not returned.
@@ -40,6 +40,23 @@ Outside the grid, one case still gains with start `entry`: true 10, 5, 8, declar
 | 10, 100, 0.15 | 0.03 | 0.15 | 16.21 |
 
 Under `units` a holder taxed in shares at the top ends well above a holder whose wealth was never taxed: the shares handed over do not fall with the market, and the refund returns value fixed when they were received. It is what a cash payer at the top would get. A holder left at the threshold has the whole amount in units and no later bill, so it is worth only what a sale or a redemption gives.
+
+## Population study
+Two central scenarios, area rule, 3 seeds of 1,000 paths; no job failed or left unsettled. The `today` cells repeat 505c's area rows on the figures compared (receipts, tier 1, retirement). Model results, no behaviour modelled. "a / b" below is central a / central b.
+
+| | today's refunds | units (A and B: none, half, all in units) |
+|---|---|---|
+| Money receipts, years 1-30, % GDP a year | 2.44 / 4.17 | 2.74 / 4.25 to 4.26 |
+| Years 31-100 | 3.68 / 10.04 | 3.69 / 10.05 to 10.07 |
+| Years 101-300 | 6.37 / 41.79 | 6.23 to 6.25 / 41.71 to 41.87 |
+| Paths where the reserve pays a refund (tier 1), % | 39.3 / 1.7 | 27.4, 11.8, 0 / 0.3, 0.03, 0 |
+| Retired year, median | 91.3 / 69.3 | 89.3 to 89.7 / 68.7 |
+
+- **Early receipts recover.** Central a returns to about the end-point rule's 2.79% in years 1-30; central b recovers less (end-point 4.67).
+- **Units stay small against the fund.** Held units average at most 3.2% of GDP (95th percentile path 12.9%, all units), against a fund of over 1,000% of GDP at year 100. Most units come back as tax.
+- **A vesting period leaves less to redeem:** with all A and B refunds in units, central a, years 101-300, held 3.2% of GDP, older than 5 years 2.2%, than 10 years 1.9%. The vesting figures take units as first in, first out, at value.
+- **Start `low` makes no material difference** to the population figures.
+- **Short paths stay at or under 0.1%**, tier 2 at zero.
 
 ## Questions for the author
 1. The reading of the floor above.
