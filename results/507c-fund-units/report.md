@@ -21,33 +21,37 @@ Read at `origin/main` 839f633. No model code changed.
 
 `run_lines` needs the three records in both walks (phase loop and batched) and in `stepping.Stepper.feed`. The waterfall takes them as one optional setting, as `couple` does; absent, every number is unchanged. `fund()` and the capped fund refuse units.
 
-## 3. The unit price: no loop, on one condition
+## 3. The unit price: net assets over supply (author, 2026-12-25)
 
-- If the price is a **return index** (1 in year 1, times `1 + r` of the fund each year), it depends only on the drawn path. Households' holdings, redemptions and a crash-driven redemption rule read it without any loop. 499c's setting "unit price moving with the fund's return" is this.
-- If the price is literally **net assets over supply** (OA-20261225-04), there is a loop: tax receipts and replacement payments move the price, which moves household wealth and tax. It also fails at the start, when the fund is empty and the state holds every unit, and it would give outside holders a share of the state's tax receipts.
-
-**Plan: return index.**
+- Price of year t = the fund's net assets at the end of year t-1 (`S + L`, less any debt the fund owes) / supply.
+- The price now depends on receipts, refunds and replacement payments, which depend on households. The lag makes it causal: the walk that runs year by year (`council_stepping`, on by default, `core/stepping.py`) passes the price to the walk with each year's levels. No fixed point.
+- Where that walk is refused (`stepping.refusal`: `promise_k` above 1, `fund_size_rule`, `ringfence`, the legacy arm and others), units are refused too.
+- The supply is then only a scale: the state's share is `1 - outside units / supply`, and it needs no size in pounds.
+- Outside holders share in the fund's receipts as well as its return, and lose value when the fund pays for cuts. Report the price's change split by return, receipts, refunds, cuts and release.
 
 ## 4. State's share, and which reserve gives up units
 
-- Claim of outside holders `U = outside units x price`. S and L stay the fund's assets; no cash moves when units are issued.
-- **L gives up the units.** S is the cash reserve for cash refunds and stays whole. The council reads `L - U` (runway, target `S + L - U`, release, fill of L, cap). Replacement may not spend the part of L that backs `U`: the ring-fence of 431c is the pattern to reuse.
-- **Failure.** The state's share is `1 - U / (S + L)`. It can reach zero, above all early, when refunds in units are issued against a small fund. Report it per path and year, with the first year at or below zero.
+- Claim of outside holders `U = outside units x price`. No cash moves when units are issued.
+- **L gives up the units (author).** S stays whole for cash refunds. The council reads `L - U` (runway, target `S + L - U`, release, fill of L, cap). Replacement may not spend the part of L that backs `U` (the ring-fence of 431c is the pattern).
+- **Failure.** The state's units run out: outside units reach the supply. Report it per path and year.
 
-## 5. Records and tests (S2)
+## 5. Start-up loan (author, 2026-12-25)
+
+The fund starts empty, so the price starts at nothing. The author's answer: an upfront loan, repaid over a fixed period at standard interest, its size swept; not all refunds are in units (A and B may take cash, paid from the loan early on).
+
+- Inputs: loan size (percent of GDP), term, real rate (`debt_real_rate_pct` is the model's existing one).
+- Who owes it decides the start price (section 7).
+
+## 6. Records and tests (S2)
 
 Outside units, state units, price, issued, paid back, redeemed; receipts in money and in units; cover with units as claims. Tests: no units gives byte-identical output; state plus outside equals supply; all refunds in units, never redeemed, against cash refunds, line by line (`ref`, S, L, income, `U`).
 
-## 6. To rule before S2
+## 7. Rulings (author, 2026-12-25) and the one open point
 
-| # | Question | Proposed |
-|---|---|---|
-| 1 | Price: return index, or net assets over supply? | Return index (section 3) |
-| 2 | Supply needs a size for "state plus outside equals supply". | A labelled input, in pounds at price 1; default large against the fund. Failure is reported on the value test (`U >= S + L`) and on units running out, separately |
-| 3 | Which reserve gives up units? | L |
-| 4 | M1c (the fund's income net of the change in S and L) would count the return owed to outside holders as tax relief. | Deduct the year's growth in `U` due to price |
-| 5 | A redemption that S and L cannot pay: a fund failure, or deferred? | Deferred and counted; it is the holder's claim, not a refund due |
+Price: net assets / supply. Bootstrap: a start-up loan, size swept. L gives up units. The year's growth in `U` from the price is deducted from M1c. A redemption S and L cannot pay is deferred and counted.
 
-## 7. Order
+**Open: who owes the loan.** If the fund owes it, net assets are zero on day one (cash equals debt), so the price is still zero and units cannot be issued until the fund has a surplus. If the government owes it and puts the cash into the fund as capital, the price is positive from the start, and interest and repayments are a government cost, counted against tax relief. Proposed: the government owes it.
+
+## 8. Order
 
 S2 needs 499c's lever and its unit records; 499c is still open. The waterfall, council and record parts can be written against the three arrays above, but the acceptance tests need the kernel's units.
