@@ -1,0 +1,29 @@
+# 503c: spending, gifts and family splitting (results/503c-spending-gifts/). Written from the 505c caller. A study run, not a check: a push starts it only with [r503] in the head commit message.
+name: 503c spending and gifts study
+run-name: ${{ inputs.by || 'code' }} 503c spending and gifts study
+on:
+  push:
+    branches: ['code/503*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-503c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r503') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  cells:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r503]')
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 503c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/503c-spending-gifts/run.py --groups 24 --group ${{ matrix.group }} --workers 1 --fresh --out out
+      out_dir: out
+      artifact: ${{ format('503c-cells-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 355
+      print: meta.json manifest.json rows.csv series.csv
+      print_max_kb: 3000

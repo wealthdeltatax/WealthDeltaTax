@@ -60,6 +60,7 @@ from model_v3.runner import fund_switches as fs
 from model_v3.runner import line_anchor as la
 from model_v3.runner import line_growth as lg
 from model_v3.runner import switches as sw
+from model_v3.runner import transfers as tx
 from model_v3.runner.groups import GROUPS
 from model_v3.runner.pool import pmap, reps
 
@@ -123,6 +124,7 @@ class Ctx:
     step: object = None                 # stepping.setting(levers) (491c): None (off, the walk-side levels by passes) | True: set year by year in one walk
     thr: object = None                  # threshold.setting (298c): None, a fixed threshold
     window: object = None               # window.setting(levers) (446c): None (off) | dict(mix, shares, stagger, base, rd, phi1, select): each line's cash is its window's settlement
+    xfer: object = None                 # 503c: transfers.setting(levers): None (off) | the top lines' spending or gift
     years: int = 100                    # horizon(levers) (295c): the years level 1 and level 2 draw, 100 to 300
 
 
@@ -189,6 +191,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
                step=stp.setting(levers),
                thr=ths.setting(levers),
                window=wn.setting(levers),
+               xfer=tx.setting(levers),
                years=horizon(levers),
                )
 
@@ -413,11 +416,12 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None, ste
     g, gdp_g = scn.paths(ctx.scen, lambda: _history(ctx.pack), g, gdp_g)                       # 480c: resampled history and the named stresses (None: nothing)
     g, gdp_g, gh = ef.apply(ctx.eff, g, gdp_g)                      # 311c: effect levers (None: nothing); gh the households' own return, the fund and the state's ledger keep g
     T, P = g.shape                                                            # 295c: the run's years are the rows of g (the module's T is the default horizon)
-    b = (tweak or (lambda x: x))(shaped(ctx, theta, spec['ratio']))
+    b, plan = tx.split(shaped(ctx, theta, spec['ratio']), ctx.xfer); b = (tweak or (lambda x: x))(b)   # 503c: recipient lines (off: as is), then the tweak
     rate = sc.knots_function(spec['knots'], b.w_min) if spec.get('knots') else sc.rate_function(spec['k_ln'], spec['tau_0'], spec['tau_m'], b.w_min, 'logistic_ln')      # 397c: a curve by knots
     if ctx.area:                                                                                                     # 505c
         rate = sc.with_area(rate, sc.knots_area(spec['knots'], b.w_min), spec['knots'][-1][1]) if spec.get('knots') else sc.with_area(rate, sc.area_function(spec['k_ln'], spec['tau_0'], spec['tau_m'], b.w_min, 'logistic_ln'), spec['tau_m'])
     lam, ar = {**env_of(ctx, theta).lam, **sw.phase_kw(ctx.arm), **({'threshold_path': thr} if thr else {})}, ab.build(ctx.arm, ctx, theta, b, g, gdp_g)
+    ar = tx.hooked(ar, b, plan)
     if thr and thr.get('mu') is not None and ar.name == 'legacy':
         raise RunnerError('rate_control needs the household arm: the legacy arm walks the years without the council')
     make = scn.hook(ctx.scen, ar.make)

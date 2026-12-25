@@ -1,0 +1,5 @@
+{
+ "brief": "503c",
+ "name": "top lines spend the return and 2% of wealth",
+ "args": ["--lever", "top_spending={\"return\": 1, \"capital\": 2}", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]
+}
