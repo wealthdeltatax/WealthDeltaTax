@@ -1,6 +1,6 @@
 # 504: Check the external review's legal and literature claims
 
-- **Status:** ready; agent 4
+- **Status:** done; PR 319 merged and retired 2026-12-25
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1

@@ -23,6 +23,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 ## Runs started (not waited for; author reads them)
 
 ## Recently done
+- 2026-12-25: 505c (PR 322, the area-rule study) merged and retired; 504r retired; 506c moved to agent 4.
 - 2026-12-25: 505c S1 (PR 320, the area-rule switch) and 504r (PR 319) merged; Route D, liens and refunds in fund units ruled (decisions.md); 499c and 500c rewritten.
 - 2026-12-23: 487c (PR 307) merged and retired; 488c waits only for 494c.
 - 2026-12-23: policies for 488c chosen (Fast T2, Fast T2 at the 40 to 80 band, Light-75 T2); 494c briefed (coverage top-up), agent 5.

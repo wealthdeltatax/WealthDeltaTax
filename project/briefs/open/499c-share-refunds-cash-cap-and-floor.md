@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 6 (rewritten 2026-12-25)
 - **Agent:** 6
-- **Needs:** ~505c, ~500c
+- **Needs:** ~500c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-24; rewritten 2026-12-25

@@ -1,6 +1,6 @@
 # 505: The area rule beside the end-point rule
 
-- **Status:** ready; agent 2
+- **Status:** done; PR 322 merged and retired 2026-12-25
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2

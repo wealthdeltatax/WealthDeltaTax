@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 4 (author, 2026-12-25); waits for its Needs
 - **Agent:** 4
-- **Needs:** 505c, ~499c, ~500c
+- **Needs:** ~499c, ~500c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-24
