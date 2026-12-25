@@ -10,7 +10,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 499c (Refunds in fund units) |  |
+| Agent 2 | free |  |
 | Agent 3 | 507c (Fund units in the fund and the council) |  |
 | Agent 4 | 506c (What widens the tolerant zone for the weal…) |  |
 | Agent 5 | 502c (Self-declaration) |  |
