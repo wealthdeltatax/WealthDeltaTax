@@ -1,0 +1,26 @@
+{
+ "brief": "500c",
+ "name": "route D reset timing, waiver, forced lien, floor, lien refunds, route B lien",
+ "args": [
+  "--lever",
+  "route_d_timing=reset",
+  "--lever",
+  "route_d_resets=soft5",
+  "--lever",
+  "death_waiver=any",
+  "--lever",
+  "forced_reset_lien=on",
+  "--lever",
+  "settlement_floor=on",
+  "--lever",
+  "lien_refunds=on",
+  "--lever",
+  "route_b_payment=lien",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

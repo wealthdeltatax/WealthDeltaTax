@@ -173,6 +173,7 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
     V0 = {r: np.tile(v, V) for r, v in V0.items()}
     book = K.Book(N, V0, alpha0={'C': a0, 'D': a0}, has_cv=has_cv, **book_kw)
     book.ledger = {k: np.zeros(N) for k in _CLASSES} if hh else None
+    book.floor_w = wmin if book.floor else None
     if tap: tap.batched()
     prev = np.ones(N, bool) & (np.tile(np.tile(base.wealth, P), V) >= wmin * TH.row(ph, 0, L, V))
     a1 = {}
@@ -204,7 +205,7 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
                         if kind in ('tax_death_C', 'tax_death'): xv[s] += v
                         elif kind == 'tax_heir': hv[s] += v
                         elif kind == 'death_B': lv[s] += v
-                        elif kind == 'death_D': dv[s] += v
+                        elif kind in ('death_D', 'death_forced'): dv[s] += v
                     if sh is not None:
                         sh.reconcile(sb)
                     if hh:
@@ -224,7 +225,7 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
                 def end(sb, sh):
                     for kind, fl in K.settle_terminal(sb):
                         if tap: tap.add(kind, fl, s)
-                        if kind == 'terminal_D': dv[s] += _value(fl, n)
+                        if kind in ('terminal_D', 'terminal_forced'): dv[s] += _value(fl, n)
                         else: lv[s] += _value(fl, n)
                     sh.reconcile(sb)
                     sh.settle(sb)
@@ -327,6 +328,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
             cnt = lambda m, pp=base.adults_k * bl[2][i]: (pp[None, :] * m.reshape(P, L)).sum(axis=1) / n_phase
         book, paid, win = K.Book(n, V0, alpha0={'C': a0, 'D': a0}, has_cv=has_cv, **book_kw), np.zeros(n), WN.Window(window, L, n) if window else None
         book.ledger = {k: np.zeros(n) for k in _CLASSES} if hh else None                 # per line, the state's stake by class: state_true and the refund cap read it
+        book.floor_w = wmin if book.floor else None
         prev = np.ones(n, bool) & (np.tile(base.wealth, P) >= wmin * TH.row(ph_t, 0, L))
         a1 = {}
         ero = ef.Erosion(erosion, n, np.tile([str(x).startswith('RL') for x in base.labels], P)) if erosion else None
@@ -356,7 +358,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
                         hv += v
                     elif kind == 'death_B':
                         lv += v
-                    elif kind == 'death_D':
+                    elif kind in ('death_D', 'death_forced'):
                         dv += v
                 if hook is not None:
                     hook.reconcile(book)                                                    # a death's payments are made in the year they occur (120c), not at the next year's opening
@@ -371,7 +373,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
             if t == T and hh:                               # the household arm settles Route D and B at the horizon, in its last year (120c); the legacy arm and its hook do not
                 for kind, fl in K.settle_terminal(book):
                     if tap: tap.add(kind, fl)
-                    if kind == 'terminal_D':
+                    if kind in ('terminal_D', 'terminal_forced'):
                         dv += _value(fl, n)
                     else:
                         lv += _value(fl, n)
