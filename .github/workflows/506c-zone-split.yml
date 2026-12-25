@@ -1,6 +1,6 @@
-# 506c S1: what sets the edges of the tolerant zone (results/506c-tolerant-zone-width/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with [r506] in the head commit message.
-name: 506c zone split study
-run-name: ${{ inputs.by || 'code' }} 506c zone split study
+# 506c: what sets the edges of the tolerant zone and what moves them (S2) (results/506c-tolerant-zone-width/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with [r506] in the head commit message.
+name: 506c zone study
+run-name: ${{ inputs.by || 'code' }} 506c zone study
 on:
   push:
     branches: ['code/506*']
@@ -16,14 +16,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sc: [0, 1]
+        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 506c
       role: ${{ inputs.by || 'code' }}
-      driver: results/506c-tolerant-zone-width/run.py --sc ${{ matrix.sc }} --out out
+      driver: results/506c-tolerant-zone-width/run.py --job ${{ matrix.job }} --out out
       out_dir: out
-      artifact: ${{ format('506c-split-{0}-{1}', matrix.sc, github.run_id) }}
+      artifact: ${{ format('506c-zone-{0}-{1}', matrix.job, github.run_id) }}
       timeout: 355
-      print: split.csv
+      print: zone.csv
       print_max_kb: 3000
