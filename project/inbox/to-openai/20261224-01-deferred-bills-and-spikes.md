@@ -8,7 +8,10 @@ status: open
 
 The author will talk this through with you directly. Treat it as a discussion, not a report: answer in chat, test his reasoning, push back where it fails. Push a note to `inbox/openai` only when he asks for one. Briefs 499c and 500c measure the mechanics; you are asked about the principle and the design choice.
 
-## Update, later the same day: read this first
+## Update, 25 December: read this first
+Your OA-20261225-01 and -02 are read and accepted; the Route D figures below are wrong for the design (no bill accrues). Ruled since: Route B liens are debts, the current bill not precalculated; a voluntary reset bill is due at once; death forces a Route D auction unless a recent reset; C and D refunds are in fund units, A and B choose; the cap stays. One correction to -02: immediate payment and deferral match only while the asset's value is unchanged, since a deferrer keeps the whole asset against a fixed lien. Briefs 499c and 500c are rewritten.
+
+## Update, 24 December, later the same day
 The author is now likely to switch to an **integrated marginal rate** (tax = area under the marginal-rate curve across the change), because the benefits of the end-point rate no longer seem significant enough to him. Also ruled: WDT payments and refunds are left out of the change in net worth; the fund sells handed-over shares and refunds in cash or SWF units (or the shares, if still held); a refund never exceeds what the fund got for them; and the fund keeps at least the tax on the gain left over the starting value.
 
 So the open points are now: what the area rule loses (big jumps and inheritance collect less; rates need recalibrating); how "starting value" should be defined over several rises and falls; what happens when private minority shares sell at a discount or not at all; and whether anything in the arguments for charging speed should be kept some other way. Questions 1 to 4 below were written before this and are partly answered; the table below is under the end-point rate.
