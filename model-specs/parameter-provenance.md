@@ -12,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (376).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (129); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (132); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/292c-headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -32,9 +32,9 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 376 | 133 | 75 | 156 | 12 |
-| levers | 129 | 0 | 0 | 48 | 81 |
+| levers | 132 | 0 | 0 | 51 | 81 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 516 | 143 | 75 | 204 | 94 |
+| all | 519 | 143 | 75 | 207 | 94 |
 
 Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 20 register rows have no single central value (text or list rows); their value cell is empty.
 
@@ -831,6 +831,9 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.promise_k | Refund promise floor `promise_cover` (with `promise_fall`, `promise_k`) | 1 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund promise floor `promise_cover` (with `promise_fall`,… |
 | levers.promise_q | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | 1 |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
 | levers.promise_regime | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | rule |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
+| levers.refund_form | Refund form `refund_form` | today |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund form `refund_form` |
+| levers.refund_start | Refund form `refund_form` | entry |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund form `refund_form` |
+| levers.refund_unit_share | Refund form `refund_form` | 0.5 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund form `refund_form` |
 | levers.reserve_unit_gdp | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
 | levers.retirement_order | Retirement order `retirement_order` (and `retirement_pace`), scope, horizon | parallel |  |  |  | model-specs/lever-register.md |  | assumption |  | Retirement order `retirement_order` (and `retirement_pace`)… |
 | levers.retirement_pace | Retirement order `retirement_order` (and `retirement_pace`), scope, horizon | pounds |  |  |  | model-specs/lever-register.md |  | assumption |  | Retirement order `retirement_order` (and `retirement_pace`)… |
