@@ -179,6 +179,7 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
     a1 = {}
     phs = [int(np.ceil((i % np_ + 1) * G / np_)) for i in range(V)]
     paid, win = np.zeros(N), WN.Window(win, L, N) if win else None
+    wo = np.zeros(N)                                   # 500c: the floor's write-offs up to last year
     for t in range(1, T + 1):
         il = np.tile(np.repeat(idx[t - 1], L), V)
         W0 = book.family_true() + book.pen
@@ -240,6 +241,9 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
         if win:
             pt, wm = win.year(t, pt, dl, rl, ll, W0, np.repeat([t < T and t >= p0 and (t - p0) % G == 0 for p0 in phs], n))
             _win_memo(out, tt, agg, wm)
+        if 'floor_wo' in out:
+            out['floor_wo'][tt] += agg(book.written_off - wo)
+            wo = book.written_off.copy()
         out['assessed'][tt] += agg(ass)
         out['tax'][tt] += agg(np.where(pt > 0, pt, 0.0))
         out['refund'][tt] += agg(np.where(pt < 0, pt, 0.0))
@@ -305,7 +309,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         raise ValueError('declaration with several types cannot use the asset threshold index: each block would read its own index')
     snap = () if bl is None else tuple(y for y in declare['years'] if y <= T)
     once = bool(declare) and declare['persist'] == 'first'                            # 428c: honest from the year after a block's first death
-    keys = ('assessed', 'tax', 'refund', 'death_tax', 'heir', 'death_B', 'death_D', 'payers', 'entries', 'exits', 'fall_through', 'wbase', 'wtau') + (('wgain',) if hook is not None else ()) + (tuple('rc_' + k for k in _CLASSES) + tuple('pl_' + k for k in _REC) if hh else ()) + (('win_prem_in', 'win_prem_out', 'win_due', 'win_owed') if window else ())
+    keys = ('assessed', 'tax', 'refund', 'death_tax', 'heir', 'death_B', 'death_D', 'payers', 'entries', 'exits', 'fall_through', 'wbase', 'wtau') + (('wgain',) if hook is not None else ()) + (tuple('rc_' + k for k in _CLASSES) + tuple('pl_' + k for k in _REC) if hh else ()) + (('win_prem_in', 'win_prem_out', 'win_due', 'win_owed') if window else ()) + (('floor_wo',) if book_kw.get('floor') else ())
     mm = TH.mult(threshold_path)                                                        # 399c: the rate multiplier (T, P) or None
     ph_t = TH.phase(T, threshold_path)                                                  # 298c: W_min(t) = w_end x idx x phase(t); None or 'fixed': ones
     out = {k: np.zeros((T, P)) for k in keys + (('tax_entrants',) if (threshold_path and threshold_path.get('path', 'fixed') != 'fixed') else ())}
@@ -332,6 +336,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         prev = np.ones(n, bool) & (np.tile(base.wealth, P) >= wmin * TH.row(ph_t, 0, L))
         a1 = {}
         ero = ef.Erosion(erosion, n, np.tile([str(x).startswith('RL') for x in base.labels], P)) if erosion else None
+        wo = np.zeros(n)
         for t in range(1, T + 1):
             f = ero.factor(t) if ero else None                                             # 496c
             il = np.repeat(idx[t - 1], L)
@@ -392,6 +397,9 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
             if ero:                                                                         # 496c: receipts only; wealth, the assessed tax and the household's book stay as legislated
                 ero.record(t, pt, W0)
                 pt, xv, hv, lv, dv = (f * v for v in (pt, xv, hv, lv, dv))
+            if 'floor_wo' in out:
+                out['floor_wo'][tt] += agg(book.written_off - wo)
+                wo = book.written_off.copy()
             out['assessed'][tt] += agg(ass)
             out['tax'][tt] += agg(np.where(pt > 0, pt, 0.0))
             out['refund'][tt] += agg(np.where(pt < 0, pt, 0.0))

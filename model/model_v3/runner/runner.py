@@ -116,8 +116,8 @@ class Ctx:
     rsize: object = None                # waterfall.return_size_setting(levers) (401c): None | dict(base, floor, q)
     runit: object = None                # waterfall.unit_setting(levers) (320c): None, A from the receipts | the percent of GDP A is tied to
     scen: object = None                 # scenarios.setting(levers) (480c): None (off) | dict(block, stress), the resampled history and the named stress
-    settle: object = None               # switches.settlement(levers) (500c): None (every lever at its default) | the book keywords
     scope: str = 'six'                  # incidence_scope(levers) (354c): the lever `incidence_scope`, 'six' (default, as before) or 'nine' (the three phase-two taxes join the non-payer saving, rescaled to the household bill: needs the replacement rule)
+    settle: object = None               # switches.settlement(levers) (500c): None (every lever at its default) | the book keywords
     shift: object = None                # scenarios.shift_setting(levers) (480c): None (off) | the fraction added to the fund's return path
     sret: object = None                 # fund_switches.short_return(levers) (495c): None (off) | dict(rate, floor), the short reserve's own return
     step: object = None                 # stepping.setting(levers) (491c): None (off, the walk-side levels by passes) | True: set year by year in one walk
