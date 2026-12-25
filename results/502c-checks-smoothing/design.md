@@ -47,6 +47,12 @@ Under `area` without caps the sum of assessments is the same however a rise is s
 
 **To test, not assume.** Under `area` the tax on a rise adds to the same total however it is split, so a caught under-declarer should pay what an honest holder paid, only later: with no charge the auction may not deter under-declaring at all. GOV.B §G.4 argues the lump sum costs more, which belongs to the end-point rule. Caps, the threshold index and interim falls can break the equality.
 
+## Author's rulings (25 December, in session)
+- A corrective auction that raises a value makes the tax due **that year**: a new basis is set. This holds for Route D's reset timing too.
+- A part-auction of Route C sets the value of the whole holding.
+- A council-set time levy or fee on the auction is likely, for time value and threshold drift, calibrated later. Optional and low priority in S2: sweep it as a yearly rate on the tax caught, 0, 1, 2, 4%.
+- Tax lost to collection is an accepted risk: a holder can only escape it by ending up poorer, which is intended. S2 reports it and does not count it as a flaw.
+
 ## Choices made here (change before S2 if wrong)
 1. A single holder, not the whole economy: the question is the holder's incentive. Revenue effects are 478c's.
 2. Catch chances and triggers are scenario values with no source. A cost when caught above 0 is not in the design (GOV.B §G.6) and is shown only as a what-if.
