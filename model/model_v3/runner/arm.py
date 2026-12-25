@@ -211,16 +211,17 @@ class HouseholdHook:
             self._cancel(q1, a)
         return q1
 
-    def _cancel(self, q, a):
+    def _cancel(self, q, a, no_cash=False):
         """500c: take `a` off the pension lien: first the part netted from the units, then the part netted from the kernel's pension (restored there, and the units rescaled to the classes `q` net of what is left)."""
         book = self.book
         k2 = np.maximum(a - (self.PL - self.PK), 0.0)
         self.PL, self.PK, self.set_c = self.PL - a, self.PK - k2, self.set_c + a
         self.PG = np.minimum(self.PG, self.PK)
-        if np.any(k2):
+        moved = (k2 > 0) | (a > 0) if no_cash else k2 > 0                                       # 507c no_cash: no money reached the classes, so the route units rise with every pound of lien taken off
+        if np.any(moved):
             book.pen, book.penp = book.pen + k2, book.penp + k2
             fam = book.family_true()
-            f = np.where((k2 > 0) & (fam != 0), self._n(q) - (self.PL - self.PK), fam) / np.where(fam != 0, fam, 1.0)
+            f = np.where(moved & (fam != 0), self._n(q) - (self.PL - self.PK), fam) / np.where(fam != 0, fam, 1.0)
             self._scale(book, np.where(fam != 0, f, 1.0))
 
     def _scale(self, book, f):
@@ -273,7 +274,7 @@ class HouseholdHook:
         if not np.any(a):
             return
         book.to_lien = 0.0 * a
-        self._cancel(self.q, a)
+        self._cancel(self.q, a, no_cash=True)
         self.set_c, self.wo = self.set_c - a, self.wo + a
         self._check(book)
 

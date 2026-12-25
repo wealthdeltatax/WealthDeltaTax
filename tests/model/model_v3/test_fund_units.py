@@ -6,6 +6,7 @@ import pytest
 
 from model_v3.core import kernel as K
 from model_v3.core import units as un
+from model_v3.runner import arm
 from model_v3.runner import runner as R
 from test_stepping import CELLS, built
 
@@ -101,3 +102,14 @@ def test_redemption_keeps_the_two_books_together(vesting):
     raw = go(dict(UNITS, fund_units=LOAN, unit_holders=dict(vesting_years=vesting, redeem_share=0.5, crash_share=1.0, bill_share=0.5)))
     assert raw.run['unit_redeemed'].sum() > 0
     np.testing.assert_allclose(raw.r['fund']['units_value'], raw.run['unit_held'], rtol=1e-6, atol=1e-2)
+
+
+def test_a_unit_refund_against_the_netted_lien_raises_the_route_units():
+    book = K.Book(1, {'A': 9.0})
+    h = object.__new__(arm.HouseholdHook)
+    h.book, h.c, h.q = book, None, dict(property=10.0, net_financial=0.0, physical=0.0, pension=0.0)
+    h.PL, h.PK, h.PG, h.set_c, h.wo = np.array([1.0]), np.array([0.0]), np.array([0.0]), 0.0, 0.0       # a lien of 1, all of it netted from the units
+    h._check = lambda b: None
+    book.to_lien = np.array([1.0])
+    h._unit_lien(book)
+    assert book.family_true()[0] == pytest.approx(10.0) and h.PL[0] == 0.0 and h.wo[0] == 1.0
