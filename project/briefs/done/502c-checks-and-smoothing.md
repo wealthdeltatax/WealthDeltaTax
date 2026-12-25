@@ -1,6 +1,6 @@
 # 502: Self-declaration: check rates and smoothing
 
-- **Status:** ready; agent 5 (S1 now; S2 after 499c)
+- **Status:** done; PR 326 merged and retired 2025-12-25
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
