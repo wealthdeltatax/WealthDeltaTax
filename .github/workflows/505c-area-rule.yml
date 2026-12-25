@@ -1,0 +1,45 @@
+# 505c: the area rule beside the end-point rule (results/505c-area-rule/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with [r505] (the 26 cells) or [r505w] (the four window-base cells) in the head commit message.
+name: 505c area rule study
+run-name: ${{ inputs.by || 'code' }} 505c area rule study
+on:
+  push:
+    branches: ['code/505*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-505c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r505') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  cells:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r505]')
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 505c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/505c-area-rule/run.py --groups 24 --group ${{ matrix.group }} --workers 1 --fresh --out out
+      out_dir: out
+      artifact: ${{ format('505c-cells-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 355
+      print: meta.json manifest.json rows.csv series.csv
+      print_max_kb: 3000
+  windows:
+    if: contains(github.event.head_commit.message, '[r505w]')
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 505c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/505c-area-rule/run.py --windows --groups 4 --group ${{ matrix.group }} --workers 1 --fresh --out out
+      out_dir: out
+      artifact: ${{ format('505c-windows-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 120
+      print: meta.json manifest.json rows.csv series.csv
+      print_max_kb: 3000
