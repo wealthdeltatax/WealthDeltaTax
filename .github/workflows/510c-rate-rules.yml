@@ -1,0 +1,29 @@
+# 510c: end-point and area side by side (results/510c-rate-rules/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with [r510] in the head commit message.
+name: 510c rate rules study
+run-name: ${{ inputs.by || 'code' }} 510c rate rules study
+on:
+  push:
+    branches: ['code/510*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-510c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r510') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  cells:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r510]')
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 510c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/510c-rate-rules/run.py --groups 12 --group ${{ matrix.group }} --workers 1 --fresh --out out
+      out_dir: out
+      artifact: ${{ format('510c-cells-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 355
+      print: meta.json manifest.json rows.csv series.csv
+      print_max_kb: 3000

@@ -1,5 +1,5 @@
 """Brief 499c: the lever `refund_form` (core/kernel.py). Refunds never exceed what the fund got from the holder, units count in net worth and pay
-later tax first, the heir inherits them, and the lever needs the area rule."""
+later tax first, the heir inherits them. 510c: the end-point floor and the lower-of cap."""
 import numpy as np
 import pytest
 
@@ -46,9 +46,30 @@ def test_heir_keeps_the_units_and_starts_the_floor_afresh():
     assert np.all((book.U > 0) & (book.U <= U)) and np.all(book.start == 0.0)     # the heir paid the receipt tax from them
 
 
-def test_needs_the_area_rule():
-    with pytest.raises(ValueError):
-        K.step_year(K.Book(1, {'A': 10.0}, refund_units=True), sc.rate_function(*PARAMS), 1.0, 0.1, 0.0)
+@pytest.mark.parametrize('area', [True, False])
+@pytest.mark.parametrize('sale', [0, 3, None])
+def test_the_lower_cap_is_never_exceeded(area, sale):
+    rng = np.random.default_rng(510)
+    fn = rate() if area else sc.rate_function(*PARAMS)
+    book = K.Book(200, {'C': 10.0}, refund_units=True, cap_shares='lower', share_sale=sale)
+    other = K.Book(200, {'C': 10.0}, refund_units=True)
+    for t, g in enumerate(rng.lognormal(0.0, 0.9, (40, 200)) - 1.0, 1):
+        before = book.refunded.copy()
+        K.step_year(book, fn, 1.0, g, 0.0, t=t)
+        K.step_year(other, fn, 1.0, g, 0.0, t=t)
+        made = book.refunded > before + 1e-12
+        assert np.all((book.E_cash + book.EC - book.cut)[made] >= -1e-6)      # what is left of the cap after the refund
+        if sale == 0:
+            assert np.allclose(book.U, other.U)                               # sold at receipt: today's build
+
+
+def test_a_fall_cuts_what_unsold_shares_count_for():
+    def refunded(**kw):
+        book = K.Book(1, {'C': 5.0}, refund_units=True, **kw)
+        for t, g in enumerate((2.0, -0.6), 1):
+            K.step_year(book, rate(), 1.0, g, 0.0, t=t)
+        return float(book.refunded[0])
+    assert 0 < refunded(cap_shares='lower') < refunded()
 
 
 @pytest.mark.parametrize('start', ['entry', 'low'])

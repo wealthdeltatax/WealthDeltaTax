@@ -181,6 +181,11 @@ def settlement(levers):
         raise ValueError(f'refund_form is today or units, refund_start entry or low, refund_unit_share in [0, 1]: {form!r}, {start!r}, {share!r}')
     if form == 'units':
         out.update(refund_units=True, unit_share=float(share), unit_start=start)
+    cap, sale = levers.get('refund_cap_shares', 'received'), levers.get('refund_share_sale', 'never')
+    if cap not in ('received', 'lower') or not (sale == 'never' or (isinstance(sale, int) and not isinstance(sale, bool) and sale >= 0)):
+        raise ValueError(f'refund_cap_shares is received or lower, refund_share_sale never or a whole number of years: {cap!r}, {sale!r}')
+    if form == 'units' and cap == 'lower':
+        out.update(cap_shares=cap, share_sale=None if sale == 'never' else sale)
     y = levers.get('waiver_years', 5)
     if isinstance(y, bool) or not isinstance(y, (int, float)) or y < 0:
         raise ValueError(f'waiver_years must be 0 or more, not {y!r}')
