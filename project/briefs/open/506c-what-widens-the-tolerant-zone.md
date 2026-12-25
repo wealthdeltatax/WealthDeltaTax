@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 4 (S1 now; S2 after 499c)
 - **Agent:** 4
-- **Needs:** ~499c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-24
@@ -24,6 +24,8 @@ For the rich lines with existing wealth grandfathered, a declared value within a
    - assessment windows; how long the misdeclaration lasts; asset mix by route; fund return and discount rate.
 3. **Read out** both edges at ε 1, 2 and 5% for grandfathered and honest opening; the pounds of room that is on 10m, 100m and 1bn; revenue inside the zone against honest; and the largest gain any declaration outside it makes.
 4. **A wider zone only counts if it is error tolerance.** Mark every lever that widens it by weakening the penalty or opening a gain, with the size.
+
+5. Use 499c's rule as built (`refund_start low`). Route C can now be auctioned (author, 2026-12-25): include it among the check rates.
 
 ## Touches
 `results/506c-tolerant-zone-width/`, a workflow named `506c-*`; no model change expected.

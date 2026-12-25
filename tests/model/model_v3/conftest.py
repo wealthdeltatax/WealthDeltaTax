@@ -53,6 +53,7 @@ LAYER = {   # architecture.md 5.1; one module a line, sorted (407c)
     'runner/runner': 4,
     'runner/sweeps': 4,
     'runner/switches': 3.55,
+    'runner/transfers': 3.55,
 }
 
 pytest_configure = lambda config: [config.addinivalue_line('markers', m) for m in (

@@ -1,0 +1,31 @@
+# The mechanism as now ruled: routes, refunds, liens and fund units
+
+The current design where it has moved past the legacy papers, which are not edited. Rulings and their dates are in `project/decisions.md`; update this page when a ruling changes. "Model" says what is built; defaults are unchanged unless said.
+
+## Assessment
+- Tax on the change in net worth as the area under the marginal-rate curve across the change: under study, likely, not yet switched (built, 505c). WDT payments and refunds are left out of the change.
+- No WDT bill takes net worth below the threshold; the rest is written off (built, off, 500c).
+
+## Self-declared routes
+- **Route C** is taxed in shares. Shares paid are gone: sold or moved under the fund's mandate, never returned. It can be auctioned like Route D, a part sale setting the value of the whole holding (author, 25 December; the paper says otherwise; not in the population model).
+- **Route D** carries only a basis. Self-values each window create no bill. A bill arises at a sale, a soft or hard reset, a flagged auction or death, and a voluntary reset bill is due at once (built, off, 500c).
+- **Corrective auction:** a rise makes tax due that year and sets a new basis. A council time charge on it is optional and uncalibrated.
+- **Death** forces an auction of unreset Route D assets; a hard or soft reset within a council grace period avoids it. A lien on a forced reset is a council option.
+
+## Liens
+- All existing debts, unpaid Route B liens (the pension lien is one) among them, reduce net worth. The bill being assessed is not subtracted first. Refunds reduce a lien first.
+
+## Refunds (built, off, 499c)
+- The form follows how the value was established. Route A and B holders choose cash or units. Route C is refunded in units only.
+- Route D: after a sale, a hard reset or a death auction, the holder chooses; after a soft reset, units only (not yet built, 507c; 499c pays all of D in units). A corrective auction that lowers a value refunds nothing.
+- **Cap:** never more than the fund received from that holder; shares count at their value when received.
+- **Floor:** the fund keeps at least F(wealth + tax paid and not refunded) - F(start), F the area under the rate curve.
+- **Start:** the earlier low (of declared wealth plus what the fund holds).
+
+## Fund units (507c builds the fund's side)
+- A claim on the **long reserve L only**: priced at L's net assets over supply, redeemed only from L, never from the short reserve S.
+- The price is struck on assessment day, after the year's return and before its tax, refunds and release.
+- A fixed supply, splittable; new issuance takes a vote of unit holders, apart from the council. The state holds all units at the start; its running out is the fund failing.
+- Units pay tax at the unit price at once. Redemption for cash waits for a council vesting period and is deferred, and counted, if L cannot pay. Units count in the holder's net worth.
+- The market price is left to the market (509r, later).
+- The fund starts with a loan the government owes, paid in as capital; its cost counts against tax relief. Size and term are swept.
