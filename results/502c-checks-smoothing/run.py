@@ -6,7 +6,8 @@ import json
 
 CHECK = (0, 1, 2.5, 5, 10, 20)                 # % a year that a check happens
 CATCH = (0.5, 1.0)                             # chance a check catches the misstatement
-COST = (0, 0.25, 0.5)                          # extra charge when caught, share of the tax short
+COST = (0, 0.25, 0.5)                          # extra charge when caught, share of the tax short; 0 is the design (GOV.B G.6: fees at cost), the rest what-ifs
+TRIGGER = (0.1, 0.25, 0.5)                     # Route D: the declared-to-auction gap below which no corrective auction fires (GOV.B G.2, unset)
 JUMP = (1.6, 3, 10)                            # true value after / before, one year, from 5m
 WINDOW = (1, 2, 3, 5, 7)
 REVEAL = ('death', 'sale10', 'death-unchecked')            # what surely shows the value: death at year 30, a sale at year 10, neither (Route C as the runner has it)
@@ -21,7 +22,9 @@ def cells():
     out = []
     for route, strategies in ROUTE.items():
         windows = WINDOW if route != 'D-reset' else (1,)          # Route D is not windowed
-        out += list(itertools.product((route,), strategies, RULE, JUMP, windows, REVEAL))
+        triggers = TRIGGER if route.startswith('D') else (None,)
+        reveals = ('death', 'sale10') if route.startswith('D') else REVEAL      # Route D is always auctioned at death
+        out += list(itertools.product((route,), strategies, RULE, JUMP, windows, reveals, triggers))
     return out
 
 

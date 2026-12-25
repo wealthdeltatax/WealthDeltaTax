@@ -32,9 +32,24 @@ Gain = present value of net tax when honest minus under the strategy, weighted o
 
 Under `area` without caps the sum of assessments is the same however a rise is split, so smoothing should only move payments in time. The table shows whether that holds once caps, the window rule and discounting apply.
 
+## Checks by route (GOV.B §G; replaces the table above where they differ)
+
+**Route D: the corrective auction.**
+- It fires only for an outlier: one body flags and both others, blind, find the gap over a trigger. So a gap under the trigger is never caught; triggers 10, 25, 50% (the paper leaves it unset). `p` is the yearly chance an over-trigger gap is flagged, `d` that both corroborate.
+- The auction price is taken as the true value (no-bid and thin bidding not modelled).
+- **Not symmetric.** Under-declared: tax on the rise in that year. Over-declared: the basis falls with **no refund**. The kernel's `verify_down='reset'` is this rule; no run sets it.
+- No penalty, fees at cost. Once the two estimates are sealed a reset cannot get out of it.
+- Death always auctions (symmetric refund) unless a recent reset waives it. A voluntary hard reset is symmetric, so an over-declarer's way out is to reset before being flagged.
+
+**Route C: no auction.** The paper gives it none (settlement in kind does the work), and extending the auction to C is open (decisions, 25 December). The design's C rows with p = 0 are the rule as written; p above 0 is a labelled what-if (the model today applies 5% to C).
+
+**What the model of the whole economy does.** `lam_D` reveals a share of D each year, but every run declares D honestly, and under `reset` timing neither is read. So no run so far contains the corrective auction. That is harmless for honest-declaration runs and no evidence about misdeclaration.
+
+**To test, not assume.** Under `area` the tax on a rise adds to the same total however it is split, so a caught under-declarer should pay what an honest holder paid, only later: with no charge the auction may not deter under-declaring at all. GOV.B §G.4 argues the lump sum costs more, which belongs to the end-point rule. Caps, the threshold index and interim falls can break the equality.
+
 ## Choices made here (change before S2 if wrong)
 1. A single holder, not the whole economy: the question is the holder's incentive. Revenue effects are 478c's.
-2. Catch chances and costs when caught are scenario values with no source; the brief asks for them apart but gives none.
+2. Catch chances and triggers are scenario values with no source. A cost when caught above 0 is not in the design (GOV.B §G.6) and is shown only as a what-if.
 3. The holder knows the future jump and fall (the most favourable case for strategy).
 4. No penalty beyond the cost above, and no targeted checks: a targeted rate is read off the higher p rows.
 
