@@ -18,6 +18,12 @@ Carry fund units into the fund and the council: what outside holders own, what t
 - A refund passes state units to the holder at the unit price; units paid as tax come back. Redemption by the fund for cash waits for a council vesting period.
 - The state running out of units is the fund failing, as with cash refunds (guru's reading).
 
+## Decisions added (author, 2026-12-25, after S1; they replace S1's report where they differ)
+- Units claim **L only**: price is L's net assets over supply; redemption is paid only from L, deferred and counted if short; S never pays it. Say in S2 how the start-up loan reaches L.
+- Price struck on assessment day; the government owes the start-up loan, size swept; unit growth is deducted from M1c.
+- Unit refunds reduce the pension lien first (499c did not build this).
+- Report the government's loan beside the fund's value: the opening price is not unencumbered public wealth.
+
 ## Design
 1. **S1, read and plan.** How the household arm's flows reach `fund`, S and L, the waterfall and the council today; where units enter; whether the unit price can follow the fund's return with no loop back into the households (expected; say if not). Report before building.
 2. **The ledger:** state and outside units per path and year, unit price, units issued, returned and redeemed. Cash not paid out as refunds and not received as tax both show.
