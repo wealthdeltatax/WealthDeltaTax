@@ -1,7 +1,7 @@
 # 503: Spending, gifts and family splitting: what revenue is left
 
-- **Status:** ready; agent 5
-- **Agent:** 5
+- **Status:** done; PR 324 merged and retired 2025-12-25
+- **Agent:** 6
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none

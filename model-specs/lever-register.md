@@ -75,6 +75,8 @@ Written by the guru 2026-12-08 at the author's request: every lever the model ha
 | Threshold index (`threshold_path` `index`) | `gdp_pc` | `gdp_pc` (W_min moves with GDP per head), `asset` (with the lines' mean wealth per adult at the start of the year over its year-1 value; the income allowance keeps GDP per head), `none` (held in pounds, the allowance too); under every path | 424c | labelled switch, neither chosen (author, 2026-12-15): which index is right is the council's decision; household arm only; `results/424c-threshold-index/report.md` |
 | Threshold path | `fixed` | `descending`: start £1m to £10m, 20 to 200 years, three shapes, end to "all adults" | 298c; `triggered` coupled retirement merged (317c); map 319c merged (`results/319c-threshold-map/`) | |
 | Threshold ratio | 0.5 of median house price per adult (about £150,000) | 0.25, 0.5, 1.0; 75k to 600k | built | I-D4b: the share of adults above it |
+| Top gift `top_gift` | off | {share: percent of wealth, to: recipients, every: once or yearly, wealth: GBP m}, rich-list donors | 503c | measurement arm, no rule; household arm; recipients are lines carved from D8 or D10b, totals unchanged |
+| Top spending `top_spending` | off | {return: share of the year's gain, capital: percent of wealth}, the top lines | 503c | measurement arm, no rule; household arm; not with `top_gift` |
 
 ## 3. Effects (assumed, all zero)
 All effects are swept on both sides of zero (author ruling 2026-12-08). E1 to E4, B1 and M1 already accept negatives; T1, S1 and S1d accept both signs since 333c. Negative sides: E1/E3/E4 valuation, compliance and lock-in costs; E2 lower saving or investment; B1 avoidance; M1 flight; T1 moral hazard; S1 demand does not fall; S1d the fund adds borrowing cost.

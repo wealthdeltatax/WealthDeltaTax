@@ -1,8 +1,8 @@
 # 502: Self-declaration: check rates and smoothing
 
-- **Status:** unassigned; after 499c
-- **Agent:** none
-- **Needs:** 499c
+- **Status:** ready; agent 5 (S1 now; S2 after 499c)
+- **Agent:** 5
+- **Needs:** ~499c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-24

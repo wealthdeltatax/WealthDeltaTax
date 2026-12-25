@@ -264,30 +264,28 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "" },
-    { id: "3", name: "Agent 3", note: "500c (Route D resets and Route B liens), then 507c" },
+    { id: "2", name: "Agent 2", note: "499c (Refunds in fund units)" },
+    { id: "3", name: "Agent 3", note: "507c (Fund units in the fund and the council)" },
     { id: "4", name: "Agent 4", note: "506c (What widens the tolerant zone for the weal…)" },
-    { id: "5", name: "Agent 5", note: "503c (Spending, gifts and family splitting)" },
-    { id: "6", name: "Agent 6", note: "499c (Refunds in fund units), then 438c" },
+    { id: "5", name: "Agent 5", note: "502c (Self-declaration)" },
+    { id: "6", name: "Agent 6", note: "508c (The new design, rerun in full), then 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 457r" },
-    { id: "G", name: "Held", note: "502c (Self-declaration), then 508c, 417c, 464c, 509r" }
+    { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 464c, 509r" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
     { id: "417c", lane: "G", at: 0, len: 4, st: "hold", t: "The spirit of the WDT in the author's plain English, compared with the code", needs: [], why: "Find where the code does not do what the author means.", files: "project/audit/spirit/ (new: statement, claims, comparison, f…" },
-    { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [{ id: "499c" }, { id: "500c" }], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
+    { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [{ id: "499c" }], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
     { id: "457r", lane: "E", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },
     { id: "464c", lane: "G", at: 0, len: 3, st: "hold", t: "The 3D explorer: the extent of the WDT", needs: [], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
-    { id: "499c", lane: "6", at: 0, len: 2, st: "ready", t: "Refunds in fund units: the cap and the floor", needs: [{ id: "500c", soft: true }], why: "Build and test refunds paid in fund units, with the cap and floor, so that a declared spike gains nothing and the fund never pays out value it did not receive.", files: "results/499c-share-refunds/, a workflow named 499c-* if a ru…" },
-    { id: "500c", lane: "3", at: 0, len: 2, st: "ready", t: "Route D resets and Route B liens", needs: [], why: "Make the model do what the author and the paper describe for Route D, keep Route B liens as ordinary debts, and measure what that changes.", files: "results/500c-deferred-bills/, a workflow named 500c-*; model…" },
-    { id: "502c", lane: "G", at: 0, len: 2, st: "unassigned", t: "Self-declaration: check rates and smoothing", needs: [{ id: "499c" }], why: "How much the chance of a check, and the freedom to smooth a jump, favour self-declared assets over priced ones.", files: "results/502c-checks-smoothing/, a workflow named 502c-*; a s…" },
-    { id: "503c", lane: "5", at: 0, len: 2, st: "ready", t: "Spending, gifts and family splitting: what revenue is left", needs: [], why: "How much revenue, refunds and fund remain when rich households spend their returns, spend capital, or split wealth among others.", files: "results/503c-spending-gifts/, a workflow named 503c-*; for a…" },
-    { id: "506c", lane: "4", at: 0, len: 2, st: "ready", t: "What widens the tolerant zone for the wealthiest", needs: [{ id: "499c", soft: true }, { id: "500c", soft: true }], why: "For the rich lines with existing wealth grandfathered, a declared value within about 0.98 to 1.02 of the true one changes lifetime wealth by at most 1% (478c).", files: "results/506c-tolerant-zone-width/, a workflow named 506c-*;…" },
+    { id: "499c", lane: "2", at: 0, len: 2, st: "ready", t: "Refunds in fund units: the cap and the floor", needs: [], why: "Build and test refunds paid in fund units, with the cap and floor, so that a declared spike gains nothing and the fund never pays out value it did not receive.", files: "results/499c-share-refunds/, a workflow named 499c-* if a ru…" },
+    { id: "502c", lane: "5", at: 0, len: 2, st: "ready", t: "Self-declaration: check rates and smoothing", needs: [{ id: "499c", soft: true }], why: "How much the chance of a check, and the freedom to smooth a jump, favour self-declared assets over priced ones.", files: "results/502c-checks-smoothing/, a workflow named 502c-*; a s…" },
+    { id: "506c", lane: "4", at: 0, len: 2, st: "ready", t: "What widens the tolerant zone for the wealthiest", needs: [{ id: "499c", soft: true }], why: "For the rich lines with existing wealth grandfathered, a declared value within about 0.98 to 1.02 of the true one changes lifetime wealth by at most 1% (478c).", files: "results/506c-tolerant-zone-width/, a workflow named 506c-*;…" },
     { id: "507c", lane: "3", at: 0, len: 3, st: "ready", t: "Fund units in the fund and the council", needs: [{ id: "499c", soft: true }], why: "Carry fund units into the fund and the council: what outside holders own, what that does to cash, the reserves and the policy.", files: "results/507c-fund-units/, a workflow named 507c-*; core/reve…" },
-    { id: "508c", lane: "G", at: 0, len: 3, st: "unassigned", t: "The new design, rerun in full", needs: [{ id: "499c" }, { id: "507c" }], why: "See whether the chosen policy and its safety results still hold under the design as now ruled.", files: "results/508c-new-design/, a workflow named 508c-*. No model…" },
+    { id: "508c", lane: "6", at: 0, len: 3, st: "ready", t: "The new design, rerun in full", needs: [{ id: "499c" }, { id: "507c" }], why: "See whether the chosen policy and its safety results still hold under the design as now ruled.", files: "results/508c-new-design/, a workflow named 508c-*. No model…" },
     { id: "509r", lane: "G", at: 0, len: 2, st: "hold", t: "The market price of fund units", needs: [{ id: "507c" }], why: "What would set the traded price of a unit against its unit price, and whether the model could say anything about it.", files: "research/notes/509r-unit-market-price.md." }
   ];
   // plan:end
