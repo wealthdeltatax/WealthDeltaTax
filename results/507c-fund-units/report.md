@@ -40,17 +40,17 @@ Read at `origin/main` 839f633. No model code changed.
 The fund starts empty, so the price starts at nothing. The author's answer: an upfront loan, repaid over a fixed period at standard interest, its size swept; not all refunds are in units (A and B may take cash, paid from the loan early on).
 
 - Inputs: loan size (percent of GDP), term, real rate (`debt_real_rate_pct` is the model's existing one).
-- Who owes it decides the start price (section 7).
+- The government owes it (section 7): net assets start at the loan, the price at loan / supply.
 
 ## 6. Records and tests (S2)
 
 Outside units, state units, price, issued, paid back, redeemed; receipts in money and in units; cover with units as claims. Tests: no units gives byte-identical output; state plus outside equals supply; all refunds in units, never redeemed, against cash refunds, line by line (`ref`, S, L, income, `U`).
 
-## 7. Rulings (author, 2026-12-25) and the one open point
+## 7. Rulings (author, 2026-12-25)
 
 Price: net assets / supply. Bootstrap: a start-up loan, size swept. L gives up units. The year's growth in `U` from the price is deducted from M1c. A redemption S and L cannot pay is deferred and counted.
 
-**Open: who owes the loan.** If the fund owes it, net assets are zero on day one (cash equals debt), so the price is still zero and units cannot be issued until the fund has a surplus. If the government owes it and puts the cash into the fund as capital, the price is positive from the start, and interest and repayments are a government cost, counted against tax relief. Proposed: the government owes it.
+**Loan (author, 2026-12-25): the government owes it** and puts the cash into the fund as capital. The price is positive from the start; interest and repayments are a government cost, counted against tax relief.
 
 ## 8. Order
 
