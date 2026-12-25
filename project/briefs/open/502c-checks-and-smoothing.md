@@ -19,6 +19,8 @@ How much the chance of a check, and the freedom to smooth a jump, favour self-de
 
 Added 2026-12-25: `refund_start low`; the S1 design's session rulings (Route C auctions) stand.
 
+Added 2026-12-25 (guru): one case set for the 499c floor, a holder who sells part, spends or gives before a declared spike, then recovers. Show whether `refund_start low` leaves any gain over honesty.
+
 ## Touches
 `results/502c-checks-smoothing/`, a workflow named `502c-*`; a study lever only if a case needs one, with its tests and `model-specs/` rows.
 
