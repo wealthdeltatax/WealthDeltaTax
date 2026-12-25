@@ -51,6 +51,6 @@ Run 51745093351: central a with the even staggered mix (W2, no deferral charge, 
 
 ## For the author
 
-1. **Deferred payment (lien).** The unpaid bill is netted from the assessed base, so under area a deferred 10, 100, 10 round trip still leaves 48.9 owed (cash nets to zero). The study uses the household arm with its liens as they are.
+1. **Deferred payment (lien), ruled (decisions.md, 2026-12-25).** Existing debts, unpaid liens included, reduce net worth; the bill being assessed is not subtracted before it is calculated. The model does this already, so the study stands. A consequence under area: a deferred 10, 100, 10 round trip still leaves 48.9 owed (cash nets to zero).
 2. With a threshold index that moves, a rise and fall do not cancel exactly.
 3. The brief's flat-rate equality holds above the threshold only.
