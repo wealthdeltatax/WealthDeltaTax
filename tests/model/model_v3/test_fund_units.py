@@ -4,6 +4,7 @@ import dataclasses
 import numpy as np
 import pytest
 
+from model_v3.core import kernel as K
 from model_v3.core import units as un
 from model_v3.runner import runner as R
 from test_stepping import CELLS, built
@@ -59,3 +60,25 @@ def test_annuity_repays_the_loan():
     for c in u.cost:
         owed = owed * 1.015 - c if c else owed
     assert owed == pytest.approx(0.0, abs=1e-9)
+
+
+@pytest.mark.parametrize('resets,forcing,chooses', [('soft5', False, False), ('fall', False, False), ('hard5', False, True), ('soft5', True, True)])
+def test_route_d_chooses_after_a_hard_reset_or_a_death_auction_only(resets, forcing, chooses):
+    book = K.Book(1, {'D': 10.0}, refund_units=True, unit_share=0.0, d_timing='reset', d_resets=resets)
+    book.E_cash, book.forcing = np.array([5.0]), forcing
+    fl = K.Flows(1)
+    K._refund_cash(book, fl, 'D', np.array([2.0]))
+    assert K.unit_value(book)[0] == pytest.approx(0.0 if chooses else 2.0)
+
+
+def test_a_unit_refund_pays_the_lien_before_it_issues_units():
+    book = K.Book(1, {'C': 10.0}, refund_units=True)
+    book.EC, book.lien_room = np.array([5.0]), np.array([1.5])
+    K._refund_units(book, np.array([2.0]))
+    assert (book.to_lien[0], K.unit_value(book)[0], book.refunded[0]) == pytest.approx((1.5, 0.5, 2.0))
+
+
+@pytest.mark.parametrize('lam', [dict(route_b_payment='lien'), dict(route_d_timing='reset', route_d_resets='hard5')])
+def test_the_household_arm_runs_with_the_rules(lam):
+    raw = go(dict(UNITS, fund_units=LOAN, lien_refunds='on', **lam))                           # the arm's own checks fail on a lien or unit that does not add up
+    np.testing.assert_allclose(raw.r['fund']['units_value'], raw.run['unit_held'], rtol=1e-6, atol=1e-2)

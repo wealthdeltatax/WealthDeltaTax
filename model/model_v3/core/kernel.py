@@ -202,6 +202,7 @@ class Book:
         self.vD = z()                      # share of Route D already auctioned at the true price (hazard lam_D)
         self.refund_units, self.unit_share, self.unit_start = bool(refund_units), float(unit_share), unit_start
         self.U, self.price, self.Up = z(), z() + 1.0, z()    # 499c: fund units held, their price, their value at the last assessment
+        self.lien_room, self.to_lien = z(), z()              # 507c lien_refunds: the pension lien a unit refund may pay down (the household hook sets it) and what it has paid, not yet taken off
         self.price_given = False                             # 507c: the fund strikes the price (revenue.run_lines sets it each year); off, it moves with the path's return
         self.start, self.keep = None, z()                    # 499c: the floor's starting wealth (set at the first assessment) and what the fund keeps
         self.u_issued, self.u_paid = z(), z()                # 499c: cumulative value of units passed to the holder and paid back as tax
@@ -274,15 +275,18 @@ def _refund_units(book, rest):
     val = np.minimum(rest, _room(book))
     book.lost_refund = book.lost_refund + (rest - val)
     _spend(book, val)
-    book.U = book.U + _div(val, book.price)
-    book.u_issued, book.refunded = book.u_issued + val, book.refunded + val
+    a = np.minimum(val, np.maximum(book.lien_room, 0.0))                           # 507c: a unit refund pays the lien first; no units for that part
+    book.lien_room, book.to_lien = book.lien_room - a, book.to_lien + a
+    book.U = book.U + _div(val - a, book.price)
+    book.u_issued, book.refunded = book.u_issued + (val - a), book.refunded + val
 
 
 def _refund_cash(book, fl, r, rest):
     """Refund `rest` (>= 0) to the family in units at the true price: capped by the pooled cash envelope and the state's stake."""
     x = book.R[r]
     if book.refund_units:                                                          # 499c: A and B split the refund, C and D take units; the cash part has no stake cap
-        share = book.unit_share if r in ('A', 'B') else 1.0
+        chooses = r in ('A', 'B') or (r == 'D' and book.d_timing == 'reset' and (book.forcing or book.d_resets == 'hard5'))    # 507c: D chooses after a hard reset or a death auction, units only after a soft reset
+        share = book.unit_share if chooses else 1.0
         cash, want = np.minimum(rest * (1.0 - share), _room(book)), rest * (1.0 - share)
         book.lost_refund = book.lost_refund + (want - cash)
         _move(book, fl, r, -_div(cash, x['V']))
