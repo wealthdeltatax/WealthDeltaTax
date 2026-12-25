@@ -1,0 +1,61 @@
+"""Brief 507c: the lever `fund_units` (core/units.py): the fund's ledger of outside units, priced on L."""
+import dataclasses
+
+import numpy as np
+import pytest
+
+from model_v3.core import units as un
+from model_v3.runner import runner as R
+from test_stepping import CELLS, built
+
+LOAN = dict(loan_gdp=5.0, loan_years=20, loan_rate_pct=1.5)
+UNITS = dict(CELLS['priority'], assessment_rule='area', refund_form='units', refund_unit_share=1.0)
+
+
+def go(levers):
+    ctx, spec, g, gdp = built(levers)
+    return R.core_run(ctx, ctx.centre, spec, g, gdp)
+
+
+def test_the_ledger_matches_what_the_holders_hold():
+    raw = go(dict(UNITS, fund_units=LOAN))
+    f, held = raw.r['fund'], raw.run['unit_held']
+    assert raw.run['unit_issued'].sum() > 0
+    np.testing.assert_allclose(f['units_value'], held, rtol=1e-6, atol=1e-2)                 # outside units x price = what the lines hold: nothing lost between the two books
+    np.testing.assert_allclose(f['loan_cost'][:20].sum(), 20 * f['loan_cost'][0])
+    assert np.all(f['loan_cost'][20:] == 0)
+
+
+def test_supply_is_conserved_and_the_loan_is_in_the_fund():
+    raw = go(dict(UNITS, fund_units=LOAN))
+    f = raw.r['fund']
+    net = np.cumsum((raw.run['unit_issued'] - raw.run['unit_paid']) / f['units_price'], axis=0)
+    np.testing.assert_allclose(f['units_outside'], net, rtol=1e-12)                           # state = supply - outside
+    assert np.all(f['units_price'][0] > 0)
+
+
+def test_the_loan_stays_in_the_long_reserve():
+    f = go(dict(UNITS, fund_units=LOAN)).r['fund']
+    assert not f['units_no_price'].any()                                                      # the S top-up must not empty L and leave the units unpriced
+    assert np.all(f['units_outside'] > -1e-9)
+
+
+def test_the_units_cost_relief_and_the_council_reads_free_reserve():
+    off, on = go(UNITS), go(dict(UNITS, fund_units=LOAN))
+    assert 'units_value' not in off.r['fund'] and not np.array_equal(off.r['M1'], on.r['M1'])
+
+
+def test_setting():
+    assert un.setting({}) is None
+    with pytest.raises(ValueError):
+        un.setting(dict(fund_units=LOAN))
+    with pytest.raises(ValueError):
+        un.setting(dict(fund_units=dict(LOAN, loan_gdp=0), refund_form='units'))
+
+
+def test_annuity_repays_the_loan():
+    u = un.Units(LOAN, 100.0, np.zeros((30, 1)), np.zeros((30, 1)))
+    owed = u.capital
+    for c in u.cost:
+        owed = owed * 1.015 - c if c else owed
+    assert owed == pytest.approx(0.0, abs=1e-9)

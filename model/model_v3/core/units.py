@@ -1,0 +1,70 @@
+"""
+units.py -- the fund's side of the fund units (brief 507c, `results/507c-fund-units/report.md`)
+===============================================================================================
+Layer L0.5 (numpy only, no project import). Off by default (lever `fund_units`): the waterfall builds nothing and every number is as before.
+
+Units are a claim on the long reserve L. The supply is 1, so a price is billions of pounds per whole supply and the units outside the state are its share. The price of year t is struck on assessment day: L at the end of year t - 1
+times (1 + r_t), before the year's tax, refunds and release. The walk (core/kernel.py, 499c) issues and takes back units at that price; no cash moves, and U = outside units x price is what the council may not treat as its own.
+The fund starts with a loan the government owes, paid into L as capital; its annuity is a government cost. The supply running out (outside units above 1) is the fund failing: it is recorded, not capped.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+KEYS = ('loan_gdp', 'loan_years', 'loan_rate_pct')
+FLOOR = 1e-9   # the price's floor as a share of the loan: an empty L prices nothing, and the floor keeps the division finite (the year is flagged)
+
+
+def setting(levers):
+    """None for `fund_units` off; else dict(loan_gdp, loan_years, loan_rate_pct)."""
+    v = levers.get('fund_units', 'off')
+    if v == 'off':
+        return None
+    num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
+    if not (isinstance(v, dict) and set(v) == set(KEYS) and all(num(v[k]) for k in KEYS) and v['loan_gdp'] > 0 and v['loan_rate_pct'] >= 0 and isinstance(v['loan_years'], int) and v['loan_years'] >= 1):
+        raise ValueError(f'fund_units is off or a dict of {KEYS}: loan_gdp above 0 (% of GDP), loan_years a whole number from 1, loan_rate_pct at least 0 (real): {v!r}')
+    if levers.get('refund_form', 'today') != 'units':
+        raise ValueError('fund_units needs refund_form units')
+    for k in ('return_size_effect', 'debt_paydown_share'):
+        if levers.get(k, 0) not in (0, 'off'):
+            raise ValueError(f'fund_units strikes the price before the year opens: {k} is not built with it')
+    return dict(v)
+
+
+class Units:
+    """The ledger of one run. `issued` and `paid` are the walk's (T, P) records of units passed to holders and paid back (value, billions); the walk fills year t before `settle(t)` reads it."""
+
+    def __init__(self, spec, gdp0, issued, paid):
+        T, P = np.shape(issued)
+        self.issued, self.paid = issued, paid
+        self.capital = spec['loan_gdp'] / 100.0 * gdp0
+        i, n = spec['loan_rate_pct'] / 100.0, spec['loan_years']
+        annuity = self.capital / n if i == 0 else self.capital * i / (1.0 - (1.0 + i) ** -n)
+        self.cost, self.owed = np.zeros(T), np.zeros(T)          # the government's payment in the year, and the principal owed at its start
+        owed = self.capital
+        for t in range(min(n, T)):
+            self.owed[t], self.cost[t] = owed, annuity
+            owed = owed * (1.0 + i) - annuity
+        self.n = np.zeros(P)                                     # outside units, a share of the supply
+        self.price, self.outside, self.value, self.growth = (np.zeros((T, P)) for _ in range(4))
+        self.no_price = np.zeros((T, P), bool)
+
+    def strike(self, t, L, r):
+        """Year t's price (P,) from the opening L (P,) and the year's return r (P,); `growth` is what the price adds to the claim outstanding."""
+        p = L * (1.0 + r)
+        self.no_price[t] = p <= FLOOR * self.capital
+        self.price[t] = np.maximum(p, FLOOR * self.capital)
+        if t:
+            self.growth[t] = self.n * (self.price[t] - self.price[t - 1])
+
+    def settle(self, t):
+        """(P,) the claim after the year's issues and payments."""
+        self.n = self.n + (self.issued[t] - self.paid[t]) / self.price[t]
+        self.outside[t], self.value[t] = self.n, self.n * self.price[t]
+        return self.value[t]
+
+    def result(self):
+        out = self.outside > 1.0
+        return dict(units_price=self.price, units_outside=self.outside, units_value=self.value, units_growth=self.growth, units_no_price=self.no_price,
+                    loan_cost=self.cost, loan_owed=self.owed, units_out_year=np.where(out.any(axis=0), out.argmax(axis=0) + 1, 0))

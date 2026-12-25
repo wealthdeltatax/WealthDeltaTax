@@ -55,3 +55,17 @@ Price: net assets / supply. Bootstrap: a start-up loan, size swept. L gives up u
 ## 8. Order
 
 S2 needs 499c's lever and its unit records; 499c is still open. The waterfall, council and record parts can be written against the three arrays above, but the acceptance tests need the kernel's units.
+
+## S2, first part: the fund's side (built)
+
+Lever `fund_units` (`off` by default; `core/units.py`): `{loan_gdp, loan_years, loan_rate_pct}`. Needs `refund_form units`, the waterfall with the replacement, and a controlled threshold or rate with `council_stepping` on.
+
+**How the loan reaches L.** It is paid into L as capital at the start. The S top-up takes neither the unrepaid loan nor what backs the units; cash refunds may (S first, then L), and so may replaced revenue above what backs the units. Without that guard the first year's top-up moved the whole loan into S, L was empty, and units priced against nothing ran past the supply.
+
+**Read by the council and the waterfall:** L less the outside claim (runway, target, replacement, refill, planned cuts, fill test). The surplus keeps back the claim and the unrepaid loan. M1c loses the price growth of the claim and the government's annuity. `units_out_year` records outside units passing the supply.
+
+**Smoke only** (test cell: 40 paths, 90 years, an uncalibrated schedule; not a result): median outside share at most 3% of supply, 90th percentile of a path's peak up to about 0.3 with all A and B refunds in units.
+
+**Not built yet:** Route D's split between cash and units, unit refunds against the pension lien, redemption after vesting and in a crash, and the study.
+
+**Choices to confirm:** the two guards on the unrepaid loan above. Outside holders gain with every rise in L, so their share of the fund's growth includes tax receipts as well as returns.

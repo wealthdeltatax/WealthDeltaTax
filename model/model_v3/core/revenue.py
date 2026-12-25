@@ -36,6 +36,7 @@ import os
 import numpy as np
 
 from model_v3.core import effects as ef
+from model_v3.core import units as un
 from model_v3.core import fund_design as fd
 from model_v3.core import kernel as K
 from model_v3.core import replacement as rp
@@ -337,6 +338,8 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         batch = {'1': True, '0': False}.get(os.environ.get('WDT_PHASE_BATCH'), P <= BATCH_PATHS)
     batch = batch and drive is None and not erosion                                    # 496c: the factor is per block, so the blocks walk one at a time
 
+    strike = {}                                                                          # 507c: year (0-based) -> the fund's unit price (P,); empty without fund_units
+
     def phase(i, hook, agg=agg, cnt=cnt):                                                 # one death phase, a year a step (491c)
         ph = int(np.ceil((i % n_phase + 1) * G / n_phase))
         a0, al = (1.0, 1.0) if bl is None else (bl[0][i], bl[1][i])
@@ -354,6 +357,8 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         for t in range(1, T + 1):
             f = ero.factor(t) if ero else None                                             # 496c
             il = np.repeat(idx[t - 1], L)
+            if strike:                                                                 # 507c: the fund's price of the year
+                book.price, book.price_given = np.repeat(strike[t - 1], L), True
             W0 = book.family_true() + book.pen                                          # the assessed base: units plus the pension balance (zero in the legacy arm)
             th = _threshold(il, W0, w, 1, P, L, a1, asset) * TH.row(ph_t, t - 1, L)
             rf = _scaled(rate_fn, None if mm is None else TH.row(mm, t - 1, L))
@@ -449,7 +454,9 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         hooks = [make() for _ in range(V)]
         gens, hook = [phase(i, h) for i, h in enumerate(hooks)], hooks[-1]               # the last phase's hook ends as the phase loop leaves the one hook
 
-        def advance(t, thr_row, mu_row):
+        def advance(t, thr_row, mu_row, price_row=None):
+            if price_row is not None:
+                strike[t] = price_row
             if thr_row is not None:
                 ph_t[t] = thr_row
             if mu_row is not None:
@@ -605,23 +612,31 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
             raise ValueError(f"levy_top_up needs the waterfall fund; levy_phase with_retirement also the replacement rule with {lv.get('couple')} in its base (--fund waterfall --replacement ...)")
         cpl = wcfg['couple'] = dict(lines=lv.get('couple'), topup=lv.get('topup'), full=lev, levy=np.zeros((T, P)), scale=np.zeros((T, P)), extra=np.zeros((T, P)))
         lev = cpl['levy']
+    if 'units' in wcfg:                                                                  # 507c: the fund's ledger of units
+        if not step:
+            raise ValueError('fund_units needs the stepped walk: the price of a year is struck before it is walked')
+        units = wcfg['units'] = un.Units(wcfg['units'], gdp0, run['unit_issued'], run['unit_paid'])
     if 'regime' in wcfg:
         wcfg['regime'] = dict(wcfg['regime'], levy=lev)                                  # 339c: the capped promise reads the year's levy receipts
     if rpl is not None:
         wcfg['hook'] = rpl
         wcfg.setdefault('cap', rpl.cap)                                                  # E0, E2, E3 hold the surplus in L: cap false
     if step:
-        wcfg['feed'] = step.feed(rpl, wdt, cash, lev, run['refund'])                     # 491c: the fund pulls the walk year by year
+        wcfg['feed'] = step.feed(rpl, wdt, cash, lev, run['refund'], wcfg.get('units'))                     # 491c: the fund pulls the walk year by year
     f = wf.waterfall_view(wf.waterfall_fund(wdt + lev - run['refund'], -run['refund'], g, gdp, wcfg, wcfg.pop('hook', None), safe, safe_share, unfilled_after, None)) if waterfall is not None else \
         fund(wdt + lev, E_pct / 100.0 * gdp, g, ms, ml, a_window, safe, safe_share, unfilled_after, led) if design is None else \
         fd.fund_view(fd.capped_fund(wdt + lev, g, design, -run['refund'], safe, safe_share, unfilled_after, led))      # 207c: the capped fund, off by default; the household ledger is refused there
     if cpl:                                                                              # 411c, 412c: the levy lines as collected
         lv = {**lv, **{k: lv[k] * cpl['scale'] + (cpl['extra'] if k != 'credit' else 0.0) for k in ('net', 'gross', 'credit') if k in lv}, 'scale': cpl['scale']}
     S, Sp = f['S'], np.vstack([np.zeros((1, P)), f['S'][:-1]])
+    if 'units_value' in f:
+        Sp[0] = units.capital                                                        # 507c: the opening fund is the loan
     inc = Sp * f['rr']                                                                  # the fund's income on its opening stock
     if 'S_rate' in f:                                                                    # 497c: S earned its own rate, L the fund's return
         inc = inc - np.vstack([np.zeros((1, P)), f['S_short'][:-1]]) * (f['rr'] - f['S_rate'])
     m1a, m1b, m1c = 100 * wdt / gdp, np.broadcast_to(np.asarray(lv['net'], float), (T, P)).copy(), 100 * (inc - (S - Sp) - f.get('rebate', 0.0)) / gdp      # 336c: a rebate goes back to the payers, so it is not relief
+    if 'units_value' in f:                                                              # 507c: the price's addition to the outside claim and the government's loan payment are not relief
+        m1c = m1c - 100 * (f['units_growth'] + f['loan_cost'][:, None]) / gdp
     relief = m1a + m1b + m1c
     if eta:                                                                              # 209c: some retired taxes follow household wealth, read from the walk's line flows `fl`
         rec = follow(rec, eta, fl, gdp0, gdp)

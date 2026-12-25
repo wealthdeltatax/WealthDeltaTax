@@ -202,6 +202,7 @@ class Book:
         self.vD = z()                      # share of Route D already auctioned at the true price (hazard lam_D)
         self.refund_units, self.unit_share, self.unit_start = bool(refund_units), float(unit_share), unit_start
         self.U, self.price, self.Up = z(), z() + 1.0, z()    # 499c: fund units held, their price, their value at the last assessment
+        self.price_given = False                             # 507c: the fund strikes the price (revenue.run_lines sets it each year); off, it moves with the path's return
         self.start, self.keep = None, z()                    # 499c: the floor's starting wealth (set at the first assessment) and what the fund keeps
         self.u_issued, self.u_paid = z(), z()                # 499c: cumulative value of units passed to the holder and paid back as tax
         self.pg_lien = False               # 425c: the household arm's pension_gain_lien switch (set by the hook): assess hands the tax no route can carry to cap_cb
@@ -690,7 +691,8 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
     and the signed flow share the year uses, and post(book, fl), called with the year's assessment after settlement (kernel-wiring-design 3.2).
     """
     ops, share = [], None
-    book.price = book.price * (1.0 + _arr(g, book.n))          # 499c: the unit price moves with the path's return
+    if not book.price_given:
+        book.price = book.price * (1.0 + _arr(g, book.n))      # 499c: the unit price moves with the path's return
     if hook is not None:
         g, share = hook.pre(book, t, g)
     book.LB = book.LB * (1.0 + book.r_def)                     # deferred balance accrues (lien)

@@ -71,6 +71,7 @@ levers.fund_base_growth,unranked,,"413c: a scenario value for the fund's share o
 levers.fund_size_confidence,unranked,,"426c: a scenario value for the fund-size rule, off by default; to be swept in 426c S3",,model-specs/fund-size-rule.md
 levers.fund_size_horizon,unranked,,"426c: a scenario value for the fund-size rule, off by default; to be swept in 426c S3",,model-specs/fund-size-rule.md
 levers.fund_size_rule,unranked,,"426c: a scenario value for the fund-size rule, off by default; to be swept in 426c S3",,model-specs/fund-size-rule.md
+levers.fund_units,unranked,,"507c: the start-up loan behind the fund units, off by default; size swept in 507c S3",,results/507c-fund-units/report.md
 levers.levy_phase_lines,unranked,,411c held it at corporation tax and business rates; no read varies it,,"411c cells with the lines set to corporation tax alone and to business rates alone, a and b: 4 cells of 1000 paths, about 4 weight"
 levers.pension_gain_lien,unranked,,"425c, 433c: a labelled switch, on by default since 433c (author ruling 2026-12-16; off is 421c's world); the lien is netted from the pension, so the assessed tax of a unit-free line falls (results/433c-pension-lien-default/); not evidenced",,"425c S3 cells: results/425c-pension-lien/; 433c: results/433c-pension-lien-default/"
 levers.rate_control,unranked,,"399c built it; its study (results/399c-multi-instrument-council) reads the council with the rate multiplier as a scenario, not a move of one lever; no single pp quoted",,results/399c-multi-instrument-council/report.md
