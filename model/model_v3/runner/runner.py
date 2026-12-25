@@ -446,6 +446,8 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None, ste
     def money(run, fl, step=None):
         return rv.revenue(run, ctx.gdp0, ef.levy(ctx.eff, lv.net(ctx.levy, theta, g, gdp_g), T), ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=eta, fl=fl, step=step, **ef.fund_kw(ctx.eff, kw))
     fl = None if tap else bd.line_flows(b, rate, gh, gdp_g, c, hook=make(), **lam)
+    if (ctx.settle or {}).get('refund_units') and not (ctx.area and tap):
+        raise RunnerError('refund_form units needs assessment_rule area and the household arm')
     if ctx.declare and not tap:
         raise RunnerError('declaration needs the household arm')
     if ctx.window and tap is None:

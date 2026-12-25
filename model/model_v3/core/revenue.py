@@ -63,6 +63,17 @@ _REC = ('bal', 'new', 'accr', 'settled', 'wo', 'xnew')                          
 _CLASSES = ('property', 'net_financial', 'physical')                                  # the ledger's household classes (the safe asset is added in revenue()); the pension is not one
 
 
+_UNITS = ('unit_issued', 'unit_paid', 'unit_held')                                       # 499c: units passed to holders and paid back in the year, and held at its end (value, billions)
+
+
+def _units(out, tt, agg, book, prev):
+    """499c: the year's unit record from the book's cumulative arrays; returns them for the next year."""
+    out['unit_issued'][tt] += agg(book.u_issued - prev[0])
+    out['unit_paid'][tt] += agg(book.u_paid - prev[1])
+    out['unit_held'][tt] += agg(K.unit_value(book))
+    return book.u_issued, book.u_paid
+
+
 def _value(fl, n):
     """True value moved family -> state by one operation, per line (units at the true price plus income cash)."""
     return sum(fl.value.values()) + fl.income if fl.value else fl.income + np.zeros(n)
@@ -179,6 +190,7 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
     a1 = {}
     phs = [int(np.ceil((i % np_ + 1) * G / np_)) for i in range(V)]
     paid, win = np.zeros(N), WN.Window(win, L, N) if win else None
+    units = (0.0, 0.0)
     wo = np.zeros(N)                                   # 500c: the floor's write-offs up to last year
     for t in range(1, T + 1):
         il = np.tile(np.repeat(idx[t - 1], L), V)
@@ -251,6 +263,7 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
         out['heir'][tt] += agg(hv)
         out['death_B'][tt] += agg(lv)
         out['death_D'][tt] += agg(dv)
+        if book.refund_units: units = _units(out, tt, agg, book, units)
         out['payers'][tt] += cnt(pay)
         out['entries'][tt] += cnt(pay & ~prev)
         if 'tax_entrants' in out: out['tax_entrants'][tt] += agg(np.where(pay & ~prev & (pt > 0), pt, 0.0))
@@ -309,7 +322,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         raise ValueError('declaration with several types cannot use the asset threshold index: each block would read its own index')
     snap = () if bl is None else tuple(y for y in declare['years'] if y <= T)
     once = bool(declare) and declare['persist'] == 'first'                            # 428c: honest from the year after a block's first death
-    keys = ('assessed', 'tax', 'refund', 'death_tax', 'heir', 'death_B', 'death_D', 'payers', 'entries', 'exits', 'fall_through', 'wbase', 'wtau') + (('wgain',) if hook is not None else ()) + (tuple('rc_' + k for k in _CLASSES) + tuple('pl_' + k for k in _REC) if hh else ()) + (('win_prem_in', 'win_prem_out', 'win_due', 'win_owed') if window else ()) + (('floor_wo',) if book_kw.get('floor') else ())
+    keys = ('assessed', 'tax', 'refund', 'death_tax', 'heir', 'death_B', 'death_D', 'payers', 'entries', 'exits', 'fall_through', 'wbase', 'wtau') + (('wgain',) if hook is not None else ()) + (tuple('rc_' + k for k in _CLASSES) + tuple('pl_' + k for k in _REC) if hh else ()) + (('win_prem_in', 'win_prem_out', 'win_due', 'win_owed') if window else ()) + (('floor_wo',) if book_kw.get('floor') else ()) + (_UNITS if book_kw.get('refund_units') else ())
     mm = TH.mult(threshold_path)                                                        # 399c: the rate multiplier (T, P) or None
     ph_t = TH.phase(T, threshold_path)                                                  # 298c: W_min(t) = w_end x idx x phase(t); None or 'fixed': ones
     out = {k: np.zeros((T, P)) for k in keys + (('tax_entrants',) if (threshold_path and threshold_path.get('path', 'fixed') != 'fixed') else ())}
@@ -334,6 +347,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         book.ledger = {k: np.zeros(n) for k in _CLASSES} if hh else None                 # per line, the state's stake by class: state_true and the refund cap read it
         book.floor_w = wmin if book.floor else None
         prev = np.ones(n, bool) & (np.tile(base.wealth, P) >= wmin * TH.row(ph_t, 0, L))
+        units = (0.0, 0.0)
         a1 = {}
         ero = ef.Erosion(erosion, n, np.tile([str(x).startswith('RL') for x in base.labels], P)) if erosion else None
         wo = np.zeros(n)
@@ -407,6 +421,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
             out['heir'][tt] += agg(hv)
             out['death_B'][tt] += agg(lv)
             out['death_D'][tt] += agg(dv)
+            if book.refund_units: units = _units(out, tt, agg, book, units)
             out['payers'][tt] += cnt(pay)
             out['entries'][tt] += cnt(pay & ~prev)
             if 'tax_entrants' in out: out['tax_entrants'][tt] += agg(np.where(pay & ~prev & (pt > 0), pt, 0.0))

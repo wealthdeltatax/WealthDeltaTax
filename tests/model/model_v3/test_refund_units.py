@@ -1,0 +1,51 @@
+"""Brief 499c: the lever `refund_form` (core/kernel.py). Refunds never exceed what the fund got from the holder, units count in net worth and pay
+later tax first, the heir inherits them, and the lever needs the area rule."""
+import numpy as np
+import pytest
+
+from model_v3.core import kernel as K
+from model_v3.core import schedule as sc
+
+PARAMS = (1.0, 0.04, 0.9, 0.15, 'logistic_ln')
+
+
+def rate():
+    return sc.with_area(sc.rate_function(*PARAMS), sc.area_function(*PARAMS), 0.9)
+
+
+def walk(growth, share=1.0, start='entry', V0=10.0, n=1):
+    book = K.Book(n, {'A': V0}, refund_units=True, unit_share=share, unit_start=start)
+    for t, g in enumerate(growth):
+        K.step_year(book, rate(), 1.0, g, 0.0, t=t)
+        assert np.all(book.refunded <= book.paid + 1e-9) and np.all(book.U >= -1e-12)
+    return book
+
+
+@pytest.mark.parametrize('share', [0.0, 0.5, 1.0])
+@pytest.mark.parametrize('start', ['entry', 'low'])
+def test_refunds_never_exceed_what_the_fund_got(share, start):
+    rng = np.random.default_rng(499)
+    walk(rng.lognormal(0.0, 0.9, (40, 200)) - 1.0, share, start, n=200)
+
+
+def test_units_count_in_net_worth_and_pay_the_next_tax():
+    book = walk([9.0, -0.9])
+    held = K.unit_value(book)[0]
+    assert held > 0 and held == pytest.approx(book.refunded[0])
+    assert K.net_worth(book)[0] == pytest.approx(book.family_true()[0] + held)
+    family, paid = book.family_true()[0], book.paid[0]
+    K.step_year(book, rate(), 1.0, 0.5, 0.0, t=2)
+    assert book.u_paid[0] > 0 and book.paid[0] > paid
+    assert book.family_true()[0] == pytest.approx(1.5 * family) and K.unit_value(book)[0] < 1.5 * held      # the bill came out of the units
+
+
+def test_heir_keeps_the_units_and_starts_the_floor_afresh():
+    book = walk([9.0, -0.9])
+    U = book.U.copy()
+    K.step_death(book, rate(), 1.0)
+    assert np.all((book.U > 0) & (book.U <= U)) and np.all(book.start == 0.0)     # the heir paid the receipt tax from them
+
+
+def test_needs_the_area_rule():
+    with pytest.raises(ValueError):
+        K.step_year(K.Book(1, {'A': 10.0}, refund_units=True), sc.rate_function(*PARAMS), 1.0, 0.1, 0.0)
