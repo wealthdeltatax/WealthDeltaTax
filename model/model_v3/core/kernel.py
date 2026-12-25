@@ -72,6 +72,9 @@ def pos(x):
 ROUTES = ('A', 'B', 'C', 'D', 'Cv')       # allocation order matters: E_cash and EC are pooled
 B_MODES = ('sale', 'lien', 'income')
 C_CAPS = ('units', 'units_and_value')
+D_TIMINGS = ('annual', 'reset')                                   # 500c
+D_RESETS = ('death', 'soft5', 'hard5', 'fall')                    # 500c: when the owner resets under 'reset' timing (an input, not behaviour the model chooses)
+D_WAIVERS = ('none', 'hard', 'any')
 _INK = ('C', 'Cv')                        # routes paid in kind, each with its own units-paid cap
 
 
@@ -134,7 +137,8 @@ class Book:
     """
 
     def __init__(self, n, V0, alpha0=None, has_cv=False, b_mode='sale', c_cap='units', verify_down='allow',
-                 r_def=0.0, inc_allow=0.0):
+                 r_def=0.0, inc_allow=0.0, d_timing='annual', d_resets='death', death_waiver='none', waiver_years=5, forced_lien=False, floor=False,
+                 lien_refunds=False):
         if b_mode not in B_MODES:
             raise ValueError(f'b_mode must be one of {B_MODES}, got {b_mode!r}')
         if c_cap not in C_CAPS:
@@ -143,7 +147,13 @@ class Book:
             raise ValueError(f"verify_down must be 'allow' or 'reset', got {verify_down!r}")
         if r_def <= -1.0:
             raise ValueError(f'r_def must be > -1, got {r_def!r}')
+        if d_timing not in D_TIMINGS or d_resets not in D_RESETS or death_waiver not in D_WAIVERS:
+            raise ValueError(f'd_timing {d_timing!r}, d_resets {d_resets!r} or death_waiver {death_waiver!r} is not one of {D_TIMINGS}, {D_RESETS}, {D_WAIVERS}')
         self.n = n
+        self.d_timing, self.d_resets, self.death_waiver, self.waiver_years = d_timing, d_resets, death_waiver, waiver_years
+        self.forced_lien, self.floor, self.lien_refunds = bool(forced_lien), bool(floor), bool(lien_refunds)
+        self.floor_w, self.floor_now = None, None      # 500c: the threshold at the base year (the caller sets it when `floor` is on) and this year's
+        self.forcing, self.t = False, 0                # 500c: inside the death auction; the current year
         base = [r for r in ROUTES[:4] if r in V0 and np.any(np.asarray(V0[r]) > 0.0)]
         if not base:
             raise ValueError('no route has a positive value')
@@ -170,6 +180,11 @@ class Book:
         self.E_cash, self.A_D, self.EC = z(), z(), z()
         self.uo = {'C': z(), 'Cv': z()}
         self.LB, self.LBp = z(), z()
+        self.LD, self.LDp = z(), z()                   # 500c: the lien on a forced Route D reset (forced_lien)
+        self.written_off = z()                         # 500c: what the floor wrote off, cumulative
+        self.t_reset = np.full(n, -np.inf)             # 500c: the year of the last Route D reset
+        if 'D' in self.R:
+            self.R['D']['bp'] = self.R['D']['dd'].copy()   # 500c: the basis per unit
         self.inc_left, self.inc_paid, self.inc_total = z(), z(), z()
         self.state_cash = z()
         self.lost_refund, self.unpaid_D, self.unpaid_B = z(), z(), z()
@@ -264,6 +279,21 @@ def _cap(book, Lp, hold):
     return pay
 
 
+def net_worth(book):
+    """500c: net worth over all routes at true prices, pension included, liens taken off."""
+    return book.family_true() + book.pen - book.LB - book.LD
+
+
+def _floored(book, due, liability=0.0):
+    """500c, the floor: the part of `due` that keeps net worth at or above the threshold; the rest is written off and recorded. `liability` is the balance `due` settles when it is already taken off net worth. Off (no floor): `due`."""
+    if not book.floor or book.floor_now is None:
+        return due
+    room = np.maximum(net_worth(book) + liability - book.floor_now, 0.0)
+    pay = np.minimum(due, room)
+    book.written_off = book.written_off + (due - pay)
+    return pay
+
+
 def shortfall_lines(book):
     """How many lines have a payment shortfall (unpaid_B > 0): a tax the line could not pay from its non-pension wealth. Zero when the model is right."""
     return int(np.count_nonzero(book.unpaid_B > 0.0))
@@ -316,6 +346,19 @@ def _route_tax(book, fl, r, Lr):
         book.uo[r] = book.uo[r] - u_ref
         book.EC = book.EC + val
         _credit(book, fl, r, -u_ref * x['dd'])
+    elif book.d_timing == 'reset':  # 500c: a reset bill is due at once; refunds reduce the forced lien first
+        red = np.minimum(Ln, book.LD)
+        book.LD = book.LD - red
+        if book.forcing:
+            Lp = _floored(book, Lp)
+        if book.forcing and book.forced_lien:
+            book.LD = book.LD + Lp
+        else:
+            Lp = _cap(book, Lp, x['f'] * x['V'])
+            _move(book, fl, r, _div(Lp, x['V']))
+            book.E_cash = book.E_cash + Lp
+            _credit(book, fl, r, Lp)
+        _refund_cash(book, fl, r, Ln - red)
     else:  # D: liability accrues; a refund cancels it first
         book.A_D = book.A_D + Lp
         red = np.minimum(Ln, book.A_D)
@@ -349,13 +392,17 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
     lien = book.b_mode == 'lien' and 'B' in R
     adj_n = book.LB if lien else 0.0
     adj_p = book.LBp if lien else 0.0
+    if book.forced_lien:
+        adj_n, adj_p = adj_n + book.LD, adj_p + book.LDp
     W_new = np.maximum(sum(Wn[r] for r in book.routes) + book.pen - adj_n, 0.0)
     W_prev = np.maximum(sum(Wp[r] for r in book.routes) + book.penp - adj_p, 0.0)
     rate = np.asarray(rate_fn(W_new / idx), dtype=float)
     delta = W_new - W_prev
     d = {r: Wn[r] - Wp[r] for r in book.routes}
     if lien:
-        d['B'] = d['B'] - (adj_n - adj_p)
+        d['B'] = d['B'] - (book.LB - book.LBp)
+    if book.forced_lien and 'D' in d:
+        d['D'] = d['D'] - (book.LD - book.LDp)
     d = {r: np.where(np.abs(v) < DUST_REL * (W_new + W_prev), 0.0, v) for r, v in d.items()}
     up = delta > 0.0
     down = delta < 0.0
@@ -377,7 +424,7 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
         un = np.where((tot <= 0.0) & (L > 0.0), L, 0.0)
         if np.any(un):
             book.cap_cb(book, un)
-    book.LBp = book.LB.copy()
+    book.LBp, book.LDp = book.LB.copy(), book.LD.copy()
     book.state_cash = book.state_cash + fl.income
     return fl
 
@@ -408,6 +455,10 @@ def grow_and_consume(book, g, consumption, share=None):
         fl.growth_state[r] = x['s'] * (Vn - x['V'])
         x['V'] = Vn
         cu = x['f'] * c
+        if r == 'D' and book.d_timing == 'reset':          # 500c: units bought by saving enter the basis at this year's price; units sold leave it pro rata
+            f1 = x['f'] - cu
+            bought = np.maximum(-cu, 0.0)
+            x['bp'] = np.where((bought > 0) & (f1 > 0), _div(x['f'] * x['bp'] + bought * Vn, f1), x['bp'])
         fl.consumed[r] = cu * Vn
         x['f'] = x['f'] - cu
         x['sold'] = x['sold'] + cu
@@ -430,6 +481,12 @@ def declare(book, alpha_C, alpha_D, lam_D=0.0, reset_D=False):
     D_excl = np.zeros(n)
     if 'D' in book.R:
         x = book.R['D']
+        if book.d_timing == 'reset':                       # 500c: D is carried at its basis until a reset; alpha_D and lam_D do not enter
+            m = _reset_mask(book, x)
+            x['bp'] = np.where(m, x['V'], x['bp'])
+            book.t_reset = np.where(m, book.t, book.t_reset)
+            x['dd'] = x['bp'].copy()
+            return D_excl
         aD = _arr(alpha_D, n)
         v_prev = book.vD
         v_new = 1.0 - (1.0 - lam_D) * (1.0 - v_prev)
@@ -439,6 +496,38 @@ def declare(book, alpha_C, alpha_D, lam_D=0.0, reset_D=False):
         D_excl = x['f'] * (dd_act - dd_nr)
         book.vD = v_new
     return D_excl
+
+
+def _reset_mask(book, x):
+    """500c: the lines that reset Route D this year (the lever `route_d_resets`)."""
+    if book.d_resets in ('soft5', 'hard5'):
+        return np.full(book.n, book.t % 5 == 0)
+    if book.d_resets == 'fall':
+        return x['V'] < x['bp']
+    return np.zeros(book.n, bool)
+
+
+def _waived(book):
+    """500c: the lines whose last reset is taken as the basis at death: within the grace period and of a kind the waiver accepts."""
+    ok = book.death_waiver == 'any' or (book.death_waiver == 'hard' and book.d_resets == 'hard5')
+    return (book.t - book.t_reset <= book.waiver_years) if ok else np.zeros(book.n, bool)
+
+
+def settle_forced(book):
+    """500c: settle the lien on a forced Route D reset by selling Route D units (the next death, the horizon). The payment is left out of the change in wealth."""
+    fl = Flows(book.n)
+    if 'D' not in book.R or not np.any(book.LD):
+        return fl
+    x = book.R['D']
+    due = _floored(book, book.LD, book.LD)
+    units = np.minimum(_div(due, x['V']), x['f'])
+    val = _move(book, fl, 'D', units)
+    book.E_cash = book.E_cash + val
+    book.unpaid_D = book.unpaid_D + (due - val)
+    _credit(book, fl, 'D', val)
+    x['Wp'] = x['Wp'] - units * x['dd']
+    book.LD, book.LDp = np.zeros(book.n), np.zeros(book.n)
+    return fl
 
 
 def verify_C(book, lam):
@@ -488,12 +577,13 @@ def settle_D(book, in_kind_declared=False):
         return fl
     x = book.R['D']
     price = x['dd'] if in_kind_declared else x['V']
-    units = np.minimum(_div(book.A_D, price), x['f'])
+    due = _floored(book, book.A_D)
+    units = np.minimum(_div(due, price), x['f'])
     units = np.where(book.A_D > 0.0, units, 0.0)
     val = _move(book, fl, 'D', units)
     cred = units * price
     book.E_cash = book.E_cash + val
-    book.unpaid_D = book.unpaid_D + np.where(book.A_D > 0.0, book.A_D - cred, 0.0)
+    book.unpaid_D = book.unpaid_D + np.where(book.A_D > 0.0, due - cred, 0.0)
     book.A_D = np.zeros(book.n)
     _credit(book, fl, 'D', cred)
     return fl
@@ -507,14 +597,20 @@ def settle_B(book):
         return fl
     x = book.R['B']
     has = book.LB > 0.0
-    units = np.where(has, np.minimum(_div(book.LB, x['V']), x['f']), 0.0)
+    due = _floored(book, book.LB, book.LB)
+    units = np.where(has, np.minimum(_div(due, x['V']), x['f']), 0.0)
     val = _move(book, fl, 'B', units)
     book.E_cash = book.E_cash + val
-    book.unpaid_B = book.unpaid_B + np.where(has, book.LB - val, 0.0)
+    book.unpaid_B = book.unpaid_B + np.where(has, due - val, 0.0)
     _credit(book, fl, 'B', val)
     book.LB = np.zeros(book.n)
     book.LBp = np.zeros(book.n)
     return fl
+
+
+def _set_floor(book, thr):
+    if book.floor and book.floor_w is not None:
+        book.floor_now = book.floor_w * thr
 
 
 # ─────────────────────────────────────────────────────────────
@@ -532,6 +628,9 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
     if hook is not None:
         g, share = hook.pre(book, t, g)
     book.LB = book.LB * (1.0 + book.r_def)                     # deferred balance accrues (lien)
+    book.LD = book.LD * (1.0 + book.r_def)
+    book.t = t
+    _set_floor(book, idx if thr is None else thr)
     book.inc_left = book.inc_allow * idx                       # this year's income available to the WDT (income)
     ops.append(('growth', grow_and_consume(book, g, consumption, share)))
     D_excl = declare(book, alpha_C, alpha_D, lam_D, reset_D)
@@ -565,6 +664,9 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
     thr = idx if thr is None else thr
     ops = []
     n = book.n
+    _set_floor(book, thr)
+    if book.forced_lien:
+        ops.append(('death_forced', settle_forced(book)))
     if death_verify and 'Cv' in book.R:
         ops.append(('verify_death', verify_C(book, 1.0)))
         ops.append(('tax_death_C', assess(book, rate_fn, thr)))
@@ -573,12 +675,18 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
         x = book.R['D']
         dd_old = x['dd'].copy()
         x['dd'] = x['V'].copy()                                # the death auction reveals the true price
+        if book.d_timing == 'reset':                           # 500c: a waived line keeps its last reset price and is not auctioned
+            w = _waived(book)
+            x['dd'] = np.where(w, x['bp'], x['V'])
+            x['bp'] = x['dd'].copy()
+            book.forcing = True
         Wn2 = book.declared()
         Wp2 = {r: book.R[r]['Wp'].copy() for r in book.routes}
         if book.verify_down == 'reset':
             m = Wn2['D'] < Wp2['D']
             Wp2['D'] = np.where(m, Wp2['D'] + np.maximum(x['f'] * (x['dd'] - dd_old), Wn2['D'] - Wp2['D']), Wp2['D'])
         ops.append(('tax_death', assess(book, rate_fn, thr, Wn2, Wp2)))
+        book.forcing = False
         rebase(book)
         ops.append(('death_D', settle_D(book)))
     ops.append(('death_B', settle_B(book)))
@@ -588,6 +696,7 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
     book.inc_paid = np.zeros(n)                                # the heir: clean income envelope, a full year's income
     book.inc_left = book.inc_allow * idx
     Wn = book.declared()
+    book.t_reset = np.full(n, -np.inf)                         # 500c: the heir has made no reset
     ops.append(('tax_heir', assess(book, rate_fn, thr, Wn, {r: np.zeros(n) for r in book.routes})))
     rebase(book)                                               # post-heir-tax basis
     return ops
@@ -595,7 +704,8 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
 
 def settle_terminal(book):
     """End of the horizon: settle Route D at the true price and the deferred B balance. Returns (kind, Flows) list."""
-    return [('terminal_D', settle_D(book)), ('terminal_B', settle_B(book))]
+    forced = [('terminal_forced', settle_forced(book))] if book.forced_lien else []
+    return forced + [('terminal_D', settle_D(book)), ('terminal_B', settle_B(book))]
 
 
 # ─────────────────────────────────────────────────────────────

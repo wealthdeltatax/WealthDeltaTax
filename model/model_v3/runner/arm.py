@@ -130,7 +130,7 @@ class HouseholdHook:
             f = self._n(self.q) / book.family_true()
             self._rs(f, 3, 4)
             for x in book.R.values():
-                x.update({k: x[k] * f for k in ('V', 'dd', 'Wp', 'ppu')})
+                x.update({k: x[k] * f for k in ('V', 'dd', 'Wp', 'ppu', 'bp') if k in x})
             self.mix = {r: x['V'] / sum(y['V'] for k, y in book.R.items() if k != 'Cv') for r, x in book.R.items() if r != 'Cv'}      # the line's opening route mix, kept for a restart (137c)
             book.pen = book.penp = self.q['pension'].copy()
             book.pg_lien = self.pg_lien
@@ -197,12 +197,33 @@ class HouseholdHook:
         """The payment T (a line's value moved to the state, negative a refund) on the classes q, pro rata to the positive non-pension balances; pension is never sold. Adds to the year's T and unpaid."""
         w = {k: np.maximum(q[k], 0.0) for k in CLASSES[:3]}
         w['net_financial'] = np.where((sum(w.values()) <= 0.0) & (np.asarray(T) < 0), 1.0, w['net_financial'])      # a refund on a line with no positive non-pension balance goes to net financial (128c): a fall in the pension's value can refund a line the floor holds at 0; it raised I1 before
+        a = np.minimum(np.maximum(-np.asarray(T, float), 0.0), np.maximum(self.PL, 0.0)) if self.book.lien_refunds else 0.0
+        if np.any(a):                                                                              # 500c lien_refunds: a refund reduces the pension lien before it reaches the classes
+            T = T + a
         q1, _, un = hh.apply_payment(q, T, w)
         self.T, self.new = self.T + T - un, self.new + un
         self.PL = pl.add(self.PL, un)                                                              # the kernel took the whole tax from the line's units (net of the lien): what the classes cannot pay is carried as a lien on the pension (132c)
         for k in CLASSES[:3]:
             self.rcv[k] = self.rcv[k] + q[k] - q1[k]                                              # the state's receipt by class: the value the line paid out of each
+        if np.any(a):
+            self._cancel(q1, a)
         return q1
+
+    def _cancel(self, q, a):
+        """500c: take `a` off the pension lien: first the part netted from the units, then the part netted from the kernel's pension (restored there, and the units rescaled to the classes `q` net of what is left)."""
+        book = self.book
+        k2 = np.maximum(a - (self.PL - self.PK), 0.0)
+        self.PL, self.PK, self.set_c = self.PL - a, self.PK - k2, self.set_c + a
+        self.PG = np.minimum(self.PG, self.PK)
+        if np.any(k2):
+            book.pen, book.penp = book.pen + k2, book.penp + k2
+            fam = book.family_true()
+            f = np.where((k2 > 0) & (fam != 0), self._n(q) - (self.PL - self.PK), fam) / np.where(fam != 0, fam, 1.0)
+            self._scale(book, np.where(fam != 0, f, 1.0))
+
+    def _scale(self, book, f):
+        for x in book.R.values():
+            x.update({k: x[k] * f for k in ('V', 'dd', 'Wp', 'ppu', 'bp') if k in x})
 
     def receipts(self):
         """The true value the state received since the last call, by non-pension class, per line (millions of pounds per adult; a refund is negative): the public ledger's receipts (120c)."""
@@ -249,7 +270,13 @@ class HouseholdHook:
         if not np.any(self.PL):
             return                                                                                  # no lien, nothing moves (the account and the ledger of a line that never needed it are unchanged, bit for bit)
         q3, due, own, L = {k: self.q[k] for k in CLASSES[:3]}, np.broadcast_to(self.PL, book.n) > 0, np.broadcast_to(self.PL != 0, book.n), len(self.st['income'])      # own: below, by path (279c)
-        q1, pen1, paid, d, rest = pl.settle(q3, self.PL, self.q['pension'], getattr(self, 'keep', 0.0))
+        cut = 0.0
+        if book.floor and book.floor_now is not None:                                              # 500c: the lien is collected only down to the threshold; the rest is written off
+            room = np.maximum(sum(q3.values()) + self.q['pension'] - book.LB - book.LD - book.floor_now, 0.0)
+            cut = np.maximum(self.PL - room, 0.0)
+            book.written_off = book.written_off + cut
+        q1, pen1, paid, d, rest = pl.settle(q3, self.PL - cut, self.q['pension'], getattr(self, 'keep', 0.0))
+        rest = rest + cut
         self.set_c, self.set_p = self.set_c + (self.PL - rest - d), self.set_p + d
         self.wo, self.PK, self.PG = self.wo + rest, 0.0 * rest, 0.0 * rest                                              # limited recourse (138c): the state collects up to the pension; what it cannot cover is written off in the ledger (a labelled cost), not left as unpaid_B
         self.q, self.PL = {**self.q, **q1, 'pension': pen1}, 0.0 * rest
@@ -258,8 +285,7 @@ class HouseholdHook:
         fam, tot, own = book.family_true(), self._n(self.q) - (self.PL - self.PK), np.repeat(own.reshape(-1, L).any(axis=1), L)                                      # the gate is asked per path (its L lines in a phase), never of the whole call
         f = np.where(own & (fam != 0), tot / np.where(fam != 0, fam, 1.0), 1.0) * ~(due & (np.abs(tot) <= 1e-12))      # a lien settlement that leaves a remainder inside the dead-line floor leaves an exact zero: prices 0 (223c)
         self._rs(f, 0, 2)
-        for x in book.R.values():
-            x.update({k: x[k] * f for k in ('V', 'dd', 'Wp', 'ppu')})
+        self._scale(book, f)
         book.pen, book.penp = (np.where(own, pen1 - (self.PK - self.PG), v) for v in (book.pen, book.penp))     # a path with no lien of its own keeps its prices, pen and penp bit for bit
         self._check(book)
 

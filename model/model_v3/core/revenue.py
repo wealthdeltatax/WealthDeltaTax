@@ -173,11 +173,13 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
     V0 = {r: np.tile(v, V) for r, v in V0.items()}
     book = K.Book(N, V0, alpha0={'C': a0, 'D': a0}, has_cv=has_cv, **book_kw)
     book.ledger = {k: np.zeros(N) for k in _CLASSES} if hh else None
+    book.floor_w = wmin if book.floor else None
     if tap: tap.batched()
     prev = np.ones(N, bool) & (np.tile(np.tile(base.wealth, P), V) >= wmin * TH.row(ph, 0, L, V))
     a1 = {}
     phs = [int(np.ceil((i % np_ + 1) * G / np_)) for i in range(V)]
     paid, win = np.zeros(N), WN.Window(win, L, N) if win else None
+    wo = np.zeros(N)                                   # 500c: the floor's write-offs up to last year
     for t in range(1, T + 1):
         il = np.tile(np.repeat(idx[t - 1], L), V)
         W0 = book.family_true() + book.pen
@@ -204,7 +206,7 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
                         if kind in ('tax_death_C', 'tax_death'): xv[s] += v
                         elif kind == 'tax_heir': hv[s] += v
                         elif kind == 'death_B': lv[s] += v
-                        elif kind == 'death_D': dv[s] += v
+                        elif kind in ('death_D', 'death_forced'): dv[s] += v
                     if sh is not None:
                         sh.reconcile(sb)
                     if hh:
@@ -224,7 +226,7 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
                 def end(sb, sh):
                     for kind, fl in K.settle_terminal(sb):
                         if tap: tap.add(kind, fl, s)
-                        if kind == 'terminal_D': dv[s] += _value(fl, n)
+                        if kind in ('terminal_D', 'terminal_forced'): dv[s] += _value(fl, n)
                         else: lv[s] += _value(fl, n)
                     sh.reconcile(sb)
                     sh.settle(sb)
@@ -239,6 +241,9 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
         if win:
             pt, wm = win.year(t, pt, dl, rl, ll, W0, np.repeat([t < T and t >= p0 and (t - p0) % G == 0 for p0 in phs], n))
             _win_memo(out, tt, agg, wm)
+        if 'floor_wo' in out:
+            out['floor_wo'][tt] += agg(book.written_off - wo)
+            wo = book.written_off.copy()
         out['assessed'][tt] += agg(ass)
         out['tax'][tt] += agg(np.where(pt > 0, pt, 0.0))
         out['refund'][tt] += agg(np.where(pt < 0, pt, 0.0))
@@ -304,7 +309,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         raise ValueError('declaration with several types cannot use the asset threshold index: each block would read its own index')
     snap = () if bl is None else tuple(y for y in declare['years'] if y <= T)
     once = bool(declare) and declare['persist'] == 'first'                            # 428c: honest from the year after a block's first death
-    keys = ('assessed', 'tax', 'refund', 'death_tax', 'heir', 'death_B', 'death_D', 'payers', 'entries', 'exits', 'fall_through', 'wbase', 'wtau') + (('wgain',) if hook is not None else ()) + (tuple('rc_' + k for k in _CLASSES) + tuple('pl_' + k for k in _REC) if hh else ()) + (('win_prem_in', 'win_prem_out', 'win_due', 'win_owed') if window else ())
+    keys = ('assessed', 'tax', 'refund', 'death_tax', 'heir', 'death_B', 'death_D', 'payers', 'entries', 'exits', 'fall_through', 'wbase', 'wtau') + (('wgain',) if hook is not None else ()) + (tuple('rc_' + k for k in _CLASSES) + tuple('pl_' + k for k in _REC) if hh else ()) + (('win_prem_in', 'win_prem_out', 'win_due', 'win_owed') if window else ()) + (('floor_wo',) if book_kw.get('floor') else ())
     mm = TH.mult(threshold_path)                                                        # 399c: the rate multiplier (T, P) or None
     ph_t = TH.phase(T, threshold_path)                                                  # 298c: W_min(t) = w_end x idx x phase(t); None or 'fixed': ones
     out = {k: np.zeros((T, P)) for k in keys + (('tax_entrants',) if (threshold_path and threshold_path.get('path', 'fixed') != 'fixed') else ())}
@@ -327,9 +332,11 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
             cnt = lambda m, pp=base.adults_k * bl[2][i]: (pp[None, :] * m.reshape(P, L)).sum(axis=1) / n_phase
         book, paid, win = K.Book(n, V0, alpha0={'C': a0, 'D': a0}, has_cv=has_cv, **book_kw), np.zeros(n), WN.Window(window, L, n) if window else None
         book.ledger = {k: np.zeros(n) for k in _CLASSES} if hh else None                 # per line, the state's stake by class: state_true and the refund cap read it
+        book.floor_w = wmin if book.floor else None
         prev = np.ones(n, bool) & (np.tile(base.wealth, P) >= wmin * TH.row(ph_t, 0, L))
         a1 = {}
         ero = ef.Erosion(erosion, n, np.tile([str(x).startswith('RL') for x in base.labels], P)) if erosion else None
+        wo = np.zeros(n)
         for t in range(1, T + 1):
             f = ero.factor(t) if ero else None                                             # 496c
             il = np.repeat(idx[t - 1], L)
@@ -356,7 +363,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
                         hv += v
                     elif kind == 'death_B':
                         lv += v
-                    elif kind == 'death_D':
+                    elif kind in ('death_D', 'death_forced'):
                         dv += v
                 if hook is not None:
                     hook.reconcile(book)                                                    # a death's payments are made in the year they occur (120c), not at the next year's opening
@@ -371,7 +378,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
             if t == T and hh:                               # the household arm settles Route D and B at the horizon, in its last year (120c); the legacy arm and its hook do not
                 for kind, fl in K.settle_terminal(book):
                     if tap: tap.add(kind, fl)
-                    if kind == 'terminal_D':
+                    if kind in ('terminal_D', 'terminal_forced'):
                         dv += _value(fl, n)
                     else:
                         lv += _value(fl, n)
@@ -390,6 +397,9 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
             if ero:                                                                         # 496c: receipts only; wealth, the assessed tax and the household's book stay as legislated
                 ero.record(t, pt, W0)
                 pt, xv, hv, lv, dv = (f * v for v in (pt, xv, hv, lv, dv))
+            if 'floor_wo' in out:
+                out['floor_wo'][tt] += agg(book.written_off - wo)
+                wo = book.written_off.copy()
             out['assessed'][tt] += agg(ass)
             out['tax'][tt] += agg(np.where(pt > 0, pt, 0.0))
             out['refund'][tt] += agg(np.where(pt < 0, pt, 0.0))
