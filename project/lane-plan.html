@@ -265,12 +265,12 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "505c (The area rule beside the end-point rule), then 506c" },
-    { id: "3", name: "Agent 3", note: "500c (Deferred bills)" },
+    { id: "3", name: "Agent 3", note: "500c (Route D resets and Route B liens)" },
     { id: "4", name: "Agent 4", note: "504r (Check the external review's legal and lite…)" },
     { id: "5", name: "Agent 5", note: "503c (Spending, gifts and family splitting)" },
-    { id: "6", name: "Agent 6", note: "499c (Share-route refunds in cash or units), then 438c" },
+    { id: "6", name: "Agent 6", note: "499c (Refunds in fund units), then 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 457r, 500c" },
+    { id: "E", name: "You · decisions", note: "decisions for 457r" },
     { id: "G", name: "Held", note: "502c (Self-declaration), then 417c, 464c" }
   ];
   // lanes:end
@@ -281,8 +281,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [{ id: "499c" }, { id: "500c" }, { id: "505c" }], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
     { id: "457r", lane: "E", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },
     { id: "464c", lane: "G", at: 0, len: 3, st: "hold", t: "The 3D explorer: the extent of the WDT", needs: [], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
-    { id: "499c", lane: "6", at: 0, len: 2, st: "ready", t: "Share-route refunds in cash or units: the cap and the floor", needs: [{ id: "505c" }], why: "Build and test the author's refund rule for self-declared shares, so that a declared spike gains nothing and the fund never pays cash against value it did not receive.", files: "results/499c-share-refunds/, a workflow named 499c-* if a ru…" },
-    { id: "500c", lane: "3", at: 0, len: 2, st: "ready", t: "Deferred bills: the floor, a Route D charge and what the model does", needs: [{ id: "505c", soft: true }], why: "Make the deferred routes do what the author describes, and measure the choices still open.", files: "results/500c-deferred-bills/, a workflow named 500c-*; model…" },
+    { id: "499c", lane: "6", at: 0, len: 2, st: "ready", t: "Refunds in fund units: the cap and the floor", needs: [{ id: "505c", soft: true }, { id: "500c", soft: true }], why: "Build and test refunds paid in fund units, with the cap and floor, so that a declared spike gains nothing and the fund never pays out value it did not receive.", files: "results/499c-share-refunds/, a workflow named 499c-* if a ru…" },
+    { id: "500c", lane: "3", at: 0, len: 2, st: "ready", t: "Route D resets and Route B liens", needs: [{ id: "505c", soft: true }], why: "Make the model do what the author and the paper describe for Route D, keep Route B liens as ordinary debts, and measure what that changes.", files: "results/500c-deferred-bills/, a workflow named 500c-*; model…" },
     { id: "502c", lane: "G", at: 0, len: 2, st: "unassigned", t: "Self-declaration: check rates and smoothing", needs: [{ id: "499c" }], why: "How much the chance of a check, and the freedom to smooth a jump, favour self-declared assets over priced ones.", files: "results/502c-checks-smoothing/, a workflow named 502c-*; a s…" },
     { id: "503c", lane: "5", at: 0, len: 2, st: "ready", t: "Spending, gifts and family splitting: what revenue is left", needs: [{ id: "505c", soft: true }], why: "How much revenue, refunds and fund remain when rich households spend their returns, spend capital, or split wealth among others.", files: "results/503c-spending-gifts/, a workflow named 503c-*; for a…" },
     { id: "504r", lane: "4", at: 0, len: 1, st: "ready", t: "Check the external review's legal and literature claims", needs: [], why: "Know which of the report's outside claims can be quoted.", files: "research/notes/504r-external-review-claims.md; literature/ o…" },
@@ -417,8 +417,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "skills", "t": "Re-upload the five role skills to your claude.ai account", "tag": "now", "when": "Before the next agent session that loads a role skill", "why": "The account copies of the role skills name guide paths that no longer exist (seen with `wdt-code` and `wdt-guru`). The repo copies are correct.", "steps": ["Upload the five `project/skills/*.skill` files (rebuilt 2026-12-05, brief 275c: stubs now 7 lines) to your claude.ai account, replacing the old copies"], "qs": []},
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
-    {"id": "457r", "t": "457r: Source confirmation, the remainder", "tag": "decision", "when": "Needed for 457r", "why": "", "steps": [], "qs": ["the files in research/drop (list: WANTED.csv)"], "bar": "457r"},
-    {"id": "500c", "t": "500c: Deferred bills", "tag": "decision", "when": "Needed for 500c", "why": "Make the deferred routes do what the author describes, and measure the choices still open.", "steps": [], "qs": ["does \"bills are settled before the next cycle\" end the Route B deferral and the pension lien, or apply only to bills already due"], "bar": "500c"}
+    {"id": "457r", "t": "457r: Source confirmation, the remainder", "tag": "decision", "when": "Needed for 457r", "why": "", "steps": [], "qs": ["the files in research/drop (list: WANTED.csv)"], "bar": "457r"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};
