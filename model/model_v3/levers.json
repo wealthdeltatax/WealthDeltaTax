@@ -1,6 +1,10 @@
 {
   "schema": "wdt-levers/1",
   "note": "Levers, not inputs (metrics.md range design). The named schedules S_low, S_central and S_high are computed from this grid by the choice rule, never typed here.",
+  "top_spending": "off",
+  "top_spending_note": "Brief 503c, a measurement arm, no rule. off, or {\"return\": share, \"capital\": percent}: the top lines (D10b and the rich-list tiers) consume each year that share of the year's holding gain (when positive) plus that percent of their wealth, from the non-pension classes. Household arm. Not with top_gift.",
+  "top_gift": "off",
+  "top_gift_note": "Brief 503c, a measurement arm, no rule. off, or {\"share\": percent, \"to\": n, \"every\": \"once\" or \"yearly\", \"wealth\": GBP m}: each rich-list line gives that percent of its wealth to n recipients an adult who hold that wealth at the start, a line of their own carved from D8 (below GBP 1m) or D10b; adults and total wealth unchanged. Pension is not given. Household arm. D10b gives nothing: 9 recipients each at GBP 10m exceed the wealth the model holds.",
   "assessment_rule": "endpoint",
   "assessment_rule_note": "Brief 505c, under study, not the rule. endpoint (default, every number as before): the tax on a change of declared wealth is the change times the rate at the new wealth. area: the area under the marginal-rate curve between the old and the new wealth, i x (F(W_new / i) - F(W_old / i)), i the threshold's index factor; used by every personal assessment (annual, death, heir, window delta base, the promised refund claim); a loss is refunded by the same area under the same caps. The corporate levy is unchanged.",
   "assessment_window": "off",

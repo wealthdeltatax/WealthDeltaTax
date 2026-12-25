@@ -44,3 +44,20 @@ The refund is capped by what was paid: a donor who held 100 at launch and has pa
 ## Transfers that may not be real (S4, listed only)
 
 Kept control or use (the donor still votes, lives in or draws from the asset); circular gifts that return, directly or through a third party; reciprocal gifts between families; gifts to trusts, foundations or companies the donor directs; loans to family never repaid or recalled; sales below price to relatives; gifts to people outside the tax (non-residents, unidentified owners); gifts just before an assessment and reversed just after. Each is a question of who owns the wealth and of checks, not of the rate.
+
+# Stage S2 (levers and study run)
+
+Proposal accepted by the author (2026-12-25). Built in `runner/transfers.py`; levers `top_spending`, `top_gift`, both off by default. **The run is started, not read: no figure here yet.**
+
+One departure from the accepted sizes: **only the three rich-list tiers give.** D10b donors (520 thousand adults) with 9 recipients at 10m need about 47 trillion, more than the model holds. Spending arms use D10b and the rich list, as proposed.
+
+How the levers work, and what to read the results with:
+
+- "Return" is the year's holding gain on property, financial and physical assets, when positive. Capital arms spend all of it plus 2% or 5% of wealth.
+- Spending and gifts come out of those three classes pro rata. Pension is never spent or given. They happen before the year's assessment.
+- A gift is 10% of the donor line's wealth, shared equally among its recipients. Recipients of one rich tier are a line of their own, carved from D8 (0.3m) or D10b (10m); adults and total wealth are unchanged.
+- The untaxed comparator paths ("untaxed" concentration columns) carry no spending or gifts.
+- Recipients keep the host line's income, consumption and decile label, so decile rows mix them with the host.
+- Control arm: compare with 505c's `endpoint` and `area` rows (same seeds). 488c's M1 families differ since 497c.
+
+Run: `run.py`, 68 cells x 3 seeds = 204 cell-seeds, workflow `503c-spending-gifts.yml`, 24 jobs. Read-out still to do: receipts, refunds, fund, retirement year, unfinished, concentration.

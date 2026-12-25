@@ -57,6 +57,7 @@ from model_v3.core import window as wn
 from model_v3.runner import arm as ab
 from model_v3.runner import flow_switches as fsw
 from model_v3.runner import fund_switches as fs
+from model_v3.runner import transfers as tx
 from model_v3.runner import line_anchor as la
 from model_v3.runner import line_growth as lg
 from model_v3.runner import switches as sw
@@ -92,6 +93,7 @@ class Ctx:
     anchor: object = None               # line_anchor.setting(levers) (341c): None (the arm as before) or the anchor, a fraction a year over the index
     anchor_up: bool = False             # line_anchor.up(levers) (435c): true under `raise`, the anchor also lifts a year in which the arm is below it
     arch: object = None                 # architecture.setting(levers) (431c): None (off) | the ring-fence, the gate, the backstop's recovery rule
+    xfer: object = None                 # 503c: transfers.setting(levers): None (off) | the top lines' spending or gift
     area: bool = False                  # 505c: lever assessment_rule 'area': the tax is the area under the rate between the old and the new wealth
     arm: object = 'legacy'              # 'legacy' or 'household' (arm.build: a dict names the scenario): read by core_run
     declare: object = None              # declare.setting(levers) (428c): None (everyone declares true values) or the declaration types
@@ -184,6 +186,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
                scope=incidence_scope(levers),
                shift=scn.shift_setting(levers),
                sret=fs.short_return(levers),
+               xfer=tx.setting(levers),
                step=stp.setting(levers),
                thr=ths.setting(levers),
                window=wn.setting(levers),
@@ -411,11 +414,12 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None, ste
     g, gdp_g = scn.paths(ctx.scen, lambda: _history(ctx.pack), g, gdp_g)                       # 480c: resampled history and the named stresses (None: nothing)
     g, gdp_g, gh = ef.apply(ctx.eff, g, gdp_g)                      # 311c: effect levers (None: nothing); gh the households' own return, the fund and the state's ledger keep g
     T, P = g.shape                                                            # 295c: the run's years are the rows of g (the module's T is the default horizon)
-    b = (tweak or (lambda x: x))(shaped(ctx, theta, spec['ratio']))
+    b, plan = tx.split(shaped(ctx, theta, spec['ratio']), ctx.xfer); b = (tweak or (lambda x: x))(b)   # 503c: recipient lines (off: as is), then the tweak
     rate = sc.knots_function(spec['knots'], b.w_min) if spec.get('knots') else sc.rate_function(spec['k_ln'], spec['tau_0'], spec['tau_m'], b.w_min, 'logistic_ln')      # 397c: a curve by knots
     if ctx.area:                                                                                                     # 505c
         rate = sc.with_area(rate, sc.knots_area(spec['knots'], b.w_min), spec['knots'][-1][1]) if spec.get('knots') else sc.with_area(rate, sc.area_function(spec['k_ln'], spec['tau_0'], spec['tau_m'], b.w_min, 'logistic_ln'), spec['tau_m'])
     lam, ar = {**env_of(ctx, theta).lam, **sw.phase_kw(ctx.arm), **({'threshold_path': thr} if thr else {})}, ab.build(ctx.arm, ctx, theta, b, g, gdp_g)
+    ar = tx.hooked(ar, b, plan)
     if thr and thr.get('mu') is not None and ar.name == 'legacy':
         raise RunnerError('rate_control needs the household arm: the legacy arm walks the years without the council')
     make = scn.hook(ctx.scen, ar.make)

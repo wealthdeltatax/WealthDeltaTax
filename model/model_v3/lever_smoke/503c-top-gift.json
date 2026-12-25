@@ -1,0 +1,5 @@
+{
+ "brief": "503c",
+ "name": "rich list gives yearly to nine",
+ "args": ["--lever", "top_gift={\"share\": 10, \"to\": 9, \"every\": \"yearly\", \"wealth\": 0.3}", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]
+}
