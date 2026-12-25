@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 5 (S1 now; S2 after 499c)
 - **Agent:** 5
-- **Needs:** ~499c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-24
