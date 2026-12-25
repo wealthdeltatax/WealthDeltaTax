@@ -202,6 +202,8 @@
   "top_gift_note": "Brief 503c, a measurement arm, no rule. off, or {\"share\": percent, \"to\": n, \"every\": \"once\" or \"yearly\", \"wealth\": GBP m}: each rich-list line gives that percent of its wealth to n recipients an adult who hold that wealth at the start, a line of their own carved from D8 (below GBP 1m) or D10b; adults and total wealth unchanged. Pension is not given. Household arm. D10b gives nothing: 9 recipients each at GBP 10m exceed the wealth the model holds.",
   "top_spending": "off",
   "top_spending_note": "Brief 503c, a measurement arm, no rule. off, or {\"return\": share, \"capital\": percent}: the top lines (D10b and the rich-list tiers) consume each year that share of the year's holding gain (when positive) plus that percent of their wealth, from the non-pension classes. Household arm. Not with top_gift.",
+  "unit_holders": "off",
+  "unit_holders_note": "Brief 507c, core/units.py, core/kernel.py. off (default): every bill is paid in units first and none is redeemed, or {bill_share, vesting_years, redeem_share, crash_share, crash_return_pct}: the share of a bill paid in units, the years a unit waits before redemption, the share of vested units redeemed for cash each year and in a year whose return is below crash_return_pct. Behaviour is an input. Needs fund_units.",
   "waiver_years": 5,
   "waiver_years_note": "Brief 500c, runner/switches.py (`settlement`), core/kernel.py. Household arm only. the grace period of death_waiver, years.",
   "window_base": "off",

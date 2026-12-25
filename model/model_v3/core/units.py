@@ -32,12 +32,33 @@ def setting(levers):
     return dict(v)
 
 
+HOLDERS = dict(bill_share=1.0, vesting_years=0, redeem_share=0.0, crash_share=0.0, crash_return_pct=-10.0)
+
+
+def holders(levers):
+    """None for the lever `unit_holders` off (every bill is paid in units first, none is redeemed: 499c); else its dict with the defaults filled in. Behaviour is an input."""
+    v = levers.get('unit_holders', 'off')
+    if v == 'off':
+        return None
+    num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
+    if not isinstance(v, dict) or set(v) - set(HOLDERS):
+        raise ValueError(f'unit_holders is off or a dict with keys among {sorted(HOLDERS)}: {v!r}')
+    c = {**HOLDERS, **v}
+    if not (all(num(c[k]) for k in c) and all(0 <= c[k] <= 1 for k in ('bill_share', 'redeem_share', 'crash_share')) and isinstance(c['vesting_years'], int) and c['vesting_years'] >= 0):
+        raise ValueError(f'unit_holders: shares in [0, 1], vesting_years a whole number from 0: {c!r}')
+    if levers.get('fund_units', 'off') == 'off':
+        raise ValueError('unit_holders needs fund_units')
+    return c
+
+
 class Units:
     """The ledger of one run. `issued` and `paid` are the walk's (T, P) records of units passed to holders and paid back (value, billions); the walk fills year t before `settle(t)` reads it."""
 
-    def __init__(self, spec, gdp0, issued, paid):
+    def __init__(self, spec, gdp0, issued, paid, redeemed=None):
         T, P = np.shape(issued)
-        self.issued, self.paid = issued, paid
+        self.issued, self.paid, self.redeemed = issued, paid, np.zeros((T, P)) if redeemed is None else redeemed
+        self.deferred = np.zeros(P)                              # redemptions L could not pay yet: owed to holders, taken off the price's assets
+        self.redeem_paid, self.redeem_deferred = np.zeros((T, P)), np.zeros((T, P))
         self.capital = spec['loan_gdp'] / 100.0 * gdp0
         i, n = spec['loan_rate_pct'] / 100.0, spec['loan_years']
         annuity = self.capital / n if i == 0 else self.capital * i / (1.0 - (1.0 + i) ** -n)
@@ -52,7 +73,7 @@ class Units:
 
     def strike(self, t, L, r):
         """Year t's price (P,) from the opening L (P,) and the year's return r (P,); `growth` is what the price adds to the claim outstanding."""
-        p = L * (1.0 + r)
+        p = np.maximum(L - self.deferred, 0.0) * (1.0 + r)
         self.no_price[t] = p <= FLOOR * self.capital
         self.price[t] = np.maximum(p, FLOOR * self.capital)
         if t:
@@ -60,11 +81,19 @@ class Units:
 
     def settle(self, t):
         """(P,) the claim after the year's issues and payments."""
-        self.n = self.n + (self.issued[t] - self.paid[t]) / self.price[t]
+        self.n = self.n + (self.issued[t] - self.paid[t] - self.redeemed[t]) / self.price[t]
         self.outside[t], self.value[t] = self.n, self.n * self.price[t]
         return self.value[t]
+
+    def redeem(self, t, L):
+        """(P,) the cash L (P,) pays in year t for redemptions, the deferred first; what it cannot pay is carried and counted. S never pays."""
+        owed = self.deferred + self.redeemed[t]
+        pay = np.minimum(owed, np.maximum(L, 0.0))
+        self.deferred = owed - pay
+        self.redeem_paid[t], self.redeem_deferred[t] = pay, self.deferred
+        return pay
 
     def result(self):
         out = self.outside > 1.0
         return dict(units_price=self.price, units_outside=self.outside, units_value=self.value, units_growth=self.growth, units_no_price=self.no_price,
-                    loan_cost=self.cost, loan_owed=self.owed, units_out_year=np.where(out.any(axis=0), out.argmax(axis=0) + 1, 0))
+                    units_redeem_paid=self.redeem_paid, units_redeem_deferred=self.redeem_deferred, loan_cost=self.cost, loan_owed=self.owed, units_out_year=np.where(out.any(axis=0), out.argmax(axis=0) + 1, 0))

@@ -66,6 +66,14 @@ Lever `fund_units` (`off` by default; `core/units.py`): `{loan_gdp, loan_years, 
 
 **Smoke only** (test cell: 40 paths, 90 years, an uncalibrated schedule; not a result): median outside share at most 3% of supply, 90th percentile of a path's peak up to about 0.3 with all A and B refunds in units.
 
-**Not built yet:** Route D's split between cash and units, unit refunds against the pension lien, redemption after vesting and in a crash, and the study.
+**Not built yet:** the study (S3).
 
 **Choices to confirm:** the two guards on the unrepaid loan above. Outside holders gain with every rise in L, so their share of the fund's growth includes tax receipts as well as returns.
+
+## S2, second part: the holders' side (built)
+
+- **Route D** (with `route_d_timing reset`): the holder chooses cash or units after a hard reset (`hard5`) or a death auction, units only after a soft reset (`soft5`, `fall`). The population model has no Route D sale event; under the default annual timing D stays units only.
+- **Lien first:** with `lien_refunds on`, a unit refund pays the pension lien before any units are issued. No cash moves; the ledger shows it with the write-offs.
+- **`unit_holders`** (`off` by default): share of bills paid in units, vesting years (first in, first out), share of vested units redeemed a year, and in a crash year. Redeemed cash joins the household's net financial balance.
+- **Redemption** is paid from L only; what L cannot pay is deferred and counted, and comes off the next price's assets. The holder is credited at once, so the deferred amount is the fund's debt to holders. It is deducted from M1c so it does not count as relief.
+- With a supply fixed at the state's whole, a redemption lowers L and so the price for everyone, as a cash refund does.

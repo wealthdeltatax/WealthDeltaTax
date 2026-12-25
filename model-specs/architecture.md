@@ -200,21 +200,21 @@ core/flow_rule.py              45    110
 core/fund_design.py            250    200
 core/fund_size.py               90     90
 core/household.py             120    150
-core/kernel.py                 840    450
+core/kernel.py                 880    450
 core/levy.py                    190    160
 core/pack.py                   360    300
 core/pension_lien.py            80     95
 core/record.py                 150     110
 core/replacement.py            420    250
 core/returns.py                260    220
-core/revenue.py                690    350
+core/revenue.py                695    350
 core/scenarios.py              180     130
 core/schedule.py               170    120
 core/stepping.py               100    120
 core/support.py                520    300
 core/threshold.py               250   120
-core/units.py                    85     80
-core/waterfall.py              425    235
+core/units.py                    115     140
+core/waterfall.py              430    235
 core/window.py                  106    110
 interface.py                    50      0
 out/assemble.py                480    180
@@ -224,7 +224,7 @@ out/writer.py                  220    120
 overrides.py                    25     45
 rules and budget tests           0    200
 run.py                         240     80
-runner/arm.py                  390    330
+runner/arm.py                  410    330
 runner/flow_switches.py        200    150
 runner/fund_switches.py         140     78
 runner/groups.py                40     60

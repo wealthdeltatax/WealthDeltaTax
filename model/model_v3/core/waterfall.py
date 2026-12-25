@@ -247,6 +247,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
             A[t], lA[t], st[t] = (x[t] for x in targets(True))
         if uc is not None:
             Uv = np.maximum(uc.settle(t), 0.0)                                           # 507c: the outside holders' claim on L
+            L = L - uc.redeem(t, L)                                                       # redemptions after vesting, from L only
         free = (lambda x: x) if uc is None else (lambda x: x - Uv)
         y.S, y.L, y.earned, y.saved = S, L, r[t], 0.0
         run_hooks(hooks, 'open', t, y)                                                    # 411c/412c the levy, 401c/413c the return, 410c the paydown: the opening fund retires debt, the interest saved is cash of the year

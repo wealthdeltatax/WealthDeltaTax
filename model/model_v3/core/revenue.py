@@ -64,7 +64,7 @@ _REC = ('bal', 'new', 'accr', 'settled', 'wo', 'xnew')                          
 _CLASSES = ('property', 'net_financial', 'physical')                                  # the ledger's household classes (the safe asset is added in revenue()); the pension is not one
 
 
-_UNITS = ('unit_issued', 'unit_paid', 'unit_held')                                       # 499c: units passed to holders and paid back in the year, and held at its end (value, billions)
+_UNITS = ('unit_issued', 'unit_paid', 'unit_held', 'unit_redeemed')                                       # 499c: units passed to holders and paid back in the year, and held at its end (value, billions)
 
 
 def _units(out, tt, agg, book, prev):
@@ -72,7 +72,8 @@ def _units(out, tt, agg, book, prev):
     out['unit_issued'][tt] += agg(book.u_issued - prev[0])
     out['unit_paid'][tt] += agg(book.u_paid - prev[1])
     out['unit_held'][tt] += agg(K.unit_value(book))
-    return book.u_issued, book.u_paid
+    out['unit_redeemed'][tt] += agg(book.u_redeemed - (prev[2] if len(prev) > 2 else 0))
+    return book.u_issued, book.u_paid, book.u_redeemed
 
 
 def _value(fl, n):
@@ -615,7 +616,7 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
     if 'units' in wcfg:                                                                  # 507c: the fund's ledger of units
         if not step:
             raise ValueError('fund_units needs the stepped walk: the price of a year is struck before it is walked')
-        units = wcfg['units'] = un.Units(wcfg['units'], gdp0, run['unit_issued'], run['unit_paid'])
+        units = wcfg['units'] = un.Units(wcfg['units'], gdp0, run['unit_issued'], run['unit_paid'], run['unit_redeemed'])
     if 'regime' in wcfg:
         wcfg['regime'] = dict(wcfg['regime'], levy=lev)                                  # 339c: the capped promise reads the year's levy receipts
     if rpl is not None:
@@ -636,7 +637,7 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
         inc = inc - np.vstack([np.zeros((1, P)), f['S_short'][:-1]]) * (f['rr'] - f['S_rate'])
     m1a, m1b, m1c = 100 * wdt / gdp, np.broadcast_to(np.asarray(lv['net'], float), (T, P)).copy(), 100 * (inc - (S - Sp) - f.get('rebate', 0.0)) / gdp      # 336c: a rebate goes back to the payers, so it is not relief
     if 'units_value' in f:                                                              # 507c: the price's addition to the outside claim and the government's loan payment are not relief
-        m1c = m1c - 100 * (f['units_growth'] + f['loan_cost'][:, None]) / gdp
+        m1c = m1c - 100 * (f['units_growth'] + f['loan_cost'][:, None] + f['units_redeem_paid']) / gdp        # a redemption lowers the fund without being relief
     relief = m1a + m1b + m1c
     if eta:                                                                              # 209c: some retired taxes follow household wealth, read from the walk's line flows `fl`
         rec = follow(rec, eta, fl, gdp0, gdp)

@@ -82,3 +82,22 @@ def test_a_unit_refund_pays_the_lien_before_it_issues_units():
 def test_the_household_arm_runs_with_the_rules(lam):
     raw = go(dict(UNITS, fund_units=LOAN, lien_refunds='on', **lam))                           # the arm's own checks fail on a lien or unit that does not add up
     np.testing.assert_allclose(raw.r['fund']['units_value'], raw.run['unit_held'], rtol=1e-6, atol=1e-2)
+
+
+def test_redemption_waits_for_vesting_and_a_crash_raises_it():
+    h = dict(un.HOLDERS, vesting_years=2, redeem_share=0.25, crash_share=1.0)
+    book = K.Book(1, {'A': 10.0}, refund_units=True, holders=h)
+    book.U, book.vint = np.array([4.0]), [np.array([1.0]), np.array([1.0])]
+    assert K.redeem(book, 0.05)[0] == pytest.approx(0.5) and K.redeem(book, -0.3)[0] == pytest.approx(1.5) and book.U[0] == pytest.approx(2.0)
+
+
+def test_redemption_is_paid_from_the_long_reserve_or_deferred():
+    u = un.Units(LOAN, 100.0, np.zeros((2, 1)), np.zeros((2, 1)), np.array([[3.0], [0.0]]))
+    assert u.redeem(0, np.array([1.0]))[0] == 1.0 and u.deferred[0] == 2.0 and u.redeem(1, np.array([5.0]))[0] == 2.0
+
+
+@pytest.mark.parametrize('vesting', [0, 5])
+def test_redemption_keeps_the_two_books_together(vesting):
+    raw = go(dict(UNITS, fund_units=LOAN, unit_holders=dict(vesting_years=vesting, redeem_share=0.5, crash_share=1.0, bill_share=0.5)))
+    assert raw.run['unit_redeemed'].sum() > 0
+    np.testing.assert_allclose(raw.r['fund']['units_value'], raw.run['unit_held'], rtol=1e-6, atol=1e-2)

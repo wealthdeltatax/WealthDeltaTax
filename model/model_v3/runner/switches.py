@@ -12,6 +12,8 @@ The housing gain is read from I-D1o (central) in `arm.household_inputs`. `scenar
 """
 import numpy as np
 
+from model_v3.core import units as un
+
 FUND = ('safe', 'market')
 MARKET_LABEL = "the path's market return, like the legacy arm (a labelled scenario value: the fund_return axis, the high case)"
 
@@ -181,6 +183,8 @@ def settlement(levers):
         raise ValueError(f'refund_form is today or units, refund_start entry or low, refund_unit_share in [0, 1]: {form!r}, {start!r}, {share!r}')
     if form == 'units':
         out.update(refund_units=True, unit_share=float(share), unit_start=start)
+    if un.holders(levers):
+        out['holders'] = un.holders(levers)
     y = levers.get('waiver_years', 5)
     if isinstance(y, bool) or not isinstance(y, (int, float)) or y < 0:
         raise ValueError(f'waiver_years must be 0 or more, not {y!r}')

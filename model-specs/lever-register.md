@@ -116,6 +116,7 @@ Asset pass-through 0.5, capital share 0.4, ramp 20 years, inflow 10 years (`leve
 | T1 shock absorb | mechanism supported: avoided loss = T1 x MPC (4-6p per pound) | design choice | 08 | size is a policy choice |
 | threshold descent speed | none direct | descriptive 30-100 years, anchor 65 | 09 | does not validate maj50 |
 | opening reserve | 0.2-1.8% GDP precedents | within 0.25-2% | 10 | no precedent for a value guarantee; model seed, operating support, backstop separately |
+| Unit holders `unit_holders` | `off` (bills paid in units first, none redeemed) | `bill_share`, `vesting_years`, `redeem_share`, `crash_share`, `crash_return_pct`; redemption paid from L only, deferred if short | 507c | under study; behaviour is an input; needs `fund_units` |
 | wage series | BoE Millennium 1896-2016 (splice to 2019 is a break) | | 11 | not yet downloaded or correlated |
 | joint income-wealth | published only by quintile (ONS ad hoc 12301, 15140; Wealth in Great Britain 2012 to 2014 ch. 7); none by decile or line; WAS R8 microdata route (UKDS 7215/6709) | | 11 | I-D9 stays derived |
 

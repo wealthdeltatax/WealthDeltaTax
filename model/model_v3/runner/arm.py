@@ -277,6 +277,19 @@ class HouseholdHook:
         self.set_c, self.wo = self.set_c - a, self.wo + a
         self._check(book)
 
+    def redeem(self, book, val):
+        """507c: redeemed units' cash `val` joins the household's net financial balance; the route units are rescaled to it, so it is no gain. A line with no family value keeps its units' cash out of the walk (put back as units)."""
+        fam = book.family_true()
+        ok = fam > 0
+        back = np.where(ok, 0.0, val)
+        book.U, book.u_redeemed = book.U + back / book.price, book.u_redeemed - back
+        val = val - back
+        if np.any(val):
+            self.q = {**self.q, 'net_financial': self.q['net_financial'] + val}
+            self._scale(book, np.where(ok, (fam + val) / np.where(ok, fam, 1.0), 1.0))
+            self._check(book)
+        return val
+
     def settle(self, book):
         """Settle the lien at a death or the horizon (132c; revenue.run_lines calls it after `reconcile`): from the positive non-pension classes, then a one-off draw on the pension (the only time it is drawn); the kernel's family
         value, net of the lien, rises by the draw, so the route units are rescaled to it (as `_start` does). What the pension cannot cover is written off (limited recourse, 138c)."""
