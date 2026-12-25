@@ -10,9 +10,9 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 505c (The area rule beside the end-point rule) |  |
+| Agent 2 | free |  |
 | Agent 3 | 500c (Route D resets and Route B liens) |  |
-| Agent 4 | 504r (Check the external review's legal and lite…) | 506c |
+| Agent 4 | 506c (What widens the tolerant zone for the weal…) |  |
 | Agent 5 | 503c (Spending, gifts and family splitting) |  |
 | Agent 6 | 499c (Refunds in fund units) | 438c |
 | OpenAI agent (notes only) | free |  |
