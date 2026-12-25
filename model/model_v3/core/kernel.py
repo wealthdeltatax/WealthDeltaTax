@@ -21,6 +21,7 @@ Pounds are millions. + means family -> state in every flow.
 Refund = tau x loss (C1 item 9): a fall in declared wealth is refunded at the marginal rate on an equivalent
 gain, L = rate x delta for either sign. (v2 multiplied a loss by W_new / W_prev; v3 does not.) The rate is
 read at the new declared wealth, as in v2.
+Area rule (505c): a rate_fn that carries `area` (schedule.with_area, F(x) the area under the rate up to x) is charged L = idx x (F(W_new / idx) - F(W_prev / idx)) instead: a loss is refunded by the same area, under the same caps.
 Envelope resets at death (C1 item 10): the refund envelopes E_cash, EC, uo and the income envelope reset at
 death, as in v2. The cumulative payer record (paid, refunded, lost_refund) is a lifetime record and does not.
 The heir is taxed on the receipt as a delta from zero (the only heir rule; v2's 'fresh_entrant' is dropped).
@@ -100,6 +101,7 @@ class Flows:
     income: np.ndarray = None            # net external income paid to the state (income mode)
     rate: np.ndarray = None
     delta: np.ndarray = None
+    W_new: np.ndarray = None             # total declared wealth assessed (505c: the window reads it)
     L: np.ndarray = None                 # total tax (+) or refund (-) assessed, credited pounds
     growth_family: dict = field(default_factory=dict)
     growth_state: dict = field(default_factory=dict)
@@ -246,7 +248,10 @@ def refund_cap(book):
 
 def refund_claim(book, rate_fn, idx, W, phi):
     """313c: per line, the refund owed if wealth W fell by the share phi at the start of the year: tau(W (1 - phi) / idx) x phi x W (the rate at the fallen wealth, zero below the threshold), capped by `refund_cap`. `idx` is the factor the rate reads in `assess`."""
-    return np.minimum(np.asarray(rate_fn(W * (1.0 - phi) / idx), dtype=float) * phi * W, refund_cap(book))
+    due = area_tax(rate_fn, idx, W, W * (1.0 - phi))                               # 505c: under the area rule, the area of the fall
+    if due is None:
+        due = np.asarray(rate_fn(W * (1.0 - phi) / idx), dtype=float) * phi * W
+    return np.minimum(due, refund_cap(book))
 
 
 def _cap(book, Lp, hold):
@@ -318,6 +323,12 @@ def _route_tax(book, fl, r, Lr):
         _refund_cash(book, fl, r, Ln - red)
 
 
+def area_tax(rate_fn, idx, W_new, W_prev):
+    """505c: the area under the rate between W_prev and W_new at index idx (signed, credited pounds); None when rate_fn carries no area (end-point rule)."""
+    F = getattr(rate_fn, 'area', None)
+    return None if F is None else idx * (F(W_new / idx) - F(W_prev / idx))
+
+
 # ─────────────────────────────────────────────────────────────
 # THE ASSESSMENT
 # ─────────────────────────────────────────────────────────────
@@ -348,14 +359,16 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
     d = {r: np.where(np.abs(v) < DUST_REL * (W_new + W_prev), 0.0, v) for r, v in d.items()}
     up = delta > 0.0
     down = delta < 0.0
-    L = rate * delta
+    L = area_tax(rate_fn, idx, W_new, W_prev)
+    if L is None:
+        L = rate * delta
     w = {r: np.where(up, np.maximum(d[r], 0.0), np.where(down, np.maximum(-d[r], 0.0), 0.0)) for r in book.routes}
     tot = sum(w.values())
     fb = (tot <= 0.0) & (delta != 0.0) & ((book.pen != 0.0) | (book.penp != 0.0))     # the pension moved the base and no route did: settle by route value shares
     if np.any(fb):
         w = {r: np.where(fb, np.maximum(Wn[r], 0.0), w[r]) for r in book.routes}
         tot = sum(w.values())
-    fl = Flows(n, rate=rate, delta=delta, L=L)
+    fl = Flows(n, rate=rate, delta=delta, W_new=W_new, L=L)
     for r in book.routes:                           # ROUTES order: pooled E_cash / EC depend on it
         Lr = L * _div(w[r], tot)
         if np.any(Lr != 0.0):
