@@ -1,8 +1,8 @@
 # 508: The new design, rerun in full
 
-- **Status:** ready; agent 6 (after 499c and 507c)
+- **Status:** ready; agent 6 (after 507c and 510c)
 - **Agent:** 6
-- **Needs:** 507c
+- **Needs:** 507c, 510c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-25
@@ -20,6 +20,7 @@ Full reruns to check the updated assumptions are accepted: recent briefs have ch
 2. 488c's set: the three policies, 37 scenarios, 3 seeds of 1,000 paths. Then 489c's tail size (10,000 paths) on the six worst scenarios of the new arm, re-picked.
    From 499c: `refund_start low`, A and B take-up of units half, with none and all as cells; Route D refunds as 507c builds them (the choice applies only to a proven price). From 507c: the ledger, with a loan size the author picks after 507c.
    Report the fund's loss where it refunds after a crash against shares it could not sell (an honest 10, 100, 10 ends above 10, accepted by the author).
+   **Rate rule (author, 2026-12-25):** run the new design under both `area` and `endpoint` (built by 510c), so three arms with the control. The refund cap follows 510c's result, as the author rules it. The 5.5% matched cell is for the area arm.
 3. **Read out** 488c's frontier and 489c's bounds for both arms, side by side; whether Fast T2 at 40 to 80 is still the recommendation; which levers move the result (one at a time on the central scenarios).
 4. Rates unchanged (tau_0 4%), plus **one matched cell at tau_0 5.5%** on the central scenarios (author, 2026-12-25); report the receipt gap. No other recalibration.
 5. **Behaviour inputs** (guru's proposal, the author may change them), central then extremes, extremes on the two central scenarios only:
