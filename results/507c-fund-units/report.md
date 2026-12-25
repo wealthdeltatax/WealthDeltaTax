@@ -23,8 +23,8 @@ Read at `origin/main` 839f633. No model code changed.
 
 ## 3. The unit price: net assets over supply (author, 2026-12-25)
 
-- Price of year t = the fund's net assets at the end of year t-1 (`S + L`, less any debt the fund owes) / supply.
-- The price now depends on receipts, refunds and replacement payments, which depend on households. The lag makes it causal: the walk that runs year by year (`council_stepping`, on by default, `core/stepping.py`) passes the price to the walk with each year's levels. No fixed point.
+- Assessment day (author, 2026-12-25): all market figures are taken on that day, then liabilities are calculated. Price of year t = net assets after year t's return and before year t's tax, refunds, cuts and release (`(S + L)` at the end of t-1, times `1 + r`, less any debt the fund owes) / supply. The waterfall already revalues the opening S and L first.
+- The price is struck before settlement, so nothing settled at it changes it: no fixed point. The walk that runs year by year (`council_stepping`, on by default, `core/stepping.py`) passes the price to the walk with each year's levels; the return is the drawn path's, so it is known then. No price lag beyond the flows since the last assessment.
 - Where that walk is refused (`stepping.refusal`: `promise_k` above 1, `fund_size_rule`, `ringfence`, the legacy arm and others), units are refused too.
 - The supply is then only a scale: the state's share is `1 - outside units / supply`, and it needs no size in pounds.
 - Outside holders share in the fund's receipts as well as its return, and lose value when the fund pays for cuts. Report the price's change split by return, receipts, refunds, cuts and release.
