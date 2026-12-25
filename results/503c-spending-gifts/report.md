@@ -47,7 +47,7 @@ Kept control or use (the donor still votes, lives in or draws from the asset); c
 
 # Stage S2 (levers and study run)
 
-Proposal accepted by the author (2026-12-25). Built in `runner/transfers.py`; levers `top_spending`, `top_gift`, both off by default. **The run is started, not read: no figure here yet.**
+Proposal accepted by the author (2026-12-25). Built in `runner/transfers.py`; levers `top_spending`, `top_gift`, both off by default. Read-out below.
 
 One departure from the accepted sizes: **only the three rich-list tiers give.** D10b donors (520 thousand adults) with 9 recipients at 10m need about 47 trillion, more than the model holds. Spending arms use D10b and the rich list, as proposed.
 
@@ -60,4 +60,45 @@ How the levers work, and what to read the results with:
 - Recipients keep the host line's income, consumption and decile label, so decile rows mix them with the host.
 - Control arm: compare with 505c's `endpoint` and `area` rows (same seeds). 488c's M1 families differ since 497c.
 
-Run: `run.py`, 68 cells x 3 seeds = 204 cell-seeds, workflow `503c-spending-gifts.yml`, 24 jobs. Read-out still to do: receipts, refunds, fund, retirement year, unfinished, concentration.
+Run: `run.py`, 68 cells x 3 seeds = 204 cell-seeds, workflow `503c-spending-gifts.yml`, 24 jobs.
+
+## Read-out
+
+Run 51776271559: 204 cell-seeds, no failed jobs. Rows `rows.csv`, yearly `series.csv.gz`, every arm in `tables.md` (`tables.py`). The control rows equal 505c's `endpoint` and `area` rows in every model column (only run time and memory differ). These are model results under two named central scenarios, not forecasts.
+
+### Spending by the top lines (D10b and the rich list, 22% of household wealth)
+
+Change against control, end-point rule (area rule much the same):
+
+| arm | receipts y1-30, central a / b | 31-100 | 101-300 | retirement later, years a / b | fund y100 a / b |
+|---|---|---|---|---|---|
+| half of return | -16% / -31% | -11% / -11% | -2% / -4% | 4 / 6 | -4% / -7% |
+| all of return | -29% / -46% | -18% / -15% | -3% / -6% | 6 / 9 | -8% / -10% |
+| return + 2% of wealth | -48% / -53% | -25% / -16% | -6% / -6% | 10 / 10 | -14% / -12% |
+| return + 5% of wealth | -59% / -57% | -27% / -16% | -7% / -7% | 13 / 11 | -17% / -13% |
+
+- **Early receipts carry the loss; late receipts barely move.** By years 101 to 300 the fall is 2 to 7%.
+- **The fund still completes.** Unfinished is at most 0.1% of paths; paths short by more than 0.5% of GDP stay under 0.2% in every arm.
+- **Concentration falls.** Top 1% share at year 30, central a: 14.0% control, 10.8% spending all the return, 3.5% with 5% of capital (central b: 13.3, 6.6, 3.1). By year 300 the arms are close (2.0 to 2.8%).
+
+### Gifts from the rich list (350 adults, 5.5% of household wealth)
+
+- **Little effect on the totals.** Receipts in years 1 to 30 fall by at most 0.08% of GDP (end-point) or 0.11 (area); later windows move under 0.1% of GDP except central b years 101 to 300 (at most 0.11 on 40). Retirement year is unchanged, the fund at year 100 within 1%.
+- **The donors' own burden falls a great deal.** Net tax over mean wealth for the rich lines, cumulative, central a, end-point:
+
+| arm | years 1-30 | years 31-100 |
+|---|---|---|
+| control | 157% | 467% |
+| once (any split) | about 153% | about 464% |
+| yearly (any split) | about 47% | about -41% (refunds exceed payments) |
+
+  This is the donors only. What recipients pay is in the totals, not in this row, so it is not the family's burden.
+- **Number of recipients and their starting wealth matter little** beside whether the gift is once or yearly.
+- **Yearly gifts raise tier 1** (the threshold rises for refunds, nothing unpaid) by 1 to 2 points in central a.
+- **Top shares do not fall** with gifts: top 1% at year 30 is level or up by at most 0.2 point. A likely reading, not tested: recipients are taxed at lower rates than the donor, so the families keep more.
+
+### Limits
+
+- Only the rich list gives. A gift habit across D10b would be far larger than anything here (the model cannot hold 9 recipients at 10m for it).
+- Spending does not feed back into output, other taxes or returns.
+- Each arm is applied to every top line in every year, with no response to the tax.

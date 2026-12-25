@@ -2,8 +2,8 @@
 503c: what a rich line spends or gives away (levers `top_spending`, `top_gift`; measurement arms, no rule). Household arm only. Imports numpy and the standard library (R4).
 
   top_spending  {return: share, capital: %}  the top lines (D10b and the rich-list tiers) consume, each year, `return` of the year's holding gain (when positive) plus `capital` % of their wealth.
-  top_gift      {share: %, to: n, every: 'once'|'yearly', wealth: GBP m}  each rich-list line gives `share` % of its wealth, in equal parts, to n recipients an adult who hold `wealth` at the start.
-                Each donor line's recipients are a line of their own, carved out of an existing line (D8 below GBP 1m, else D10b): adults and total wealth are unchanged.
+  top_gift      {share: %, to: n, every: 'once'|'yearly', wealth: millions}  each rich-list line gives `share` % of its wealth, in equal parts, to n recipients an adult who hold `wealth` at the start.
+                Each donor line's recipients are a line of their own, carved out of an existing line (D8 below 1 million, else D10b): adults and total wealth are unchanged.
 Both act on the year's closing class balances, before the assessment: the line's units are sold (or bought) by the household step's flow, so the kernel assesses the fall (a refund, capped by what was
 paid) and the recipient's rise (tax) with no rule of its own. Pension is never spent or given.
 """
@@ -30,7 +30,7 @@ def setting(levers):
             raise ValueError(f'top_spending is off or {{return: 0 to 1, capital: percent}}: {s!r}')
         return dict(spend=(float(s.get('return', 0)), s.get('capital', 0) / 100.0), gift=None)
     if not (isinstance(g, dict) and set(g) == {'share', 'to', 'every', 'wealth'} and _num(g['share'], 0, 100) and isinstance(g['to'], int) and g['to'] >= 1 and g['every'] in ('once', 'yearly') and _num(g['wealth'], 0.001, 1e6)):
-        raise ValueError(f"top_gift is off or {{share: percent, to: whole number, every: once or yearly, wealth: GBP m}}: {g!r}")
+        raise ValueError(f"top_gift is off or {{share: percent, to: whole number, every: once or yearly, wealth: millions}}: {g!r}")
     return dict(spend=None, gift=dict(g, share=g['share'] / 100.0))
 
 
@@ -51,7 +51,7 @@ def split(base, x):
     a[host] -= adults.sum()
     bn[host] -= (adults * g['wealth']).sum()
     if a[host] <= 0 or bn[host] <= 0:
-        raise ValueError(f"top_gift: line {labels[host]} cannot hold {adults.sum():.4g} thousand recipients of GBP {g['wealth']}m")
+        raise ValueError(f"top_gift: line {labels[host]} cannot hold {adults.sum():.4g} thousand recipients holding {g['wealth']} million")
     wealth, take = bn / a, lambda v: v[order]
     k, adults_k = wealth / take(base.wealth), take(base.adults_k)
     pick = lambda t: tuple(t[i] for i in order)
