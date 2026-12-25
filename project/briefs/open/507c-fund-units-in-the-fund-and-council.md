@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 3 (S1 now; S2 after 499c)
 - **Agent:** 3
-- **Needs:** ~499c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-25
@@ -17,6 +17,13 @@ Carry fund units into the fund and the council: what outside holders own, what t
 - A fixed supply, splittable; new issuance beyond it takes a vote of unit holders. The state holds all units at the start.
 - A refund passes state units to the holder at the unit price; units paid as tax come back. Redemption by the fund for cash waits for a council vesting period.
 - The state running out of units is the fund failing, as with cash refunds (guru's reading).
+
+## Decisions added (author, 2026-12-25, after S1; they replace S1's report where they differ)
+- Units claim **L only**: price is L's net assets over supply; redemption is paid only from L, deferred and counted if short; S never pays it. Say in S2 how the start-up loan reaches L.
+- Price struck on assessment day; the government owes the start-up loan, size swept; unit growth is deducted from M1c.
+- **Route D refunds (author, replaces 499c's rule for D):** after a sale, hard reset or death auction the holder chooses cash or units, at the same take-up share as A and B; after a soft reset, units only. C stays units only. Test each case.
+- Unit refunds reduce the pension lien first (499c did not build this).
+- Report the government's loan beside the fund's value: the opening price is not unencumbered public wealth.
 
 ## Design
 1. **S1, read and plan.** How the household arm's flows reach `fund`, S and L, the waterfall and the council today; where units enter; whether the unit price can follow the fund's return with no loop back into the households (expected; say if not). Report before building.

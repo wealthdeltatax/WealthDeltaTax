@@ -232,3 +232,5 @@ One row per note from the OpenAI agent. Written by the guru. Outcomes: `promoted
 | OA-20261225-01 (reactive council) | discussion | what the council studies establish and what the new briefs are for | noted | a summary; its id repeats the Route B note's |
 | OA-20261225-03 | discussion | outline for a paper on the WDT as an adaptive fiscal architecture | held | the author's call whether to brief it; its title claims more than its body, and the comparisons need a sourced review |
 | OA-20261225-04 | discussion | a fixed supply of transferable fund units, settled against tax at unit price | promoted | supply ruled 2026-12-25; 499c takes the three uses and the state's share; market price not modelled |
+| OA-20261225-05 | discussion | first findings on the 499c, 502c, 506c and 507c branches | promoted | units now claim L only; 508c reports the fund's cost; its "study unread" is out of date |
+| OA-20261225-06 | discussion | two funds or ring-fenced compartments | noted | units on L only gives the separation inside one fund; no second fund |
