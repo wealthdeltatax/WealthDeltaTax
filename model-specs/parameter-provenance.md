@@ -12,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (376).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (118); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (119); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/292c-headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -32,9 +32,9 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 376 | 133 | 75 | 156 | 12 |
-| levers | 118 | 0 | 0 | 45 | 73 |
+| levers | 119 | 0 | 0 | 46 | 73 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 505 | 143 | 75 | 201 | 86 |
+| all | 506 | 143 | 75 | 202 | 86 |
 
 Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 20 register rows have no single central value (text or list rows); their value cell is empty.
 
@@ -753,6 +753,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | I-H2a8 | Share of households in income decile 8 with total wealth below W_min = £150,000, the non-… | 29.8 | % of households in the decile | 0 | 32.8 | SN1, SN3 | 2026-11-17 | assumption |  |  |
 | I-H2a9 | Share of households in income decile 9 with total wealth below W_min = £150,000, the non-… | 22.6 | % of households in the decile | 0 | 25.7 | SN1, SN3 | 2026-11-17 | assumption |  |  |
 | I-H2a10 | Share of households in income decile 10 (highest) with total wealth below W_min = £150,00… | 11.7 | % of households in the decile | 0 | 25 | SN1, SN3 | 2026-11-17 | assumption |  |  |
+| levers.assessment_rule | Assessment rule `assessment_rule` | endpoint |  |  |  | model-specs/lever-register.md |  | assumption |  | Assessment rule `assessment_rule` |
 | levers.assessment_window | Assessment window `assessment_window`, `window_base`, `window_stagger`, `window_deferral`… | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Assessment window `assessment_window`, `window_base`, `wind… |
 | levers.axes.k_ln |  | [0.5, 1, 2] |  |  |  | model-specs/lever-register.md |  | assumption |  | Steepness `k_ln` |
 | levers.axes.tau_0 |  | [0.04] |  |  |  | model-specs/lever-register.md |  | assumption |  | Anchor `tau_0` |
