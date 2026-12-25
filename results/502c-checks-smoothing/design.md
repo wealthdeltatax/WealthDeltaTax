@@ -41,7 +41,7 @@ Under `area` without caps the sum of assessments is the same however a rise is s
 - No penalty, fees at cost. Once the two estimates are sealed a reset cannot get out of it.
 - Death always auctions (symmetric refund) unless a recent reset waives it. A voluntary hard reset is symmetric, so an over-declarer's way out is to reset before being flagged.
 
-**Route C: no auction.** The paper gives it none (settlement in kind does the work), and extending the auction to C is open (decisions, 25 December). The design's C rows with p = 0 are the rule as written; p above 0 is a labelled what-if (the model today applies 5% to C).
+**Route C: can be auctioned** (author, 25 December, in session; the paper says otherwise). As Route D, except that a part of the holding can be sold, the asset being fungible. S2 takes the auction price to set the value of the whole holding, with the same trigger and no-refund rule (both assumed). If it rebased only the part sold, the check would be weaker.
 
 **What the model of the whole economy does.** `lam_D` reveals a share of D each year, but every run declares D honestly, and under `reset` timing neither is read. So no run so far contains the corrective auction. That is harmless for honest-declaration runs and no evidence about misdeclaration.
 

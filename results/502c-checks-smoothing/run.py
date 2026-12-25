@@ -22,7 +22,7 @@ def cells():
     out = []
     for route, strategies in ROUTE.items():
         windows = WINDOW if route != 'D-reset' else (1,)          # Route D is not windowed
-        triggers = TRIGGER if route.startswith('D') else (None,)
+        triggers = TRIGGER if route != 'A' else (None,)
         reveals = ('death', 'sale10') if route.startswith('D') else REVEAL      # Route D is always auctioned at death
         out += list(itertools.product((route,), strategies, RULE, JUMP, windows, reveals, triggers))
     return out
