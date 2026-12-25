@@ -1,6 +1,6 @@
 # 501: State the settled choices: Route D, inflation, losses, payments
 
-- **Status:** ready; agent 5
+- **Status:** done; retired unmerged 2026-12-25 (author: the legacy papers are not to be edited). The work stays on branch `write/501-settled-choices` (PR 321 closed), for reference
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1

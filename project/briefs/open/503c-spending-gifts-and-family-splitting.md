@@ -1,7 +1,7 @@
 # 503: Spending, gifts and family splitting: what revenue is left
 
-- **Status:** ready; agent 6
-- **Agent:** 6
+- **Status:** ready; agent 5
+- **Agent:** 5
 - **Needs:** ~505c
 - **Length:** 2
 - **Asks:** none

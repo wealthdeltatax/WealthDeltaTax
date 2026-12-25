@@ -1,7 +1,7 @@
 # 506: What widens the tolerant zone for the wealthiest
 
-- **Status:** unassigned; after 505c merges its lever
-- **Agent:** none
+- **Status:** ready after 505c is merged and retired; agent 2
+- **Agent:** 2
 - **Needs:** 505c, ~499c, ~500c
 - **Length:** 2
 - **Asks:** none

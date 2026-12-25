@@ -2,6 +2,12 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-25
+
+- **501w retired unmerged (author).** The legacy papers (`papers/legacy/`) are not edited to follow the new decisions. The work stays on `write/501-settled-choices` (PR 321 closed) for reference.
+- **Unpaid WDT bills are left out of net worth (author)**; other debts are included. Counting them causes needless oscillating payments. Built in 500c.
+- **WDT bills are settled before the next cycle (author, "should/must")**, a possible further advantage of longer windows. Its effect on the Route B deferral and the pension lien is not ruled.
+
 ## 2026-12-24
 
 - **Integrated marginal rate under study (author, not yet switched).** Tax as the area under the marginal-rate curve across the change. 505c builds it as a switch and compares. If switched it replaces the end-point rulings (417c F1, F2 and the accepted speed charge). Recalibrating the rates is acceptable.

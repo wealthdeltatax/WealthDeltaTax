@@ -1,7 +1,7 @@
 # 499: Share-route refunds in cash or units: the cap and the floor
 
-- **Status:** unassigned; after 505c merges its lever
-- **Agent:** none
+- **Status:** ready once PR 320 is merged; agent 6
+- **Agent:** 6
 - **Needs:** 505c
 - **Length:** 2
 - **Asks:** none
