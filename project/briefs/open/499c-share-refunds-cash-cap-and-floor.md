@@ -30,7 +30,7 @@ Build and test refunds paid in fund units, with the cap and floor, so that a dec
    The kernel today caps a refund at the current value of the state's units; 500c's hand case 2 shows it pays 7.50 of 15.59 assessed. Under this brief the cap is what the fund received.
    Keep three uses apart: paying tax at the unit price, sale to another holder (moves ownership, no fund cash), and redemption by the fund for cash after vesting (fund cash out).
 4. A bill paid in units cancels units and brings in no money that year: report receipts in money and in units apart, and the fund's cover with units counted as claims.
-   Report the state's share of units over time, its lowest value and whether it ever reaches zero. The market price of units is not modelled (OA-20261225-04 asks for it; the model has no market for them).
+   Record units issued, paid back and redeemable per path and year for 507c, which keeps the fund's side. The market price of units is not modelled (509r).
 5. **Cases:** true 5 then 8, declared 8, 15, 50, 150 for one year; a real 10, 100, 10; verification 0 and 5%. Then the largest gain over honest declaration on a grid of spike size and true growth. Include a holder at the threshold after a crash, who has no later bill to use units on.
 6. The guru's figures for cash refunds, to check against (reconstructed schedule): uncapped 14.1 (declared 50) and 34.4 (150) against 6.8 honest; cap alone 8.0; cap and floor 6.8.
 

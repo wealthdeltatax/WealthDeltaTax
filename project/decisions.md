@@ -10,6 +10,7 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 - **Death (author).** Forced auction for unreset Route D assets; a hard or soft reset within a council grace period avoids it. The paper (VAL §6.4) lets only a hard reset qualify. A lien on a forced reset is a council option; a liquidity facility sits outside the tax.
 - **500c's five choices accepted (author):** Route B pays by sale by default; an heir's Route D tax is due at once; the refund cap stays; a reset bill is the rate rule on total wealth; refunds reduce the pension lien first, built off, on at the next change of defaults.
 - **Unit supply (author, "hypothetically yes").** Fixed, splittable; a holder vote for new issuance. The state holds them all at the start, so running out is the fund failing, as with cash (guru's reading). 499c.
+- **Fund units are modelled (author):** ledger, council response and holder behaviour now (507c); market price later (509r); full reruns of the policy results accepted (508c).
 - **Refunds (author).** C and D in fund units, A and B choose cash or units; at the unit price; usable for tax at once, sellable after a council vesting period; counted in net worth; liens first. Route C shares paid are not returned. The cap stays. Arbitrage on a stale price is left to the market. 499c rewritten.
 
 ## 2026-12-24

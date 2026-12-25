@@ -1,0 +1,41 @@
+# 508: The new design, rerun in full
+
+- **Status:** unassigned; after 499c and 507c
+- **Agent:** none
+- **Needs:** 499c, 507c
+- **Length:** 3
+- **Asks:** none
+- **Author/date:** K. Ogata with the guru, 2026-12-25
+- **Depends on:** 505c, 500c (merged); 499c; 507c
+- **Read:** `results/488c-confirmation/`, `results/489c-tails/`, `results/505c-area-rule/`, `results/500c-deferred-bills/`
+
+## Goal
+See whether the chosen policy and its safety results still hold under the design as now ruled.
+
+## Decisions (author, 2026-12-25)
+Full reruns to check the updated assumptions are accepted: recent briefs have changed much.
+
+## Design
+1. **Two arms on current main**, so that only the design differs: today's defaults, and the new design (`assessment_rule area`, `route_d_timing reset`, `death_waiver any`, `settlement_floor on`, `lien_refunds on`, refunds in units as 499c and 507c build them). Behaviour inputs (resets, Route B payment, unit take-up and redemption) at one labelled central, with the far ends as extra cells.
+2. 488c's set: the three policies, 37 scenarios, 3 seeds of 1,000 paths. Then 489c's tail size (10,000 paths) on the six worst scenarios of the new arm, re-picked.
+3. **Read out** 488c's frontier and 489c's bounds for both arms, side by side; whether Fast T2 at 40 to 80 is still the recommendation; which levers move the result (one at a time on the central scenarios).
+4. No recalibration of rates; report the receipt gap a recalibration would have to close.
+
+## Touches
+`results/508c-new-design/`, a workflow named `508c-*`. No model change.
+
+## Stages and session budget
+- S1: plan and cost. Push. S2: the runs. S3: report, pull request.
+
+## Acceptance criteria
+- The control arm reproduces the merged studies' cells where they overlap, or the difference is explained.
+- A table of both arms, and a plain list of defaults to switch for the author to rule.
+
+## Checks to run
+The driver's smallest case; `standard-checks` on the pull request.
+
+## Out of scope
+Switching a default; the market price (509r); the papers.
+
+## Open questions
+None.
