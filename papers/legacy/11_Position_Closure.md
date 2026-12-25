@@ -38,7 +38,7 @@ jel:
 | 1.02      | 20 September 2026 | Crosslinks to BEHAV.A §D added: §1.2 and §3 Agrawal cross-base externality passages now point to full seven-part response in (BEHAV.A §D); §4.4 bankruptcy section extended with GOV.B §E mandate gap note for bankruptcy refund procedure |
 | 1.03 | 25 September 2026 | §4.1 substantially expanded: full death settlement sequence, marginal rate dependency problem, provisional $\tau_{Wdeath}$ mechanism, hard reset waiver, soft reset effects, heir basis mechanics, estate administration mandate gap; §5 renamed and generalised to closure bond facility covering death, exit and bankruptcy as procedural variants of one instrument; Glossary updated throughout; §9.5 extended; §10 conclusion updated. Added §4.5: incarceration and criminal forfeiture as a unified treatment; glossary entries for custodial suspension, forfeiture closure, and forfeiture resolution award; §9.3 and §9.5 updated |
 | 1.04 | 30 September 2026 | Bridging facility wording corrected to closure bond facility (keywords, §4.2, §4.4, §8.1); death and bankruptcy documentation gaps restated as implementation matters for the Custodian's administrative department per GOV.B §E.3 (§4.1, §4.4, §5.2, §5.4). |
-| 1.05 | 25 December 2026 | Section 4.4: no debt for a WDT bill. |
+| 1.05 | 25 December 2026 | (CLOSE §4.4): no debt for a WDT bill. |
 
 \newpage
 

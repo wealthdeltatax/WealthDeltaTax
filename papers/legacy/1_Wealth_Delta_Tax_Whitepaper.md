@@ -39,7 +39,7 @@ jel:
 | 1.04 | 20 September 2026 | Crosslinks added: §6 labour dividend paragraph extended with pointer to (LDW) for quantified purchasing power consequences; §9.5 extended with pointer to (FAL) as the falsification counterpart |
 | 1.05 | 25 September 2026 | Crosslinks updated throughout to reflect closure bond facility generalisation: §1.1 bridging facility → closure bond facility (CLOSE §5); §7.3 bridging facility → closure bond facility; §8.1 forward pointer to (CLOSE §4.1.1) added for full inheritance settlement sequence; §8.2 closure bond facility generalised to cover death and bankruptcy as well as exit; §9.4 bridging facility → closure bond facility | 
 | 1.06 | 30 September 2026 | §4.2 governance summary notes that the anti-collusion guarantee is exact under full cohesion of the proposing chambers and weakens as they divide (GOV §3.2). |
-| 1.07 | 25 December 2026 | Section 3.1: payments and refunds excluded from the change; values nominal. Section 3.5: no loss carry-forward. Section 8.2: Route D bills calculated each window and charged at sale; no debt for a WDT bill. |
+| 1.07 | 25 December 2026 | (WP §3.1): payments and refunds excluded from the change; values nominal. (WP §3.5): no loss carry-forward. (WP §8.2): Route D bills calculated each window and charged at sale; no debt for a WDT bill. |
 
 \newpage
 
