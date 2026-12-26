@@ -1,6 +1,6 @@
 # 510c: end-point and area side by side
 
-Levers: `refund_form units` now runs under either `assessment_rule`; `refund_cap_shares` (`received` default, `lower`) with `refund_share_sale` (`never` default, or years). Hand cases: `hand.py` → `hand.md`. Population study: `run.py`; **rerun 51911061050 started, not read** (the first run, 51847627570, is discarded: its `area` cells ran under end-point because the driver did not set the rule).
+Levers: `refund_form units` now runs under either `assessment_rule`; `refund_cap_shares` (`received` default, `lower`) with `refund_share_sale` (`never` default, or years). Hand cases: `hand.py` → `hand.md`. Population study: `run.py`, run 51911061050 (read-out below; `tables.md`). The first run, 51847627570, is discarded: its `area` cells ran under end-point because the driver did not set the rule.
 
 ## Readings taken
 - **End-point floor:** the fund keeps (now + paid and not refunded − start) × tau(now + paid and not refunded), when positive. No hand case in `hand.md` fails it: units never leave the holder with less than today's refunds under end-point. It can only limit a refund.
@@ -28,3 +28,25 @@ The table is in `hand.md`: 16 cases, both rules, four refund forms, today's capi
 ## Limits
 - Hand cases are one holder, one asset, tax in shares, no verification, and the holder knows the future.
 - The sale in "sells half" is cash held outside the asset. A gift's recipient is not followed.
+
+## Population read-out
+
+The two central scenarios (a / b), 3 seeds of 1,000 paths each; 48 cell-seeds. The `today` cells equal 505c's `endpoint` and `area` rows in every model column. Model results under named scenarios, not forecasts.
+
+| | end-point, today's refunds | end-point, units | area, today's refunds | area, units |
+|---|---|---|---|---|
+| receipts net of money refunds, years 1-30, % GDP | 2.79 / 4.67 | 3.08 / 4.75 | 2.44 / 4.17 | 2.74 / 4.25 |
+| years 31-100 | 3.79 / 10.03 | 3.87 / 10.08 | 3.68 / 10.04 | 3.69 / 10.07 |
+| years 101-300 | 6.22 / 39.69 | 6.02 / 39.44 | 6.37 / 41.79 | 6.24 / 41.84 |
+| money refunds as % of tax | 29.6 / 13.0 | 4.1 / 0.9 | 31.6 / 12.3 | 9.9 / 1.4 |
+| paths reaching tier 1, % | 26.8 / 0.9 | 2.3 / 0.0 | 39.3 / 1.7 | 11.8 / 0.0 |
+| retirement year, median | 89 / 68 | 87 / 67 | 91 / 69 | 89 / 69 |
+| fund at year 100, % GDP | 1354 / 1668 | 1383 / 1672 | 1311 / 1641 | 1332 / 1644 |
+| units held, years 101-300, % GDP | 0 | 0.31 / 0.15 | 0 | 0.91 / 0.27 |
+| top 1% share, year 30, % | 14.0 / 13.3 | 13.6 / 13.2 | 14.7 / 14.1 | 14.3 / 14.0 |
+
+- **The two rules are close as whole designs.** Area raises less in years 1 to 30 (by 0.35 to 0.50% of GDP), about the same to year 100, and more after (0.15 to 2.4). It retires 0 to 2 years later.
+- **Units help both rules:** fewer paths reach tier 1, more early money, retirement 0 to 2 years sooner. Unfinished is 0 in every cell. Area holds about two to three times the units.
+- **The lower-of cap changes almost nothing in the population:** the same receipts and retirement year to the figures shown, and the fund at year 300 within 0.1%, sold after 3 years or never. Only Route C tax is in shares, and the model's holders do not game declarations, so this does not measure what the cap stops; the hand cases do.
+
+So on these figures the cap is cheap to add, and the choice between the rules turns on early receipts against later ones and on the hand cases. No rule is chosen here (out of scope).
