@@ -79,7 +79,7 @@ class Stepper:
     def feed(self, repl, wdt, cash, levy, refund, units=None):
         """The waterfall's `feed`: walks year t and fills the year of `wdt` (`cash(t)` reads the walk's columns) and of the fund's receipts `rec` and refunds `ref`."""
         def year(t, rec, ref):
-            self.advance(t, *self.rows(t, repl), *(() if units is None else (units.price[t],)))
+            self.advance(t, *self.rows(t, repl), *(() if units is None else (units.walk_price(t),)))
             wdt[t] = cash(t)
             rec[t] = wdt[t] + levy[t] - refund[t]
             ref[t] = np.maximum(-refund[t], 0.0)
