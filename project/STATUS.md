@@ -12,8 +12,8 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 438c (The model of record) |  |
 | Agent 3 | 514c (What could make holders take units) |  |
-| Agent 4 | 512c (Is there a single winning way to declare) |  |
-| Agent 5 | 515c (Inheritance and gifts against today's syst…) |  |
+| Agent 4 | free |  |
+| Agent 5 | free |  |
 | Agent 6 | 511c (The large pension lien and units in wealth…) | 508c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
