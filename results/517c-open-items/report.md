@@ -61,3 +61,52 @@ The ceiling hardly touches gains around £1m and settles what is taken from tens
 **Cheapest way to find out.** A small study after 508c: 50, 70 and 90% on the two central scenarios under each rule, about the size of 505c. It will not answer the behaviour question.
 
 **Recommendation.** None on the value: it is a judgement about large fortunes more than a fund-safety question. Keep it at or below 100%, and leave 90% as the labelled illustration for 508c.
+
+## 3. Window charges
+
+**What it is.** A household may assess every 1, 2, 3, 5 or 7 years instead of yearly (WDT.md 3.7). Waiting moves cash, and changes what netting within the window catches. The question is whether a longer window costs anything.
+
+**Choices.** No charge. A deferral charge: interest on the delayed amount, symmetric, so a delayed refund grows too. A flexibility levy: an extra per year of window beyond the first, for the freedom itself. Both. (The legacy paper VAL §8 had both, modest, set by the council; it is not a source for the baseline.)
+
+**What changes, and for whom.** A £1m bill due in year 1 and paid in year 5 is worth about £831,000 to the fund at 4.74% a year. With no charge the household keeps that difference; with a 4.74% charge it keeps nothing. A household owed a refund is in the mirror position.
+
+**Known.**
+- With no charge, long windows cost the fund present value (to year 300, against annual): 2.3% for 2 years, 4.6% for 3, 8.7% for 5, 12.3% for 7 (446c, discounted at 4.74%). At a 2% discount rate the gaps are 1.0 to 5.8%.
+- The fund breaks even with a charge equal to its return (4.74% real), or about 3.5 to 3.6% plus a levy of 0.5% per extra year.
+- A single holder gains from a 7-year window 35% of the honest tax on a jump under end-point, 24% under area (502c).
+- Long windows also help: they cut the peak refund in a crash (from 29% of GDP annual to 14% mixed and 5% all 5-year, one fall scenario, a), and the charge does not undo this.
+- Taken as tested, windows did not create a reserve breach.
+
+**Not known.** Who would elect which window. How households would pay the charge: the model moves only the cash, and their wealth does not feel the deferral. 446c predates the area rule as a tested choice.
+
+**Cheapest way to find out.** No study is needed to fix the principle. The rate can be set from 446c's break-even; the levy needs real election data.
+
+**Recommendation.** A symmetric deferral charge at the time value of money, and no flexibility levy until there is election data. It removes the cost to the fund without penalising the window itself. The rate to name is the open part: the fund's expected return (4.74% in the model) makes the fund whole; a safe or borrowing rate would not.
+
+## 4. The start-up source
+
+**What it is.** The fund starts empty. Refunds can fall due before receipts have built it, and units cannot be priced on an empty long reserve.
+
+**Choices.** A government loan; a private loan; a government grant; donations; a one-off tax; or no seed.
+
+**What changes, and for whom.**
+- **Loan** (the model): 5% of GDP over 20 years at 1.5% real costs the government about 0.29% of starting GDP a year. Taxpayers generally carry it; the fund holds it back from releases until repaid.
+- **Grant:** the same cash and no repayment from the fund. The cost falls on the same public purse, only without a schedule.
+- **Private loan:** dearer, and the lender ranks against the fund.
+- **Donations:** no cost to taxpayers, no reliable size, and a question of influence.
+- **One-off tax:** falls on those taxed at the start. It also sits awkwardly with WDT.md 1.3 ("no one-off levy on existing wealth"), though 6.3 lists it as a possibility: one of the two lines needs a word.
+
+**Known** (507c, area rule, units on):
+
+| loan, % of GDP | 2 | 5 | 20 | 50 |
+|---|---|---|---|---|
+| taxes retired, median year (a / b) | 89 / 69 | 88 / 68 | 84 / 66 | 78 / 63 |
+| tier 1 paths, a, % | 11.5 | 11.6 | 11.6 | 12.1 |
+
+A bigger loan barely changes safety. The earlier retirement is flattered, because the loan's cost is not charged against it. Public funds abroad have started with about 0.2 to 1.8% of GDP (OA-20261208-10); none of them promises refunds of this kind.
+
+**Not known.** The smallest seed that works on the new design, and what happens with none.
+
+**Cheapest way to find out.** One extra cell in a later study: loan 0 and 2% on the two central scenarios.
+
+**Recommendation.** Leave it open in the papers: name the need and the options, and label 5% as the model's assumption. Nothing to rule now.
