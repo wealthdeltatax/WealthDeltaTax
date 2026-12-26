@@ -200,7 +200,8 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
         th = _threshold(il, W0, w, V, P, L, a1, asset) * TH.row(ph, t - 1, L, V)   # the threshold's factor: the index x the path's phase (298c; ones when fixed)
         mu = None if mm is None else TH.row(mm, t - 1, L, V)                # 399c: the rate multiplier of the year (None: off)
         rf = _scaled(rate_fn, mu)
-        pay = W0 >= wmin * th
+        u0 = K.unit_value(book)                             # 519c: the payer and base records count the units held; the walk's own W0 does not
+        pay = W0 + u0 >= wmin * th
         gr = np.tile(np.repeat(g[t - 1], L), V)
         if claim_phi > 0: out['claim'][t - 1] += agg(K.refund_claim(book, rf, th, W0, claim_phi))
         pt, xv, hv, lv, dv, ass = (np.zeros(N) for _ in range(6))
@@ -247,7 +248,9 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
                 _block(book, hook, s, N, end)
         if t in snap: out['type_wealth'][t] = (book.family_true() + book.pen + K.unit_value(book)).reshape(V // np_, np_, P, L)
         W1 = W0 * (1.0 + gr) * (1.0 - c) if hook is None else hook.grown(W0, gr)
-        pay1 = W1 >= wmin * th
+        pay1 = W1 >= wmin * th                              # without units: wgain, the identity's gain
+        u1 = u0 if book.price_given else u0 * (1.0 + gr)     # 519c: the units after the year's growth; a struck price already carries it
+        payu = W1 + u1 >= wmin * th
         rate1 = np.asarray(rf(W1 / th), float)
         if tap: tap.year(None, t, W0, pt)
         pt = np.where(np.abs(pt) < 1e-12, 0.0, pt)
@@ -271,8 +274,8 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
         if 'tax_entrants' in out: out['tax_entrants'][tt] += agg(np.where(pay & ~prev & (pt > 0), pt, 0.0))
         out['exits'][tt] += cnt(prev & ~pay)
         out['fall_through'][tt] += agg(np.where((pt < 0) & prev & ~pay, -pt, 0.0))
-        out['wbase'][tt] += agg(np.where(pay1, W0, 0.0))
-        out['wtau'][tt] += agg(np.where(pay1, W0 * rate1, 0.0))
+        out['wbase'][tt] += agg(np.where(payu, W0 + u0, 0.0))
+        out['wtau'][tt] += agg(np.where(payu, (W0 + u0) * np.asarray(rf((W1 + u1) / th), float), 0.0))
         if hook is not None:
             out['wgain'][tt] += agg(np.where(pay1 & (W0 > 0), rate1 * np.maximum(W1 - W0, 0.0), 0.0))
         if hh:
@@ -363,7 +366,8 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
             W0 = book.family_true() + book.pen                                          # the assessed base: units plus the pension balance (zero in the legacy arm)
             th = _threshold(il, W0, w, 1, P, L, a1, asset) * TH.row(ph_t, t - 1, L)
             rf = _scaled(rate_fn, None if mm is None else TH.row(mm, t - 1, L))
-            pay = W0 >= wmin * th
+            u0 = K.unit_value(book)                                                     # 519c: the payer and base records count the units held; the walk's own W0 does not
+            pay = W0 + u0 >= wmin * th
             gr = np.repeat(g[t - 1], L)
             if claim_phi > 0: out['claim'][t - 1] += agg((1.0 if f is None else f) * K.refund_claim(book, rf, th, W0, claim_phi))
             pt, xv, hv, lv, dv, ass = (np.zeros(n) for _ in range(6))
@@ -406,7 +410,9 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
                 hook.settle(book)                                                           # and at the horizon (132c)
             if t in snap: out['type_wealth'][t][i // n_phase, i % n_phase] = (book.family_true() + book.pen + K.unit_value(book)).reshape(P, L)
             W1 = W0 * (1.0 + gr) * (1.0 - c) if hook is None else hook.grown(W0, gr)   # wealth after growth and flow, before tax (read after the year: the household hook sets it in the step)
-            pay1 = W1 >= wmin * th
+            pay1 = W1 >= wmin * th                              # without units: wgain, the identity's gain
+            u1 = u0 if book.price_given else u0 * (1.0 + gr)     # 519c: the units after the year's growth; a struck price already carries it
+            payu = W1 + u1 >= wmin * th
             rate1 = np.asarray(rf(W1 / th), float)                                    # the kernel reads the rate at the new wealth
             if tap: tap.year(i, t, W0, pt)
             pt = np.where(np.abs(pt) < 1e-12, 0.0, pt)
@@ -433,8 +439,8 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
             if 'tax_entrants' in out: out['tax_entrants'][tt] += agg(np.where(pay & ~prev & (pt > 0), pt, 0.0))
             out['exits'][tt] += cnt(prev & ~pay)
             out['fall_through'][tt] += agg(np.where((pt < 0) & prev & ~pay, -pt, 0.0))
-            out['wbase'][tt] += agg(np.where(pay1, W0, 0.0))
-            out['wtau'][tt] += agg(np.where(pay1, W0 * rate1, 0.0))
+            out['wbase'][tt] += agg(np.where(payu, W0 + u0, 0.0))
+            out['wtau'][tt] += agg(np.where(payu, (W0 + u0) * np.asarray(rf((W1 + u1) / th), float), 0.0))
             if hook is not None:                                                           # the pre-tax gain the rate applies to, by line (the identity's I3 reads it under the household hook)
                 out['wgain'][tt] += agg(np.where(pay1 & (W0 > 0), rate1 * np.maximum(W1 - W0, 0.0), 0.0))
             if hh:
