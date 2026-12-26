@@ -125,3 +125,16 @@ def test_auctions_raise_what_honest_and_low_declarers_pay():
     for more in (dict(), dict(declaration=dict(alpha=0.5))):
         off, on = (walk(route_d_auctions=v, **more) for v in ('off', 'on'))
         assert total(on, 'tax') > total(off, 'tax')
+
+
+def test_a_cash_refund_pays_the_pension_lien_before_any_cash_reaches_the_classes():
+    """The household hook at a death (reconcile calls `_pay`): a refund of 37.5 against a lien of 30 leaves 7.5 for the classes."""
+    from model_v3.runner import arm as ab
+    h = ab.HouseholdHook.__new__(ab.HouseholdHook)
+    h.book = book(lien_refunds=True)
+    zero = np.zeros(1)
+    h.PL, h.PK, h.PG, h.T, h.new, h.set_c = np.array([30.0]), zero, zero, zero, zero, zero
+    q = dict(property=zero + 40.0, net_financial=zero + 60.0, physical=zero, pension=zero + 10.0, debt=zero)
+    h.rcv = {k: zero for k in ab.CLASSES[:3]}
+    q1 = h._pay(q, np.array([-37.5]))
+    assert h.PL[0] == 0.0 and sum(q1[k][0] for k in ab.CLASSES[:3]) == pytest.approx(107.5)
