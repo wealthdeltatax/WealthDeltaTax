@@ -12,7 +12,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 
 ## 2. Principles
 2.1 The calculation is mechanical and reads no intent. Dishonest behaviour still exists as a concern: what matters is behaviour that makes a taxpayer richer at the state's expense.
-2.2 An assessment uses the last assessment (with the totals carried on it) and this year's figures. No history of the rates each person has paid.
+2.2 Each assessment uses the previous assessment record and the current submission to calculate the change in net worth. Historical assessment records are preserved in an encrypted, authenticated form controlled by the taxpayer, with independent backup and recovery arrangements. The administrator authenticates what was submitted, but does not need routine access to the underlying history. Disclosure may be required by a body with appropriate jurisdiction, such as during a fraud investigation. Historical tax rates paid are not used in the calculation.
 2.3 No way of declaring should be the winning one across holdings and futures. Some holders gain in some futures.
 2.4 Judged against today's system, not against a perfect tax.
 2.5 Fund units give their holders a stake in the fund's health. The alignment is partial: not everyone holds them.
