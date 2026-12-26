@@ -1,6 +1,6 @@
 # 515: Inheritance and gifts against today's system across the wealth distribution
 
-- **Status:** ready; agent 5 (author, 2026-12-26)
+- **Status:** done; PR 333 merged and retired 2026-12-26
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1

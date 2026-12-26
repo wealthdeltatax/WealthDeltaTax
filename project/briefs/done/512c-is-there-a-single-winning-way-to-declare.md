@@ -1,6 +1,6 @@
 # 512: Is there a single winning way to declare
 
-- **Status:** ready; agent 4
+- **Status:** done; PR 332 merged and retired 2026-12-26
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2
