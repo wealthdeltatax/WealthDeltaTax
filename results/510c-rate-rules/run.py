@@ -24,7 +24,7 @@ def cells():
 
 
 def design_levers(c):
-    return {**S.LEVERS(c), **FORMS[c['refunds']]}                                     # S.LEVERS sets assessment_rule from the cell
+    return {**S.LEVERS(c), **FORMS[c['refunds']], 'assessment_rule': c['rule']}         # S.LEVERS is the engine's own: it does not set the rule
 
 
 def setup(*a, **k):
