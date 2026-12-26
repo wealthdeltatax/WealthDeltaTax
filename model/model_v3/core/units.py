@@ -79,6 +79,10 @@ class Units:
         if t:
             self.growth[t] = self.n * (self.price[t] - self.price[t - 1])
 
+    def walk_price(self, t):
+        """(P,) the price the walk trades at in year t: 0 where there is none (511c: the floor only keeps this ledger's division finite, no unit is issued at it)."""
+        return np.where(self.no_price[t], 0.0, self.price[t])
+
     def settle(self, t):
         """(P,) the claim after the year's issues and payments."""
         self.n = self.n + (self.issued[t] - self.paid[t] - self.redeemed[t]) / self.price[t]

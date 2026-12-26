@@ -1,0 +1,29 @@
+# 511c: three 507c cells again after the 511c fixes (results/511c-units-fixes/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with [r511] in the head commit message.
+name: 511c units fixes study
+run-name: ${{ inputs.by || 'code' }} 511c units fixes study
+on:
+  push:
+    branches: ['code/511*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-511c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r511') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  cells:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r511]')
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 511c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/511c-units-fixes/run.py --groups 6 --group ${{ matrix.group }} --workers 1 --fresh --out out
+      out_dir: out
+      artifact: ${{ format('511c-cells-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 120
+      print: meta.json manifest.json rows.csv series.csv
+      print_max_kb: 3000
