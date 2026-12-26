@@ -1,6 +1,6 @@
 # The Wealth Delta Tax: what it is doing
 
-**Draft 5, 26 December 2026.** A structure for future papers, with the author's corrections of draft 1 (OA-20261226-06 to -08). Built from recent rulings and briefs; the legacy papers are not used as a source. Where a line points to one by its short name, that is where the topic is described until the new papers replace it. Correct by point number. It takes over from the loose project documents once the author says it is right.
+**Baseline, 26 December 2026.** A structure for future papers, with the author's corrections of draft 1 (OA-20261226-06 to -08). Built from recent rulings and briefs; the legacy papers are not used as a source. Where a line points to one by its short name, that is where the topic is described until the new papers replace it. Correct by point number. The author took it as the baseline on 26 December; it takes over from the loose project documents.
 
 Marks: **[council]** a setting the council holds, **[model]** an assumption made so the model can run, **[testing]** under study, **[open]** not decided.
 
@@ -51,7 +51,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 
 ## 5. Refunds
 5.1 A fall in net worth is refunded, within the cap, the floor and the route's rules. Liens are reduced first.
-5.2 A and B choose cash or units. C gets units. D chooses after a sale, hard reset or death auction, and gets units after a soft reset.
+5.2 A and B choose cash or units. C gets units. D chooses after a sale, hard reset or death auction, and gets units after a soft reset. If units have no price (L empty), the refund is paid in cash under the same cap.
 5.3 Cap: refunds never exceed what the fund received from that person. For Route C, shares not yet sold count at the lower of their value when received and at the refund.
 5.4 Floor: the fund keeps at least F(current net worth + tax paid and not refunded) - F(start), F being the area under the marginal-rate curve and start the earlier low.
 

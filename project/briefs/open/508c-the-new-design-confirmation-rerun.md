@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 6 (author, 2026-12-26); second of the chain, after 511c in the same session
 - **Agent:** 6
-- **Needs:** 511c
+- **Needs:** 511c, 516c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-25
@@ -41,6 +41,8 @@ The start-up loan's size is the author's pick after 507c; 507c proposes the term
 - New design arms: `refund_cap_shares lower`; the start-up loan is 5% of GDP, and fund top-ups and surplus releases keep back what is unrepaid.
 - One added cell on the two central scenarios: Route D auctions at 20% a year. Report receipts, tiers and what 506c measured as the trade-off (smaller largest gain, smaller cost of declaring low).
 - Report unit refunds sold at (1 - d), d = 0, 10, 20 and 30% (509r), computed from the saved series; the fund's books do not change (author, 26 December).
+
+**Wait for 516c (author, 2026-12-26):** S1, the plan, may go ahead. Do not start S2's runs until 516c has reported and any fault it finds is fixed or ruled.
 
 ## Touches
 `results/508c-new-design/`, a workflow named `508c-*`. No model change.

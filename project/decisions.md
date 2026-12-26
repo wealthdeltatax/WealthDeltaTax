@@ -4,6 +4,8 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-26
 
+- **A unit refund with no unit price is paid in cash (author, on 511c),** under the same cap.
+- **`project/WDT.md` is the baseline (author):** it matches the author's understanding. 508c's runs wait for a check of the code against it (516c); 517c sets out its open items.
 - **High grandfathered declarations (author):** the tested cases are extreme and are what the independent valuation bodies are there to catch; the bounds are stated in `project/WDT.md` 10.2.
 - **Topics left to the legacy papers until rewritten (author):** leaving the country (CLOSE), trusts and charities (CORP.A), the council's constitution (GOV), valuation rules (VAL), pilot and launch (PHASE1).
 - **Area against end-point is open again (author, OA-20261226-06; replaces "area rule confirmed" of 25 December).** Neither is the settled default. 508c already runs both.
