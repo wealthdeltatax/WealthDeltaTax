@@ -32,3 +32,17 @@ The current design where it has moved past the legacy papers, which are not edit
 - Units pay tax at the unit price at once. Redemption for cash waits for a council vesting period and is deferred, and counted, if L cannot pay. Units count in the holder's net worth.
 - The market price is left to the market (509r, later).
 - The fund starts with a loan the government owes, paid in as capital; its cost counts against tax relief. Size and term are swept.
+
+## Known residuals
+Accepted, so not to be argued again without new evidence. The author has made this case several times.
+
+**Holding an old declared value (self-declared assets).** An owner keeps declaring the old figure and pays on the whole rise at sale, reset or death: the same tax, later, with no interest (502c: worth 34% of it over ten years, 74% over thirty, at 4.74%).
+
+- The state cannot tell an asset that has not grown from one whose growth is hidden, and a rule against the second would hit the first.
+- The owner can use only the declared figure in the open: the register shows it to lenders and counterparties, it reads as a poor investment, and borrowing far above it is a signal for a valuation flag (the check of last resort).
+- Cash and other observable returns are taxed as usual.
+- It takes an owner who does not need the balance sheet to grow, does not use the asset's full value for credit, and can wait decades, with no assurance the value will still be there.
+- The full tax is collected in the end; today a capital gain held to death is never taxed.
+- **The case to watch:** a wealthy holder with liquid wealth elsewhere who leaves a long-held, unborrowed family company, estate or collection flat. How many large holdings look like that is unknown.
+
+The corrective auction's optional council time charge stands as ruled; no charge is added for late declaration as such.
