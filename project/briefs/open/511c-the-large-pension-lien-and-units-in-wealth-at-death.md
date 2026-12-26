@@ -1,7 +1,7 @@
 # 511: The large pension lien and units in wealth at death
 
-- **Status:** ready; agent 3 (on the 507c branch, after merging main)
-- **Agent:** 3
+- **Status:** ready; agent 6 (author, 2026-12-26); from main once 507c (PR 329, which must be merged first) is merged; first of the chain 511c, 508c
+- **Agent:** 6
 - **Needs:** none
 - **Length:** 1
 - **Asks:** none
@@ -17,7 +17,7 @@ Remove two faults before 508c runs the new design.
 2. `death_wealth` and `type_wealth` include units held at the unit price.
 
 ## Touches
-The files above, their tests, `project/brief-suggestions.md` (your two entries). Work on `code/507c-fund-units` if PR 329 is unmerged, so both ship in it.
+The files above, their tests, `project/brief-suggestions.md` (your two entries). Chain: branch `code/511-faults-and-rerun`; open a pull request after 511c, then carry on with 508c on it (from `main` if merged meanwhile). Never a second pull request on top.
 
 ## Stages and session budget
 One stage.

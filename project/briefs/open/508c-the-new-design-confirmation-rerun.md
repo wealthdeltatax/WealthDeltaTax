@@ -1,6 +1,6 @@
 # 508: The new design, rerun in full
 
-- **Status:** ready; agent 6 (after 507c and 511c)
+- **Status:** ready; agent 6 (author, 2026-12-26); second of the chain, after 511c in the same session
 - **Agent:** 6
 - **Needs:** 507c, 511c
 - **Length:** 3

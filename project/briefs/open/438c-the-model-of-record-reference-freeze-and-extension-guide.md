@@ -1,8 +1,8 @@
 # 438: The model of record: reference, freeze and extension guide
 
-- **Status:** hold; assigned to agent 6 (author, 2026-12-17); suspended 2026-12-21 (author): no freeze until the whole design and its outputs are settled (488c, the confirmation run); then reworked
-- **Agent:** 6
-- **Needs:** none
+- **Status:** hold; agent 2 (author, 2026-12-26); after 508c and the author's ruling on the defaults
+- **Agent:** 2
+- **Needs:** 508c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17

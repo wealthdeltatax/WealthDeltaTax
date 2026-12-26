@@ -4,6 +4,10 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-26
 
+- **Declaring high at the grandfathered opening is a known residual (author).** Only conventional valuation standards regulate it; accepted as part of bootstrapping and as a concession to existing wealth.
+- **Detection is a cost, not a free remedy (author):** money, a worse relation between state and taxpayer, and strategic use by either side.
+- **Assignments (author):** agent 6 takes 511c then 508c; agent 4 512c; agent 5 513c; agent 2 509r then 438c; agent 3 514c (new, after 508c).
+
 - **Refund cap is lower-of (author):** unsold shares count at the lower of receipt and value now. 508c runs it.
 - **Start-up loan (author):** 5% of GDP; fund top-ups and surplus releases keep back what is unrepaid.
 - **The declaration test (author).** "Honest revenue" has no basis: it assumes every true value is known. The test is that no one way of declaring is the right one whatever is held and whatever happens. Some holders will gain in some futures; today any dishonesty pays. 512c.

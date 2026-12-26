@@ -1,6 +1,6 @@
 # 509: The market price of fund units
 
-- **Status:** ready; agent 2 (author released it, 2026-12-26)
+- **Status:** ready; agent 2 (author, 2026-12-26); queued after its present work
 - **Agent:** 2
 - **Needs:** 507c
 - **Length:** 2

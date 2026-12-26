@@ -22,7 +22,8 @@ Test the author's standard: under today's taxes declaring low, or not at all, pa
 4. **Verdict per strategy:** pays in every future; pays in most (name where it fails); depends on what happens. List any strategy that needs knowledge or control the holder would not normally have.
 5. **Today's system,** same strategies and futures: capital gains tax, inheritance tax, gifting; once with no detection and once with stated detection and penalties, sources cited. Give the WDT the same two readings.
 6. Beside each, what the state collects more or less, for information; no pass band.
-7. Say first, and test hardest: 506c found declaring high at a grandfathered opening gains up to 29% on two central scenarios. Does it pay in every future? If any strategy does, say what would end it, without building it.
+7. **Accepted residual (author, 2026-12-26): declaring high at the grandfathered opening.** Only conventional valuation standards regulate it: a known concession to existing wealth so that it joins, part of the bootstrapping phase. Show its row, marked accepted; it does not count against the test, and no remedy is proposed.
+8. **Detection is not free (author).** The first reading is with no active detection. The reading with detection states what it costs: money, a more adversarial relation between state and taxpayer, and that either side can use it strategically.
 
 ## Touches
 `results/512c-declaration-test/`; no model change (hand cases on the kernel, as `hand.py`; a `512c-*` workflow only if population runs are needed).

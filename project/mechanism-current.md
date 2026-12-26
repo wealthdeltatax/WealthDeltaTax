@@ -46,3 +46,5 @@ Accepted, so not to be argued again without new evidence. The author has made th
 - **The case to watch:** a wealthy holder with liquid wealth elsewhere who leaves a long-held, unborrowed family company, estate or collection flat. How many large holdings look like that is unknown.
 
 The corrective auction's optional council time charge stands as ruled; no charge is added for late declaration as such.
+
+**Declaring high at the grandfathered opening.** A high opening value lowers later tax (506c: up to 29% more at death in the two central scenarios). Only conventional valuation standards regulate it. Accepted (author, 26 December) as the price of bringing existing wealth in during bootstrapping.
