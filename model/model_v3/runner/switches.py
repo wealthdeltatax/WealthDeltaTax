@@ -1,7 +1,6 @@
 """
 switches.py -- the household arm's labelled scenario switches (model v3, brief 138c)
-=====================================================================================
-Layer 3.6: numpy only; `arm.build` calls it. A switch is a scenario axis, never a central case, and its default leaves every output as it was. The arm dict names the setting.
+==============================================================================Layer 3.6: numpy only; `arm.build` calls it. A switch is a scenario axis, never a central case, and its default leaves every output as it was. The arm dict names the setting.
 
 `fund_return`: what the public fund earns. `safe` (default) is the household arm's stand-in, the net financial class return (a low case, no register row); `market` credits every class of the fund, and the
 levy's safe share, at the year's market return of the path (the legacy arm's fund return), so P6, M1c and the long M1 net read as a range across both settings.
@@ -11,6 +10,8 @@ Brief 139c adds the register-read scenario values (all (J) rows, `inputs.md`): `
 The housing gain is read from I-D1o (central) in `arm.household_inputs`. `scenario` states each in the run record.
 """
 import numpy as np
+
+from model_v3.core import units as un
 
 FUND = ('safe', 'market')
 MARKET_LABEL = "the path's market return, like the legacy arm (a labelled scenario value: the fund_return axis, the high case)"
@@ -181,6 +182,8 @@ def settlement(levers):
         raise ValueError(f'refund_form is today or units, refund_start entry or low, refund_unit_share in [0, 1]: {form!r}, {start!r}, {share!r}')
     if form == 'units':
         out.update(refund_units=True, unit_share=float(share), unit_start=start)
+    if un.holders(levers):
+        out['holders'] = un.holders(levers)
     cap, sale = levers.get('refund_cap_shares', 'received'), levers.get('refund_share_sale', 'never')
     if cap not in ('received', 'lower') or not (sale == 'never' or (isinstance(sale, int) and not isinstance(sale, bool) and sale >= 0)):
         raise ValueError(f'refund_cap_shares is received or lower, refund_share_sale never or a whole number of years: {cap!r}, {sale!r}')

@@ -33,6 +33,7 @@ LAYER = {   # architecture.md 5.1; one module a line, sorted (407c)
     'core/stepping': 1.25,
     'core/support': 3,
     'core/threshold': 1,
+    'core/units': 0.5,
     'core/waterfall': 1.5,
     'core/window': 1,
     'out/assemble': 5,

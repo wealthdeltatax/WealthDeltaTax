@@ -112,6 +112,7 @@ def check(cfg):
     cfg.pop('l_bound', None)                                                          # 349c: bound_setting's value, read by waterfall_fund
     cfg.pop('l_less', None)                                                           # 498c: less_setting's k, read by waterfall_fund
     cfg.pop('return_size', None)                                                      # 401c: return_size_setting's dict, read by waterfall_fund
+    cfg.pop('units', None)                                                            # 507c: the units ledger (core/units.py), read by waterfall_fund
     cfg.pop('s_return', None)                                                        # 495c: fund_switches.short_return's dict, read by waterfall_fund
     cfg.pop('return_shift', None)                                                    # 480c: scenarios.shift_setting's fraction, read by waterfall_fund
     cfg.pop('reserve_gdp', None)                                                      # 320c: unit_setting's share, read by waterfall_fund
@@ -216,6 +217,9 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         rc['D_full'] = z()
     Sr = z() if sret else None                                                        # 497c: the rate S earned each year, for revenue.py's M1c
     S, L, U, Uo = np.zeros(P) + S0, np.zeros(P) + L0, np.zeros(P), np.zeros(P)
+    uc = (cfg or {}).get('units')                                                      # 507c: None (off) or a units.Units
+    if uc is not None:
+        L = L + uc.capital                                                            # the government's loan, paid into L as capital
     rg = (cfg or {}).get('regime')                                                    # 339c: None (rule), or dict(mode backstop | capped, ...) with the year's levy receipts `levy` (T, P) added by revenue.revenue
     bk, cp = bool(rg) and rg['mode'] == 'backstop', bool(rg) and rg['mode'] == 'capped'
     if bk and rg['ceil'] is not None and gdp is None:
@@ -236,9 +240,15 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     pol = getattr(hook, 'policy', None)                                                  # 481c: the council's priority rule (None: off)
     hooks = hooks + [pol.release_hook()] if pol and pol.share else hooks
     for t in range(T):
+        if uc is not None:
+            uc.strike(t, L, r[t])                                                        # assessment day: before the walk's year
         if feed:
             feed(t, rec, ref)
             A[t], lA[t], st[t] = (x[t] for x in targets(True))
+        if uc is not None:
+            Uv = np.maximum(uc.settle(t), 0.0)                                           # 507c: the outside holders' claim on L
+            L = L - uc.redeem(t, L)                                                       # redemptions after vesting, from L only
+        free = (lambda x: x) if uc is None else (lambda x: x - Uv)
         y.S, y.L, y.earned, y.saved = S, L, r[t], 0.0
         run_hooks(hooks, 'open', t, y)                                                    # 411c/412c the levy, 401c/413c the return, 410c the paydown: the opening fund retires debt, the interest saved is cash of the year
         earned, saved = y.earned, y.saved
@@ -277,13 +287,13 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         need = np.maximum(Snt - S, 0.0)
         dS = np.minimum(c, need)
         S, c = S + dS, c - dS
-        tS = np.minimum(L, need - dS)
+        tS = np.minimum(L if uc is None else np.maximum(L - np.maximum(Uv, uc.owed[t]), 0.0), need - dS)   # 507c: the S top-up takes neither the unrepaid loan nor what backs the units
         S, L = S + tS, L - tS
         Fl = fr.ceiling(flow, t, L, None if gdp is None else gdp[t], rc['L'][:t]) if flow else None                # 396c: the year's flow ceiling, known before the council observes
         if pol:
-            hook.look(t, S, L, A[t], Snt, rec[t] - ref[t], r, gdp, o, (rc['dL_refund'][t - 1] > TOL) | (rc['unpaid'][t - 1] > TOL) if t else np.zeros(P, bool))
+            hook.look(t, S, free(L), A[t], Snt, rec[t] - ref[t], r, gdp, o, (rc['dL_refund'][t - 1] > TOL) | (rc['unpaid'][t - 1] > TOL) if t else np.zeros(P, bool))
         if hasattr(hook, 'observe'):                                                      # 364c: the proactive council reads the year's cash, L and its own D before the replaced revenue is paid
-            hook.observe(t, c, S, L) if Fl is None else hook.observe(t, c, S, L, flow=Fl)
+            hook.observe(t, c, S, free(L)) if Fl is None else hook.observe(t, c, S, free(L), flow=Fl)
         K = None
         if ax:
             K = ax.floor(t, U + Uo, cost)
@@ -305,7 +315,10 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
             tgt = D + Uc                                                                  # 396c: the carried refused part joins the target (not D: the council's record is unchanged)
             pay = np.minimum(c, tgt)
             c = c - pay
-            want = np.minimum(L if K is None else np.maximum(L - K, 0.0), tgt - pay)          # 431c: the ring-fence K is for refunds only
+            room = L if K is None else np.maximum(L - K, 0.0)
+            if uc is not None:
+                room = np.maximum(room - Uv, 0.0)                                         # 507c: nor may it spend what backs the units
+            want = np.minimum(room, tgt - pay)                                            # 431c: the ring-fence K is for refunds only
             if K is not None:
                 ax.held(t, np.minimum(L, tgt - pay) - want)
             rL = want if Fl is None else np.minimum(want, Fl)                             # 396c: the flow ceiling limits what L pays
@@ -315,21 +328,24 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
 
         def refill():                                                                     # 6: L to its target from the residual
             nonlocal c, L
-            dL = np.minimum(c, np.maximum(Lt - L, 0.0))
+            dL = np.minimum(c, np.maximum(Lt - free(L), 0.0))
             L, c = L + dL, c - dL
 
         if swap56:
             refill(); pay, rL, unmet = replace()
         else:
             pay, rL, unmet = replace(); refill()
-        C = Snt + Lt
+        C = Snt + Lt if uc is None else Snt + Uv + np.maximum(Lt, uc.owed[t])          # 507c: neither the units' backing nor the unrepaid loan is surplus
         sur = np.maximum(0.0, S + L + c - C) if cap_on else c
         if bk:
             sur = sur - np.minimum(sur if ax is None else ax.share * sur, GD)         # the surplus the cuts may use is what is left after the government's claim
         planned, extra = hook.after(t, c, S, L, sur, Snt, Lt)      # 7 is 208c's; the planned draw is cash, then L, recorded apart
         pp = np.minimum(c, planned)
         c = c - pp
-        pl = np.minimum(L if K is None else np.maximum(L - K, 0.0), planned - pp)
+        room = L if K is None else np.maximum(L - K, 0.0)
+        if uc is not None:
+            room = np.maximum(room - Uv, 0.0)
+        pl = np.minimum(room, planned - pp)
         if K is not None:
             ax.held(t, np.minimum(L, planned - pp) - pl)
         if Fl is not None:                                                                # 396c: the planned draw takes what room the replacement left; the refused part is carried
@@ -352,12 +368,15 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         if not cap_on:
             L = np.maximum(L - used - rep, 0.0)
         vars(y).update(S=S, L=L, Snt=Snt, Lt=Lt, U=U, Uo=Uo, Dq=Dq, D=D, cost=cost, planned=planned)
+        if uc is not None:
+            back = Uv + np.maximum(uc.owed[t] - Lt, 0.0)                                 # 507c: the release hooks see only the L that is free
+            y.L = L - back
         run_hooks(hooks, 'release', t, y)                                                 # 336c, 361c, 391c: L above the cap is released
-        L = y.L
+        L = y.L if uc is None else y.L + back
         if ax:
             ax.close(t, hook, planned)
         live = A[t] > 0 if d['s_b'] is None else (Snt > 0) | (Lt > 0)                   # 351c B1: with s_b the S target does not depend on A, so a window of non-positive net receipts is still live
-        sok, lok = live & (S >= Snt - TOL), live & (L >= Lt - TOL)
+        sok, lok = live & (S >= Snt - TOL), live & (free(L) >= Lt - TOL)
         s_fill = np.where((s_fill == 0) & sok, t + 1, s_fill)
         l_fill = np.where((l_fill == 0) & lok, t + 1, l_fill)
         both = np.where((both == 0) & sok & lok, t + 1, both)
@@ -386,6 +405,8 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     if fl is not None:
         out.update(fl)                                                                    # 396c: the year's refused part, the balance carried, the ceiling (T, P); present only with the rule
     out.update({f'{k}_year': v for k, v in ev.items()}, **{f'{k}_n': v for k, v in evn.items()}, **{f'{k}_flag': v for k, v in evf.items()})
+    if uc is not None:
+        out.update(uc.result())
     return out
 
 

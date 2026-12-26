@@ -144,7 +144,7 @@ class Book:
 
     def __init__(self, n, V0, alpha0=None, has_cv=False, b_mode='sale', c_cap='units', verify_down='allow',
                  r_def=0.0, inc_allow=0.0, d_timing='annual', d_resets='death', death_waiver='none', waiver_years=5, forced_lien=False, floor=False,
-                 lien_refunds=False, refund_units=False, unit_share=0.0, unit_start='entry', cap_shares='received', share_sale=None):
+                 lien_refunds=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None):
         if refund_units and b_mode == 'income':
             raise ValueError("refund_units is not built for b_mode 'income'")
         if unit_start not in ('entry', 'low') or not 0.0 <= unit_share <= 1.0:
@@ -209,6 +209,10 @@ class Book:
         self.share_sale, self.cut = share_sale, z()                                  # what the cap loses on the shares received: unsold below receipt, sold below (or above) it
         self.tr_R, self.tr_p, self.sold = (np.zeros((n, SHARE_YEARS), np.float32), np.ones((n, SHARE_YEARS), np.float32), z()) if lower else (None, None, None)
         self.U, self.price, self.Up = z(), z() + 1.0, z()    # 499c: fund units held, their price, their value at the last assessment
+        self.lien_room, self.to_lien = z(), z()              # 507c lien_refunds: the pension lien a unit refund may pay down (the household hook sets it) and what it has paid, not yet taken off
+        self.holders, self.u_redeemed, self.vint = holders, z(), []   # 507c: units.holders' dict or None; cumulative value redeemed; units issued in each of the last vesting_years years
+        self.asset_p = z() + 1.0                             # 510c: what a share received in tax is worth, moving with the path's return; the fund's unit price (507c) is not an asset's price
+        self.price_given = False                             # 507c: the fund strikes the price (revenue.run_lines sets it each year); off, it moves with the path's return
         self.start, self.keep = None, z()                    # 499c: the floor's starting wealth (set at the first assessment) and what the fund keeps
         self.u_issued, self.u_paid = z(), z()                # 499c: cumulative value of units passed to the holder and paid back as tax
         self.pg_lien = False               # 425c: the household arm's pension_gain_lien switch (set by the hook): assess hands the tax no route can carry to cap_cb
@@ -271,10 +275,10 @@ def _room(book):
 
 def _share_cut(book):
     """510c: this year's `cut`, the share envelope EC less what the shares not yet refunded count for: the tranches `share_sale` years old are sold at the year's price (into `sold`), the unsold count at the lower of receipt and now."""
-    k, p = book.t + 1, book.price[:, None]
+    k, p = book.t + 1, book.asset_p[:, None]
     old = book.t - book.share_sale if book.share_sale is not None else -1
     if old >= 0:
-        book.sold = book.sold + book.tr_R[:, old] * (book.price / book.tr_p[:, old])
+        book.sold = book.sold + book.tr_R[:, old] * (book.asset_p / book.tr_p[:, old])
         book.tr_R = book.tr_R.copy()
         book.tr_R[:, old] = 0.0
     book.cut = book.EC - book.sold - (book.tr_R[:, :k] * np.minimum(p / book.tr_p[:, :k], 1.0)).sum(axis=1)
@@ -284,7 +288,7 @@ def _share_receipt(book, val):
     """510c: record the value of shares received this year, with the price they came at."""
     book.tr_R, book.tr_p = book.tr_R.copy(), book.tr_p.copy()
     book.tr_R[:, book.t] += val
-    book.tr_p[:, book.t] = np.where(val > 0.0, book.price, book.tr_p[:, book.t])
+    book.tr_p[:, book.t] = np.where(val > 0.0, book.asset_p, book.tr_p[:, book.t])
 
 
 def _spend(book, val):
@@ -302,15 +306,18 @@ def _refund_units(book, rest):
     val = np.minimum(rest, _room(book))
     book.lost_refund = book.lost_refund + (rest - val)
     _spend(book, val)
-    book.U = book.U + _div(val, book.price)
-    book.u_issued, book.refunded = book.u_issued + val, book.refunded + val
+    a = np.minimum(val, np.maximum(book.lien_room, 0.0))                           # 507c: a unit refund pays the lien first; no units for that part
+    book.lien_room, book.to_lien = book.lien_room - a, book.to_lien + a
+    book.U = book.U + _div(val - a, book.price)
+    book.u_issued, book.refunded = book.u_issued + (val - a), book.refunded + val
 
 
 def _refund_cash(book, fl, r, rest):
     """Refund `rest` (>= 0) to the family in units at the true price: capped by the pooled cash envelope and the state's stake."""
     x = book.R[r]
     if book.refund_units:                                                          # 499c: A and B split the refund, C and D take units; the cash part has no stake cap
-        share = book.unit_share if r in ('A', 'B') else 1.0
+        chooses = r in ('A', 'B') or (r == 'D' and book.d_timing == 'reset' and (book.forcing or book.d_resets == 'hard5'))    # 507c: D chooses after a hard reset or a death auction, units only after a soft reset
+        share = book.unit_share if chooses else 1.0
         cash, want = np.minimum(rest * (1.0 - share), _room(book)), rest * (1.0 - share)
         book.lost_refund = book.lost_refund + (want - cash)
         _move(book, fl, r, -_div(cash, x['V']))
@@ -504,7 +511,7 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
         book.keep = np.maximum(floor, 0.0)
         if book.tr_R is not None:
             _share_cut(book)
-        pay = np.minimum(np.maximum(L, 0.0), unit_value(book))                     # units pay the bill first; they come back to the state
+        pay = np.minimum(np.maximum(L, 0.0) * (1.0 if book.holders is None else book.holders['bill_share']), unit_value(book))   # units pay the bill first; they come back to the state (507c: the share of a bill paid in units)
         book.U = book.U - _div(pay, book.price)
         book.u_paid, book.paid, book.E_cash = book.u_paid + pay, book.paid + pay, book.E_cash + pay
         due = L - pay
@@ -717,6 +724,17 @@ def _set_floor(book, thr):
 # A FULL YEAR AND A DEATH
 # ─────────────────────────────────────────────────────────────
 
+def redeem(book, g):
+    """507c: per line, the value of the units the holders redeem for cash this year: a share of those past vesting (first in, first out), the crash share where the path's return g is below the crash return."""
+    h = book.holders
+    locked = sum(book.vint) if book.vint else 0.0
+    share = np.where(_arr(g, book.n) < h['crash_return_pct'] / 100.0, h['crash_share'], h['redeem_share'])
+    units = share * np.maximum(book.U - locked, 0.0)
+    val = units * book.price
+    book.U, book.u_redeemed = book.U - units, book.u_redeemed + val
+    return val
+
+
 def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_C=0.0, lam_D=0.0, reset_D=False, hook=None, t=0, thr=None):
     """
     One holding year. Returns a list of (kind, Flows): 'growth' (growth_family / growth_state / consumed),
@@ -725,7 +743,10 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
     and the signed flow share the year uses, and post(book, fl), called with the year's assessment after settlement (kernel-wiring-design 3.2).
     """
     ops, share = [], None
-    book.price = book.price * (1.0 + _arr(g, book.n))          # 499c: the unit price moves with the path's return
+    market, before = g, book.u_issued                          # 507c: the path's return (the crash test) and the units' value issued so far
+    book.asset_p = book.asset_p * (1.0 + _arr(g, book.n))
+    if not book.price_given:
+        book.price = book.price * (1.0 + _arr(g, book.n))      # 499c: the unit price moves with the path's return
     if hook is not None:
         g, share = hook.pre(book, t, g)
     book.LB = book.LB * (1.0 + book.r_def)                     # deferred balance accrues (lien)
@@ -747,6 +768,13 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
     rebase(book)
     if hook is not None:
         hook.post(book, fl)
+    if book.holders is not None and book.refund_units:             # 507c: vesting, then redemption
+        if book.holders['vesting_years']:
+            book.vint = (book.vint + [_div(book.u_issued - before, book.price)])[-book.holders['vesting_years']:]
+        val = redeem(book, market)
+        if hook is not None:
+            val = hook.redeem(book, val)
+        book.Up = unit_value(book)
     if reset_D:
         ops.append(('reset_D', settle_D(book)))
         if 'D' in book.R:                                      # a reset sells units: re-base Route D

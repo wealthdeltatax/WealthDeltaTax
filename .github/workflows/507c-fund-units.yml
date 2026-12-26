@@ -1,0 +1,29 @@
+# 507c: fund units on the two centrals (results/507c-fund-units/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with [r507] in the head commit message.
+name: 507c fund units study
+run-name: ${{ inputs.by || 'code' }} 507c fund units study
+on:
+  push:
+    branches: ['code/507*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-507c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r507') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  cells:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r507]')
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 507c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/507c-fund-units/run.py --groups 20 --group ${{ matrix.group }} --workers 1 --fresh --out out
+      out_dir: out
+      artifact: ${{ format('507c-cells-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 120
+      print: meta.json manifest.json rows.csv series.csv
+      print_max_kb: 3000

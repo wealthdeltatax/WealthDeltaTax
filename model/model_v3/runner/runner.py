@@ -52,6 +52,7 @@ from model_v3.core import schedule as sc
 from model_v3.core import stepping as stp
 from model_v3.core import support as U
 from model_v3.core import threshold as ths
+from model_v3.core import units as un
 from model_v3.core import waterfall as wf
 from model_v3.core import window as wn
 from model_v3.runner import arm as ab
@@ -101,6 +102,7 @@ class Ctx:
     fcap: object = None                 # waterfall.cap_setting(levers) (336c): None, no fund cap | {'multiple', 'use'}
     fflow: object = None                # flow_rule.setting(levers) (396c): None, no flow ceiling | {'form', 'level', 'k'}
     fund: object = None                 # fund_switches.setting (216c): None, every fund switch off
+    funits: object = None               # units.setting(levers) (507c): None (off) | dict(loan_gdp, loan_years, loan_rate_pct)
     gov: object = None                  # fund_switches.cost (304c): None, the fund pays its own running cost
     inc: str = 'proportional'           # incidence(levers) (315c): the lever `incidence`, 'proportional' (default) or 'etb'
     lbound: object = None               # waterfall.bound_setting(levers) (349c): None | 'a3' | the multiple of GDP the l A part of L* is capped at
@@ -168,6 +170,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
                eros=ef.erosion(levers),
                fcap=wf.cap_setting(levers),
                fflow=fr.setting(levers),
+               funits=un.setting(levers),
                gov=fs.cost(levers),
                inc=incidence_method(levers),
                lbound=wf.bound_setting(levers),
@@ -433,6 +436,8 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None, ste
         kw['repl'] = {**kw['repl'], 'cover': ctx.promise['cover'], 'ahead': ctx.promise.get('k', 1)}
     if (ctx.order or {}).get('council') is not None and 'repl' not in kw:
         raise RunnerError('council_control gates the replacement rule: it needs --fund waterfall with the replacement')
+    if ctx.funits and ('waterfall' not in kw or 'repl' not in kw or not step):
+        raise RunnerError('fund_units needs --fund waterfall with the replacement, council_stepping on and a controlled threshold or rate control')
     if (ctx.runit or ctx.lbound or ctx.lless or ctx.rsize or ctx.paydown) and 'waterfall' not in kw:
         raise RunnerError('reserve_unit_gdp, l_bound, l_target_less, return_size_effect and debt_paydown_share need --fund waterfall')
     if ctx.fcap and ('waterfall' not in kw or ctx.fcap['use'] != 'rebate' and 'repl' not in kw):
@@ -444,6 +449,8 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None, ste
     if ctx.arch and ('waterfall' not in kw or ('gate' in ctx.arch and 'repl' not in kw)):
         raise RunnerError('ringfence and repay_* need --fund waterfall, sustain_gate the replacement too')
     kw = wf.attach(kw, ctx.regime)
+    if ctx.funits:                                                             # 507c
+        kw = {**kw, 'waterfall': {**kw['waterfall'], 'units': ctx.funits}}
     h, ms = int(theta['I-D14e']), theta['I-D8a']
     eta = fsw.tax_eta(ctx)
 
