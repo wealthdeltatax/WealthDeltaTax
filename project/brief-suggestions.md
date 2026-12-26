@@ -662,3 +662,11 @@ Entry format, newest at the bottom:
 - Problem: the hazard moves an over-declared value down and the fall is refunded (WDT 4.7: a lowering refunds nothing). No effect while everyone declares true.
 - Suggested lane: c
 - Status: open
+
+### Estate refund at death, and declared values in the new design, before 508c S2
+- Found by: code / 516c, 2026-12-26
+- Where: `core/kernel.py` (`step_death`, `declare`), `core/stepping.py` (`refusal`), brief 508c
+- Problem: the author ruled that the estate is refunded within the cap (not built), and that the auction cell belongs with the declaration work, perhaps inside 508c. Declaration cannot run with `fund_units`, and `reset` timing declares true values. Detail: `results/516c-code-against-design/report.md`, "Author's rulings".
+- Suggested lane: c (guru to brief)
+- Status: open
+

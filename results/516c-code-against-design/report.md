@@ -116,9 +116,19 @@ Verdicts: **matches**, **differs**, **not built** (a rule the model could carry 
 - Missing rows: no refund to the giver at death; no route change (4.2); no borrowing or move to D for Route B (4.4); no sale or auction-and-keep for Route D (4.6); Route B and forced D liens not reduced by other refunds; units left out of payer records; the fund never sells shares (6.4).
 - "Area rule, new refunds and cap ... off by default": also say the 5.4 floor exists only with unit refunds, and S = 6 A is a study setting (register 3).
 
-## Questions for the author
-1. 3.2: at death, is the deceased's estate refunded for the fall (within the cap), or does "the giver is refunded" mean gifts in life only? The code does the second.
-2. 508c's auction cell: drop it, or run the separate declaration pair (finding 1)?
+## Author's rulings (2026-12-26, after the first report)
+These replace finding 1's "Guru or author to choose", finding 2's "wait for the author's reading", and the sentence under the table that says nothing needs a fix before the core cells.
+
+1. **3.2: the estate is refunded at death, within the cap.** Finding 2 and point 3.2 are therefore a **fault**: `K.step_death` returns nothing to the deceased. New-design runs need a model change first. The brief has to settle:
+   - whether the heir is taxed on the refund as part of what is received (proposal: yes);
+   - how the 5.4 floor, which 5.1 applies to every refund, reads at a death, where the giver's net worth ends at zero;
+   - cash or units, by the route rules (5.2).
+2. **The auction cell belongs with the declaration work, which may be tied into 508c, since new data is needed after the model changes.** What stops declared values running in the new design today:
+   - `fund_units` needs the stepped walk, and `core/stepping.refusal` sends declaration to passes ("not tested");
+   - under `reset` timing every reset declares the true value (`K.declare`), so only the opening Route D basis can be declared;
+   - under `reset` timing no corrective auction acts (finding 1), and under `annual` it also lowers values (4.7).
+
+   The guru decides the scope: which of these 508c needs, and whether it waits for them.
 
 ## Hand cases
 Run with `PYTHONPATH=model` from the repo root (threshold 0.15m, entry 4%, ceiling 90%, `logistic_ln` k 1).
