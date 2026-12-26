@@ -1,6 +1,6 @@
 # 519: End-point bills stop at the threshold; units count in the records
 
-- **Status:** ready; agent 5 (author, 2026-12-26); merge before 518c's pull request and 508c S2
+- **Status:** done; PR 338 merged and retired 2026-12-26
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1

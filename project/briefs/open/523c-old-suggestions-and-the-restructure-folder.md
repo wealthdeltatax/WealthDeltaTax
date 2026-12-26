@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 2 (author, 2026-12-26); not urgent
 - **Agent:** 2
-- **Needs:** ~518c, ~519c
+- **Needs:** ~518c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-26
