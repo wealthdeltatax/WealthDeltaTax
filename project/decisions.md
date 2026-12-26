@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-26
+
+- **Units pay WDT bills only (author).** Settling other government bills with them is an open idea, not designed or modelled.
+
 ## 2026-12-25
 
 - **501w retired unmerged (author).** The legacy papers (`papers/legacy/`) are not edited to follow the new decisions. The work stays on `write/501-settled-choices` (PR 321 closed) for reference.

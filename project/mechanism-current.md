@@ -26,6 +26,7 @@ The current design where it has moved past the legacy papers, which are not edit
 - A claim on the **long reserve L only**: priced at L's net assets over supply, redeemed only from L, never from the short reserve S.
 - The price is struck on assessment day, after the year's return and before its tax, refunds and release.
 - A fixed supply, splittable; new issuance takes a vote of unit holders, apart from the council. The state holds all units at the start; its running out is the fund failing.
+- Units pay WDT bills only (author, 26 December), not other taxes; wider use is an open idea.
 - Units pay tax at the unit price at once. Redemption for cash waits for a council vesting period and is deferred, and counted, if L cannot pay. Units count in the holder's net worth.
 - The market price is left to the market (509r, later).
 - The fund starts with a loan the government owes, paid in as capital; its cost counts against tax relief. Size and term are swept.
