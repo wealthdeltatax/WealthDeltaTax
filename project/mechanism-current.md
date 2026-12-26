@@ -20,7 +20,7 @@ The current design where it has moved past the legacy papers, which are not edit
 ## Refunds (built, off, 499c)
 - The form follows how the value was established. Route A and B holders choose cash or units. Route C is refunded in units only.
 - Route D: after a sale, a hard reset or a death auction, the holder chooses; after a soft reset, units only (not yet built, 507c; 499c pays all of D in units). A corrective auction that lowers a value refunds nothing.
-- **Cap:** never more than the fund received from that holder; shares count at their value when received.
+- **Cap:** never more than the fund received from that holder; shares count at their value when received, and unsold shares at the lower of that and their value now (author, 26 December; a lever, off).
 - **Floor:** the fund keeps at least F(wealth + tax paid and not refunded) - F(start), F the area under the rate curve.
 - **Start:** the earlier low (of declared wealth plus what the fund holds).
 
@@ -31,7 +31,7 @@ The current design where it has moved past the legacy papers, which are not edit
 - Units pay WDT bills only (author, 26 December), not other taxes; wider use is an open idea.
 - Units pay tax at the unit price at once. Redemption for cash waits for a council vesting period and is deferred, and counted, if L cannot pay. Units count in the holder's net worth.
 - The market price is left to the market (509r, later).
-- The fund starts with a loan the government owes, paid in as capital; its cost counts against tax relief. Size and term are swept.
+- The fund starts with a loan the government owes, paid in as capital; its cost counts against tax relief. Its size is 5% of GDP (author, 26 December), term as 507c swept it; fund top-ups and surplus releases keep back what is unrepaid.
 
 ## Known residuals
 Accepted, so not to be argued again without new evidence. The author has made this case several times.

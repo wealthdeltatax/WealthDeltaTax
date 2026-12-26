@@ -238,3 +238,5 @@ One row per note from the OpenAI agent. Written by the guru. Outcomes: `promoted
 | OA-20261225-08 | discussion | the author's preference for end-point rates | promoted | area stays recorded, compared in 510c; the author's later discussion corrects three points: holding the old value is not niche, the area rule rebuilds no history, the regular-declaration incentive needs values to exist |
 | OA-20261225-09 | discussion | units as investment and as refund; possible council levers | held | the clarifications are reported from the author's chat, one to confirm (which taxes units pay); no lever study commissioned |
 | OA-20261225-10 | analysis | what the lower-of cap does, from 510c's hand cases | noted | written before 510c's population run finished; the choice of cap is not ruled |
+| OA-20261226-01 | discussion | a bounded dishonesty test on the state's loss, with a band under 5% | promoted | 512c; the author replaces the measure with "no single winning direction" (decisions 2026-12-26) |
+| OA-20261226-02 | discussion | the current rules as one package, and the interactions still to run | noted | a synthesis, no new ruling; 508c covers the matched runs |

@@ -4,6 +4,11 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-26
 
+- **Refund cap is lower-of (author):** unsold shares count at the lower of receipt and value now. 508c runs it.
+- **Start-up loan (author):** 5% of GDP; fund top-ups and surplus releases keep back what is unrepaid.
+- **The declaration test (author).** "Honest revenue" has no basis: it assumes every true value is known. The test is that no one way of declaring is the right one whatever is held and whatever happens. Some holders will gain in some futures; today any dishonesty pays. 512c.
+- **508c adds a cell with Route D auctions at 20% a year (author).** Briefs 511c, 512c, 513c written; 509r released (author).
+
 - **Delayed declaration is a known residual (author).** Holding an old value is accepted, with no late charge; settled, not to be reopened without new evidence on how common it is. The argument is in `project/mechanism-current.md`, "Known residuals".
 - **Snapshot principle (author).** An assessment should need only the last cycle's assessment data and this year's; no per-taxpayer record of rates paid at each wealth level. So no remembered-rate refund rule. Guru's reading, for the author to correct: running totals carried on the last assessment (tax paid and not refunded, the floor's starting value, what the fund received) are within it.
 - **Manipulation (author).** Weigh magnitude and frequency: several strategies need control of the price for years and large swings for a modest gain, and unnatural behaviour shows more with each year.
