@@ -1,6 +1,6 @@
 # 511: The large pension lien and units in wealth at death
 
-- **Status:** ready; agent 6 (author, 2026-12-26); from main once 507c (PR 329, which must be merged first) is merged; first of the chain 511c, 508c
+- **Status:** done; PR 335 merged and retired 2026-12-26
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1
