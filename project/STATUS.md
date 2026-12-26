@@ -11,7 +11,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 509r (The market price of fund units) | 438c |
-| Agent 3 | 507c (Fund units in the fund and the council) | 514c |
+| Agent 3 | 514c (What could make holders take units) |  |
 | Agent 4 | 512c (Is there a single winning way to declare) |  |
 | Agent 5 | 513c (Lifetime gifting against today's system at…) |  |
 | Agent 6 | 511c (The large pension lien and units in wealth…) | 508c |
