@@ -619,11 +619,25 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/runner/arm.py` (pension lien), `core/kernel.py`; cell `bills-half` of `results/507c-fund-units/run.py`
 - Problem: the run failed I1's pension check on rounding with a lien of about 14,236,720 against a pension of 0.83. The tolerance now scales with the lien; why the lien grows that large was not traced.
 - Suggested lane: c
-- Status: open
+- Status: done (511c): on a path where L empties, the price fell to the ledger's floor and refunds were issued in units at it; no unit is issued at no price now
 
 ### Fund units are missing from death wealth
 - Found by: code / 506c, 2026-12-25
 - Where: `model/model_v3/core/revenue.py` (`death_wealth`, `type_wealth`)
 - Problem: under `refund_form units` these read `family_true() + pen` and leave out the units held (`U x price`). Any wealth comparison understates holders paid in units. 506c's driver adds them itself.
 - Suggested lane: c (507c)
+- Status: done (511c)
+
+### 506c's driver would now count units in death wealth twice
+- Found by: code / 511c, 2026-12-26
+- Where: `results/506c-tolerant-zone-width/run.py` (`estate`)
+- Problem: it adds the units held at the first death to `death_wealth`, which includes them since 511c. A rerun needs that addition removed.
+- Suggested lane: c
+- Status: open
+
+### The walk's wealth base leaves out fund units
+- Found by: code / 511c, 2026-12-26
+- Where: `model/model_v3/core/revenue.py` (`W0` in both walks)
+- Problem: the threshold test, `payers` and `wbase` read route wealth plus pension, while `kernel.assess` counts units as wealth. Not traced further.
+- Suggested lane: c
 - Status: open

@@ -232,7 +232,7 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
                 if t == p0 and t < T:
                     s = slice(i * n, (i + 1) * n)
                     k = (i // np_, i % np_)
-                    out['death_wealth'][k], out['death_paid'][k] = (book.family_true() + book.pen)[s].reshape(P, L), paid[s].reshape(P, L)
+                    out['death_wealth'][k], out['death_paid'][k] = (book.family_true() + book.pen + K.unit_value(book))[s].reshape(P, L), paid[s].reshape(P, L)
                     if once: al[s] = 1.0
         if t == T and hh:
             for i in range(V):
@@ -245,7 +245,7 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
                     sh.reconcile(sb)
                     sh.settle(sb)
                 _block(book, hook, s, N, end)
-        if t in snap: out['type_wealth'][t] = (book.family_true() + book.pen).reshape(V // np_, np_, P, L)
+        if t in snap: out['type_wealth'][t] = (book.family_true() + book.pen + K.unit_value(book)).reshape(V // np_, np_, P, L)
         W1 = W0 * (1.0 + gr) * (1.0 - c) if hook is None else hook.grown(W0, gr)
         pay1 = W1 >= wmin * th
         rate1 = np.asarray(rf(W1 / th), float)
@@ -393,7 +393,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
                 paid += pt + xv + hv + lv + dv
                 if t == ph and t < T:
                     k = (i // n_phase, i % n_phase)
-                    out['death_wealth'][k], out['death_paid'][k] = (book.family_true() + book.pen).reshape(P, L), paid.reshape(P, L)
+                    out['death_wealth'][k], out['death_paid'][k] = (book.family_true() + book.pen + K.unit_value(book)).reshape(P, L), paid.reshape(P, L)
                     if once: al = 1.0
             if t == T and hh:                               # the household arm settles Route D and B at the horizon, in its last year (120c); the legacy arm and its hook do not
                 for kind, fl in K.settle_terminal(book):
@@ -404,7 +404,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
                         lv += _value(fl, n)
                 hook.reconcile(book)
                 hook.settle(book)                                                           # and at the horizon (132c)
-            if t in snap: out['type_wealth'][t][i // n_phase, i % n_phase] = (book.family_true() + book.pen).reshape(P, L)
+            if t in snap: out['type_wealth'][t][i // n_phase, i % n_phase] = (book.family_true() + book.pen + K.unit_value(book)).reshape(P, L)
             W1 = W0 * (1.0 + gr) * (1.0 - c) if hook is None else hook.grown(W0, gr)   # wealth after growth and flow, before tax (read after the year: the household hook sets it in the step)
             pay1 = W1 >= wmin * th
             rate1 = np.asarray(rf(W1 / th), float)                                    # the kernel reads the rate at the new wealth

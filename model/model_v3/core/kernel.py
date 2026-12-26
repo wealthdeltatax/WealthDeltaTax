@@ -317,7 +317,7 @@ def _refund_cash(book, fl, r, rest):
     x = book.R[r]
     if book.refund_units:                                                          # 499c: A and B split the refund, C and D take units; the cash part has no stake cap
         chooses = r in ('A', 'B') or (r == 'D' and book.d_timing == 'reset' and (book.forcing or book.d_resets == 'hard5'))    # 507c: D chooses after a hard reset or a death auction, units only after a soft reset
-        share = book.unit_share if chooses else 1.0
+        share = np.where(book.price > 0.0, book.unit_share if chooses else 1.0, 0.0)          # 511c: no price (the fund's L is empty), no units: the refund is cash
         cash, want = np.minimum(rest * (1.0 - share), _room(book)), rest * (1.0 - share)
         book.lost_refund = book.lost_refund + (want - cash)
         _move(book, fl, r, -_div(cash, x['V']))
@@ -423,7 +423,10 @@ def _route_tax(book, fl, r, Lr):
         if book.tr_R is not None:
             _share_receipt(book, val)
         if book.refund_units:                                  # 499c: the shares are not returned
-            _refund_units(book, Ln)
+            if np.all(book.price > 0.0):
+                _refund_units(book, Ln)
+            else:
+                _refund_cash(book, fl, r, Ln)                  # 511c: lines with no price take cash, the rest units
             return
         cap_u = _div(book.EC, x['V']) if book.c_cap == 'units_and_value' else np.full(book.n, np.inf)
         u_ref = np.minimum(np.minimum(_div(Ln, x['dd']), book.uo[r]), np.minimum(x['s'], cap_u))
@@ -729,7 +732,7 @@ def redeem(book, g):
     h = book.holders
     locked = sum(book.vint) if book.vint else 0.0
     share = np.where(_arr(g, book.n) < h['crash_return_pct'] / 100.0, h['crash_share'], h['redeem_share'])
-    units = share * np.maximum(book.U - locked, 0.0)
+    units = np.where(book.price > 0.0, share, 0.0) * np.maximum(book.U - locked, 0.0)
     val = units * book.price
     book.U, book.u_redeemed = book.U - units, book.u_redeemed + val
     return val

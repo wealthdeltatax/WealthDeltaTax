@@ -14,7 +14,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 3 | 517c (Understand the open items of WDT.md sectio…) | 514c |
 | Agent 4 | free |  |
 | Agent 5 | free |  |
-| Agent 6 | 511c (The large pension lien and units in wealth…) | 508c |
+| Agent 6 | 508c (The new design, rerun in full) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
