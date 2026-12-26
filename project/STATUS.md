@@ -43,10 +43,10 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - 2026-12-22: 461c (run 12) retired unrun; its work moved to 480c, 488c and 478c; 478c released to agent 6; 487c runs in parallel with 486c.
 - 2026-12-22: 482c retired (PR 294, the threshold calendar plus the council); 483c retired (PR 293, the window share vector); friction rules fixed (budget row for lever briefs, rough-run command).
 
-Older entries are in `project/status-archive.md`.
+Older entries are in `archive/project/2026-12-26/status-archive.md`.
 
 ## Open findings
-See `project/OVERVIEW.md` section 6. Priority list carried over from `project/todo.md`: citation button, CLOSE updates, PDF title page, WFR refactor, WP Appendix B forward links, internal bibliography to Zenodo v2.
+See `project/OVERVIEW.md` section 6. Priority list carried over from `archive/project/2026-12-26/todo.md`: citation button, CLOSE updates, PDF title page, WFR refactor, WP Appendix B forward links, internal bibliography to Zenodo v2.
 
 ## Waiting on the author
 - **417c:** judge the 19 findings (merged, PR 290; low priority).
