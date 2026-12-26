@@ -264,13 +264,13 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "516c (Does the code match WDT.md), then 438c" },
+    { id: "2", name: "Agent 2", note: "516c (Does the code match WDT.md), then 518c, 438c" },
     { id: "3", name: "Agent 3", note: "517c (Understand the open items of WDT.md sectio…), then 514c" },
     { id: "4", name: "Agent 4", note: "" },
     { id: "5", name: "Agent 5", note: "" },
     { id: "6", name: "Agent 6", note: "508c (The new design, rerun in full)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 457r" },
+    { id: "E", name: "You · decisions", note: "decisions for 457r, 518c" },
     { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 464c" }
   ];
   // lanes:end
@@ -281,10 +281,11 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "438c", lane: "2", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [{ id: "508c" }], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
     { id: "457r", lane: "E", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },
     { id: "464c", lane: "G", at: 0, len: 3, st: "hold", t: "The 3D explorer: the extent of the WDT", needs: [], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
-    { id: "508c", lane: "6", at: 0, len: 3, st: "ready", t: "The new design, rerun in full", needs: [{ id: "516c" }], why: "See whether the chosen policy and its safety results still hold under the design as now ruled.", files: "results/508c-new-design/, a workflow named 508c-*. No model…" },
+    { id: "508c", lane: "6", at: 0, len: 3, st: "ready", t: "The new design, rerun in full", needs: [{ id: "516c" }, { id: "518c" }], why: "See whether the chosen policy and its safety results still hold under the design as now ruled.", files: "results/508c-new-design/, a workflow named 508c-*. No model…" },
     { id: "514c", lane: "3", at: 0, len: 2, st: "hold", t: "What could make holders take units", needs: [{ id: "508c" }], why: "How many A and B holders take refunds in units moves the fund's safety a lot (507c, central a: 27.6% of paths reach tier 1 with none, 11.6% with half, none with all).", files: "results/514c-unit-takeup/; S2 names model files if any." },
     { id: "516c", lane: "2", at: 0, len: 1, st: "ready", t: "Does the code match WDT.md", needs: [], why: "The author takes `project/WDT.md` as the baseline.", files: "results/516c-code-against-design/report.md; project/brief-su…" },
-    { id: "517c", lane: "3", at: 0, len: 2, st: "ready", t: "Understand the open items of WDT.md section 11", needs: [], why: "The author wants to understand each open item before ruling on it.", files: "results/517c-open-items/report.md. No model change." }
+    { id: "517c", lane: "3", at: 0, len: 2, st: "ready", t: "Understand the open items of WDT.md section 11", needs: [], why: "The author wants to understand each open item before ruling on it.", files: "results/517c-open-items/report.md. No model change." },
+    { id: "518c", lane: "2", at: 0, len: 3, st: "ready", t: "Estate refunds and declared values in the new design", needs: [{ id: "516c", soft: true }], why: "The model refunds an estate at death and can run misdeclared values in the new design, so 508c can report both.", files: "model/model_v3/core/kernel.py, core/revenue.py, core/steppin…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -414,7 +415,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "skills", "t": "Re-upload the five role skills to your claude.ai account", "tag": "now", "when": "Before the next agent session that loads a role skill", "why": "The account copies of the role skills name guide paths that no longer exist (seen with `wdt-code` and `wdt-guru`). The repo copies are correct.", "steps": ["Upload the five `project/skills/*.skill` files (rebuilt 2026-12-05, brief 275c: stubs now 7 lines) to your claude.ai account, replacing the old copies"], "qs": []},
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
-    {"id": "457r", "t": "457r: Source confirmation, the remainder", "tag": "decision", "when": "Needed for 457r", "why": "", "steps": [], "qs": ["the files in research/drop (list: WANTED.csv)"], "bar": "457r"}
+    {"id": "457r", "t": "457r: Source confirmation, the remainder", "tag": "decision", "when": "Needed for 457r", "why": "", "steps": [], "qs": ["the files in research/drop (list: WANTED.csv)"], "bar": "457r"},
+    {"id": "518c", "t": "518c: Estate refunds and declared values in the…", "tag": "decision", "when": "Needed for 518c", "why": "The model refunds an estate at death and can run misdeclared values in the new design, so 508c can report both.", "steps": [], "qs": ["the 5.4 floor on an estate refund (proposal below)"], "bar": "518c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};
