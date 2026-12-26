@@ -44,7 +44,7 @@ The start-up loan's size is the author's pick after 507c; 507c proposes the term
 
 **Wait for 516c (author, 2026-12-26):** S1, the plan, may go ahead. Do not start S2's runs until 516c has reported and any fault it finds is fixed or ruled.
 
-**Wait for 518c (author, 2026-12-26):** new arms run with `estate_refund on`. The 20% auction cell is replaced by declaration cells on the two centrals, `route_d_auctions on`. Proposal (guru, the author may change): declared/true 0.5, 1 and 2, hazard 5% and 20%. Report what the honest and the misdeclaring holder pay, and receipts.
+**Wait for 518c (author, 2026-12-26):** new arms run with `estate_refund on` (if 518c adds the lever; only a final-valuation refund, never the estate passing). The 20% auction cell is replaced by declaration cells on the two centrals, `route_d_auctions on`. Proposal (guru, the author may change): declared/true 0.5, 1 and 2, hazard 5% and 20%. Report what the honest and the misdeclaring holder pay, and receipts.
 
 ## Added (author, 2026-12-26, after 516c and 517c; replaces what differs above)
 - **Run as written**, about 225 runner-hours (the S1 plan is on `code/508-new-design`).

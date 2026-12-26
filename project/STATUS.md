@@ -52,7 +52,6 @@ Older entries are in `archive/project/2026-12-26/status-archive.md`.
 See `project/OVERVIEW.md` section 6. Priority list carried over from `archive/project/2026-12-26/todo.md`: citation button, CLOSE updates, PDF title page, WFR refactor, WP Appendix B forward links, internal bibliography to Zenodo v2.
 
 ## Waiting on the author
-- **518c:** at death, is the estate passing to the heirs refunded to the deceased, or only a fall found at the final valuation?
 - **417c:** judge the 19 findings (merged, PR 290; low priority).
 - **457r:** drop files in `research/drop/` when you have them (low priority).
 - **ONS Round 8 corrected workbook:** unpublished at last check; `compare.py` (405c) runs on it when it appears.

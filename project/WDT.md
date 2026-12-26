@@ -21,7 +21,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 
 ## 3. Base, threshold, rate and windows
 3.1 The base is the change in net worth. Existing debts, unpaid liens among them, reduce it. The bill being assessed is not deducted first. WDT payments and refunds are left out of the change.
-3.2 A gift or inheritance is a rise for the recipient, who is taxed, and a fall for the giver, who is refunded under the usual rules. Spouses included. Splitting among several recipients lowers the tax, and that is wanted. The result is a heavier charge on inheritance than today's, on purpose. Much of what death forces (3.10) can be avoided by giving before death at times that suit the family.
+3.2 A gift or inheritance is a rise for the recipient, who is taxed, and, for a gift in life, a fall for the giver, who is refunded under the usual rules. An estate passing at death is not a fall that is refunded (3.10). Spouses included. Splitting among several recipients lowers the tax, and that is wanted. The result is a heavier charge on inheritance than today's, on purpose. Much of what death forces (3.10) can be avoided by giving before death at times that suit the family.
 3.3 Rate. The entry rate is **[council]**; 4% is the model's illustration and a coherent policy suggestion. The ceiling is **[council]**; 90% is the illustration, 50 and 70% have also been tried.
 3.4 **[open]** How a change is rated: the area under the marginal-rate curve between old and new net worth, or the whole change at the new wealth's rate (end-point). Area brings an honest round trip back to where it started. End-point keeps qualities the author values. **[testing]**
 3.5 Threshold: half the median house price per adult (about £150,000). **[council]** may start it higher and bring it down.
@@ -29,7 +29,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 3.7 A household elects one window of 1, 2, 3, 5 or 7 years for its whole portfolio, annual by default. The change is assessed and settled at the window's end, at the rate read there. Route D keeps its own events. A longer window carries interest at the fund's return on what is delayed, bills and refunds alike, and no extra levy.
 3.8 Leaving the country is covered in CLOSE.
 3.9 Trusts and charities are covered in CORP.A, section C (also E.2 and E.4).
-3.10 Death. The whole estate is valued at the next assessment cycle; the heirs may have that cycle brought forward to the nearest year. The deceased's final net worth is calculated, then all their tax, which is taken from the estate, the estate's manager selling or borrowing as they see fit. The rest is split as the will says. Each heir's change in net worth is calculated on that day and billed, with the normal settlement rules. A refund due to the deceased is added to what the heirs split, and taxed with it. While an estate is in long dispute the next assessment can be delayed, the assets frozen meanwhile.
+3.10 Death. The whole estate is valued at the next assessment cycle; the heirs may have that cycle brought forward to the nearest year. The deceased's final net worth is calculated, then all their tax, which is taken from the estate, the estate's manager selling or borrowing as they see fit. The rest is split as the will says. Each heir's change in net worth is calculated on that day and billed, with the normal settlement rules. The passing of the estate itself refunds nothing. A refund due to the deceased from that final valuation is added to what the heirs split, and taxed with it. While an estate is in long dispute the next assessment can be delayed, the assets frozen meanwhile.
 
 ## 4. Valuation, routes and payment
 4.1 Two yes-or-no questions place an asset at each assessment. Is it fungible? Does the owner accept an independent, competitively tendered professional valuation, or declare their own value?
@@ -115,7 +115,7 @@ Declaring the high figure afresh every year does worse than this: tax is paid on
 | Point | Model |
 |---|---|
 | Area rule, new refunds and cap, lien rules, Route D timing | built, off by default until the full rerun (508c); the 5.4 floor exists only with unit refunds |
-| Death (3.2, 3.10) | the heir is taxed; nothing is returned to the deceased for the estate (518c) |
+| Death (3.10) | the heir is taxed; whether a fall found at the final valuation is refunded and passed on is checked and built by 518c |
 | Route C and Route D auctions | no effect in the population runs: declared values are true; under the new Route D timing no auction acts (518c) |
 | Route changes (4.2), Route B borrowing or move to D (4.4), Route D sale or auction (4.6) | not built |
 | Lien refunds (5.1) | a Route B or forced Route D lien is not reduced by refunds on other routes |
