@@ -12,6 +12,7 @@ The current design where it has moved past the legacy papers, which are not edit
 - **Route C** is taxed in shares. Shares paid are gone: sold or moved under the fund's mandate, never returned. It can be auctioned like Route D, a part sale setting the value of the whole holding (author, 25 December; the paper says otherwise; not in the population model).
 - **Route D** carries only a basis. Self-values each window create no bill. A bill arises at a sale, a soft or hard reset, a flagged auction or death, and a voluntary reset bill is due at once (built, off, 500c).
 - **Corrective auction:** a rise makes tax due that year and sets a new basis. A council time charge on it is optional and uncalibrated.
+- **Gifts and inheritances** are a rise in the recipient's wealth and are taxed; the giver is refunded for the fall (author, 26 December).
 - **Death** forces an auction of unreset Route D assets; a hard or soft reset within a council grace period avoids it. A lien on a forced reset is a council option.
 
 ## Liens

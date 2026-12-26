@@ -264,10 +264,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "509r (The market price of fund units), then 438c" },
+    { id: "2", name: "Agent 2", note: "438c (The model of record)" },
     { id: "3", name: "Agent 3", note: "514c (What could make holders take units)" },
-    { id: "4", name: "Agent 4", note: "512c (Is there a single winning way to declare)" },
-    { id: "5", name: "Agent 5", note: "513c (Lifetime gifting against today's system at…)" },
+    { id: "4", name: "Agent 4", note: "" },
+    { id: "5", name: "Agent 5", note: "" },
     { id: "6", name: "Agent 6", note: "511c (The large pension lien and units in wealth…), then 508c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 457r" },
@@ -282,10 +282,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "457r", lane: "E", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },
     { id: "464c", lane: "G", at: 0, len: 3, st: "hold", t: "The 3D explorer: the extent of the WDT", needs: [], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
     { id: "508c", lane: "6", at: 0, len: 3, st: "ready", t: "The new design, rerun in full", needs: [{ id: "511c" }], why: "See whether the chosen policy and its safety results still hold under the design as now ruled.", files: "results/508c-new-design/, a workflow named 508c-*. No model…" },
-    { id: "509r", lane: "2", at: 0, len: 2, st: "ready", t: "The market price of fund units", needs: [], why: "What would set the traded price of a unit against its unit price, and whether the model could say anything about it.", files: "research/notes/509r-unit-market-price.md." },
     { id: "511c", lane: "6", at: 0, len: 1, st: "ready", t: "The large pension lien and units in wealth at death", needs: [], why: "Remove two faults before 508c runs the new design.", files: "The files above, their tests, project/brief-suggestions.md (…" },
-    { id: "512c", lane: "4", at: 0, len: 2, st: "ready", t: "Is there a single winning way to declare", needs: [], why: "Test the author's standard: under today's taxes declaring low, or not at all, pays whatever you hold and whatever happens next.", files: "results/512c-declaration-test/; no model change (hand cases…" },
-    { id: "513c", lane: "5", at: 0, len: 1, st: "ready", t: "Lifetime gifting against today's system at death", needs: [], why: "A large holding leaves the heir far less under WDT than today (510c: a top holder ending at 200 leaves 14 to 22 against 106 to 161, GBP m).", files: "results/513c-gifting/; no model change." },
     { id: "514c", lane: "3", at: 0, len: 2, st: "hold", t: "What could make holders take units", needs: [{ id: "508c" }], why: "How many A and B holders take refunds in units moves the fund's safety a lot (507c, central a: 27.6% of paths reach tier 1 with none, 11.6% with half, none with all).", files: "results/514c-unit-takeup/; S2 names model files if any." }
   ];
   // plan:end

@@ -4,6 +4,9 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-26
 
+- **Transfers between spouses are taxed, on purpose (author, told to the 515c session).** Splitting an estate among recipients as it is received carries less tax, and that is wanted: it spreads assets and house ownership among partners, family and children.
+- **The Route D soft-reset trap is not a fault (author, on 512c).** A soft reset at an old high value waives the death auction; the owner has other choices first (a hard reset, gifting and so on) and need not rely on a soft reset that is no longer right.
+- **One consolidated design document is wanted (author):** the author's thinking and intentions in one place, superseding the loose documents; where the code differs it says why.
 - **Declaring high at the grandfathered opening is a known residual (author).** Only conventional valuation standards regulate it; accepted as part of bootstrapping and as a concession to existing wealth.
 - **Detection is a cost, not a free remedy (author):** money, a worse relation between state and taxpayer, and strategic use by either side.
 - **Assignments (author):** agent 6 takes 511c then 508c; agent 4 512c; agent 5 513c; agent 2 509r then 438c; agent 3 514c (new, after 508c).
@@ -17,6 +20,9 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 - **Snapshot principle (author).** An assessment should need only the last cycle's assessment data and this year's; no per-taxpayer record of rates paid at each wealth level. So no remembered-rate refund rule. Guru's reading, for the author to correct: running totals carried on the last assessment (tax paid and not refunded, the floor's starting value, what the fund received) are within it.
 - **Manipulation (author).** Weigh magnitude and frequency: several strategies need control of the price for years and large swings for a modest gain, and unnatural behaviour shows more with each year.
 - **Units pay WDT bills only (author).** Settling other government bills with them is an open idea, not designed or modelled.
+- **Transfers are taxed as received (author):** a gift or inheritance is a rise in the recipient's wealth and is taxed, and the giver is refunded for the fall. That this is a heavier charge on inheritance than today's is accepted; forgiveness on inheritance is a flaw, not an aim (answers OA-20261226-04).
+- 508c also reports unit refunds sold at discounts of 0, 10, 20 and 30% (509r).
+- **Author's expectation, to test (515c, agent 5):** differences from today's system are far smaller for the lower deciles, who are most WDT payers, and grow with wealth because WDT is progressive where current taxes are often regressive.
 
 ## 2026-12-25
 

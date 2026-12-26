@@ -1,6 +1,6 @@
 # 509: The market price of fund units
 
-- **Status:** ready; agent 2 (author, 2026-12-26); queued after its present work
+- **Status:** done; PR 331 merged and retired 2026-12-26
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
