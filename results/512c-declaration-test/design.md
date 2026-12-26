@@ -11,7 +11,7 @@ No model change. Hand cases on the kernel (S2). One holder, opening value 10 (GB
 | high 1.05, 1.2, 2 | 1.05, 1.2, 2 | yearly | reset yearly at that value | not open |
 | hold the last figure | opening value | yearly | same as not declaring | not open |
 | not declare | basis unchanged | not allowed | never reset | not open |
-| enter low / high | opening only, then true | grandfathered | grandfathered basis | not open |
+| enter 0.8 to 2 | that value at the grandfathered opening and every year after (506c's grandfathered holder) | yearly | basis entered and reset at that value | not open |
 
 A and B holdings are priced, so there is nothing to choose: they are one row in the results.
 
@@ -53,6 +53,8 @@ Area rule; refunds in fund units with the floor and the lower-of cap (units sold
 | Penalty, inaccuracy | of the extra tax: careless 0 to 30%, deliberate 20 to 70%, deliberate and concealed 30 to 100%; reduced for disclosure | gov.uk/guidance/penalties-an-overview-for-agents-and-advisers |
 
 **Today's strategies** are the same ratios applied to the figure that is filed: sale proceeds or gift value (CGT), estate value (IHT). "Hold the last figure" files the old value; "enter" overstates or understates the base cost.
+
+A gift or estate is run twice: the recipient or heir sells a year later at the true price, or keeps it (the filed value is then never used again). A loss is used against other gains at 24% (assumed). The donor survives seven years.
 
 **No detection:** the filed figure stands. **With detection:** no reliable yearly probability is published, so the result is the break-even chance of being caught, 1 / (1 + penalty rate), before interest: 77% at a 30% penalty, 59% at 70%, 50% at 100%. Below it misdeclaring pays on average.
 
