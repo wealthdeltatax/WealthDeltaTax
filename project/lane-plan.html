@@ -264,9 +264,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "510c (End-point and area side by side, with unit…)" },
+    { id: "2", name: "Agent 2", note: "" },
     { id: "3", name: "Agent 3", note: "507c (Fund units in the fund and the council)" },
-    { id: "4", name: "Agent 4", note: "506c (What widens the tolerant zone for the weal…)" },
+    { id: "4", name: "Agent 4", note: "" },
     { id: "5", name: "Agent 5", note: "" },
     { id: "6", name: "Agent 6", note: "508c (The new design, rerun in full), then 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
@@ -281,11 +281,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
     { id: "457r", lane: "E", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },
     { id: "464c", lane: "G", at: 0, len: 3, st: "hold", t: "The 3D explorer: the extent of the WDT", needs: [], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
-    { id: "506c", lane: "4", at: 0, len: 2, st: "ready", t: "What widens the tolerant zone for the wealthiest", needs: [], why: "For the rich lines with existing wealth grandfathered, a declared value within about 0.98 to 1.02 of the true one changes lifetime wealth by at most 1% (478c).", files: "results/506c-tolerant-zone-width/, a workflow named 506c-*;…" },
     { id: "507c", lane: "3", at: 0, len: 3, st: "ready", t: "Fund units in the fund and the council", needs: [], why: "Carry fund units into the fund and the council: what outside holders own, what that does to cash, the reserves and the policy.", files: "results/507c-fund-units/, a workflow named 507c-*; core/reve…" },
-    { id: "508c", lane: "6", at: 0, len: 3, st: "ready", t: "The new design, rerun in full", needs: [{ id: "507c" }, { id: "510c" }], why: "See whether the chosen policy and its safety results still hold under the design as now ruled.", files: "results/508c-new-design/, a workflow named 508c-*. No model…" },
-    { id: "509r", lane: "G", at: 0, len: 2, st: "hold", t: "The market price of fund units", needs: [{ id: "507c" }], why: "What would set the traded price of a unit against its unit price, and whether the model could say anything about it.", files: "research/notes/509r-unit-market-price.md." },
-    { id: "510c", lane: "2", at: 0, len: 2, st: "ready", t: "End-point and area side by side, with unit refunds under both", needs: [], why: "Compare the two rate rules as complete designs, test a tighter refund cap, and set both beside what happens to the same holder today.", files: "results/510c-rate-rules/, a workflow named 510c-*; core/kern…" }
+    { id: "508c", lane: "6", at: 0, len: 3, st: "ready", t: "The new design, rerun in full", needs: [{ id: "507c" }], why: "See whether the chosen policy and its safety results still hold under the design as now ruled.", files: "results/508c-new-design/, a workflow named 508c-*. No model…" },
+    { id: "509r", lane: "G", at: 0, len: 2, st: "hold", t: "The market price of fund units", needs: [{ id: "507c" }], why: "What would set the traded price of a unit against its unit price, and whether the model could say anything about it.", files: "research/notes/509r-unit-market-price.md." }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
