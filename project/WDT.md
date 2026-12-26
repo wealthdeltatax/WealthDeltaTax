@@ -1,6 +1,6 @@
 # The Wealth Delta Tax: what it is doing
 
-**Draft 2, 26 December 2026.** A structure for future papers, with the author's corrections of draft 1 (OA-20261226-06). Built from recent rulings and briefs; the legacy papers are not used as a source. Correct by point number. It takes over from the loose project documents once the author says it is right.
+**Draft 3, 26 December 2026.** A structure for future papers, with the author's corrections of draft 1 (OA-20261226-06, -07). Built from recent rulings and briefs; the legacy papers are not used as a source. Correct by point number. It takes over from the loose project documents once the author says it is right.
 
 Marks: **[council]** a setting the council holds, **[model]** an assumption made so the model can run, **[testing]** under study, **[open]** not decided.
 
@@ -36,9 +36,9 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 | **fungible** | Route A | Route C |
 | **non-fungible** | Route B | Route D |
 
-4.2 An asset may change route at any window, with no history carried from the old one; the difference in value simply enters the change in net worth. If no professional valuation can be produced, the asset cannot use that route.
+4.2 An asset may change route at any window, with no history carried from the old one; the difference in value simply enters the change in net worth. If no professional valuation can be produced, the asset cannot use Route A or B.
 4.3 Route A is paid in cash, from the asset if wished.
-4.4 Route B: the taxpayer chooses how to find the money, cash for preference. Sell the asset; take a lien until a price is realised; borrow privately; borrow from a state liquidity facility against it; or declare their own value and settle when it is proven.
+4.4 Route B bills: the taxpayer chooses how to find the money, cash for preference. Sell the asset; take a lien until a price is realised; borrow privately; or borrow from a state liquidity facility against it. Separately, at an assessment window any non-fungible asset may move to Route D: the owner declares their own value and settles under Route D when a price is realised (4.6).
 4.5 Route C is paid in shares, which are then gone. It can be auctioned; a part sale values the whole holding.
 4.6 Route D carries a basis. A bill arises when a price is realised: a sale, an auction (even if the owner keeps the asset), a soft or hard reset, or death. A voluntary reset bill is due at once.
 4.7 A corrective auction that raises a value makes tax due; one that lowers it refunds nothing.
@@ -64,7 +64,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 7.2 Fixed supply, splittable; new issue needs a vote of holders. The state starts with all of them.
 7.3 A unit pays WDT (no other tax) at once, at the official price.
 7.4 Cash redemption comes after a vesting period **[council]**, from L only, and waits if L cannot pay. S does not back it.
-7.5 The market price is its own. Paying tax at the official price supports it from below, and later redemption limits a premium. Neither is a peg: units can trade at a discount.
+7.5 The market price is its own. When it is below the official price, using units to pay WDT gives a reason to buy them. After vesting, redemption can hold down a premium, for holders L can pay. Both effects are conditional: neither pegs the price, and discounts remain possible.
 7.6 Units count in net worth.
 7.7 They are both an investment in L and a form of refund that spares the fund's cash. How many take them matters a lot for its safety. **[testing]** what would encourage it.
 
@@ -81,7 +81,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 
 ## 10. Accepted residuals
 10.1 Holding an old declared value: the same tax later, with no interest. The state cannot tell hidden growth from none.
-10.2 Declaring high at the starting (grandfathered) valuation: a concession to existing wealth, regulated only by valuation standards. It puts the holder higher up the rate curve, and shelters later growth up to the declared figure; whether it pays depends on what the asset does. The model finds it often can (506c).
+10.2 Declaring high at the starting (grandfathered) valuation: a concession to existing wealth, regulated only by valuation standards. It puts the holder higher up the rate curve. A holder who keeps to the high figure can also shelter later growth up to it. In the hand case of an asset declared at double that then doubles and is sold (Route C, 512c), the holder ends with more, with no loss of value; counted in present value the same case comes out behind, because tax on the high figure is paid early and returned late. The model's larger finding (506c: up to 29% more at death) is in final wealth, not present value.
 
 ## 11. Open
 11.1 Area or end-point (3.4); the rate ceiling (3.3); window charges (3.7); the start-up source (6.3).
