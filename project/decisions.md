@@ -2,6 +2,13 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-26
+
+- **Delayed declaration is a known residual (author).** Holding an old value is accepted, with no late charge; settled, not to be reopened without new evidence on how common it is. The argument is in `project/mechanism-current.md`, "Known residuals".
+- **Snapshot principle (author).** An assessment should need only the last cycle's assessment data and this year's; no per-taxpayer record of rates paid at each wealth level. So no remembered-rate refund rule. Guru's reading, for the author to correct: running totals carried on the last assessment (tax paid and not refunded, the floor's starting value, what the fund received) are within it.
+- **Manipulation (author).** Weigh magnitude and frequency: several strategies need control of the price for years and large swings for a modest gain, and unnatural behaviour shows more with each year.
+- **Units pay WDT bills only (author).** Settling other government bills with them is an open idea, not designed or modelled.
+
 ## 2026-12-25
 
 - **501w retired unmerged (author).** The legacy papers (`papers/legacy/`) are not edited to follow the new decisions. The work stays on `write/501-settled-choices` (PR 321 closed) for reference.
