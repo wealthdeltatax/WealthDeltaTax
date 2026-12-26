@@ -1,6 +1,6 @@
 # The Wealth Delta Tax: what it is doing
 
-**Draft 3, 26 December 2026.** A structure for future papers, with the author's corrections of draft 1 (OA-20261226-06, -07). Built from recent rulings and briefs; the legacy papers are not used as a source. Correct by point number. It takes over from the loose project documents once the author says it is right.
+**Draft 4, 26 December 2026.** A structure for future papers, with the author's corrections of draft 1 (OA-20261226-06 to -08). Built from recent rulings and briefs; the legacy papers are not used as a source. Correct by point number. It takes over from the loose project documents once the author says it is right.
 
 Marks: **[council]** a setting the council holds, **[model]** an assumption made so the model can run, **[testing]** under study, **[open]** not decided.
 
@@ -81,7 +81,9 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 
 ## 10. Accepted residuals
 10.1 Holding an old declared value: the same tax later, with no interest. The state cannot tell hidden growth from none.
-10.2 Declaring high at the starting (grandfathered) valuation: a concession to existing wealth, regulated only by valuation standards. It puts the holder higher up the rate curve. A holder who keeps to the high figure can also shelter later growth up to it. In the hand case of an asset declared at double that then doubles and is sold (Route C, 512c), the holder ends with more, with no loss of value; counted in present value the same case comes out behind, because tax on the high figure is paid early and returned late. The model's larger finding (506c: up to 29% more at death) is in final wealth, not present value.
+10.2 Declaring high at the starting (grandfathered) valuation: a concession to existing wealth, regulated only by valuation standards. It puts the holder higher up the rate curve. A holder who keeps to the high figure can also shelter later growth up to it. Two separate tests show it:
+- 512c (hand case, Route C): declared at double at the opening and every year after, on an asset rising steadily from £10m to £20m, then sold. The holder ends £5.35m better off than declaring truly, with no loss of value, but £1.13m worse off discounted at 4.74%: the tax is paid early and comes back late.
+- 506c (grandfathered control, end-point rule): the largest final wealth at death across the declarations tried is about 29% above honest, at five times the true value. It is not a present-value figure, nor the effect of a small error.
 
 ## 11. Open
 11.1 Area or end-point (3.4); the rate ceiling (3.3); window charges (3.7); the start-up source (6.3).

@@ -244,3 +244,4 @@ One row per note from the OpenAI agent. Written by the guru. Outcomes: `promoted
 | OA-20261226-04 | discussion | how should transfer between generations be explained? | noted | author: a receipt is a taxed rise, as the model has it |
 | OA-20261226-06 | discussion | the author's corrections to draft 1 of WDT.md | promoted | draft 2; supersedes -05 (not copied); area or end-point open again, the start-up loan a model assumption; one point differs from the model (high opening values gain without a later loss, 506c) |
 | OA-20261226-07 | discussion | review of draft 2 of WDT.md | promoted | author agrees; draft 3. Grandfathering reconciled from 512c's tables: final wealth can gain with no loss, present value mostly does not |
+| OA-20261226-08 | discussion | review of draft 3: the two declaration tests in 10.2 | promoted | author agrees; draft 4 |
