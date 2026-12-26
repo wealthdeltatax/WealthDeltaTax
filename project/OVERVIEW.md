@@ -26,7 +26,7 @@ results/           committed run and study outputs, one folder per study
 tests/             model/ (data, gate, model_v3, tools), website/ (cards, glossary, hooks, layout, nav, pages, retired), project/
 project/           agents/ (role guides + reference/), briefs/ (open/, done/; NNNx-slug, x = role letter), skills/ (.skill files
                    for claude.ai), tools/ (check_agent_docs, to_markdown, path_refs, build_skills), restructure/ (the file move:
-                   map, proof, tripwire), housekeeping/; OVERVIEW.md, STATUS.md, START_HERE.md, decisions.md, todo.md,
+                   map, proof, tripwire), housekeeping/; OVERVIEW.md, STATUS.md, START_HERE.md, decisions.md, WDT.md,
                    brief-suggestions.md, lane-plan.html
 .github/workflows/ deploy.yml: Quarto build and GitHub Pages deploy on push to main
 .claude/skills/    the role skill stubs (source of the .skill files)
@@ -47,7 +47,7 @@ The v1 and v2 models are removed (tag `legacy-models-2026-11`; restore with `git
 - Crosslink check: `python website/build/wdt_crosslinks.py check` (workflow in `project/agents/reference/writing/style-guide.md`).
 
 ## 5. Status of work
-See `project/STATUS.md`. Finished work and decisions: `project/decisions.md`. The design where it has moved past the papers: `project/mechanism-current.md`.
+See `project/STATUS.md`. Finished work and decisions: `project/decisions.md`. The design as the author holds it: `project/WDT.md` (the baseline).
 
 ## 6. Findings and open issues
 - `website/wdt-site-architecture.md` is 32 KB (target 15 KB); not split. It lists Issue 7 (a Zenodo sandbox token is hardcoded in `website/build/zenodo_upload.py`) and Issue 16 (the revenue calculator fetches `rates_model.py`, which is gone).
