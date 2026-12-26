@@ -245,4 +245,6 @@ WDT.md 1.3 says there is no one-off levy on existing wealth; 6.3 lists a one-off
 
 ## Sources in the repository
 
-`results/`: 397c, 434c, 446c, 500c, 502c, 505c, 507c, 510c, 514c, 515c. `project/`: WDT.md, decisions.md, mechanism-current.md, briefs/open/508c. `project/inbox/from-openai/`: OA-20261208-10, OA-20261225-09, OA-20261226-06. The ceiling table in section 2 is a hand calculation with `model/model_v3/core/schedule.py` and `kernel.assess` (W_min £150,000, k 1); its 90% column equals 505c's hand cases.
+511c (merged while this was written) reran three of 507c's cells after two fixes; the 507c figures quoted here do not change at the precision shown. The other cells, and 510c, were not rerun.
+
+`results/`: 397c, 434c, 446c, 500c, 502c, 505c, 507c, 510c, 511c, 514c, 515c. `project/`: WDT.md, decisions.md, mechanism-current.md, briefs/open/508c. `project/inbox/from-openai/`: OA-20261208-10, OA-20261225-09, OA-20261226-06. The ceiling table in section 2 is a hand calculation with `model/model_v3/core/schedule.py` and `kernel.assess` (W_min £150,000, k 1); its 90% column equals 505c's hand cases.
