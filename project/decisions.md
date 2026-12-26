@@ -4,6 +4,8 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-26
 
+- **The Route D soft-reset trap is not a fault (author, on 512c).** A soft reset at an old high value waives the death auction; the owner has other choices first (a hard reset, gifting and so on) and need not rely on a soft reset that is no longer right.
+- **One consolidated design document is wanted (author):** the author's thinking and intentions in one place, superseding the loose documents; where the code differs it says why.
 - **Declaring high at the grandfathered opening is a known residual (author).** Only conventional valuation standards regulate it; accepted as part of bootstrapping and as a concession to existing wealth.
 - **Detection is a cost, not a free remedy (author):** money, a worse relation between state and taxpayer, and strategic use by either side.
 - **Assignments (author):** agent 6 takes 511c then 508c; agent 4 512c; agent 5 513c; agent 2 509r then 438c; agent 3 514c (new, after 508c).
