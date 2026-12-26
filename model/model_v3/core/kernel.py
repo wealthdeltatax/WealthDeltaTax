@@ -501,6 +501,9 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
     L = area_tax(rate_fn, idx, W_new, W_prev)
     if L is None:
         L = rate * delta
+        if book.floor and book.floor_now is not None:                             # 519c, WDT 3.6: an end-point bill stops at the threshold, the rest is written off (the area rule's stays below it by construction)
+            cut = np.maximum(L - np.maximum(net_worth(book) - book.floor_now, 0.0), 0.0)
+            L, book.written_off = L - cut, book.written_off + cut
     due = L                                                                        # what the routes settle
     if book.refund_units:
         if book.start is None:
