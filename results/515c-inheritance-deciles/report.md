@@ -46,7 +46,7 @@ WDT area minus today, as points of the amount passed (positive: WDT takes more; 
 | top 0.1% | +27 | +18 | +26 | +16 | +33 | +27 |
 
 - **Threshold.** The WDT's £150,000 is per adult, so a couple has two. There is no home band: a home counts like any other wealth.
-- **Spouse.** Nothing in the current rules exempts a gift between spouses: what the survivor receives is a rise and is taxed, and taxed again when it passes on. Today it is exempt and both bands carry over, so a couple passes £1m with a home free of tax. This is the largest new charge in the middle deciles (D9: £202,300 against nothing).
+- **Spouse.** Nothing in the current rules exempts a gift between spouses: what the survivor receives is a rise and is taxed, and taxed again when it passes on. Today it is exempt and both bands carry over, so a couple passes £1m with a home free of tax. This is intended (below). It is the largest new charge in the middle deciles (D9: £202,300 against nothing).
 - **Heirs.** The WDT taxes the receipt, so two heirs use two thresholds and lower rates. Today taxes the estate, so the number of heirs changes nothing.
 
 ## What the result rests on
@@ -65,6 +65,6 @@ The household arm holds it: 434c, `report_tables.md` section 7 (**provisional**)
 
 [Inheritance Tax](https://www.gov.uk/inheritance-tax) (40%, spouse exemption, unused band passes to the spouse); [thresholds](https://www.gov.uk/government/publications/inheritance-tax-thresholds/inheritance-tax-thresholds) (£325,000; residence band £175,000, reduced £1 for £2 above £2m; fixed to 2030-31); [residence band](https://www.gov.uk/guidance/inheritance-tax-residence-nil-rate-band) (direct descendants); [pensions from 6 April 2027](https://www.gov.uk/government/publications/reforming-inheritance-tax-unused-pension-funds-and-death-benefits/inheritance-tax-on-unused-pension-funds-and-death-benefits). No capital gains tax is due at death, as in 510c.
 
-## For the author
+## Spouse transfers: ruled
 
-Is a transfer between spouses meant to be taxed? The ruling "transfers are taxed as received" says yes as written, and the 2026-12-15 ruling put spouse transfers out of scope of the model. It decides the couple columns: exempting it would bring "spouse first" down to about the "direct" figures or below.
+**A transfer between spouses is taxed, and this is intended (author, 2026-12-26).** The author expects planning to split an estate among recipients when it is received, since smaller rises carry less tax, and wants that: it spreads assets, and with them house ownership, between partners, extended family and children. The couple columns stand as written. In them, leaving to the child directly takes less than leaving to the spouse first (D9: £142,800 against £202,300); two heirs take less again (£93,400 and £159,200).
