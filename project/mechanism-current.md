@@ -3,7 +3,7 @@
 The current design where it has moved past the legacy papers, which are not edited. Rulings and their dates are in `project/decisions.md`; update this page when a ruling changes. "Model" says what is built; defaults are unchanged unless said.
 
 ## Assessment
-- Tax on the change in net worth as the area under the marginal-rate curve across the change: under study, likely, not yet switched (built, 505c). WDT payments and refunds are left out of the change.
+- Tax on the change in net worth as the area under the marginal-rate curve across the change: recorded as the rule (author, 25 December), with the end-point rule under comparison (510c, 508c); built (505c), the model's default is unchanged. WDT payments and refunds are left out of the change.
 - No WDT bill takes net worth below the threshold; the rest is written off (built, off, 500c).
 
 ## Self-declared routes

@@ -1,6 +1,6 @@
 # 502: Self-declaration: check rates and smoothing
 
-- **Status:** ready; agent 5 (S1 now; S2 after 499c)
+- **Status:** done; PR 326 merged and retired 2025-12-25
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
@@ -18,6 +18,8 @@ How much the chance of a check, and the freedom to smooth a jump, favour self-de
 3. Strategic timing around sales. Honest declaration is the control. Under today's rules, and under the area rule with 499c's cap and floor. Under the area rule smoothing may gain little: show it.
 
 Added 2026-12-25: `refund_start low`; the S1 design's session rulings (Route C auctions) stand.
+
+Added 2026-12-25 (guru): one case set for the 499c floor, a holder who sells part, spends or gives before a declared spike, then recovers. Show whether `refund_start low` leaves any gain over honesty.
 
 ## Touches
 `results/502c-checks-smoothing/`, a workflow named `502c-*`; a study lever only if a case needs one, with its tests and `model-specs/` rows.

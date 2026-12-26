@@ -234,3 +234,5 @@ One row per note from the OpenAI agent. Written by the guru. Outcomes: `promoted
 | OA-20261225-04 | discussion | a fixed supply of transferable fund units, settled against tax at unit price | promoted | supply ruled 2026-12-25; 499c takes the three uses and the state's share; market price not modelled |
 | OA-20261225-05 | discussion | first findings on the 499c, 502c, 506c and 507c branches | promoted | units now claim L only; 508c reports the fund's cost; its "study unread" is out of date |
 | OA-20261225-06 | discussion | two funds or ring-fenced compartments | noted | units on L only gives the separation inside one fund; no second fund |
+| OA-20261225-07 | discussion | what 502c shows, and the point at which the marginal rate is read | promoted | its sign check is right; 510c compares the rules; no sampling-point lever |
+| OA-20261225-08 | discussion | the author's preference for end-point rates | promoted | area stays recorded, compared in 510c; the author's later discussion corrects three points: holding the old value is not niche, the area rule rebuilds no history, the regular-declaration incentive needs values to exist |
