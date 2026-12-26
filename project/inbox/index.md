@@ -236,3 +236,5 @@ One row per note from the OpenAI agent. Written by the guru. Outcomes: `promoted
 | OA-20261225-06 | discussion | two funds or ring-fenced compartments | noted | units on L only gives the separation inside one fund; no second fund |
 | OA-20261225-07 | discussion | what 502c shows, and the point at which the marginal rate is read | promoted | its sign check is right; 510c compares the rules; no sampling-point lever |
 | OA-20261225-08 | discussion | the author's preference for end-point rates | promoted | area stays recorded, compared in 510c; the author's later discussion corrects three points: holding the old value is not niche, the area rule rebuilds no history, the regular-declaration incentive needs values to exist |
+| OA-20261225-09 | discussion | units as investment and as refund; possible council levers | held | the clarifications are reported from the author's chat, one to confirm (which taxes units pay); no lever study commissioned |
+| OA-20261225-10 | analysis | what the lower-of cap does, from 510c's hand cases | noted | written before 510c's population run finished; the choice of cap is not ruled |
