@@ -613,3 +613,10 @@ Entry format, newest at the bottom:
 - Status: open
 - 2026-12-23 (493c, agent 5): `waterfall_view`'s `R` (what leaves the fund for the budget, `model/model_v3/core/waterfall.py`) adds `cap_cut` and `repl_paid` but not `release_cut`, so the council's release may be missing from relief. Check before 488c reads any figure built on `R`.
 - 2026-12-23 (494c, agent 5): coverage may still count refunds twice. A refund paid from the long reserve is deducted from `T_net` (all of `ref`, `model/model_v3/core/waterfall.py`) and has already left L. Example: receipts 10, refunds 3 paid by L, S target 10: `T_net` is -3 while all 10 of the cash goes into S. Guru to rule before 488c reads coverage.
+
+### A pension lien of millions per adult line under bills paid in units
+- Found by: code / 507c, 2026-12-26
+- Where: `model/model_v3/runner/arm.py` (pension lien), `core/kernel.py`; cell `bills-half` of `results/507c-fund-units/run.py`
+- Problem: the run failed I1's pension check on rounding with a lien of about 14,236,720 against a pension of 0.83. The tolerance now scales with the lien; why the lien grows that large was not traced.
+- Suggested lane: c
+- Status: open

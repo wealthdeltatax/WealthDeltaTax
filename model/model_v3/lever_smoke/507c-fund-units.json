@@ -1,0 +1,24 @@
+{
+ "brief": "507c",
+ "name": "fund units with the start-up loan and redeeming holders",
+ "args": [
+  "--lever",
+  "assessment_rule=area",
+  "--lever",
+  "refund_form=units",
+  "--lever",
+  "fund_units={\"loan_gdp\":5,\"loan_years\":20,\"loan_rate_pct\":1.5}",
+  "--lever",
+  "unit_holders={\"bill_share\":0.5,\"redeem_share\":0.25,\"crash_share\":1.0,\"vesting_years\":5}",
+  "--lever",
+  "council_control={\"lag\": 1}",
+  "--lever",
+  "threshold_path={\"path\": \"controlled\", \"w_start\": 67, \"years\": 30, \"shape\": \"slow_late\", \"max_passes\": 60}",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}
