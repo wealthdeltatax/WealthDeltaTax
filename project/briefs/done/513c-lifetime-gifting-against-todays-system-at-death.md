@@ -1,6 +1,6 @@
 # 513: Lifetime gifting against today's system at death
 
-- **Status:** ready; agent 5
+- **Status:** done; PR 330 merged and retired 2026-12-26
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1
