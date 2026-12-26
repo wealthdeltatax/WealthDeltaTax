@@ -4,6 +4,7 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-26
 
+- **Estate refunds and declarations (author, on 516c):** the estate is refunded at death within the cap, by the usual routes; the heir is taxed on what is received, the refund included. Model changes approved (518c); 508c waits for it, and its auction cell joins the declaration cells. The 5.4 floor at death is asked in 518c.
 - **A unit refund with no unit price is paid in cash (author, on 511c),** under the same cap.
 - **`project/WDT.md` is the baseline (author):** it matches the author's understanding. 508c's runs wait for a check of the code against it (516c); 517c sets out its open items.
 - **High grandfathered declarations (author):** the tested cases are extreme and are what the independent valuation bodies are there to catch; the bounds are stated in `project/WDT.md` 10.2.

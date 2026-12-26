@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 6 (author, 2026-12-26); second of the chain, after 511c in the same session
 - **Agent:** 6
-- **Needs:** 516c
+- **Needs:** 516c, 518c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-25
@@ -43,6 +43,8 @@ The start-up loan's size is the author's pick after 507c; 507c proposes the term
 - Report unit refunds sold at (1 - d), d = 0, 10, 20 and 30% (509r), computed from the saved series; the fund's books do not change (author, 26 December).
 
 **Wait for 516c (author, 2026-12-26):** S1, the plan, may go ahead. Do not start S2's runs until 516c has reported and any fault it finds is fixed or ruled.
+
+**Wait for 518c (author, 2026-12-26):** new arms run with `estate_refund on`. The 20% auction cell is replaced by declaration cells on the two centrals, `route_d_auctions on`. Proposal (guru, the author may change): declared/true 0.5, 1 and 2, hazard 5% and 20%. Report what the honest and the misdeclaring holder pay, and receipts.
 
 ## Touches
 `results/508c-new-design/`, a workflow named `508c-*`. No model change.
