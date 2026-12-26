@@ -16,7 +16,11 @@ COL, EPS = 'wealth_vs_honest_rich', (0.01, 0.02, 0.05)
 def merge(flag, name):
     if flag in sys.argv:
         rows = [r for p in sorted(Path(sys.argv[sys.argv.index(flag) + 1]).glob(f'*/{name}.csv')) for r in T.read(p)]
-        T.write(HERE / f'{name}.csv', rows, list(rows[0]))
+        have = HERE / f'{name}.csv'
+        if name == 'zone' and have.exists():                              # a second run adds cells: keep the ones it did not walk
+            new = {(r['cell'], r['scenario']) for r in rows}
+            rows = [r for r in T.read(have) if (r['cell'], r['scenario']) not in new] + rows
+        T.write(have, rows, list(rows[0]))
         print(len(rows), name, 'rows')
 
 

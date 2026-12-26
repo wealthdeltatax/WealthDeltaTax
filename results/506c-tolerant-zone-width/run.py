@@ -40,6 +40,8 @@ CELLS = {
     'threshold-half': dict(threshold=0.5), 'threshold-double': dict(threshold=2.0),
     'first-only': dict(persist='first'), 'register-mix': dict(mix='register'), 'full-self': dict(mix='full_self'),
     'return3.5': dict(ret='r3.5-l3'), 'return5.5': dict(ret='r5.5-l1'),
+    # together (a second run): the levers that widened the zone, on the confirmed area rule
+    'area-D20': dict(d=AREA, lam=(5, 20)), 'area-units-D20': dict(d=dict(AREA, refund_form='units', refund_start='low', refund_unit_share=0.5), lam=(5, 20)), 'area-d-reset': D(**AREA, route_d_timing='reset'),
 }
 S.MIXES['full_self'] = (0.33, 1.0, 1.0)                    # all fungible and all non-fungible wealth self-declared (478c S2's mix)
 NOW = {}                                                   # the cell being walked
