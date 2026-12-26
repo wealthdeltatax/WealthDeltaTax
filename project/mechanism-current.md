@@ -3,7 +3,7 @@
 The current design where it has moved past the legacy papers, which are not edited. Rulings and their dates are in `project/decisions.md`; update this page when a ruling changes. "Model" says what is built; defaults are unchanged unless said.
 
 ## Assessment
-- Tax on the change in net worth as the area under the marginal-rate curve across the change: recorded as the rule (author, 25 December), with the end-point rule under comparison (510c, 508c); built (505c), the model's default is unchanged. WDT payments and refunds are left out of the change.
+- Tax on the change in net worth as the area under the marginal-rate curve across the change: **open** against the end-point rule, which the author values too (26 December; 510c, 508c); built (505c), the model's default is unchanged. WDT payments and refunds are left out of the change.
 - No WDT bill takes net worth below the threshold; the rest is written off (built, off, 500c).
 
 - An assessment uses the last assessment and this year's figures. Carried totals (tax paid and not refunded, starting value, what the fund received) travel with the last assessment (guru's reading).
@@ -32,7 +32,7 @@ The current design where it has moved past the legacy papers, which are not edit
 - Units pay WDT bills only (author, 26 December), not other taxes; wider use is an open idea.
 - Units pay tax at the unit price at once. Redemption for cash waits for a council vesting period and is deferred, and counted, if L cannot pay. Units count in the holder's net worth.
 - The market price is left to the market (509r, later).
-- The fund starts with a loan the government owes, paid in as capital; its cost counts against tax relief. Its size is 5% of GDP (author, 26 December), term as 507c swept it; fund top-ups and surplus releases keep back what is unrepaid.
+- **Model assumption** (not a required part of the design): the fund starts with a loan the government owes, paid in as capital; its cost counts against tax relief. Its size is 5% of GDP (author, 26 December), term as 507c swept it; fund top-ups and surplus releases keep back what is unrepaid.
 
 ## Known residuals
 Accepted, so not to be argued again without new evidence. The author has made this case several times.

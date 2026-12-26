@@ -4,6 +4,9 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-26
 
+- **Area against end-point is open again (author, OA-20261226-06; replaces "area rule confirmed" of 25 December).** Neither is the settled default. 508c already runs both.
+- **The start-up loan is a model assumption (author, same note),** not a required part of the WDT; loans, grants, donations or a one-off tax could start the fund. The model keeps 5% of GDP.
+- **Draft 2 of `project/WDT.md` carries the author's corrections:** routes as two yes-or-no questions; Route B payment as a choice of liquidity routes; a state liquidity facility under design; no refund-promise test of failure; the corporate levy under development.
 - **Transfers between spouses are taxed, on purpose (author, told to the 515c session).** Splitting an estate among recipients as it is received carries less tax, and that is wanted: it spreads assets and house ownership among partners, family and children.
 - **The Route D soft-reset trap is not a fault (author, on 512c).** A soft reset at an old high value waives the death auction; the owner has other choices first (a hard reset, gifting and so on) and need not rely on a soft reset that is no longer right.
 - **One consolidated design document is wanted (author):** the author's thinking and intentions in one place, superseding the loose documents; where the code differs it says why.
