@@ -10,10 +10,10 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | free |  |
-| Agent 3 | 507c (Fund units in the fund and the council) |  |
-| Agent 4 | free |  |
-| Agent 5 | free |  |
+| Agent 2 | 509r (The market price of fund units) |  |
+| Agent 3 | 507c (Fund units in the fund and the council) | 511c |
+| Agent 4 | 512c (Is there a single winning way to declare) |  |
+| Agent 5 | 513c (Lifetime gifting against today's system at…) |  |
 | Agent 6 | 508c (The new design, rerun in full) | 438c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
