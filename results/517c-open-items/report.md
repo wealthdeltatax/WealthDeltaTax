@@ -159,3 +159,90 @@ Checks alone end the gain only if they are certain every year. With a charge it 
 **Cheapest way to find out.** Nothing cheap and reliable before there are data.
 
 **Recommendation.** Keep the council's power and set it to zero. A charge strong enough to matter at a 5% check rate is large and would fall on honest misjudgement too.
+
+## 7. Units for other government bills
+
+**What it is.** Today a fund unit pays WDT only (WDT.md 7.3; ruled 26 December). The idea is to let it settle other taxes or charges too. An OpenAI note of 25 December read units as paying any tax; the later ruling replaces that.
+
+**Choices.** WDT only; named taxes; any government bill.
+
+**What changes, and for whom.**
+- **Holders** can use a unit even with no WDT bill, so it is worth more to them, especially to those with refunds and little later WDT.
+- **The market price** gets more buyers when it is below the official price, so a discount is likelier to be small.
+- **The government** receives a unit where it expected cash. £100 of another tax paid in units is £100 less to spend, and the Treasury becomes a holder, unless the fund buys the unit back (which is a cash call on the long reserve).
+- **Retirement** shrinks the use: the taxes it could pay are the ones being retired.
+
+**Known.** Units held outside the state are small in the model: under 2% of supply from year 30 at the 95th percentile (507c), and 0.3 to 0.9% of GDP in years 101 to 300 (510c). How many refunds are taken as units matters a lot for the fund (tier 1 in a: 28% with none, 12% with half, 0% with all).
+
+**Not known.** Whether wider use would raise take-up at all: take-up is an input, not predicted. 514c sets out other levers for it.
+
+**Cheapest way to find out.** It cannot be found from this model. 514c S2 would at least show whether a unit is already worth more than cash to a patient holder; its design figures suggest it may be in the early decades.
+
+**Recommendation.** Leave it at WDT only, and mention wider use in the papers as not designed, if at all.
+
+## 8. How each decile is affected against today
+
+**What it is.** Who pays more or less than now, by wealth. No single figure exists yet: three studies each show a part, on different bases, and they should not be added.
+
+**Choices.** This is a measurement, not a rule. The choice is what to measure: estates at death; the yearly bill against taxes retired once all are gone; or the same along the years of the transition.
+
+**A. Passing wealth on** (515c; single person with a home, one heir, holding doubled, then passed; area rule; tax over holding and passing):
+
+| wealth held at death | WDT | today | difference |
+|---|---|---|---|
+| D1 to D4 (up to £145,000) | 0 | 0 | none |
+| D5 £242,000 | £9,000 | 0 | pays more |
+| D7 £490,000 | £47,000 | 0 | pays more |
+| D8 £669,000 | £86,000 | £68,000 | £19,000 more |
+| D9 £974,000 | £172,000 | £190,000 | £18,000 less |
+| D10 £2.05m | £609,000 | £628,000 | £19,000 less |
+| top 1% average £4.4m | £1.98m | £1.64m | £340,000 more |
+| top 0.1% average £14m | £9.5m | £5.6m | £3.9m more |
+
+A couple leaving to the spouse first pays more than today from D5 up; more heirs means less tax.
+
+**B. A year, once the nine taxes are gone** (434c; scenario a, WDT raising 8% of GDP, households at middle income, saving per year):
+
+| wealth line | D1 to D4 | D5 | D7 | D8 | D9 | top tenth, lower half | top tenth, upper half |
+|---|---|---|---|---|---|---|---|
+| saving (+) or extra (-) | +£16,000 | +£15,600 | +£12,800 | +£10,200 | +£5,500 | +£600 | -£206,000 |
+
+93% of households come out ahead. This **assumes all nine taxes are already retired**, which depends on the fund, and was run before the area rule. Along the way the picture is far weaker: in years 1 to 30 only 10 to 29% of households are ahead at the slower pace tested (21 to 47% at the faster).
+
+**C. WDT paid in life by band** (505c; % of wealth a year, scenario a, years 1 to 30, not against today):
+
+| band | D4-5 | D6-7 | D8-9 | D10 |
+|---|---|---|---|---|
+| end-point | 0.009 | 0.045 | 0.103 | 0.353 |
+| area | 0.005 | 0.043 | 0.098 | 0.355 |
+
+**Your expectation** (small differences low down, growing with wealth) holds for estates in D1 to D4, not evenly above. In the yearly view the lower lines differ a lot from today, in their favour, once the taxes are gone.
+
+**Not known.** One table per decile of everything: tax paid and tax relieved, year by year, on the ruled design; income as well as wealth deciles; the spread inside a decile; who actually gets the benefit of a retired business tax.
+
+**Cheapest way to find out.** After the area question is settled or with both rules: rerun 434c's household study on 508c's design, reporting by decile and by period. It reuses an existing driver.
+
+**Recommendation.** Commission that study before any paper says who gains. Until then quote A and B only with their conditions.
+
+## 9. One thing noticed on the way
+
+WDT.md 1.3 says there is no one-off levy on existing wealth; 6.3 lists a one-off tax as a possible start-up source (section 4).
+
+## 10. Closing table
+
+"Blocks" means: a paper cannot be written properly until it is settled.
+
+| item | what is needed to settle it | blocks the papers? |
+|---|---|---|
+| Area or end-point | 508c's results, the end-point qualities written as tests, your ruling | **Yes**: every worked example and figure depends on it |
+| Rate ceiling | your judgement; a small study helps | No: state it as a council setting with a labelled illustration |
+| Window charges | a ruling on the principle and the rate; levy waits for data | No |
+| Start-up source | nothing now; a zero and 2% cell later | No |
+| Liquidity facility | design note: lien against loan; demand bound from 508c | No, if described as under design |
+| Auction time charge | data; or a ruling to leave it at zero | No |
+| Units for other bills | a ruling, or leave as is | No |
+| Effect by decile | a household study on the ruled design | **Yes**, for any claim about who gains; no for the mechanism |
+
+## Sources in the repository
+
+`results/`: 397c, 434c, 446c, 500c, 502c, 505c, 507c, 510c, 514c, 515c. `project/`: WDT.md, decisions.md, mechanism-current.md, briefs/open/508c. `project/inbox/from-openai/`: OA-20261208-10, OA-20261225-09, OA-20261226-06. The ceiling table in section 2 is a hand calculation with `model/model_v3/core/schedule.py` and `kernel.assess` (W_min £150,000, k 1); its 90% column equals 505c's hand cases.
