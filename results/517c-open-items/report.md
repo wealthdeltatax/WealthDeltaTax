@@ -110,3 +110,52 @@ A bigger loan barely changes safety. The earlier retirement is flattered, becaus
 **Cheapest way to find out.** One extra cell in a later study: loan 0 and 2% on the two central scenarios.
 
 **Recommendation.** Leave it open in the papers: name the need and the options, and label 5% as the model's assumption. Nothing to rule now.
+
+## 5. The liquidity facility
+
+**What it is.** A state lender for a taxpayer who owes on an asset that cannot be sold in parts and has no ready cash (Route B, WDT.md 4.4 and 4.10). The other ways out are selling, taking a lien until a sale, borrowing privately, or moving to Route D.
+
+**Choices.**
+
+| question | options | author's present indication |
+|---|---|---|
+| price | time value; fund return; market rate plus a margin | council's, likely the time value |
+| funding | the long reserve; a separate ring-fenced fund that may fail alone | either |
+| default | liquidation under bankruptcy rules; lien to death | liquidation |
+| who and how much | Route B only or any cash route; a cap on loan against value | not said |
+
+The loan counts as debt and so reduces net worth. Tax paid with it is still left out of the change, so borrowing to pay should not itself make a new fall or rise; the build would need to check this.
+
+**What changes, and for whom.** A holder of a £10m business owes £1m. Selling a tenth may be impossible. A lien waits for a sale. Borrowing £1m at 3% (an assumed rate) leaves £1.16m owed after five years, with the business kept. The holder carries the risk that it falls; the lender carries the risk that it falls below the debt. A lien gives much the same delay with no interest and no default date, so **the facility will only be used if it is better than the lien**, or if the lien is restricted. That comparison is the main design question.
+
+**Known.** Deferring all Route B bills as liens (500c, the far case) lowers receipts in years 1 to 30 by 22 to 23%, lowers tier 1 from 39% to 11% (a) and leaves the fund 3 to 4% smaller at year 100. A lending facility would instead pay the tax at once and put a loan asset, with its risk, on whoever funds it.
+
+**Not known.** Demand, default losses, and the size relative to the fund. The model has no facility.
+
+**Cheapest way to find out.** An upper bound on demand from the Route B bills in 508c's runs (all of them borrowed, at its peak). Then a design note with hand cases comparing lien and loan.
+
+**Recommendation.** A separate ring-fenced fund, so that its losses cannot reach refunds or the unit price (units are a claim on the long reserve). Price it at least at the time value, and decide beside it what the free lien still offers. Describe it in the papers as under design.
+
+## 6. A time charge on corrective auctions
+
+**What it is.** A corrective auction is the check on a self-declared value. If it raises the value, the tax becomes due. A time charge would add something for the years the tax was not paid. The council may already impose one (ruled optional, uncalibrated).
+
+**Choices.** No charge (tax and fees at cost, as designed); a flat share of the tax caught; a yearly rate on it.
+
+**What changes, and for whom.** £1m of tax caught ten years late: no charge, £1m; a 25% charge, £1.25m; 4% a year simple, £1.4m. It falls on anyone whose auction raises the value, including an honest holder who judged low.
+
+**Known** (502c). Holding an old value until shown is worth 74% of the honest tax (present value at 4.74%) with no checks. "Effective check rate" is the yearly chance of being checked and caught.
+
+| effective check rate a year | 0% | 5% | 10% | 20% |
+|---|---|---|---|---|
+| gain from holding the old value, no charge | 74% | 44% | 29% | 15% |
+
+Checks alone end the gain only if they are certain every year. With a charge it ends at a check rate of 15.5% (25% charge), 8.5% (50% charge) or 23% (4% a year); at 1 or 2% a year it takes 58 to 78%. The model uses a 5% check rate, where none of these charges ends the gain. A holder billed yearly on Route D gains nothing by holding.
+
+**How this sits with what you have ruled.** Delayed declaration is an accepted residual with no late charge (WDT.md 10.1), since the state cannot tell hidden growth from none. An auction charge is narrower: it applies only where an auction has shown a higher value. It still cannot say when the rise happened, so it would have to run from the last declaration.
+
+**Not known.** Real check rates and catch chances (no source). How honest but uncertain holders would respond.
+
+**Cheapest way to find out.** Nothing cheap and reliable before there are data.
+
+**Recommendation.** Keep the council's power and set it to zero. A charge strong enough to matter at a 5% check rate is large and would fall on honest misjudgement too.
