@@ -17,6 +17,9 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 - **Snapshot principle (author).** An assessment should need only the last cycle's assessment data and this year's; no per-taxpayer record of rates paid at each wealth level. So no remembered-rate refund rule. Guru's reading, for the author to correct: running totals carried on the last assessment (tax paid and not refunded, the floor's starting value, what the fund received) are within it.
 - **Manipulation (author).** Weigh magnitude and frequency: several strategies need control of the price for years and large swings for a modest gain, and unnatural behaviour shows more with each year.
 - **Units pay WDT bills only (author).** Settling other government bills with them is an open idea, not designed or modelled.
+- **Transfers are taxed as received (author):** a gift or inheritance is a rise in the recipient's wealth and is taxed, and the giver is refunded for the fall. That this is a heavier charge on inheritance than today's is accepted; forgiveness on inheritance is a flaw, not an aim (answers OA-20261226-04).
+- 508c also reports unit refunds sold at discounts of 0, 10, 20 and 30% (509r).
+- **Author's expectation, to test (515c, agent 5):** differences from today's system are far smaller for the lower deciles, who are most WDT payers, and grow with wealth because WDT is progressive where current taxes are often regressive.
 
 ## 2026-12-25
 

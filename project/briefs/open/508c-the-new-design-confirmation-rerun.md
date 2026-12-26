@@ -40,6 +40,7 @@ The start-up loan's size is the author's pick after 507c; 507c proposes the term
 ## Added (author, 2026-12-26; replaces what differs above)
 - New design arms: `refund_cap_shares lower`; the start-up loan is 5% of GDP, and fund top-ups and surplus releases keep back what is unrepaid.
 - One added cell on the two central scenarios: Route D auctions at 20% a year. Report receipts, tiers and what 506c measured as the trade-off (smaller largest gain, smaller cost of declaring low).
+- Report unit refunds sold at (1 - d), d = 0, 10, 20 and 30% (509r), computed from the saved series; the fund's books do not change (author, 26 December).
 
 ## Touches
 `results/508c-new-design/`, a workflow named `508c-*`. No model change.

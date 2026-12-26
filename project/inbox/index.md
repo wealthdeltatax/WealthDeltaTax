@@ -241,4 +241,4 @@ One row per note from the OpenAI agent. Written by the guru. Outcomes: `promoted
 | OA-20261226-01 | discussion | a bounded dishonesty test on the state's loss, with a band under 5% | promoted | 512c; the author replaces the measure with "no single winning direction" (decisions 2026-12-26) |
 | OA-20261226-02 | discussion | the current rules as one package, and the interactions still to run | noted | a synthesis, no new ruling; 508c covers the matched runs |
 | OA-20261226-03 | discussion | does cash redemption after vesting change the unit's market price (509r)? | noted | 509r point 4 covers redemption; refinement kept: a discount should be smaller for vested units while L pays. The id is shared with a transfer note that -04 supersedes (not copied) |
-| OA-20261226-04 | discussion | how should transfer between generations be explained? | held | author to rule whether a receipt is a taxed rise (the model today) or a starting position |
+| OA-20261226-04 | discussion | how should transfer between generations be explained? | noted | author: a receipt is a taxed rise, as the model has it |
