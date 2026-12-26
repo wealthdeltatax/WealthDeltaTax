@@ -203,11 +203,11 @@ A couple leaving to the spouse first pays more than today from D5 up; more heirs
 
 **B. A year, once the nine taxes are gone** (434c; scenario a, WDT raising 8% of GDP, households at middle income, saving per year):
 
-| wealth line | D1 to D4 | D5 | D7 | D8 | D9 | top tenth, lower half | top tenth, upper half |
+| wealth line | D1 to D4 | D5 | D7 | D8 | D9 | D10a | D10b |
 |---|---|---|---|---|---|---|---|
 | saving (+) or extra (-) | +£16,000 | +£15,600 | +£12,800 | +£10,200 | +£5,500 | +£600 | -£206,000 |
 
-93% of households come out ahead. This **assumes all nine taxes are already retired**, which depends on the fund, and was run before the area rule. Along the way the picture is far weaker: in years 1 to 30 only 10 to 29% of households are ahead at the slower pace tested (21 to 47% at the faster).
+D10a and D10b are the two lines into which the model splits the top tenth; the rich-list lines above them pay far more. 93% of households come out ahead. This **assumes all nine taxes are already retired**, which depends on the fund, and was run before the area rule. Along the way the picture is far weaker: in years 1 to 30 only 10 to 29% of households are ahead at the slower pace tested (21 to 47% at the faster).
 
 **C. WDT paid in life by band** (505c; % of wealth a year, scenario a, years 1 to 30, not against today):
 
