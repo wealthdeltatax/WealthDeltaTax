@@ -23,7 +23,7 @@ Marks: **[testing]** under study, **[open]** not decided, **[guru]** my reading,
 3.1 The base is the change in net worth. All existing debts reduce net worth, unpaid WDT liens included. The bill being assessed is not subtracted first. WDT payments and refunds are left out of the change.
 3.2 Gifts and inheritances are a rise for the recipient and a fall for the giver: one is taxed, the other refunded.
 3.3 Marginal rate: 4% at the threshold, rising with wealth to a ceiling. The model tries ceilings of 50, 70 and 90%. **[open]** which you intend.
-3.4 Tax is the area under that curve between the old and new net worth. The end-point rule (whole change at the new wealth's rate) is compared beside it. **[testing]**
+3.4 Tax is the area under that curve between the old and new net worth. The end-point rule (whole change at the new wealth's rate) is compared beside it. Under area an honest round trip ends where it started; under end-point a little behind. **[testing]**
 3.5 Threshold: half the median house price per adult (about £150,000). The council may start it higher and bring it down.
 3.6 No bill takes net worth below the threshold; the rest is written off.
 3.7 Assessed yearly, or over a longer window taken together. **[open]** how much of windows you still want.
@@ -53,7 +53,7 @@ Marks: **[testing]** under study, **[open]** not decided, **[guru]** my reading,
 6.1 Two reserves. The short one (S) is liquid, earns a safe rate and stands behind refunds. The long one (L) is invested, tops up S, and pays toward retired taxes.
 6.2 Short reserve sized at 6 years of the refund unit.
 6.3 It starts with a government loan of 5% of GDP, held back from releases until repaid.
-6.4 It may sell what it is given, including into a hot market. It can lose where it refunds against shares it has not sold.
+6.4 It may sell what it is given, including into a hot market.
 6.5 Growth for its own sake is not the goal, though size may be needed.
 
 ## 7. Fund units
@@ -77,10 +77,8 @@ Marks: **[testing]** under study, **[open]** not decided, **[guru]** my reading,
 ## 10. Accepted residuals
 10.1 Holding an old declared value: same tax later, no interest.
 10.2 Declaring high at the starting (grandfathered) valuation: a concession to existing wealth.
-10.3 A large spike then fall can leave the holder worse off.
-10.4 An honest round trip can, after share sales, leave the fund short.
-10.5 The soft-reset trap on Route D: other choices exist first.
-10.6 Inheritance is taxed more heavily than today, on purpose.
+10.3 The soft-reset trap on Route D: other choices exist first.
+10.4 Inheritance is taxed more heavily than today, on purpose.
 
 ## 11. Open
 11.1 Area or end-point (3.4), the ceiling (3.3), windows (3.7).
@@ -96,6 +94,6 @@ Marks: **[testing]** under study, **[open]** not decided, **[guru]** my reading,
 | Route C auction (4.1) | not in the population runs | practicality: stood in for by a check rate |
 | Windows (3.7) | change only when cash is paid | practicality |
 | Unit take-up (7.5) | an assumption, not predicted | practicality |
-| Unit market price (7.4) | not modelled; discounts tested | practicality |
+| Unit market price (7.4) | not modelled; the rerun tests discounts | practicality |
 | Corporate levy (9.4) | a flat yield unless switched | **[open]** |
 | Households | representative groups, not people | practicality |
