@@ -200,7 +200,7 @@ core/flow_rule.py              45    110
 core/fund_design.py            250    200
 core/fund_size.py               90     90
 core/household.py             120    150
-core/kernel.py                 900    450
+core/kernel.py                 915    450
 core/levy.py                    190    160
 core/pack.py                   360    300
 core/pension_lien.py            80     95

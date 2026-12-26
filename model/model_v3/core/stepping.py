@@ -43,7 +43,6 @@ def refusal(ctx, control):
            'fund_size_rule reads the refunds of later years': ctx.fcap and ctx.fcap.get('size'),
            'ringfence reads the refunds of later years': ctx.arch and 'fence' in ctx.arch,
            'the legacy arm': arm == 'legacy',
-           'declaration types (not tested)': ctx.declare,
            'the asset threshold index (not tested)': control and control.get('index') == 'asset',
            'no waterfall fund with the replacement rule': fund.get('mode') != 'waterfall' or not fund.get('replacement')}
     hit = [k for k, v in why.items() if v]
