@@ -23,6 +23,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 ## Runs started (not waited for; author reads them)
 
 ## Recently done
+- 2026-12-26: author ruled on estates, pre-508c faults, the corporate levy, units and the open items (decisions.md). 518c moved to agent 4; 519c, 520r and 522r briefed for agent 5, 521c and 523c for agent 2. 516c and 517c (PRs 337, 336) go to ops to merge.
 - 2026-12-26: 506c, 507c, 510c, 509r and 513c (PRs 327 to 331) merged and retired; 512c in review (PR 332). Next full run is 511c then 508c (agent 6). 515c ready (agent 5).
 - 2026-12-25: 505c (PR 322, the area-rule study) merged and retired; 504r retired; 506c moved to agent 4.
 - 2026-12-25: 505c S1 (PR 320, the area-rule switch) and 504r (PR 319) merged; Route D, liens and refunds in fund units ruled (decisions.md); 499c and 500c rewritten.
@@ -49,6 +50,7 @@ Older entries are in `archive/project/2026-12-26/status-archive.md`.
 See `project/OVERVIEW.md` section 6. Priority list carried over from `archive/project/2026-12-26/todo.md`: citation button, CLOSE updates, PDF title page, WFR refactor, WP Appendix B forward links, internal bibliography to Zenodo v2.
 
 ## Waiting on the author
+- **518c:** at death, is the estate passing to the heirs refunded to the deceased, or only a fall found at the final valuation?
 - **417c:** judge the 19 findings (merged, PR 290; low priority).
 - **457r:** drop files in `research/drop/` when you have them (low priority).
 - **ONS Round 8 corrected workbook:** unpublished at last check; `compare.py` (405c) runs on it when it appears.

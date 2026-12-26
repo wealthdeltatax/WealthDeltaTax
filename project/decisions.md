@@ -8,6 +8,12 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2026-12-26
 
+- **Death and estates (author):** the estate is valued at the next assessment cycle (heirs may bring it to the nearest year); the deceased's tax comes out of the estate, by sale or borrowing as its manager sees fit; the rest is split by the will and each heir is billed that day. A refund due to the deceased joins the inheritance and is taxed with it. A long dispute delays the next assessment, assets frozen (`WDT.md` 3.10).
+- **Code faults before 508c (author):** fix the end-point bill that goes below the threshold and the units left out of payer records (519c); only label delayed reset bills under windows and the lien not reduced across routes.
+- **Corporate levy (author):** 508c adds runs on the two centrals with the levy phased in as corporation tax retires, and with a much smaller levy. The pin to corporation tax rests on an assumed equal burden on companies; measure it (520r).
+- **508c (author):** run as written, about 225 runner-hours. End-point's qualities are written as tests before the results are read.
+- **Units (author, 514c):** receipts keep lifting the price, with one arm without it to measure the cost; model a yearly redemption cap that closes in a crash, a dividend, and a premium when units pay a bill; a unit is worth taking when its risk-adjusted value is at least cash, shown over a range of holders.
+- **Open items (author, 517c):** the ceiling is a council setting (90% illustration); longer windows carry interest both ways at the fund's return, no levy; an auction time charge is optional, set at zero; units pay WDT only; the liquidity facility has its own ring-fenced fund, still under design; a one-off tax is dropped as a start-up source; effect by decile gets a household study after 508c (521c).
 - **Estate refunds and declarations (author, on 516c):** the estate is refunded at death within the cap, by the usual routes; the heir is taxed on what is received, the refund included. Model changes approved (518c); 508c waits for it, and its auction cell joins the declaration cells. The 5.4 floor at death is asked in 518c.
 - **A unit refund with no unit price is paid in cash (author, on 511c),** under the same cap.
 - **`project/WDT.md` is the baseline (author):** it matches the author's understanding. 508c's runs wait for a check of the code against it (516c); 517c sets out its open items.

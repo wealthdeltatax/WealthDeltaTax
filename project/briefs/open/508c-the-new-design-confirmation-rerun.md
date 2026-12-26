@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 6 (author, 2026-12-26); second of the chain, after 511c in the same session
 - **Agent:** 6
-- **Needs:** 516c, 518c
+- **Needs:** 516c, 518c, 519c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-25
@@ -45,6 +45,13 @@ The start-up loan's size is the author's pick after 507c; 507c proposes the term
 **Wait for 516c (author, 2026-12-26):** S1, the plan, may go ahead. Do not start S2's runs until 516c has reported and any fault it finds is fixed or ruled.
 
 **Wait for 518c (author, 2026-12-26):** new arms run with `estate_refund on`. The 20% auction cell is replaced by declaration cells on the two centrals, `route_d_auctions on`. Proposal (guru, the author may change): declared/true 0.5, 1 and 2, hazard 5% and 20%. Report what the honest and the misdeclaring holder pay, and receipts.
+
+## Added (author, 2026-12-26, after 516c and 517c; replaces what differs above)
+- **Run as written**, about 225 runner-hours (the S1 plan is on `code/508-new-design`).
+- **Faults:** 519c is merged first. Label the windowed rows (reset bills delayed, unit refunds not) and the all-`lien` extreme (lien not reduced by other refunds).
+- **Corporate levy:** on the two centrals add the levy phased in as corporation tax retires (411c's coupling), and a much smaller levy (guru's proposal: a quarter of the rates). First check the coupling runs with the top-up and the current council; if it needs a model change, stop and report. Say every other figure rests on the full levy from year 1.
+- **Estates and declarations:** as 518c builds them.
+- **End-point tests** (guru's reading of the qualities, the author may change them; write the figure for each, both rules side by side, before recommending): receipts in years 1 to 30; tier 1 and 2 paths; the gain from bunching a rise or declaring high before a fall; the median retirement year and fund size at year 100.
 
 ## Touches
 `results/508c-new-design/`, a workflow named `508c-*`. No model change.
