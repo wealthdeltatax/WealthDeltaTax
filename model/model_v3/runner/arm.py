@@ -283,7 +283,7 @@ class HouseholdHook:
         fam = book.family_true()
         ok = fam > 0
         back = np.where(ok, 0.0, val)
-        book.U, book.u_redeemed = book.U + back / book.price, book.u_redeemed - back
+        book.U, book.u_redeemed = book.U + back / np.where(book.price > 0.0, book.price, 1.0), book.u_redeemed - back
         val = val - back
         if np.any(val):
             self.q = {**self.q, 'net_financial': self.q['net_financial'] + val}
