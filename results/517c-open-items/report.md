@@ -1,6 +1,6 @@
-# 517c: the open items of WDT.md section 11, explained
+# 517c: the open items of WDT.md section 11, and the corporate levy, explained
 
-For the author, before ruling. Theory and existing results; no new runs. Nothing here rules anything. Section 10 of this report is the closing table.
+For the author, before ruling. Theory and existing results; no new runs. Nothing here rules anything. Section 11 of this report is the closing table.
 
 **Reading the figures.** Model figures are results under named scenarios, not forecasts, and behaviour is mostly assumed. "a" and "b" are the model's two central scenarios (b is the kinder to the fund). Pairs written "x / y" are a / b. **Tier 1**: the long reserve has to pay a refund the short one could not; nothing goes unpaid. **Tier 2**: a refund goes unpaid. Hand cases follow one holder and one asset who knows the future, which is the worst case for gaming.
 
@@ -224,11 +224,52 @@ D10a and D10b are the two lines into which the model splits the top tenth; the r
 
 **Recommendation.** Commission that study before any paper says who gains. Until then quote A and B only with their conditions.
 
-## 9. One thing noticed on the way
+## 9. The corporate levy
+
+Added on your word (26 December): it is not properly modelled. It is not yet in WDT.md section 11.
+
+**What it is.** A levy on the yearly rise in a listed company's market value (WDT.md 9.4). For UK holders it is a payment on account, credited against their own WDT. What the state keeps is the charge on holdings abroad. The fullest description is the legacy paper CORP, which is not a source for the baseline; it is used here only to show what a design would have to cover.
+
+**What the model does.** The recent policy runs (488c, and 505c built on it) use the `tranche` rule with the council's levy top-up on. WDT.md section 12 says "a flat yield unless switched": that is the lever file's default, but these runs switch it. At central settings, on a £100m rise in a company's value:
+
+| holders | share of the company | rate (a judgement unless said) | paid | state keeps |
+|---|---|---|---|---|
+| UK, credited | 41.2% (measured) | 4% | £1.6m | nil |
+| abroad, owner identified | half of the other 58.8% | 15% | £4.4m | £4.4m |
+| abroad, owner not identified | the other half | 30% | £8.8m | £8.8m |
+| total | | | £14.9m | £13.2m |
+
+That averages about 0.7% of GDP a year before any top-up, and nothing in a year the market falls. With the top-up it reached 1.1 to 1.6% of GDP in years 91 to 100 (505c, the cells inspected, a steeper-curve variant).
+
+**Where it falls short.**
+
+| gap | in the model now | why it matters |
+|---|---|---|
+| Timing | full from year 1, while corporation tax is still collected | you ruled on 6 December that it is scaled and phased with corporation tax and business rates; a coupling is built (411c) but these runs leave it off |
+| Rates abroad and identification | three judged numbers: 15%, twice that, half identified | they set almost the whole receipt; the range for the first alone is 4 to 70% |
+| Behaviour | none: no change of domicile, ownership, listing or payout | a 15 to 30% charge on foreign holders invites all four |
+| Who bears it | no one: share prices and household wealth are unchanged | the levy and the WDT fall on the same wealth |
+| The base | the model's total return on capital, which includes dividends and housing, with market value fixed at 84% of GDP | it overstates the price gain of listed companies |
+| UK holders | all identified and credited; no holders in the middle tier (intermediaries) | pensions and funds hold much of the market |
+| Not built | share settlement, the timing of credits, buybacks and new issues | cash timing, and ways round |
+
+**Choices.** How to treat it until it is designed: (1) keep it as now and label it; (2) couple it to the retirement of corporation tax, as you ruled; (3) also show results with a much smaller levy, as a bound; (4) design it properly first.
+
+**What changes.** The fund's early receipts, and with them the pace and safety of retiring taxes. It is one of the largest levers in the model: each 1% of GDP of net levy bought about 2 points of retirement pace in a and 4 in b (293c, an older council).
+
+**Known.** Coupled to retirement, the levy averaged 0.12% of GDP over years 1 to 100 against 0.68 from year 1, and paths with a replacement shortfall rose from 17.9 to 22.7% in a (411c, an older council, one seed). Under the tranche rule the levy pays nothing in the years refunds are heaviest, which raised early fund failure in older studies (293c, 301c).
+
+**Not known.** How much the current results (488c, 505c, and 508c to come) depend on the levy starting in full. It has not been measured on the current policy. Company behaviour and incidence have no estimate in the project.
+
+**Cheapest way to find out.** Before 508c runs: add cells on the two central scenarios with the levy coupled to retirement, and one with a small levy. The coupling already exists, so no model change is needed, though whether it runs together with the top-up and current council has to be checked first. Behaviour and rates need research, not runs.
+
+**Recommendation.** Do (2) and (3) in or beside 508c, and treat every figure that rests on the full levy from year 1 as provisional and probably flattering to the fund. Then a design brief for the levy itself: rates abroad, identification, behaviour, incidence.
+
+## 10. One thing noticed on the way
 
 WDT.md 1.3 says there is no one-off levy on existing wealth; 6.3 lists a one-off tax as a possible start-up source (section 4).
 
-## 10. Closing table
+## 11. Closing table
 
 "Blocks" means: a paper cannot be written properly until it is settled.
 
@@ -241,10 +282,11 @@ WDT.md 1.3 says there is no one-off levy on existing wealth; 6.3 lists a one-off
 | Liquidity facility | design note: lien against loan; demand bound from 508c | No, if described as under design |
 | Auction time charge | data; or a ruling to leave it at zero | No |
 | Units for other bills | a ruling, or leave as is | No |
+| Corporate levy | coupled and small-levy cells beside 508c; research on rates and behaviour; a design | **Yes**, for any fund or pace figure; no if described as under development |
 | Effect by decile | a household study on the ruled design | **Yes**, for any claim about who gains; no for the mechanism |
 
 ## Sources in the repository
 
 511c (merged while this was written) reran three of 507c's cells after two fixes; the 507c figures quoted here do not change at the precision shown. The other cells, and 510c, were not rerun.
 
-`results/`: 397c, 434c, 446c, 500c, 502c, 505c, 507c, 510c, 511c, 514c, 515c. `project/`: WDT.md, decisions.md, mechanism-current.md, briefs/open/508c. `project/inbox/from-openai/`: OA-20261208-10, OA-20261225-09, OA-20261226-06. The ceiling table in section 2 is a hand calculation with `model/model_v3/core/schedule.py` and `kernel.assess` (W_min £150,000, k 1); its 90% column equals 505c's hand cases.
+`results/`: 270c, 285c, 293c, 301c, 411c, 412c, 484c, 486c, 488c, 397c, 434c, 446c, 500c, 502c, 505c, 507c, 510c, 511c, 514c, 515c. `project/`: WDT.md, decisions.md, briefs/open/508c; `archive/project/2026-12-26/mechanism-current.md`; `model-specs/corporate-levy.md`; `data/input-register/inputs.json` (I-D7); CORP sections 5 to 7. `project/inbox/from-openai/`: OA-20261208-10, OA-20261225-09, OA-20261226-06. The ceiling table in section 2 is a hand calculation with `model/model_v3/core/schedule.py` and `kernel.assess` (W_min £150,000, k 1); its 90% column equals 505c's hand cases.
