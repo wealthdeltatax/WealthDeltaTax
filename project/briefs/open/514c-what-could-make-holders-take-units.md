@@ -7,7 +7,7 @@
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-26
 - **Depends on:** 507c, 508c
-- **Read:** `results/507c-fund-units/report.md`; `results/508c-*/`; `OA-20261225-09`; `project/mechanism-current.md`, "Fund units"
+- **Read:** `results/507c-fund-units/report.md`; `results/508c-*/`; `OA-20261225-09`; `project/WDT.md` section 7
 
 ## Goal
 How many A and B holders take refunds in units moves the fund's safety a lot (507c, central a: 27.6% of paths reach tier 1 with none, 11.6% with half, none with all). That is their choice. What can the council or the rules do that makes units worth taking, and what does it cost the fund?
