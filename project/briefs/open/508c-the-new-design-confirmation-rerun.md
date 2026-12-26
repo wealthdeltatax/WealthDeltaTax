@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 6 (author, 2026-12-26); second of the chain, after 511c in the same session
 - **Agent:** 6
-- **Needs:** 507c, 511c
+- **Needs:** 511c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-25

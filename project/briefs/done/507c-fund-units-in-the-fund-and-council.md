@@ -1,6 +1,6 @@
 # 507: Fund units in the fund and the council
 
-- **Status:** ready; agent 3 (S1 now; S2 after 499c)
+- **Status:** done; PR 329 merged and retired 2026-12-26
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3

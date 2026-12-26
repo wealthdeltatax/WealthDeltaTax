@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 2 (author, 2026-12-26); queued after its present work
 - **Agent:** 2
-- **Needs:** 507c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-25
