@@ -1,6 +1,6 @@
 # 510c: end-point and area side by side
 
-Levers: `refund_form units` now runs under either `assessment_rule`; `refund_cap_shares` (`received` default, `lower`) with `refund_share_sale` (`never` default, or years). Hand cases: `hand.py` → `hand.md`. Population study: `run.py`; **rerun started, not read** (the first run, 51847627570, is discarded: its `area` cells ran under end-point because the driver did not set the rule).
+Levers: `refund_form units` now runs under either `assessment_rule`; `refund_cap_shares` (`received` default, `lower`) with `refund_share_sale` (`never` default, or years). Hand cases: `hand.py` → `hand.md`. Population study: `run.py`; **rerun 51911061050 started, not read** (the first run, 51847627570, is discarded: its `area` cells ran under end-point because the driver did not set the rule).
 
 ## Readings taken
 - **End-point floor:** the fund keeps (now + paid and not refunded − start) × tau(now + paid and not refunded), when positive. No hand case in `hand.md` fails it: units never leave the holder with less than today's refunds under end-point. It can only limit a refund.
