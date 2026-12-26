@@ -22,10 +22,11 @@ Refund = tau x loss (C1 item 9): a fall in declared wealth is refunded at the ma
 gain, L = rate x delta for either sign. (v2 multiplied a loss by W_new / W_prev; v3 does not.) The rate is
 read at the new declared wealth, as in v2.
 Area rule (505c): a rate_fn that carries `area` (schedule.with_area, F(x) the area under the rate up to x) is charged L = idx x (F(W_new / idx) - F(W_prev / idx)) instead: a loss is refunded by the same area, under the same caps.
-Refunds in fund units (499c, `refund_units`; area rule only): a refund passes units to the holder at the unit price instead of moving value back. Routes C and D always; A and B take the share `unit_share` as units, the
+Refunds in fund units (499c, `refund_units`; either rate rule, 510c): a refund passes units to the holder at the unit price instead of moving value back. Routes C and D always; A and B take the share `unit_share` as units, the
 rest in cash. The cap is what the fund received from the holder (E_cash + EC, pooled; shares at their true value when received), not the value of the state's units, and the fund keeps at least F(W_new + held) - F(start) (held: paid and not refunded), start being the
 opening total declared wealth (`unit_start` entry) or the lowest assessed since (low); an heir's start is zero. Units count in net worth at the price, which moves with the path's return g; they pay the holder's later tax before
-any route does, and that brings in no value. Route C shares paid are not returned. The state's supply of units is not capped here (507c keeps the fund's side).
+any route does, and that brings in no value. Route C shares paid are not returned. Under the end-point rule (510c) the floor keeps (W_new + held - start) x tau(W_new + held), when positive. `cap_shares` 'lower' (510c) counts
+shares not yet sold at the lower of their value when received and at the refund, shares sold at their proceeds; the state sells them `share_sale` years after receipt (None: never). The state's supply of units is not capped here (507c keeps the fund's side).
 Envelope resets at death (C1 item 10): the refund envelopes E_cash, EC, uo and the income envelope reset at
 death, as in v2. The cumulative payer record (paid, refunded, lost_refund) is a lifetime record and does not.
 The heir is taxed on the receipt as a delta from zero (the only heir rule; v2's 'fresh_entrant' is dropped).
@@ -60,6 +61,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 ZERO_TOL = 1e-9   # |x| below it is zero in a count or share (171c): the rounding noise of a zero-in-theory value is at most 1e-12, a real value is at least 1e-9
+SHARE_YEARS = 402        # 510c: the columns of the share tranches, one a year
 DUST_REL = 1e-12   # 280c: a route change below it times (W_new + W_prev) did not move, so it takes no share of an allocation; set by the last-bit rounding of a sum, not by any rate
 
 
@@ -142,7 +144,7 @@ class Book:
 
     def __init__(self, n, V0, alpha0=None, has_cv=False, b_mode='sale', c_cap='units', verify_down='allow',
                  r_def=0.0, inc_allow=0.0, d_timing='annual', d_resets='death', death_waiver='none', waiver_years=5, forced_lien=False, floor=False,
-                 lien_refunds=False, refund_units=False, unit_share=0.0, unit_start='entry'):
+                 lien_refunds=False, refund_units=False, unit_share=0.0, unit_start='entry', cap_shares='received', share_sale=None):
         if refund_units and b_mode == 'income':
             raise ValueError("refund_units is not built for b_mode 'income'")
         if unit_start not in ('entry', 'low') or not 0.0 <= unit_share <= 1.0:
@@ -201,6 +203,11 @@ class Book:
         self.pen, self.penp = z(), z()     # the pension: a class balance in the assessed base, never a unit (it is not sold), and its value at the last assessment
         self.vD = z()                      # share of Route D already auctioned at the true price (hazard lam_D)
         self.refund_units, self.unit_share, self.unit_start = bool(refund_units), float(unit_share), unit_start
+        if cap_shares not in ('received', 'lower'):
+            raise ValueError(f'cap_shares must be received or lower, not {cap_shares!r}')
+        lower = self.refund_units and cap_shares == 'lower' and share_sale != 0      # 510c: sold at receipt, a share counts at what was received
+        self.share_sale, self.cut = share_sale, z()                                  # what the cap loses on the shares received: unsold below receipt, sold below (or above) it
+        self.tr_R, self.tr_p, self.sold = (np.zeros((n, SHARE_YEARS), np.float32), np.ones((n, SHARE_YEARS), np.float32), z()) if lower else (None, None, None)
         self.U, self.price, self.Up = z(), z() + 1.0, z()    # 499c: fund units held, their price, their value at the last assessment
         self.start, self.keep = None, z()                    # 499c: the floor's starting wealth (set at the first assessment) and what the fund keeps
         self.u_issued, self.u_paid = z(), z()                # 499c: cumulative value of units passed to the holder and paid back as tax
@@ -258,14 +265,36 @@ def unit_value(book):
 
 
 def _room(book):
-    """499c: what may still be refunded: what the fund received, less what the floor keeps."""
-    return np.maximum(book.E_cash + book.EC - book.keep, 0.0)
+    """499c: what may still be refunded: within the cap (what the fund received; 510c: less `cut`) and above the floor (the fund keeps `keep` of what was paid). Two limits, the tighter binds."""
+    return np.maximum(book.E_cash + book.EC - np.maximum(book.cut, book.keep), 0.0)
+
+
+def _share_cut(book):
+    """510c: this year's `cut`, the share envelope EC less what the shares not yet refunded count for: the tranches `share_sale` years old are sold at the year's price (into `sold`), the unsold count at the lower of receipt and now."""
+    k, p = book.t + 1, book.price[:, None]
+    old = book.t - book.share_sale if book.share_sale is not None else -1
+    if old >= 0:
+        book.sold = book.sold + book.tr_R[:, old] * (book.price / book.tr_p[:, old])
+        book.tr_R = book.tr_R.copy()
+        book.tr_R[:, old] = 0.0
+    book.cut = book.EC - book.sold - (book.tr_R[:, :k] * np.minimum(p / book.tr_p[:, :k], 1.0)).sum(axis=1)
+
+
+def _share_receipt(book, val):
+    """510c: record the value of shares received this year, with the price they came at."""
+    book.tr_R, book.tr_p = book.tr_R.copy(), book.tr_p.copy()
+    book.tr_R[:, book.t] += val
+    book.tr_p[:, book.t] = np.where(val > 0.0, book.price, book.tr_p[:, book.t])
 
 
 def _spend(book, val):
     """499c: take a refund off the two envelopes, cash first."""
     a = np.minimum(val, np.maximum(book.E_cash, 0.0))
-    book.E_cash, book.EC = book.E_cash - a, book.EC - (val - a)
+    e = val - a
+    if book.tr_R is not None:                                  # 510c: a refund uses up shares at what they count for now, sold and unsold alike
+        left = 1.0 - np.clip(_div(e, book.EC - book.cut), 0.0, 1.0)
+        book.tr_R, book.sold = (book.tr_R * left[:, None]).astype(np.float32), book.sold * left
+    book.E_cash, book.EC = book.E_cash - a, book.EC - e
 
 
 def _refund_units(book, rest):
@@ -384,6 +413,8 @@ def _route_tax(book, fl, r, Lr):
         book.uo[r] = book.uo[r] + u_pay
         book.EC = book.EC + val
         _credit(book, fl, r, Lp)
+        if book.tr_R is not None:
+            _share_receipt(book, val)
         if book.refund_units:                                  # 499c: the shares are not returned
             _refund_units(book, Ln)
             return
@@ -459,8 +490,6 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
     down = delta < 0.0
     L = area_tax(rate_fn, idx, W_new, W_prev)
     if L is None:
-        if book.refund_units:
-            raise ValueError("refund_units is built for assessment_rule area only")
         L = rate * delta
     due = L                                                                        # what the routes settle
     if book.refund_units:
@@ -468,7 +497,13 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
             book.start = W_prev.copy()
         if book.unit_start == 'low':
             book.start = np.minimum(book.start, W_new + np.maximum(book.E_cash + book.EC, 0.0))
-        book.keep = np.maximum(area_tax(rate_fn, idx, W_new + np.maximum(book.E_cash + book.EC, 0.0), book.start), 0.0)   # what he has paid and not had back still counts in F(now)
+        X = W_new + np.maximum(book.E_cash + book.EC, 0.0)                         # what he has paid and not had back still counts in F(now)
+        floor = area_tax(rate_fn, idx, X, book.start)
+        if floor is None:                                                          # 510c, end-point: the tax on the gain still left over the start
+            floor = (X - book.start) * np.asarray(rate_fn(X / idx), dtype=float)
+        book.keep = np.maximum(floor, 0.0)
+        if book.tr_R is not None:
+            _share_cut(book)
         pay = np.minimum(np.maximum(L, 0.0), unit_value(book))                     # units pay the bill first; they come back to the state
         book.U = book.U - _div(pay, book.price)
         book.u_paid, book.paid, book.E_cash = book.u_paid + pay, book.paid + pay, book.E_cash + pay
@@ -759,6 +794,9 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
     book.uo = {'C': np.zeros(n), 'Cv': np.zeros(n)}
     book.EC = np.zeros(n)
     book.E_cash = np.zeros(n)
+    if book.tr_R is not None:                                  # 510c: the heir's cap starts clean, as the envelopes do
+        book.tr_R, book.tr_p, book.sold = np.zeros_like(book.tr_R), np.ones_like(book.tr_p), np.zeros(n)
+    book.cut = np.zeros(n)
     book.inc_paid = np.zeros(n)                                # the heir: clean income envelope, a full year's income
     book.inc_left = book.inc_allow * idx
     Wn = book.declared()
