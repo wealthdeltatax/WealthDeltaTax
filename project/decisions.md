@@ -2,6 +2,13 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-26
+
+- **Delayed declaration is a known residual (author).** Holding an old value is accepted, with no late charge; settled, not to be reopened without new evidence on how common it is. The argument is in `project/mechanism-current.md`, "Known residuals".
+- **Snapshot principle (author).** An assessment should need only the last cycle's assessment data and this year's; no per-taxpayer record of rates paid at each wealth level. So no remembered-rate refund rule. Guru's reading, for the author to correct: running totals carried on the last assessment (tax paid and not refunded, the floor's starting value, what the fund received) are within it.
+- **Manipulation (author).** Weigh magnitude and frequency: several strategies need control of the price for years and large swings for a modest gain, and unnatural behaviour shows more with each year.
+- **Units pay WDT bills only (author).** Settling other government bills with them is an open idea, not designed or modelled.
+
 ## 2026-12-25
 
 - **501w retired unmerged (author).** The legacy papers (`papers/legacy/`) are not edited to follow the new decisions. The work stays on `write/501-settled-choices` (PR 321 closed) for reference.
@@ -10,6 +17,8 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 - **Death (author).** Forced auction for unreset Route D assets; a hard or soft reset within a council grace period avoids it. The paper (VAL §6.4) lets only a hard reset qualify. A lien on a forced reset is a council option; a liquidity facility sits outside the tax.
 - **500c's five choices accepted (author):** Route B pays by sale by default; an heir's Route D tax is due at once; the refund cap stays; a reset bill is the rate rule on total wealth; refunds reduce the pension lien first, built off, on at the next change of defaults.
 - **Unit supply (author, "hypothetically yes").** Fixed, splittable; a holder vote for new issuance. The state holds them all at the start, so running out is the fund failing, as with cash (guru's reading). 499c.
+- **End-point against area is compared (author, later the same day).** Area stays the recorded rule; 510c makes unit refunds, cap and floor run under both, tests the lower-of cap on unsold shares and sets both beside today's system; 508c runs both.
+- **Area rule confirmed (author).** Tax is the area under the marginal-rate curve across the change; no longer under study. 508c runs it, with one matched cell at tau_0 5.5%. The new rules are refinements towards the design; defaults switch on the author's ruling after 508c.
 - **Route D refunds follow how the fall was shown (author, replaces "C and D in units" for D).** After a sale, hard reset or death auction the holder chooses cash or units; after a soft reset, units only. Route C stays units only. A corrective auction that lowers a value still refunds nothing (GOV.B §G). 507c.
 - **Units claim L only (author, accepting the guru's proposal):** priced on L, redeemed only from L, never S. Replaces the 507c session's net assets of S and L. The rest of the current design is in `project/mechanism-current.md`.
 - **499c's readings (author):** the floor counts tax paid and not refunded; start is the earlier low; unsold shares at value when received. A 10, 100, 10 ending above 10 is accepted; the custodian sells into a hot market as it can.

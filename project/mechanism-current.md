@@ -3,8 +3,10 @@
 The current design where it has moved past the legacy papers, which are not edited. Rulings and their dates are in `project/decisions.md`; update this page when a ruling changes. "Model" says what is built; defaults are unchanged unless said.
 
 ## Assessment
-- Tax on the change in net worth as the area under the marginal-rate curve across the change: under study, likely, not yet switched (built, 505c). WDT payments and refunds are left out of the change.
+- Tax on the change in net worth as the area under the marginal-rate curve across the change: recorded as the rule (author, 25 December), with the end-point rule under comparison (510c, 508c); built (505c), the model's default is unchanged. WDT payments and refunds are left out of the change.
 - No WDT bill takes net worth below the threshold; the rest is written off (built, off, 500c).
+
+- An assessment uses the last assessment and this year's figures. Carried totals (tax paid and not refunded, starting value, what the fund received) travel with the last assessment (guru's reading).
 
 ## Self-declared routes
 - **Route C** is taxed in shares. Shares paid are gone: sold or moved under the fund's mandate, never returned. It can be auctioned like Route D, a part sale setting the value of the whole holding (author, 25 December; the paper says otherwise; not in the population model).
@@ -26,6 +28,21 @@ The current design where it has moved past the legacy papers, which are not edit
 - A claim on the **long reserve L only**: priced at L's net assets over supply, redeemed only from L, never from the short reserve S.
 - The price is struck on assessment day, after the year's return and before its tax, refunds and release.
 - A fixed supply, splittable; new issuance takes a vote of unit holders, apart from the council. The state holds all units at the start; its running out is the fund failing.
+- Units pay WDT bills only (author, 26 December), not other taxes; wider use is an open idea.
 - Units pay tax at the unit price at once. Redemption for cash waits for a council vesting period and is deferred, and counted, if L cannot pay. Units count in the holder's net worth.
 - The market price is left to the market (509r, later).
 - The fund starts with a loan the government owes, paid in as capital; its cost counts against tax relief. Size and term are swept.
+
+## Known residuals
+Accepted, so not to be argued again without new evidence. The author has made this case several times.
+
+**Holding an old declared value (self-declared assets).** An owner keeps declaring the old figure and pays on the whole rise at sale, reset or death: the same tax, later, with no interest (502c: worth 34% of it over ten years, 74% over thirty, at 4.74%).
+
+- The state cannot tell an asset that has not grown from one whose growth is hidden, and a rule against the second would hit the first.
+- The owner can use only the declared figure in the open: the register shows it to lenders and counterparties, it reads as a poor investment, and borrowing far above it is a signal for a valuation flag (the check of last resort).
+- Cash and other observable returns are taxed as usual.
+- It takes an owner who does not need the balance sheet to grow, does not use the asset's full value for credit, and can wait decades, with no assurance the value will still be there.
+- The full tax is collected in the end; today a capital gain held to death is never taxed.
+- **The case to watch:** a wealthy holder with liquid wealth elsewhere who leaves a long-held, unborrowed family company, estate or collection flat. How many large holdings look like that is unknown.
+
+The corrective auction's optional council time charge stands as ruled; no charge is added for late declaration as such.
