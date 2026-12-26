@@ -315,3 +315,32 @@ Entry format, newest at the bottom:
 - Problem: the threshold test, `payers` and `wbase` read route wealth plus pension, while `kernel.assess` counts units as wealth. Not traced further.
 - Suggested lane: c
 - Status: open
+
+### A window delays a Route D reset bill
+- Found by: code / 516c, 2026-12-26
+- Where: `core/window.py`, `core/revenue.py` (`pt`), `core/kernel.py` (`_route_tax`)
+- Problem: under `route_d_timing reset` the reset bill is part of the year's payment and is deferred to the window's end; WDT 4.6 says due at once. The window docstring still says Route D is not windowed.
+- Suggested lane: c
+- Status: open
+
+### Route B and forced D liens are reduced only by their own route
+- Found by: code / 516c, 2026-12-26
+- Where: `core/kernel.py` (`_route_tax`)
+- Problem: a refund on A or C is paid in cash while `LB` or `LD` is outstanding (WDT 5.1: liens are reduced first).
+- Suggested lane: c
+- Status: open
+
+### A corrective auction can lower a value and refund
+- Found by: code / 516c, 2026-12-26
+- Where: `core/kernel.py` (`declare`, `annual` Route D)
+- Problem: the hazard moves an over-declared value down and the fall is refunded (WDT 4.7: a lowering refunds nothing). No effect while everyone declares true.
+- Suggested lane: c
+- Status: open
+
+### Estate refund at death, and declared values in the new design, before 508c S2
+- Found by: code / 516c, 2026-12-26
+- Where: `core/kernel.py` (`step_death`, `declare`), `core/stepping.py` (`refusal`), brief 508c
+- Problem: the author ruled that the estate is refunded within the cap (not built), and that the auction cell belongs with the declaration work, perhaps inside 508c. Declaration cannot run with `fund_units`, and `reset` timing declares true values. Detail: `results/516c-code-against-design/report.md`, "Author's rulings".
+- Suggested lane: c (guru to brief)
+- Status: open
+
