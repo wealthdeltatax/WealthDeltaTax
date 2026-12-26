@@ -23,6 +23,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 ## Runs started (not waited for; author reads them)
 
 ## Recently done
+- 2026-12-26: 516c (PR 337) and 517c (PR 336) merged and retired.
 - 2026-12-26: author ruled on estates, pre-508c faults, the corporate levy, units and the open items (decisions.md). 518c moved to agent 4; 519c, 520r and 522r briefed for agent 5, 521c and 523c for agent 2. 516c and 517c (PRs 337, 336) go to ops to merge.
 - 2026-12-26: 506c, 507c, 510c, 509r and 513c (PRs 327 to 331) merged and retired; 512c in review (PR 332). Next full run is 511c then 508c (agent 6). 515c ready (agent 5).
 - 2026-12-25: 505c (PR 322, the area-rule study) merged and retired; 504r retired; 506c moved to agent 4.

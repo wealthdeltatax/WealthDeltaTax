@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 4 (author, 2026-12-26); before 508c S2; start with S2 and S3 while the Asks question is open
 - **Agent:** 4
-- **Needs:** ~516c, ~519c
+- **Needs:** ~519c
 - **Length:** 2
 - **Asks:** at death is the whole estate passing to the heirs a fall that refunds the deceased (proposal yes with the 5.4 floor) or is only the change at the final valuation refunded
 - **Author/date:** K. Ogata with the guru, 2026-12-26
