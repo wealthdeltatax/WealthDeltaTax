@@ -264,11 +264,11 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "509r (The market price of fund units)" },
-    { id: "3", name: "Agent 3", note: "507c (Fund units in the fund and the council), then 511c" },
+    { id: "2", name: "Agent 2", note: "509r (The market price of fund units), then 438c" },
+    { id: "3", name: "Agent 3", note: "507c (Fund units in the fund and the council), then 514c" },
     { id: "4", name: "Agent 4", note: "512c (Is there a single winning way to declare)" },
     { id: "5", name: "Agent 5", note: "513c (Lifetime gifting against today's system at…)" },
-    { id: "6", name: "Agent 6", note: "508c (The new design, rerun in full), then 438c" },
+    { id: "6", name: "Agent 6", note: "511c (The large pension lien and units in wealth…), then 508c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 457r" },
     { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 464c" }
@@ -278,15 +278,16 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // plan:start
   var B = [
     { id: "417c", lane: "G", at: 0, len: 4, st: "hold", t: "The spirit of the WDT in the author's plain English, compared with the code", needs: [], why: "Find where the code does not do what the author means.", files: "project/audit/spirit/ (new: statement, claims, comparison, f…" },
-    { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
+    { id: "438c", lane: "2", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [{ id: "508c" }], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
     { id: "457r", lane: "E", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },
     { id: "464c", lane: "G", at: 0, len: 3, st: "hold", t: "The 3D explorer: the extent of the WDT", needs: [], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
     { id: "507c", lane: "3", at: 0, len: 3, st: "ready", t: "Fund units in the fund and the council", needs: [], why: "Carry fund units into the fund and the council: what outside holders own, what that does to cash, the reserves and the policy.", files: "results/507c-fund-units/, a workflow named 507c-*; core/reve…" },
     { id: "508c", lane: "6", at: 0, len: 3, st: "ready", t: "The new design, rerun in full", needs: [{ id: "507c" }, { id: "511c" }], why: "See whether the chosen policy and its safety results still hold under the design as now ruled.", files: "results/508c-new-design/, a workflow named 508c-*. No model…" },
     { id: "509r", lane: "2", at: 0, len: 2, st: "ready", t: "The market price of fund units", needs: [{ id: "507c" }], why: "What would set the traded price of a unit against its unit price, and whether the model could say anything about it.", files: "research/notes/509r-unit-market-price.md." },
-    { id: "511c", lane: "3", at: 0, len: 1, st: "ready", t: "The large pension lien and units in wealth at death", needs: [], why: "Remove two faults before 508c runs the new design.", files: "The files above, their tests, project/brief-suggestions.md (…" },
+    { id: "511c", lane: "6", at: 0, len: 1, st: "ready", t: "The large pension lien and units in wealth at death", needs: [], why: "Remove two faults before 508c runs the new design.", files: "The files above, their tests, project/brief-suggestions.md (…" },
     { id: "512c", lane: "4", at: 0, len: 2, st: "ready", t: "Is there a single winning way to declare", needs: [], why: "Test the author's standard: under today's taxes declaring low, or not at all, pays whatever you hold and whatever happens next.", files: "results/512c-declaration-test/; no model change (hand cases…" },
-    { id: "513c", lane: "5", at: 0, len: 1, st: "ready", t: "Lifetime gifting against today's system at death", needs: [], why: "A large holding leaves the heir far less under WDT than today (510c: a top holder ending at 200 leaves 14 to 22 against 106 to 161, GBP m).", files: "results/513c-gifting/; no model change." }
+    { id: "513c", lane: "5", at: 0, len: 1, st: "ready", t: "Lifetime gifting against today's system at death", needs: [], why: "A large holding leaves the heir far less under WDT than today (510c: a top holder ending at 200 leaves 14 to 22 against 106 to 161, GBP m).", files: "results/513c-gifting/; no model change." },
+    { id: "514c", lane: "3", at: 0, len: 2, st: "hold", t: "What could make holders take units", needs: [{ id: "508c" }], why: "How many A and B holders take refunds in units moves the fund's safety a lot (507c, central a: 27.6% of paths reach tier 1 with none, 11.6% with half, none with all).", files: "results/514c-unit-takeup/; S2 names model files if any." }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
