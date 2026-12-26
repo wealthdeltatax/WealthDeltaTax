@@ -10,10 +10,10 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 516c (Does the code match WDT.md) | 518c, then 438c |
+| Agent 2 | 516c (Does the code match WDT.md) | 523c, then 438c, 521c |
 | Agent 3 | 517c (Understand the open items of WDT.md sectio…) | 514c |
-| Agent 4 | free |  |
-| Agent 5 | free |  |
+| Agent 4 | 518c (Estate refunds and declared values in the…) |  |
+| Agent 5 | 519c (End-point bills stop at the threshold) | 522r, then 520r |
 | Agent 6 | 508c (The new design, rerun in full) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
