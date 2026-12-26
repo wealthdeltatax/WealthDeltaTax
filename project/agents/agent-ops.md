@@ -30,7 +30,7 @@ The repository must be attached with push access (`add_repo`, access `push`), al
 2. `standard-checks` on the head commit is `completed success`.
 3. Changed files, `gh api --paginate $R/pulls/<n>/files --jq '.[]|[.status,.filename]|@tsv'`: nothing `removed`; nothing under `papers/legacy/` or `.github/`; not `AGENTS.md`, nor `project/agents/` except `friction-log.md`.
 4. The report, `git fetch origin <head branch>` then `git show FETCH_HEAD:project/progress/<NNN><lane>.md`: it has none of `NEEDS THE AUTHOR`, `partly`, `not measured`, `not read`, `not run`, `not met`, `to confirm`, `deviation`, `failure`, other than a "Deviations: none". If it has one, quote each such line under Needs guru.
-An order line `MERGE <pr> REVIEWED <sha>` means the guru has read the report: check 1 and 2 only, and that the head is that sha.
+An order line `MERGE <pr> REVIEWED <sha>` means the guru has read the report: check 1 and 2 only, and that the head is that sha. Changed files (rule 3) are then the guru's call: do not flag them.
 Then: `gh api -X PUT $R/pulls/<n>/merge -f merge_method=merge -f sha=<head sha> --jq .message`.
 
 **RETIRE <brief id>** (only after its PR merged, and only when ordered):
