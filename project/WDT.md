@@ -21,7 +21,7 @@ Marks: **[testing]** under study, **[open]** not decided, **[guru]** my reading,
 
 ## 3. Base, threshold and rate
 3.1 The base is the change in net worth. All existing debts reduce net worth, unpaid WDT liens included. The bill being assessed is not subtracted first. WDT payments and refunds are left out of the change.
-3.2 Gifts and inheritances are a rise for the recipient and a fall for the giver: one is taxed, the other refunded.
+3.2 Gifts and inheritances are a rise for the recipient and a fall for the giver: one is taxed, the other refunded. Spouses included: splitting among many recipients is wanted.
 3.3 Marginal rate: 4% at the threshold, rising with wealth to a ceiling. The model tries ceilings of 50, 70 and 90%. **[open]** which you intend.
 3.4 Tax is the area under that curve between the old and new net worth. The end-point rule (whole change at the new wealth's rate) is compared beside it. Under area an honest round trip ends where it started; under end-point a little behind. **[testing]**
 3.5 Threshold: half the median house price per adult (about £150,000). The council may start it higher and bring it down.

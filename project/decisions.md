@@ -4,6 +4,7 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-26
 
+- **Transfers between spouses are taxed, on purpose (author, told to the 515c session).** Splitting an estate among recipients as it is received carries less tax, and that is wanted: it spreads assets and house ownership among partners, family and children.
 - **The Route D soft-reset trap is not a fault (author, on 512c).** A soft reset at an old high value waives the death auction; the owner has other choices first (a hard reset, gifting and so on) and need not rely on a soft reset that is no longer right.
 - **One consolidated design document is wanted (author):** the author's thinking and intentions in one place, superseding the loose documents; where the code differs it says why.
 - **Declaring high at the grandfathered opening is a known residual (author).** Only conventional valuation standards regulate it; accepted as part of bootstrapping and as a concession to existing wealth.
