@@ -1,6 +1,6 @@
 # The Wealth Delta Tax: what it is doing
 
-**Draft 4, 26 December 2026.** A structure for future papers, with the author's corrections of draft 1 (OA-20261226-06 to -08). Built from recent rulings and briefs; the legacy papers are not used as a source. Correct by point number. It takes over from the loose project documents once the author says it is right.
+**Draft 5, 26 December 2026.** A structure for future papers, with the author's corrections of draft 1 (OA-20261226-06 to -08). Built from recent rulings and briefs; the legacy papers are not used as a source. Where a line points to one by its short name, that is where the topic is described until the new papers replace it. Correct by point number. It takes over from the loose project documents once the author says it is right.
 
 Marks: **[council]** a setting the council holds, **[model]** an assumption made so the model can run, **[testing]** under study, **[open]** not decided.
 
@@ -27,6 +27,8 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 3.5 Threshold: half the median house price per adult (about £150,000). **[council]** may start it higher and bring it down.
 3.6 No bill or lien takes net worth below the threshold; the rest is written off. While net worth is below it, nothing is assessed; if it rises above, assessment resumes at the next window. **[open]** watching people near the threshold without charging them.
 3.7 A household elects one window of 1, 2, 3, 5 or 7 years for its whole portfolio, annual by default. The change is assessed and settled at the window's end, at the rate read there. Route D keeps its own events. **[open]** any charge or premium for longer windows.
+3.8 Leaving the country is covered in CLOSE.
+3.9 Trusts and charities are covered in CORP.A, section C (also E.2 and E.4).
 
 ## 4. Valuation, routes and payment
 4.1 Two yes-or-no questions place an asset at each assessment. Is it fungible? Does the owner accept an independent, competitively tendered professional valuation, or declare their own value?
@@ -45,6 +47,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 4.8 Death forces an auction of unreset Route D assets. A reset within a council grace period avoids it. A reset at an old high value can cost the holder; a hard reset and gifts are other choices, so this is a trade-off, not a fault.
 4.9 Pensions are inside the base; tax they cannot pay is a lien.
 4.10 A state liquidity facility is still being designed. **[council]** its price, likely the time value; default ends in liquidation under bankruptcy rules; funded from L or a separate ring-fenced fund that can fail alone; its loan counts as debt.
+4.11 The valuation profession's rules are covered in VAL.
 
 ## 5. Refunds
 5.1 A fall in net worth is refunded, within the cap, the floor and the route's rules. Liens are reduced first.
@@ -72,18 +75,35 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 8.1 Modelled levers: the fund target, the pace of retiring taxes, rates, the threshold and the reserve settings, with a fixed order of retirement. **[open]** which of these the constitution actually gives it.
 8.2 Policy now selected in the model: cut as fast as the fund allows, toward a fund that can carry the finished plan, holding 40 to 80 years of runway.
 8.3 Responses to strain in the model: pause, lower the threshold, raise the rate, raise the levy, reinstate a tax.
+8.4 How the council is constituted is covered in GOV.
 
 ## 9. Replacing today's taxes
 9.1 First six: corporation tax, council tax, business rates, capital gains tax, inheritance tax, stamp duties.
 9.2 Then, if the fund allows: income tax, National Insurance, VAT.
 9.3 Refund shortfalls, and any borrowing to cover them, are measured and kept small; an unpaid refund is an outcome, not a single definition of failure. A tax not retired after 300 years is not a breach.
 9.4 **Under development:** a corporate levy on listed companies' gains, credited to UK holders against their WDT, with separate treatment of holdings abroad.
+9.5 The pilot and launch are covered in PHASE1.
 
 ## 10. Accepted residuals
 10.1 Holding an old declared value: the same tax later, with no interest. The state cannot tell hidden growth from none.
-10.2 Declaring high at the starting (grandfathered) valuation: a concession to existing wealth, regulated only by valuation standards. It puts the holder higher up the rate curve. A holder who keeps to the high figure can also shelter later growth up to it. Two separate tests show it:
-- 512c (hand case, Route C): declared at double at the opening and every year after, on an asset rising steadily from £10m to £20m, then sold. The holder ends £5.35m better off than declaring truly, with no loss of value, but £1.13m worse off discounted at 4.74%: the tax is paid early and comes back late.
-- 506c (grandfathered control, end-point rule): the largest final wealth at death across the declarations tried is about 29% above honest, at five times the true value. It is not a present-value figure, nor the effect of a small error.
+10.2 Declaring high at the starting (grandfathered) valuation: a concession to existing wealth. The author counts the tested cases as extreme and as what the independent valuation bodies are there to catch; a check that lowers a figure refunds nothing. It puts the holder higher up the rate curve. The bounds, with V the true opening value, D the declared one, V_T the later true value, F(W) the area under the rate curve and τ_max the ceiling:
+
+- **Most that can be sheltered:** G = F(M) − F(V), where M is V_T held between V and D. So G is never more than F(D) − F(V), never more than the honest bill F(V_T) − F(V), and never more than τ_max × (M − V).
+- **Nothing is gained** if the asset does not rise.
+- **All growth is sheltered** once D is at least V_T. Declaring higher still adds nothing.
+- **Cost:** while the high figure stands, a gain Δ on other wealth O is taxed as F(O+D+Δ) − F(O+D) instead of F(O+V+Δ) − F(O+V). The extra is never more than Δ × (τ_max − τ(O+V)).
+
+These are for a figure declared once and never reassessed, under the area rule, which pays nothing early, so G is a gain in present value too. Worked on the study schedule (4% entry, 90% ceiling), a £10m asset:
+
+| Declared / true | 10 → 20: sheltered (honest bill £7.4m) | 10 → 100: sheltered (honest bill £75.0m) |
+|---|---|---|
+| 1.05 | £0.3m (5%) | £0.3m (under 1%) |
+| 1.2 | £1.4m (19%) | £1.4m (2%) |
+| 2 | £7.4m (all) | £7.4m (10%) |
+| 5 | £7.4m (all) | £32.0m (43%) |
+| 10 or more | £7.4m (all) | £75.0m (all) |
+
+Declaring the high figure afresh every year does worse than this: tax is paid on it early and returned late. At double on 10 → 20 the holder ends £5.35m ahead but £1.13m behind discounted at 4.74% (512c, Route C). The largest model result, about 29% more final wealth at death at five times true, is 506c's grandfathered control under the end-point rule.
 
 ## 11. Open
 11.1 Area or end-point (3.4); the rate ceiling (3.3); window charges (3.7); the start-up source (6.3).
@@ -91,7 +111,6 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 11.3 A time charge on corrective auctions.
 11.4 Units for other government bills.
 11.5 How heavily each decile is affected against today.
-11.6 Not yet covered: leaving the country, trusts and charities, how the council is constituted, the valuation profession's rules, pilot and launch.
 
 ## 12. Where the model differs today
 | Point | Model |
