@@ -1,6 +1,6 @@
 # 506: What widens the tolerant zone for the wealthiest
 
-- **Status:** ready; agent 4 (S1 now; S2 after 499c)
+- **Status:** done; PR 328 merged and retired 2026-12-26
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2

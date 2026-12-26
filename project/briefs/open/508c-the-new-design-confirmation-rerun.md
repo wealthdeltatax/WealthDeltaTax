@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 6 (after 507c and 510c)
 - **Agent:** 6
-- **Needs:** 507c, 510c
+- **Needs:** 507c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-25

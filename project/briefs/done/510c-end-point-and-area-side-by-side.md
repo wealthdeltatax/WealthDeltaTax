@@ -1,6 +1,6 @@
 # 510: End-point and area side by side, with unit refunds under both
 
-- **Status:** ready; agent 2
+- **Status:** done; PR 327 merged and retired 2026-12-26
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
