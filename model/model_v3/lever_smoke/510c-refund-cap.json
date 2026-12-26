@@ -1,0 +1,5 @@
+{
+ "brief": "510c",
+ "name": "end-point units, shares at the lower value",
+ "args": ["--lever", "refund_form=units", "--lever", "refund_cap_shares=lower", "--lever", "refund_share_sale=3", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]
+}

@@ -113,3 +113,22 @@ def test_a_unit_refund_against_the_netted_lien_raises_the_route_units():
     book.to_lien = np.array([1.0])
     h._unit_lien(book)
     assert book.family_true()[0] == pytest.approx(10.0) and h.PL[0] == 0.0 and h.wo[0] == 1.0
+
+
+@pytest.mark.parametrize('rule', ['endpoint', 'area'])
+@pytest.mark.parametrize('sale', ['never', 3])
+def test_the_ledger_holds_under_both_rules_with_the_lower_cap(rule, sale):
+    raw = go(dict(UNITS, assessment_rule=rule, fund_units=LOAN, refund_cap_shares='lower', refund_share_sale=sale, lien_refunds='on'))
+    f = raw.r['fund']
+    assert raw.run['unit_issued'].sum() > 0 and not f['units_no_price'].any()
+    np.testing.assert_allclose(f['units_value'], raw.run['unit_held'], rtol=1e-6, atol=1e-2)
+    np.testing.assert_allclose(f['units_outside'], np.cumsum((raw.run['unit_issued'] - raw.run['unit_paid']) / f['units_price'], axis=0), rtol=1e-12)
+
+
+def test_the_funds_price_is_not_the_price_of_a_share_held_for_the_cap():
+    book = K.Book(1, {'C': 10.0}, refund_units=True, cap_shares='lower')
+    book.t, book.EC = 0, np.array([1.0])
+    K._share_receipt(book, book.EC)
+    book.price, book.price_given = np.array([1e-6]), True                                      # the fund's price falls; the share received has not moved
+    K._share_cut(book)
+    assert book.cut[0] == pytest.approx(0.0)

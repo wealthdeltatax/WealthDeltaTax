@@ -620,3 +620,10 @@ Entry format, newest at the bottom:
 - Problem: the run failed I1's pension check on rounding with a lien of about 14,236,720 against a pension of 0.83. The tolerance now scales with the lien; why the lien grows that large was not traced.
 - Suggested lane: c
 - Status: open
+
+### Fund units are missing from death wealth
+- Found by: code / 506c, 2026-12-25
+- Where: `model/model_v3/core/revenue.py` (`death_wealth`, `type_wealth`)
+- Problem: under `refund_form units` these read `family_true() + pen` and leave out the units held (`U x price`). Any wealth comparison understates holders paid in units. 506c's driver adds them itself.
+- Suggested lane: c (507c)
+- Status: open

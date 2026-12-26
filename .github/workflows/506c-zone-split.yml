@@ -1,0 +1,29 @@
+# 506c: what sets the edges of the tolerant zone and what moves them (S2) (results/506c-tolerant-zone-width/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with [r506] in the head commit message.
+name: 506c zone study
+run-name: ${{ inputs.by || 'code' }} 506c zone study
+on:
+  push:
+    branches: ['code/506*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-506c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r506') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  cells:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r506]')
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [24, 25, 26, 51, 52, 53]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 506c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/506c-tolerant-zone-width/run.py --job ${{ matrix.job }} --out out
+      out_dir: out
+      artifact: ${{ format('506c-zone-{0}-{1}', matrix.job, github.run_id) }}
+      timeout: 355
+      print: zone.csv
+      print_max_kb: 3000
