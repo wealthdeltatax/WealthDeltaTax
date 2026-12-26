@@ -1,6 +1,6 @@
 # Economic effect scenarios, stage one: the author's predicted effects as levers
 
-Brief 311c; plan `coarse-effects-plan.md`. Written before the code (S1). **Nothing here estimates an effect.** Every lever is an assumption the author may sweep: the model measures the fiscal consequence of a stated effect and the size at which it would change a result (the break-even). A lever at its default 0 changes nothing: the run, its outputs and its bytes are today's (a test, E1). The module is `core/effects.py` (layer 1, numpy only); `runner.core_run` calls it, so `run.py --lever` and the 268c council driver (`replace(ctx, eff=...)`) take the same code.
+Brief 311c; plan `archive/model-specs/coarse-effects-plan.md`. Written before the code (S1). **Nothing here estimates an effect.** Every lever is an assumption the author may sweep: the model measures the fiscal consequence of a stated effect and the size at which it would change a result (the break-even). A lever at its default 0 changes nothing: the run, its outputs and its bytes are today's (a test, E1). The module is `core/effects.py` (layer 1, numpy only); `runner.core_run` calls it, so `run.py --lever` and the 268c council driver (`replace(ctx, eff=...)`) take the same code.
 
 ## What a lever can touch (four channels, nothing else)
 | Channel | What moves | Who sees it |
