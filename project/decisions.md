@@ -4,6 +4,8 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-26
 
+- **Snapshot principle (author).** An assessment should need only the last cycle's assessment data and this year's; no per-taxpayer record of rates paid at each wealth level. So no remembered-rate refund rule. Guru's reading, for the author to correct: running totals carried on the last assessment (tax paid and not refunded, the floor's starting value, what the fund received) are within it.
+- **Manipulation (author).** Weigh magnitude and frequency: several strategies need control of the price for years and large swings for a modest gain, and unnatural behaviour shows more with each year.
 - **Units pay WDT bills only (author).** Settling other government bills with them is an open idea, not designed or modelled.
 
 ## 2026-12-25

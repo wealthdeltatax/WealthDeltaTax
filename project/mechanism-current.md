@@ -6,6 +6,8 @@ The current design where it has moved past the legacy papers, which are not edit
 - Tax on the change in net worth as the area under the marginal-rate curve across the change: recorded as the rule (author, 25 December), with the end-point rule under comparison (510c, 508c); built (505c), the model's default is unchanged. WDT payments and refunds are left out of the change.
 - No WDT bill takes net worth below the threshold; the rest is written off (built, off, 500c).
 
+- An assessment uses the last assessment and this year's figures. Carried totals (tax paid and not refunded, starting value, what the fund received) travel with the last assessment (guru's reading).
+
 ## Self-declared routes
 - **Route C** is taxed in shares. Shares paid are gone: sold or moved under the fund's mandate, never returned. It can be auctioned like Route D, a part sale setting the value of the whole holding (author, 25 December; the paper says otherwise; not in the population model).
 - **Route D** carries only a basis. Self-values each window create no bill. A bill arises at a sale, a soft or hard reset, a flagged auction or death, and a voluntary reset bill is due at once (built, off, 500c).
