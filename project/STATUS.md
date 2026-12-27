@@ -10,10 +10,10 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 523c (Check kept suggestions against the code) | 438c, then 521c |
+| Agent 2 | 438c (The model of record) | 521c |
 | Agent 3 | 514c (What could make holders take units) |  |
-| Agent 4 | free |  |
-| Agent 5 | 522r (Archive handled notes and old research fol…) | 520r |
+| Agent 4 | 524c (Can the chart and the 3D explorer read 508…) | 525c |
+| Agent 5 | free |  |
 | Agent 6 | 508c (The new design, rerun in full) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
@@ -23,6 +23,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 ## Runs started (not waited for; author reads them)
 
 ## Recently done
+- 2026-12-27: 520r retired (OpenAI notes: equal company burden not supported at current levy rates); 522r moved to agent 2.
 - 2026-12-27: 518c (PR 339, estate refunds, declared values, Route D auctions) merged and retired; 508c S2 is clear to start.
 - 2026-12-26: 519c (PR 338, end-point bills stop at the threshold; units in the records) merged and retired; 518c is clear to start (S1 waits for the author's answer).
 - 2026-12-26: 516c (PR 337) and 517c (PR 336) merged and retired.

@@ -7,7 +7,7 @@
 - **Asks:** the files in research/drop (list: WANTED.csv)
 - **Author/date:** K. Ogata with the guru, 2026-12-20
 - **Depends on:** 455r (retired); 458r and 459r say which of these are still needed after the agents have tried
-- **Read:** `results/416r-source-check/report.md` (sections 1 to 10); `results/416r-source-check/group-e-455r.md`; `results/416r-source-check/bib-corrections-455r.md`; `research/source-check/ledger.csv`; `project/inbox/from-openai/OA-20261220-05-source-audit-human-agent-boundary.md` (why the split)
+- **Read:** `results/416r-source-check/report.md` (sections 1 to 10); `results/416r-source-check/group-e-455r.md`; `results/416r-source-check/bib-corrections-455r.md`; `research/source-check/ledger.csv`; `archive/project/inbox/from-openai/OA-20261220-05-source-audit-human-agent-boundary.md` (why the split)
 
 ## How to answer
 Drop every file you can get in **`research/drop/`** and follow `research/drop/README.md`. `research/drop/WANTED.csv` is the list: 21 files (D01 to D21; priority 1 first) plus 34 optional parked papers (P01 to P34), each with its expected name, where to get it and the rows it settles. `python3 project/tools/drop_status.py` shows what is present. Missing files need no reply.

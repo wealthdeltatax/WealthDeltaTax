@@ -1,6 +1,6 @@
 # 523: Check kept suggestions against the code; retire the restructure folder
 
-- **Status:** ready; agent 2 (author, 2026-12-26); not urgent
+- **Status:** done; PR 341 merged and retired 2026-12-27
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2

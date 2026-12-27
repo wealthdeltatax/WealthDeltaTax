@@ -138,7 +138,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 218r What the fund costs to run: evidence for the operating-cost setting (done; retired 2026-12-01)
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | A note `project/inbox/from-openai/OA-<date>-<nn>-operating-cost.md` (on the inbox/openai branch, not main) | retired; GOV.A gap closed by the guru | `project/inbox/from-openai/OA-20261130-09-operating-cost.md` is on main | differs (brief said the branch, not main; the retiring review promoted it) |
+| 1 | A note `project/inbox/from-openai/OA-<date>-<nn>-operating-cost.md` (on the inbox/openai branch, not main) | retired; GOV.A gap closed by the guru | `archive/project/inbox/from-openai/OA-20261130-09-operating-cost.md` is on main | differs (brief said the branch, not main; the retiring review promoted it) |
 | 2 | Every figure marked sourced or recalled; the form and range of `o` stated | "comparator figures mostly unchecked" | not re-read | cannot tell |
 
 ### 219c Fund running cost as a share of fund assets (done; retired 2026-12-01)

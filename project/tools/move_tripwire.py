@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Move tripwire (044c, tier 3): the model's numbers and gates must not move when files move.
 
-    python project/restructure/move_tripwire.py --baseline     # write move-tripwire-baseline.json (at the merged 009c state)
-    python project/restructure/move_tripwire.py                # compare with the baseline; exit 1 on any difference
-    python project/restructure/move_tripwire.py --only inputs,evaluation
+    python project/tools/move_tripwire.py --baseline     # write move-tripwire-baseline.json (at the merged 009c state)
+    python project/tools/move_tripwire.py                # compare with the baseline; exit 1 on any difference
+    python project/tools/move_tripwire.py --only inputs,evaluation
 
 It finds each file at its old or its new place, so the same script runs before and after the move
 (CANDIDATES); a stage that moves a file adds nothing here unless it invents a third place.

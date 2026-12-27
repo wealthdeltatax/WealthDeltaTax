@@ -264,10 +264,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "523c (Check kept suggestions against the code), then 438c, 521c" },
+    { id: "2", name: "Agent 2", note: "438c (The model of record), then 521c" },
     { id: "3", name: "Agent 3", note: "514c (What could make holders take units)" },
-    { id: "4", name: "Agent 4", note: "" },
-    { id: "5", name: "Agent 5", note: "522r (Archive handled notes and old research fol…), then 520r" },
+    { id: "4", name: "Agent 4", note: "524c (Can the chart and the 3D explorer read 508…), then 525c" },
+    { id: "5", name: "Agent 5", note: "" },
     { id: "6", name: "Agent 6", note: "508c (The new design, rerun in full)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 457r" },
@@ -283,10 +283,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "464c", lane: "G", at: 0, len: 3, st: "hold", t: "The 3D explorer: the extent of the WDT", needs: [], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
     { id: "508c", lane: "6", at: 0, len: 3, st: "ready", t: "The new design, rerun in full", needs: [], why: "See whether the chosen policy and its safety results still hold under the design as now ruled.", files: "results/508c-new-design/, a workflow named 508c-*. No model…" },
     { id: "514c", lane: "3", at: 0, len: 2, st: "hold", t: "What could make holders take units", needs: [{ id: "508c" }], why: "How many A and B holders take refunds in units moves the fund's safety a lot (507c, central a: 27.6% of paths reach tier 1 with none, 11.6% with half, none with all).", files: "results/514c-unit-takeup/; core/units.py, core/kernel.py, co…" },
-    { id: "520r", lane: "5", at: 0, len: 2, st: "ready", t: "What companies carry today, against the levy", needs: [{ id: "522r", soft: true }], why: "The levy is tied to corporation tax on an assumed equal burden on companies.", files: "results/520r-company-burden/report.md; literature/ and refer…" },
     { id: "521c", lane: "2", at: 0, len: 3, st: "hold", t: "Who gains and who pays, by decile, on the new design", needs: [{ id: "508c" }], why: "One table per decile of what households pay and are relieved of against today, year by year, before any paper says who gains.", files: "results/521c-deciles/, a workflow named 521c-*. No model cha…" },
-    { id: "522r", lane: "5", at: 0, len: 1, st: "ready", t: "Archive handled notes and old research folders", needs: [], why: "Less clutter: what has been dealt with moves under `archive/`, nothing is deleted.", files: "archive/, project/inbox/, the four research/ folders, litera…" },
-    { id: "523c", lane: "2", at: 0, len: 2, st: "ready", t: "Check kept suggestions against the code; retire the restructure folder", needs: [], why: "The suggestions list holds only what is still true, and the leftover file-move folder goes.", files: "results/523c-suggestions-check/report.md; project/restructur…" }
+    { id: "524c", lane: "4", at: 0, len: 1, st: "ready", t: "Can the chart and the 3D explorer read 508c's results", needs: [], why: "Say what stops each view loading 508c's results, and what 525c should change.", files: "results/524c-explorer-inputs/. No change to the views, the m…" },
+    { id: "525c", lane: "4", at: 0, len: 2, st: "hold", t: "The chart and the 3D explorer load 508c's results", needs: [{ id: "524c" }, { id: "508c" }], why: "Both views show 508c's computed cells, and still show the studies they show now.", files: "results/508c-new-design/export/ (new), results/230c-dashboar…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

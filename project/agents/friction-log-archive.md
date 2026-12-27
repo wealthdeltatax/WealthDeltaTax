@@ -174,7 +174,7 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 - Cost: the tag acceptance criterion cannot be met from the session; the author pushes it.
 
 ### 2026-11-24 · 044c R1 round 2 · code
-- Instruction: `project/restructure/move_tripwire.py` docstring and 044c "How each stage proves it broke nothing"; the shallow-clone warning is only in `project/agents/agent-code.md` for "pack work".
+- Instruction: `project/tools/move_tripwire.py` docstring and 044c "How each stage proves it broke nothing"; the shallow-clone warning is only in `project/agents/agent-code.md` for "pack work".
 - Happened: in a depth-50 clone the tripwire reports `FAIL: ['pack']` (`rebuild_is_byte_identical: false`, tree hash equal) because `build_gbr.py` reads `retrieved` dates from `git log --follow`.
 - Cost: one failed run and a history fetch (`git fetch --depth=5000 origin main brief/044-inventory` gave the full 809 commits); the rerun passed.
 - Suggest: say in the tripwire docstring and the stage briefs that it needs a full-history clone.
@@ -347,7 +347,7 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 
 ### 2026-12-05 · 276c · code
 - Instruction: brief 276c `Touches` against its own criterion "tripwire hashes re-pinned"; the lever checklist in `reference/code/session-rules.md` ("the entry in `build_gbr.py`'s layout").
-- Happened: the baseline file under `project/restructure/` is not in `Touches`; a top-level lever needs no builder entry (only `pack_mappings` is written by it).
+- Happened: the baseline file under `project/tools/` is not in `Touches`; a top-level lever needs no builder entry (only `pack_mappings` is written by it).
 - Cost: no auto-merge. Suggest: add the baseline to `Touches` of any brief that changes a register row or a lever.
 - Status: fixed (session-rules: add the baseline to `Touches`; top-level levers need no builder entry)
 
@@ -459,7 +459,7 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 
 ### 2026-12-07 · 298c · code
 - Instruction: brief 298c Touches, a list of model files, `levers.json`, the budget row, tests and `results/298c-threshold-path/`; "Checks to run: the new tests through `standard-checks`".
-- Happened: a new `core` module and a new lever broke four gates the Touches list does not name: the layer table in `tests/model/model_v3/conftest.py` (and its line in `architecture.md`), the country rule on a currency symbol in a docstring, the move tripwire's `levers_sha256` (`project/restructure/move-tripwire-baseline.json`), and a loop variable that reused the new parameter's name in `_walk_batched`. The last one a local run of the changed test file would have found.
+- Happened: a new `core` module and a new lever broke four gates the Touches list does not name: the layer table in `tests/model/model_v3/conftest.py` (and its line in `architecture.md`), the country rule on a currency symbol in a docstring, the move tripwire's `levers_sha256` (`project/tools/move-tripwire-baseline.json`), and a loop variable that reused the new parameter's name in `_walk_batched`. The last one a local run of the changed test file would have found.
 - Cost: four red `standard-checks` runs (3 to 10 minutes each) and four fix commits; the last two (tripwire hash, merge of main moving it again) were mechanical.
 - Suggest: a brief that adds a module or a lever names the layer table, the budget table and the tripwire baseline in Touches, and says "run the changed test file locally before the first push" (the rule that no test runs locally cost three rounds here).
 - Status: fixed (checklist: a module or lever brief names the layer table, the budget table and the tripwire baseline)

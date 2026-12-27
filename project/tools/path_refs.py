@@ -1,6 +1,6 @@
 """path_refs.py -- the file-layout map and the old-path finder (brief 044c, R1; no file is moved).
 
-    python project/tools/path_refs.py --map       write project/restructure/file-layout-map.csv (every tracked file: old, new, flag, rule, rename, duplicate_of)
+    python project/tools/path_refs.py --map       write archive/project/restructure/file-layout-map.csv (every tracked file: old, new, flag, rule, rename, duplicate_of)
     python project/tools/path_refs.py --refs      every line of a tracked text file that names an old path (file:line, token, new path), counts per file
     python project/tools/path_refs.py --depth     every line that builds a path from its own location (hazard 1): __file__, parents[, os.path, .., includes, .bat, YAML
     python project/tools/path_refs.py --dups      byte-identical copies and same-name files that differ (R3, R4)
@@ -19,7 +19,7 @@ import argparse, collections, csv, hashlib, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MAP_CSV = ROOT / 'project/restructure/file-layout-map.csv'
+MAP_CSV = ROOT / 'archive/project/restructure/file-layout-map.csv'
 
 # stage that moves each old area (for --check): 160c data/literature/research, 161c website/papers, 162c model, 163c specs/results, 164c project
 RESEARCH_SLUGS = {'099r': 'held-research-moments', '100r': 'jst-cash-yield-and-gain-split', '101r': 'parameter-map-flows-and-returns', '102r': 'parameter-map-stocks-and-cells',
@@ -248,9 +248,9 @@ def write_map(rows):
             w.writerow(rows[k])
 
 
-MAP_MD = ROOT / 'project/restructure/file-layout-map.md'
-DEPTH_CSV = ROOT / 'project/restructure/file-layout-depth.csv'
-REFS_CSV = ROOT / 'project/restructure/file-layout-references.csv'
+MAP_MD = ROOT / 'archive/project/restructure/file-layout-map.md'
+DEPTH_CSV = ROOT / 'archive/project/restructure/file-layout-depth.csv'
+REFS_CSV = ROOT / 'archive/project/restructure/file-layout-references.csv'
 
 DECIDE = [
     ('1', 'Loose plans and notes', '`website/notes/navigation_suggestions.md` to `website/notes/`; `research/legacy-model-plans/EVAL_PLAN.md`, `VAL_*.md` to `research/legacy-model-plans/`; `research/wdt-jel-codes.md` to `research/`; `website/wdt-site-architecture.md` to `website/`',
