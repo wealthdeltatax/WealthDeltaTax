@@ -1,6 +1,6 @@
 # 504r: the external review's legal and literature claims
 
-Source checked: `project/inbox/from-openai/OA-20261224-04-consolidated-external-review-and-response.md`, sections 2.3, 2.5, 2.7, 2.9. Checked 2026-12-24 by research agent 4. Method: web search and WebFetch (some pages are the fetch tool's stored copies of earlier weeks). Quotes are as the fetch tool returned them; recheck against the page before printing one in a paper.
+Source checked: `archive/project/inbox/from-openai/OA-20261224-04-consolidated-external-review-and-response.md`, sections 2.3, 2.5, 2.7, 2.9. Checked 2026-12-24 by research agent 4. Method: web search and WebFetch (some pages are the fetch tool's stored copies of earlier weeks). Quotes are as the fetch tool returned them; recheck against the page before printing one in a paper.
 
 "Verified" means the stated outside claim matches a source opened here. It does not extend to the reviewer's arithmetic or to any view of the WDT.
 

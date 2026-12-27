@@ -12,3 +12,6 @@ need that before they run.
 `project/WDT.md` is now the baseline statement of the design. Moved to `archive/project/2026-12-26/`, as superseded by it or out of date: `mechanism-current`, `coverage-gaps`, `coverage-crosswalk`, `negative-impact-register`, `next-phase`, `parked-levers`, `papers-bridge`, `gates-inventory`, `decisions-index`, `suggestions-triage`, `status-archive`, `branches-to-delete`, `todo` (all `.md`). Older entries in `project/decisions.md` name the old paths.
 
 Also 2026-12-26: `project/2026-12-26/decisions-to-2026-12-23.md` (decisions before 24 December, cut from `project/decisions.md`), `project/2026-12-26/brief-suggestions-finished.md` (finished suggestions), and `model-specs/` (finished plans, audits and snapshots that no code reads).
+
+## Handled notes and old research files (2026-12-27, brief 522r)
+Notes from the OpenAI agent that the index shows as dealt with are in `archive/project/inbox/from-openai/`. Notes still under discussion or held, notes with no index row, and notes that the source-check code, tests or ledger read stay in `project/inbox/from-openai/`.
