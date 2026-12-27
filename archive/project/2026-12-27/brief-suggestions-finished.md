@@ -263,3 +263,21 @@
 - Problem: the author ruled that the estate is refunded within the cap (not built), and that the auction cell belongs with the declaration work, perhaps inside 508c. Declaration cannot run with `fund_units`, and `reset` timing declares true values. Detail: `results/516c-code-against-design/report.md`, "Author's rulings".
 - Suggested lane: c (guru to brief)
 - Status: dropped (done: built by 518c and in 508c)
+
+### O7 manifest unit says percentage points but the cells are declaration ratios
+- Found by: code / 242c, 2026-12-03
+- Where: `model-specs/outputs.yml` (O7 unit); `results/181c-final-run/2026-12-02-run4/outputs.json` (O7 cells, 0.78 to 1.254)
+- Problem: the dashboard shows O7 in the manifest's unit (percentage points), but the cell values are ratios of declared to true value (the headline tab already shows O7 as a declaration ratio). Not edited here (`outputs.yml` is out of scope). Also: OP8 to OP13, OW1, OF1 and CK1 hold no cells in run 4, so the All outputs tab lists them with the reason only.
+- Suggested lane: g
+- Status: briefed 530c (author, 27 December: retire O7 and OD1)
+
+### O7 and OD1 still run on the abandoned 3.5% consumption
+- Found by: code / 428c, 2026-12-16
+- Where: `model/model_v3/runner/out_support.py` (`consumption=raw.c`, I-D14c), register I-D14c, `model-specs/metrics.md` M7
+- Problem: 3.5% of net worth was abandoned as the central assumption (decisions, 2026-11-20) and the household arm does not read it, but 274c (ruled 2026-12-05) puts it on the single declaration line, so the published tolerant zone (O7) and declaration curve (OD1) rest on it. The line also has one 4.74% return, one route and 30 years; 428c's design (section 8) measures on the current base instead. Needs a ruling: keep, change or retire O7 and OD1.
+- Suggested lane: g
+- Status: briefed 530c (author, 27 December: retire O7 and OD1)
+
+### A systematic novelty review (OpenAI, 2026-12-18; OA-20261218-07)
+- Note, not a brief. The preliminary scan says: do not claim the mechanisms are new; the integrated, long-horizon framework with an explicit beneficiary measure may be distinctive; priority is not established. A systematic review (dynamic tax-reform coalitions, political-support microsimulation, beneficiary incidence over time, self-financing tax cuts, transfer offsets, sovereign wealth fund political sustainability) would be a research brief for the OpenAI agent. Status: open; not commissioned.
+- Status: briefed 535r (author, 27 December: low priority)

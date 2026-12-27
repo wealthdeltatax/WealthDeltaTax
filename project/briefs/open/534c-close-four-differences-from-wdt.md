@@ -13,7 +13,7 @@
 The model follows the ruled design on the four points that 508c only labels.
 
 ## Design
-1. A Route D reset bill is due at once under a window (4.6).
+1. Route D bills under a window: hard resets and auctions are assessed at the window's end (author on 527g, `model-specs/route-moves.md` A10, A11), as the code does. Change nothing for soft resets until A16 there is answered.
 2. A refund on any route reduces an outstanding Route B or forced Route D lien first (5.1).
 3. A corrective auction never refunds; a lower bid moves the basis down, and the fall is left out of the next change (4.7; author on 527g, `model-specs/route-moves.md` 3.3).
 4. Units count in the threshold's index and the refund claim (7.6).
