@@ -271,7 +271,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "6", name: "Agent 6", note: "508c (The new design, rerun in full)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 457r, 534c" },
-    { id: "G", name: "Held", note: "532g (Register and limitations tidy), then 533r, 417c, 464c, 530c, 534c, 531c" }
+    { id: "G", name: "Held", note: "532g (Register and limitations tidy), then 533r, 417c, 464c, 530c, 534c, 535r, 531c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
@@ -292,7 +292,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "531c", lane: "G", at: 0, len: 1, st: "hold", t: "Split the runner and the waterfall so lever briefs stop colliding", needs: [{ id: "508c" }, { id: "530c", soft: true }], why: "A new lever adds a module and one line, not an edit to the same lines of `runner.py` and `core/waterfall.py`.", files: "model/model_v3/runner/, core/waterfall.py, model-specs/archi…" },
     { id: "532g", lane: "G", at: 0, len: 1, st: "unassigned", t: "Register and limitations tidy", needs: [], why: "The specs match the register and the runs they quote.", files: "model-specs/." },
     { id: "533r", lane: "G", at: 0, len: 1, st: "unassigned", t: "Split the I-T5d row and ingest its source check", needs: [], why: "I-T5d stops presenting two different measures as one range.", files: "data/input-register/, research/source-check/, the generated…" },
-    { id: "534c", lane: "G", at: 0, len: 2, st: "hold", t: "Close four differences between the model and WDT.md", needs: [{ id: "508c" }], why: "The model follows the ruled design on the four points that 508c only labels.", files: "model/model_v3/core/, tests/model/model_v3/, project/WDT.md…" }
+    { id: "534c", lane: "G", at: 0, len: 2, st: "hold", t: "Close four differences between the model and WDT.md", needs: [{ id: "508c" }], why: "The model follows the ruled design on the four points that 508c only labels.", files: "model/model_v3/core/, tests/model/model_v3/, project/WDT.md…" },
+    { id: "535r", lane: "G", at: 0, len: 2, st: "hold", t: "A systematic novelty review of the mechanisms", needs: [{ id: "529w" }], why: "The rebuilt papers claim no more originality than a search supports.", files: "research/notes/535r-novelty-review.md, references.bib throug…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
