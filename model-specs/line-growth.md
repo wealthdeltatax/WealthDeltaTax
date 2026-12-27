@@ -22,4 +22,4 @@
 
 **Record.** Under `cohort` the run's `scenario` block carries `line_growth` with the rule text. Under `persons` nothing is added, so existing records do not change.
 
-**Tests and checks.** `tests/model/model_v3/test_line_growth.py` (persons is the class itself; hand case; four classes scale together; per-path aggregate in both layouts; the real lines). Lever smoke row `338c line growth cohort`. `levers_sha256` re-pinned in `project/restructure/move-tripwire-baseline.json`; the tripwire's other hashes must not move.
+**Tests and checks.** `tests/model/model_v3/test_line_growth.py` (persons is the class itself; hand case; four classes scale together; per-path aggregate in both layouts; the real lines). Lever smoke row `338c line growth cohort`. `levers_sha256` re-pinned in `project/tools/move-tripwire-baseline.json`; the tripwire's other hashes must not move.

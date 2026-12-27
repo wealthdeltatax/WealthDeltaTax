@@ -71,7 +71,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p out
-          "$RUNNER_TEMP/venv/bin/python" -I project/restructure/move_tripwire.py 2>&1 | tee out/tripwire.log
+          "$RUNNER_TEMP/venv/bin/python" -I project/tools/move_tripwire.py 2>&1 | tee out/tripwire.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

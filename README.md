@@ -12,8 +12,8 @@ A series of papers (main papers plus appendix companions) proposing an accrual-b
 - `research/` notes, scripts and derived tables, model audits and lessons, legacy model plans
 - `results/` committed outputs of model runs and studies, one folder per study
 - `tests/` `model/` (data, gate, model_v3, tools), `website/` (cards, glossary, hooks, layout, nav, pages, retired), `project/` (tools)
-- `project/` agents, briefs, status, overview, decisions, tools (`check_agent_docs.py`, `to_markdown.py`, `path_refs.py`, `build_skills.py`), skills, and the file-move record in `restructure/`
+- `project/` agents, briefs, status, overview, decisions, tools (`check_agent_docs.py`, `to_markdown.py`, `path_refs.py`, `build_skills.py`, `move_tripwire.py`) and skills
 - `archive/` retired unused files, kept under their old paths
 - `.github/workflows/` the Quarto build and the GitHub Pages deploy on push to `main`; `.claude/skills/` the role skill stubs
 
-Working with an agent in this repo: start at `project/START_HERE.md`. The full old-to-new path map of the move: `project/restructure/file-layout-map.md`.
+Working with an agent in this repo: start at `project/START_HERE.md`. The full old-to-new path map of the move: `archive/project/restructure/file-layout-map.md`.

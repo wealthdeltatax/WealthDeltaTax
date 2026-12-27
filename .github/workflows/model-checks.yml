@@ -261,8 +261,8 @@ jobs:
       - name: Tripwire
         if: ${{ env.DOCS_ONLY != 'true' && env.TRIPWIRE != 'false' }}
         run: |
-          echo '+ python -I project/restructure/move_tripwire.py'
-          python -I project/restructure/move_tripwire.py
+          echo '+ python -I project/tools/move_tripwire.py'
+          python -I project/tools/move_tripwire.py
 
       - name: Wall time and the machine (202c)
         if: always()
