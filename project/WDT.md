@@ -28,7 +28,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 3.6 No bill or lien takes net worth below the threshold; the rest is written off. While net worth is below it, nothing is assessed; if it rises above, assessment resumes at the next window. **[open]** watching people near the threshold without charging them.
 3.7 A household elects one window of 1, 2, 3, 5 or 7 years for its whole portfolio, annual by default. The change is assessed and settled at the window's end, at the rate read there. Route D needs no valuation each window; its events are assessed at the window's end (4.6). A longer window carries interest at the fund's return on what is delayed, bills and refunds alike, and no extra levy.
 3.8 Leaving the country is covered in CLOSE. Its closure bonds stand (4.10).
-3.9 Trusts, charities and other controlled wealth: whoever can control it carries it in their net worth; a share nobody accepts pays the maximum rate (`project/WDT-attribution.md`).
+3.9 Trusts, charities and other controlled wealth: whoever can control it carries it in their net worth; a share nobody accepts pays a flat maximum rate on rises, with no refunds, as for an unattributed foreign holder (`project/WDT-attribution.md`). Refunds go only to people.
 3.10 Death. The whole estate is valued at the next assessment cycle; the heirs may have that cycle brought forward to the nearest year. The deceased's final net worth is calculated, then all their tax, which is taken from the estate, the estate's manager selling or borrowing as they see fit. The rest is split as the will says. Each heir's change in net worth is calculated on that day and billed, with the normal settlement rules. The passing of the estate itself refunds nothing. A refund due to the deceased from that final valuation is added to what the heirs split, and taxed with it. While an estate is in long dispute the next assessment can be delayed, the assets frozen meanwhile.
 
 ## 4. Valuation, routes and payment
@@ -49,7 +49,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 4.9 Pensions are inside the base; tax they cannot pay is a lien.
 4.10 A state liquidity facility is still being designed. **[council]** its price, likely the time value; default ends in liquidation under bankruptcy rules; its loan counts as debt. The facility, liens and closure bonds sit in one separate ring-fenced fund that can fail alone, to be better defined by experts.
 4.11 The valuation profession's rules are covered in VAL.
-4.12 The public valuation register is kept, though the tax no longer needs it to function.
+4.12 The public valuation register is kept, though the tax no longer needs it to function. Disclosing an asset earns a flat discount, a percentage of net worth in proportion to the value disclosed; not disclosing carries no charge. Rates are set to make up what the discount costs. **[council]** its size. **[open]** whether it can exceed the bill.
 
 ## 5. Refunds
 5.1 A fall in net worth is refunded, within the cap, the floor and the route's rules. Liens are reduced first; cancelling a lien is not limited by the cap or floor.

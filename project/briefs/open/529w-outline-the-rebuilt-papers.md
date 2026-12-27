@@ -1,10 +1,10 @@
 # 529: Outline the rebuilt papers and draft what the rerun cannot change
 
-- **Status:** author; outline and first drafts on `write/529w-outline-rebuilt-papers` await review
+- **Status:** ready; agent 5 (author, 2026-12-27); S1 and S2 on `write/529w-outline-rebuilt-papers`, S3 next
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
-- **Asks:** read the MECH and attribution drafts; keep or drop the register's disclosure discount and privacy premium (VAL 9)
+- **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-27
 - **Depends on:** none
 - **Read:** `project/WDT.md`; `project/WDT-attribution.md`; `project/agents/reference/writing/style-guide.md` and `prose-rules.md`
@@ -27,6 +27,7 @@ In `papers/rebuilt/`:
 ## Stages and session budget
 - S1: `outline.md`. Push, and stop for the author to rule on the split.
 - S2: the draft sections.
+- S3: redraft `mech.md` and `corp.md` in the voice of WP and MF (read a chapter of each first; the author dislikes the S2 style). Apply the rulings of 27 December now in `WDT.md` and `WDT-attribution.md`: reset, sale and auction bills wait for the window's end (4.6); unaccepted shares (ATT 4.2); the disclosure discount (4.12). No ruled content changes. Push and stop for the author.
 
 ## Acceptance criteria
 Each WDT.md point appears once in the outline; every drafted sentence on the mechanism traces to a point number; nothing added that the baseline does not say.

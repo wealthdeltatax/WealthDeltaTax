@@ -22,6 +22,9 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 - **Read in 508c:** under annual timing with auctions on, a high declarer's value stays high until a reset or death.
 - **Rebuilt papers (author, on 529w).** Split by subject. Theory and argument may be drafted from the legacy papers; where they differ from the rulings, the rulings hold.
 - **Standing design (author, on 529w).** Closure bonds, liens and the liquidity facility sit in one ring-fenced fund, to be defined by experts; the public valuation register is kept; the three-body corrective auction, the three chambers and the executive bodies stand. `WDT.md` 3.8, 4.7, 4.10, 4.12, 8.4.
+- **Unaccepted shares (author).** A flat tax at the maximum rate, no refunds on falls, since a refund needs a person; settled as for an unattributed foreign holder; an unidentified direct holder of a company leaves the tax on the company as a liability. `WDT-attribution.md` 4.2.
+- **Disclosure (author).** A flat discount, a percentage of net worth in proportion to the value disclosed; no premium for privacy; rates adjust up to compensate. Model discount and premium as two levers only if that is easier, probably in a separate behavioural model.
+- **Paper style (author).** WP and MF are the best examples of the style wanted; the current plain style is accepted for plans, not papers.
 
 ## 2026-12-26
 
