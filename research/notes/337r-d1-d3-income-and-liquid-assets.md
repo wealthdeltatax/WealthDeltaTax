@@ -73,4 +73,4 @@ The rows give the end below D3 an income and a liquid balance. The D1 net financ
 - ONS, Wealth and Assets Survey Round 8, Tables 2.2, 2.5, 2.6, 2.11, 2.13 (`data/rates/totalwealthtables.xlsx`), and Tables 5.1, 5.6, 5.9, 5.10, 5.12, 5.13 (`data/rates/financialwealthtables.xlsx`), read 2026-12-08.
 - Resolution Foundation, [Before the fall: the distribution of household wealth in Britain](https://www.resolutionfoundation.org/app/uploads/2025/10/Before-the-fall.pdf), October 2025, p.44 fn 51 (read through a fetch summary, 2026-12-08).
 - ONS, [Household income, spending and wealth, Great Britain](https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/datasets/householdincomespendingandwealthgreatbritain) (page only, 2026-12-08).
-- Repo: `research/notes/012r-b1-derivations.md`, `research/notes/OA-20261208-16` (`project/inbox/from-openai/OA-20261208-16-d1-d3-data-access-limit.md`), `model-specs/inputs.md` section D9.
+- Repo: `research/notes/012r-b1-derivations.md`, `research/notes/OA-20261208-16` (`archive/project/inbox/from-openai/OA-20261208-16-d1-d3-data-access-limit.md`), `model-specs/inputs.md` section D9.

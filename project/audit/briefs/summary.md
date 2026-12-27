@@ -66,7 +66,7 @@ Excludes the four patterns above. Part A, B and C rows are as those parts worded
 | 006c | No tracked `.bak`, `SS` or `_backups` path remains under `model/` or `model_new_2/`. | present: model/; absent: model_new_2/ | `findings-001-099.md:79` |
 | 006c | `model/` and `model_new_2/` core imports still resolve. | present: model/; absent: model_new_2/ | `findings-001-099.md:81` |
 | 212c | One place in the repo names the baseline for current `main`, README and `how-to-run.md` | `results/181c-final-run/README.md` line 3 still names run2 `2026-11-29-run2` (203c, `66b851b2`) as the baseline for current `main`, and notes that no record there is the first official run | `findings-200-299.md:100` |
-| 218r | A note `project/inbox/from-openai/OA-<date>-<nn>-operating-cost.md` (on the inbox/openai branch, not main) | `project/inbox/from-openai/OA-20261130-09-operating-cost.md` is on main | `findings-200-299.md:141` |
+| 218r | A note `project/inbox/from-openai/OA-<date>-<nn>-operating-cost.md` (on the inbox/openai branch, not main) | `archive/project/inbox/from-openai/OA-20261130-09-operating-cost.md` is on main | `findings-200-299.md:141` |
 | 225c | `AGENTS.md` Tests rule 4 names it in the list of big runs | `AGENTS.md` rule 4 lists `convergence-test`, `smoke`, `acceptance-run`, `full-run`; the speed or timing job is not named in that list | `findings-200-299.md:196` |
 | 242c | Glossary terms added | `results/230c-dashboard/glossary.json` has 23 entries now (brief 282c reported 159) | `findings-200-299.md:308` |
 | 250c | Size today | `.git` is 343 MB today | `findings-200-299.md:363` |

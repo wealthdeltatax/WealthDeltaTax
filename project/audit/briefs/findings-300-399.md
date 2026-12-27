@@ -306,7 +306,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 357r
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | A note in `inbox/openai` on what the nine taxes leave standing | retired | `decisions.md:1662` "357r ingested" (2026-12-10); `project/inbox/from-openai/OA-20261210-02-nine-tax-residual-receipts.md`, `-03-...-sourced.md`, `-04-...-final.md` | matches |
+| 1 | A note in `inbox/openai` on what the nine taxes leave standing | retired | `decisions.md:1662` "357r ingested" (2026-12-10); `archive/project/inbox/from-openai/OA-20261210-02-nine-tax-residual-receipts.md`, `-03-...-sourced.md`, `-04-...-final.md` | matches |
 
 ### 358c
 | # | Instruction | Reported | Code or file | Status |
@@ -340,7 +340,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 363r
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | A note on severity and which assumptions lean conservative | retired: answered by OA-20261211-01 | `project/inbox/from-openai/OA-20261211-01-reporting-severity-and-assumption-direction.md` | matches |
+| 1 | A note on severity and which assumptions lean conservative | retired: answered by OA-20261211-01 | `archive/project/inbox/from-openai/OA-20261211-01-reporting-severity-and-assumption-direction.md` | matches |
 
 ### 364c
 | # | Instruction | Reported | Code or file | Status |
@@ -376,7 +376,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 369r
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | A note on held joint income and wealth data | answered by OA-20261211-03 | `project/inbox/from-openai/OA-20261211-03-joint-income-wealth-evidence.md` | matches |
+| 1 | A note on held joint income and wealth data | answered by OA-20261211-03 | `archive/project/inbox/from-openai/OA-20261211-03-joint-income-wealth-evidence.md` | matches |
 
 ### 370c
 | # | Instruction | Reported | Code or file | Status |
@@ -388,7 +388,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 371r
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Evidence argument for the selected effects | answered by OA-20261211-04 | `project/inbox/from-openai/OA-20261211-04-selected-effects-evidence-argument.md` | matches |
+| 1 | Evidence argument for the selected effects | answered by OA-20261211-04 | `archive/project/inbox/from-openai/OA-20261211-04-selected-effects-evidence-argument.md` | matches |
 
 ### 372c
 | # | Instruction | Reported | Code or file | Status |
@@ -420,7 +420,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 376r
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Research note on reduced-form closures | answered by OA-20261212-02 | `project/inbox/from-openai/OA-20261212-02-self-limiting-reduced-form-closures.md` | matches |
+| 1 | Research note on reduced-form closures | answered by OA-20261212-02 | `archive/project/inbox/from-openai/OA-20261212-02-self-limiting-reduced-form-closures.md` | matches |
 
 ### 377r
 | # | Instruction | Reported | Code or file | Status |
@@ -466,7 +466,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 384r
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Research note on when a fund influences or controls | answered by OA-20261212-01 | `project/inbox/from-openai/OA-20261212-01-fund-influence-and-government-control.md` | matches |
+| 1 | Research note on when a fund influences or controls | answered by OA-20261212-01 | `archive/project/inbox/from-openai/OA-20261212-01-fund-influence-and-government-control.md` | matches |
 
 ### 385c
 | # | Instruction | Reported | Code or file | Status |
