@@ -3574,26 +3574,16 @@
    "unit": "%"
   },
   {
-   "central": null,
-   "coverage": "UK; income and size bands, not wealth bands",
-   "high": null,
+   "central": 52.2,
+   "coverage": "UK; taxpayers ranked by size of gain, not wealth bands",
+   "high": 52.2,
    "id": "I-T5d",
-   "input": "Share of gains received by the 5,000 largest gainers in 2020, and by taxpayers with taxable income over £125,140 (014g 7)",
+   "input": "Share of gains received by the 5,000 largest gainers in 2020 (014g 7)",
    "judgement": false,
    "low": 52.2,
-   "nulls": {
-    "central": {
-     "raw": "52.2 (top 5,000, 2020)",
-     "reason": "text"
-    },
-    "high": {
-     "raw": "55 (income over £125,140, 2024-25; 52 in the summary of the same release)",
-     "reason": "text"
-    }
-   },
+   "nulls": {},
    "sources": [
-    "ST7",
-    "ST6"
+    "ST7"
    ],
    "unit": "% of gains"
   },

@@ -98,3 +98,7 @@ Entry format, newest at the bottom:
 - To check: reset and gift netted in one window; cap or floor binding; other wealth below the threshold or very large; the recipient taking it on another route or later resetting it down (refunds, cap); giver and recipient as one family choosing the figure together.
 - Suggested lane: g (hand cases; c if a study is wanted)
 - Status: open
+
+### 533r: `source_check_453.py` recipe text still says the share is I-T5d
+- Where: `project/tools/source_check_453.py`, the I-T5f recipe string ("share to income over 125,140, I-T5d; not held").
+- Problem: since 533r, I-T5d holds only the top-5,000 share; the 52% is HMRC 2024-25 (ST6). Text only; no number changes.
