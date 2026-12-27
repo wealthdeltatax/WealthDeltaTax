@@ -1,6 +1,6 @@
 # Rebuilt papers: outline
 
-**Brief 529w, draft 3, 27 December 2026.** Split by subject (author, 27 December).
+**Brief 529w, draft 4, 27 December 2026.** Split by subject (author, 27 December).
 
 Three sources, in this order of authority:
 
@@ -51,7 +51,7 @@ Eight papers, and a ninth that can wait. Each WDT.md point has one home.
 | 4 | Gifts, inheritance and death | 3.2, 3.10 | CLOSE 4.1 | R |
 | 5 | Rates and threshold | 3.3, 3.4, 3.5, 3.6 | WP 3.3, 3.4 | R, L; A (3.4 after 508c; 3.6 watching near the threshold) |
 | 6 | Assessment windows | 3.7 | VAL 3 | R |
-| 7 | Valuation routes | 4.1, 4.2, 4.6, 4.7, 4.8 | VAL 2, 4, 6 | R, L; 527g |
+| 7 | Valuation routes and the register | 4.1, 4.2, 4.6, 4.7, 4.8, 4.12 | VAL 2, 4, 6 | R, L; 527g |
 | 8 | Paying the bill | 4.3, 4.4, 4.5, 4.9, 4.10 | VAL 5.2, 13 | R; 527g (the fund for liens, closure bonds and the facility is left to experts) |
 | 9 | Refunds | 5.1, 5.2, 5.3, 5.4 | WP 3.5 | R |
 | 10 | Closing a position: exit, bankruptcy, forfeiture, return | 3.8 | CLOSE 2 to 7 | L, R (closure bonds stand) |
@@ -66,7 +66,7 @@ Eight papers, and a ninth that can wait. Each WDT.md point has one home.
 | 3 | Why declare honestly: other assets | none | VAL 6, 7 | L; 508c |
 | 4 | Professional valuation and the profession | 4.11 | VAL 10 | L; A |
 | 5 | The auction and its uses | none | VAL 11, GOV.B G | L, R (stands); 527g |
-| 6 | Administration, fraud and the register | none | VAL 9, 12 | L, R (register kept; the tax does not depend on it) |
+| 6 | Administration, fraud and the register | none | VAL 9, 12 | L, R (register kept: MECH 7; no disclosure discount or privacy premium) |
 | 7 | Accepted residuals | 10.1, 10.2 | none | R; 508c (model figures in 10.2) |
 | A | Worked examples | none | VAL.B | recalculated on the current rules |
 
@@ -158,19 +158,9 @@ Not carried into the new papers.
 | Liquidity facility inside the fund, secured credit (VAL 13) | A separate ring-fenced fund, still being designed (4.10) |
 | Entity tests for charities and trusts (CORP.A C, E) | Attribution by control (3.9, ATT) |
 
-## Author rulings, 27 December (not yet in WDT.md)
-
-- **Closure bonds, liens and the liquidity facility** sit in one ring-fenced fund, to be better defined by experts.
-- **The public valuation register** is kept. The WDT no longer needs it to function.
-- **The corrective auction** run by three Valuation Bodies stands.
-- **The three chambers and the executive bodies** stand.
-- **Drafting** may take theory and argument from the legacy papers.
-
 ## Drafts
 
-- `mech.md`: MECH sections 1, 3, 4, 7, 8 and 9.
-- `corp.md`: CORP sections 4 to 7, and the open points of 9.
+- `mech.md`: MECH parts 1, 3, 4, 7, 8 and 9.
+- `corp.md`: CORP parts 4 to 7, and the open points of 9.
 
-## For the author
-
-The register's rate discount for disclosure and premium for privacy (VAL 9): kept with the register, or dropped? Until you say, VAL carries the register and leaves the rates as a gap.
+The rulings of 27 December are in `WDT.md` and `WDT-attribution.md`. CORP 8 (precedent) can now be drafted: brief 528r is done.
