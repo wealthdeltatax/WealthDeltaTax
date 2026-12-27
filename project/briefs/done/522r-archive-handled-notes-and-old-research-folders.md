@@ -1,6 +1,6 @@
 # 522: Archive handled notes and old research folders
 
-- **Status:** ready; agent 2 (author, 2026-12-27)
+- **Status:** done; PR 340 merged and retired 2026-12-27
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
