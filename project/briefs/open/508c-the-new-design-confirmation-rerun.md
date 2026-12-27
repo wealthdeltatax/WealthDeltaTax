@@ -52,6 +52,9 @@ This brief replaces S1's plan where they differ (the plan predates 518c and 519c
 - The "refunds today" cell also drops the floor, the lower-of cap, the unit ledger and the loan.
 - Every figure outside the levy cells rests on the full corporate levy from year 1.
 
+## For the charts (author, 2026-12-27: add, then restart core)
+Add the missing columns of `results/524c-explorer-inputs/report.md` section 1 (branch `code/524-explorer-inputs`, PR 342) to all blocks, core included, in the driver's `work()`, with `E.KEYS` or `E.OWN` entries. No model change: leave out any that needs one and say so. On one cell, check that the existing numbers are unchanged and the new columns are filled. Push without starting a run; **the author cancels core run 52107826233 and restarts it.**
+
 ## Touches
 `results/508c-new-design/`, a workflow named `508c-*`. No model change.
 
