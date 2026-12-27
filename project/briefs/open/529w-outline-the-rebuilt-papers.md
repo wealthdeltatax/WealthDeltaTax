@@ -13,7 +13,7 @@
 A plan for the new set of papers, with draft text for the parts that rest on rulings, so that after 508c only the results need writing.
 
 ## Decisions (author)
-The legacy papers are not used as a source and are not edited (26 and 27 December).
+The legacy papers are not used as a source and are not edited (26 and 27 December). No wealth or fund figure past year 100 is quoted (27 December).
 
 ## Design
 In `papers/rebuilt/`:

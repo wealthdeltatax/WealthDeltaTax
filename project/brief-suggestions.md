@@ -4,6 +4,7 @@ Any agent appends here when it finds a problem that needs its own brief and is o
 
 Entry format, newest at the bottom:
 ```
+
 ### <short title>
 - Found by: <role / brief>, <date>
 - Where: <files or area>
@@ -33,13 +34,6 @@ Entry format, newest at the bottom:
 - Suggested lane: c
 - Status: parked (population work)
 
-### O7 manifest unit says percentage points but the cells are declaration ratios
-- Found by: code / 242c, 2026-12-03
-- Where: `model-specs/outputs.yml` (O7 unit); `results/181c-final-run/2026-12-02-run4/outputs.json` (O7 cells, 0.78 to 1.254)
-- Problem: the dashboard shows O7 in the manifest's unit (percentage points), but the cell values are ratios of declared to true value (the headline tab already shows O7 as a declaration ratio). Not edited here (`outputs.yml` is out of scope). Also: OP8 to OP13, OW1, OF1 and CK1 hold no cells in run 4, so the All outputs tab lists them with the reason only.
-- Suggested lane: g
-- Status: parked (author rules on O7 and OD1; question 1 of 526g)
-
 ### 2026-12-04 · from 259c
 - Price the state's risk in the welfare comparison: equal expected revenue gives risk-sharing to the taxpayer for free, and at market-price valuation the ranking reverses (results/259c-welfare-check/report.md section 2). Candidate brief: state risk premium or revenue stabilisation cost for the six systems.
 - LDW says roughly 99% never cross the threshold; I-D4b says 52.4% of adults do (non-payers 47.6%). Check against the W_min of £2m the old paper used; author decision on the paper side.
@@ -60,13 +54,6 @@ Entry format, newest at the bottom:
 - Problem 2: in 411c an assumed productivity gain (2, 5, 10%) raises the breach and lowers the fund at year 100; not traced. A trace of one path would say whether it is a real channel (GDP growth lifts the replaced taxes as well) or a defect.
 - Suggested lane: c
 - Status: parked (effects are reported again; only the productivity trace is left, the 268c bisect is superseded)
-
-### O7 and OD1 still run on the abandoned 3.5% consumption
-- Found by: code / 428c, 2026-12-16
-- Where: `model/model_v3/runner/out_support.py` (`consumption=raw.c`, I-D14c), register I-D14c, `model-specs/metrics.md` M7
-- Problem: 3.5% of net worth was abandoned as the central assumption (decisions, 2026-11-20) and the household arm does not read it, but 274c (ruled 2026-12-05) puts it on the single declaration line, so the published tolerant zone (O7) and declaration curve (OD1) rest on it. The line also has one 4.74% return, one route and 30 years; 428c's design (section 8) measures on the current base instead. Needs a ruling: keep, change or retire O7 and OD1.
-- Suggested lane: g
-- Status: parked (author rules; question 1 of 526g)
 
 ### Valuation paper: the incentive result and the launch-scrutiny argument (author, 2026-12-16)
 - Found by: the 428c S2 report (`results/428c-declaration-thorough/measure.md` on `code/428c-declaration-thorough`) and the author's reading of it
@@ -89,7 +76,3 @@ Entry format, newest at the bottom:
 - **TP bond: rulings in discussion (author, 2026-12-18).** Shape: bond = max(floor, b x stated net worth); the floor and b are council parameters. Not a tax: refunded at par plus the safe return on exit, at any time, in a fixed window; held in an index-linked government-backed instrument (the state's borrowing, not an income stream); the member's real cost is the carry (what the wealth would earn less the safe rate). **Cash, not a pledge**: those with assets can borrow or raise liquidity in the ordinary way; the aim is to discourage poorer people from joining TP, not to ease entry. **Cooling-off**: voting and proposing rights start after at least a year of holding (a council parameter); exit stays free at any time. **Forfeiture** is not a mechanism of the WDT's own kind. It is a conventional enforcement lever: the existing watchdogs and enforcement agencies decide, not the chambers (TP and FS cannot forfeit a rival's bond). It is not there to make members declare correctly or vote a certain way; it is for harassment, intimidation, bribery, corruption and espionage, one more lever for a criminal investigation, capped at the bond. Flooding deterrents: the floor against the median adult's wealth; equal weights, so each entrant dilutes every member; the cooling-off; the proposing-time release of statements (including a third-party-paid bond); one seat a person, and TP excludes DR eligibility. Model outputs later (after run 10): a grid over floor and percentage; TP size, its share of WDT revenue, its share of net beneficiaries; carry against each wealth line's net position; net-beneficiary share of the DR pool; a flood test (for whom is the bond cheap against their stake?).
 - Suggested lane: c (after run 10), with a research brief (acceptance rates) and a GOV rewrite in the fresh papers
 - Status: parked (the governance paper is rebuilt, 529w)
-
-### A systematic novelty review (OpenAI, 2026-12-18; OA-20261218-07)
-- Note, not a brief. The preliminary scan says: do not claim the mechanisms are new; the integrated, long-horizon framework with an explicit beneficiary measure may be distinctive; priority is not established. A systematic review (dynamic tax-reform coalitions, political-support microsimulation, beneficiary incidence over time, self-financing tax cuts, transfer offsets, sovereign wealth fund political sustainability) would be a research brief for the OpenAI agent. Status: open; not commissioned.
-- Status: parked (author commissions it; question 3 of 526g)

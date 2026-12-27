@@ -8,6 +8,9 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2026-12-27
 
+- **O7 and OD1 are retired (author).** The tolerant zone and declaration curve on 3.5% consumption; 506c and 512c replace them. Removal in 530c; stored run results stay.
+- **No wealth or fund figure past year 100 is quoted in the papers (author)** until a bound on wealth to GDP is designed.
+- **A systematic novelty review is wanted, low priority (author):** 535r, after the outline (529w).
 - **Retained rights follow their route (author).** Route B: the professional value. Route D: declared, and an auction with no bid means worth nothing; the WDT asks no more. `WDT.md` 4.7, `WDT-attribution.md` 2.6.
 - **Attribution moves no value (author).** Net worth falls only when economic ownership passes by the appropriate legal means; attribution decides who gets the bill or refund. Giving shares of a home to people below the threshold is then a real gift they may sell: allowed, and the author does not expect it to be wise.
 - **Attribution: small shares and the payer (author, reported in OA-20261227-04).** Dispersal below the threshold is an intended outcome; the body is liable for any unaccepted share. The base of that charge and its losses stay open.
