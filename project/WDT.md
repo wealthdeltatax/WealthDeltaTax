@@ -44,7 +44,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 4.4 Route B bills: the taxpayer chooses how to find the money, cash for preference. Sell the asset; take a lien until a price is realised; borrow privately; or borrow from a state liquidity facility against it. Separately, at an assessment window any non-fungible asset may move to Route D: the owner declares their own value and settles under Route D when a price is realised (4.6).
 4.5 Route C is paid in shares, which are then gone. It can be auctioned; a part sale values the whole holding.
 4.6 Route D carries a basis. A bill arises when a price is realised: a sale, an auction (even if the owner keeps the asset), a soft or hard reset, or death. A voluntary reset bill is due at once.
-4.7 A corrective auction that raises a value makes tax due; one that lowers it refunds nothing. The council may add a time charge; it is set at zero.
+4.7 A corrective auction that raises a value makes tax due; one that lowers it refunds nothing. An auction that draws no bid means the asset is worth nothing. The council may add a time charge; it is set at zero.
 4.8 Death forces an auction of unreset Route D assets. A reset within a council grace period avoids it. A reset at an old high value can cost the holder; a hard reset and gifts are other choices, so this is a trade-off, not a fault.
 4.9 Pensions are inside the base; tax they cannot pay is a lien.
 4.10 A state liquidity facility is still being designed. **[council]** its price, likely the time value; default ends in liquidation under bankruptcy rules; funded from a separate ring-fenced fund that can fail alone; its loan counts as debt.

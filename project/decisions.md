@@ -8,6 +8,7 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2026-12-27
 
+- **Retained rights follow their route (author).** Route B: the professional value. Route D: declared, and an auction with no bid means worth nothing; the WDT asks no more. `WDT.md` 4.7, `WDT-attribution.md` 2.6.
 - **Attribution moves no value (author).** Net worth falls only when economic ownership passes by the appropriate legal means; attribution decides who gets the bill or refund. Giving shares of a home to people below the threshold is then a real gift they may sell: allowed, and the author does not expect it to be wise.
 - **Attribution: small shares and the payer (author, reported in OA-20261227-04).** Dispersal below the threshold is an intended outcome; the body is liable for any unaccepted share. The base of that charge and its losses stay open.
 - **Attribution of charities and controlled wealth (author).** Control, loosely defined, decides it: an attribution stands while the others attributable agree. The holder carries the wealth itself; an unaccepted share pays the maximum rate; an unpaid lien earns no refund credit and is settled at a change of holder. `project/WDT-attribution.md`. Legacy papers not updated.
