@@ -158,7 +158,7 @@ The model holds representative lines with a fixed share of each route (household
 |---|---|---|
 | 4.2 | route mix fixed for the run | section 1 |
 | 4.4 | `sale`, `lien` or `income` for everyone; no loan, no move | section 2 |
-| 4.6 | reset and death only; reset is a calendar rule; no sale or voluntary auction | 3 |
+| 4.6 | reset and death only; reset is a calendar rule; no sale or voluntary auction | section 3 |
 | 5.1 | `_route_tax`: a B or forced D lien is reduced only by its own route | any refund (2.3) |
 | 4.4, [A3] | `LB *= 1 + r_def` before `assess`, so lien interest enters the change and is partly refunded; central `r_def` is 0 | left out, if A3 is taken |
 | 4.6 | a window delays a D reset bill (516c) | at once (section 3) |
