@@ -1,67 +1,70 @@
 # 508: The new design, rerun in full
 
-- **Status:** ready; agent 6 (author, 2026-12-26); second of the chain, after 511c in the same session
+- **Status:** ready; agent 6 (author, 2026-12-26); S1 done, S2 next
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-25
-- **Depends on:** 505c, 500c (merged); 499c; 507c
-- **Read:** `results/488c-confirmation/`, `results/489c-tails/`, `results/505c-area-rule/`, `results/500c-deferred-bills/`
+- **Depends on:** 499c, 500c, 505c, 507c, 510c, 511c, 516c, 518c, 519c (all merged)
+- **Read:** `results/508c-new-design/plan.md` (on `code/508-new-design`); `results/516c-code-against-design/report.md`; `results/488c-confirmation/`, `results/489c-tails/`, `results/505c-area-rule/`, `results/500c-deferred-bills/`
 
 ## Goal
 See whether the chosen policy and its safety results still hold under the design as now ruled.
 
-## Decisions (author, 2026-12-25)
-Full reruns to check the updated assumptions are accepted: recent briefs have changed much.
+## Decisions (author)
+- Full reruns are accepted: recent briefs have changed much (2026-12-25). Run as written; S1 put it at about 225 runner-hours (2026-12-26).
+- Area against end-point is open: run both (2026-12-26).
+- **Soft resets stay the central behaviour (2026-12-27).** The death auction is the most disruptive route for a family and is likely to be planned around. The declaration cells run with `soft5` only.
+
+This brief replaces S1's plan where they differ (the plan predates 518c and 519c).
 
 ## Design
-1. **Two arms on current main**, so that only the design differs: today's defaults, and the new design (`assessment_rule area`, `route_d_timing reset`, `death_waiver any`, `settlement_floor on`, `lien_refunds on`, refunds in units as 499c and 507c build them). Behaviour inputs (resets, Route B payment, unit take-up and redemption) at one labelled central, with the far ends as extra cells.
-2. 488c's set: the three policies, 37 scenarios, 3 seeds of 1,000 paths. Then 489c's tail size (10,000 paths) on the six worst scenarios of the new arm, re-picked.
-   From 499c: `refund_start low`, A and B take-up of units half, with none and all as cells; Route D refunds as 507c builds them (the choice applies only to a proven price). From 507c: the ledger, with a loan size the author picks after 507c.
-   Report the fund's loss where it refunds after a crash against shares it could not sell (an honest 10, 100, 10 ends above 10, accepted by the author).
-   **Rate rule (author, 2026-12-25):** run the new design under both `area` and `endpoint` (built by 510c), so three arms with the control. The refund cap follows 510c's result, as the author rules it. The 5.5% matched cell is for the area arm.
-3. **Read out** 488c's frontier and 489c's bounds for both arms, side by side; whether Fast T2 at 40 to 80 is still the recommendation; which levers move the result (one at a time on the central scenarios).
-4. Rates unchanged (tau_0 4%), plus **one matched cell at tau_0 5.5%** on the central scenarios (author, 2026-12-25); report the receipt gap. No other recalibration.
-5. **Behaviour inputs** (guru's proposal, the author may change them), central then extremes, extremes on the two central scenarios only:
+1. **Three arms on current main**, so that only the design differs: control (today's defaults); new-area; new-endpoint. New arms: `route_d_timing reset`, `route_d_resets soft5`, `death_waiver any`, `settlement_floor on`, `lien_refunds on`, `estate_refund on` (only a final-valuation refund, never the estate passing), `refund_form units`, `refund_start low`, `refund_cap_shares lower`, the unit ledger with a start-up loan of 5% of GDP (20 years at `debt_real_rate_pct`; fund top-ups and surplus releases keep back what is unrepaid), and the central inputs below.
+2. **488c's set:** the three policies, 37 scenarios, 3 seeds of 1,000 paths. Then 489c's tail size (10,000 paths) on the six worst scenarios of the new-area arm, re-picked, both new arms.
+3. **Behaviour inputs** (guru's proposal apart from the resets; the author may change them). Extremes on the two central scenarios only:
 
 | Input | Central | Extremes |
 |---|---|---|
-| Voluntary Route D resets | soft, every 5 years (`soft5`) | `death`, `fall` |
+| Voluntary Route D resets | `soft5` | `death`, `fall` |
 | Route B bills | `sale` | all `lien` |
 | A and B refunds taken as units | half | none, all |
-| Bills paid in units | half of units held | none, all |
+| Bills paid in units (`bill_share`: share of each bill) | half | none, all |
 | Vesting | 5 years | 0, 10 |
-| Redemption after vesting | half | none, all, a rush in a crash |
+| Redemption after vesting | half of vested units a year, half in a crash | none, all, a rush in a crash |
 | Forced-reset lien | off | on |
 
-The start-up loan's size is the author's pick after 507c; 507c proposes the term, at `debt_real_rate_pct`.
+4. **One lever at a time**, from new-area, central scenarios: Route D `annual`; `death_waiver none`; `settlement_floor off`; refunds `today`; cap `received`; `fund_units off`.
+5. **Rate:** tau_0 4%, plus one matched cell at 5.5% (area arm, central scenarios); report the receipt gap. No other recalibration.
+6. **Declaration cells** (replace the old 20% auction cell; guru's proposal, the author may change the values), on new-area, central scenarios: declared/true 0.5, 1 and 2, hazard (`I-D14b`) 5% and 20%, `route_d_auctions on`; each cell one ratio for all holders. Report what the honest and the misdeclaring holder pay, and receipts.
+7. **Corporate levy**, central scenarios: the levy phased in as corporation tax retires (411c's coupling), and a much smaller levy (guru's proposal: a quarter of the rates). First check the coupling runs with the top-up and the current council; if it needs a model change, stop and report.
+8. **Read out** 488c's frontier and 489c's bounds for all arms, side by side; whether Fast T2 at 40 to 80 is still the recommendation; which levers move the result.
+   - The fund's loss where it refunds after a crash against shares it could not sell (an honest 10, 100, 10 ends above 10, accepted by the author).
+   - Unit refunds sold at (1 - d), d = 0, 10, 20 and 30% (509r), computed from the saved series; the fund's books do not change.
+9. **End-point tests** (guru's reading of the qualities, the author may change them): the figure for each, both rules side by side, before recommending: receipts in years 1 to 30; tier 1 and 2 paths; the gain from bunching a rise or declaring high before a fall; the median retirement year and fund size at year 100.
 
-## Added (author, 2026-12-26; replaces what differs above)
-- New design arms: `refund_cap_shares lower`; the start-up loan is 5% of GDP, and fund top-ups and surplus releases keep back what is unrepaid.
-- One added cell on the two central scenarios: Route D auctions at 20% a year. Report receipts, tiers and what 506c measured as the trade-off (smaller largest gain, smaller cost of declaring low).
-- Report unit refunds sold at (1 - d), d = 0, 10, 20 and 30% (509r), computed from the saved series; the fund's books do not change (author, 26 December).
-
-**Wait for 516c (author, 2026-12-26):** S1, the plan, may go ahead. Do not start S2's runs until 516c has reported and any fault it finds is fixed or ruled.
-
-**Wait for 518c (author, 2026-12-26):** new arms run with `estate_refund on` (if 518c adds the lever; only a final-valuation refund, never the estate passing). The 20% auction cell is replaced by declaration cells on the two centrals, `route_d_auctions on`. Proposal (guru, the author may change): declared/true 0.5, 1 and 2, hazard 5% and 20%. Report what the honest and the misdeclaring holder pay, and receipts.
-
-## Added (author, 2026-12-26, after 516c and 517c; replaces what differs above)
-- **Run as written**, about 225 runner-hours (the S1 plan is on `code/508-new-design`).
-- **Faults:** 519c is merged first. Label the windowed rows (reset bills delayed, unit refunds not) and the all-`lien` extreme (lien not reduced by other refunds).
-- **Corporate levy:** on the two centrals add the levy phased in as corporation tax retires (411c's coupling), and a much smaller levy (guru's proposal: a quarter of the rates). First check the coupling runs with the top-up and the current council; if it needs a model change, stop and report. Say every other figure rests on the full levy from year 1.
-- **Estates and declarations:** as 518c builds them.
-- **End-point tests** (guru's reading of the qualities, the author may change them; write the figure for each, both rules side by side, before recommending): receipts in years 1 to 30; tier 1 and 2 paths; the gain from bunching a rise or declaring high before a fall; the median retirement year and fund size at year 100.
+## Labels the report must carry
+- With `soft5` and `death_waiver any` there is almost no death auction: the declaration cells rest on the yearly auctions, not on what death reveals.
+- Under `reset`, saving enters the basis at the true price for a misdeclarer too.
+- Under `annual` with no auctions on (the one-lever cell) a corrective auction can lower a value and refund; no holder there declares falsely.
+- Windowed rows: Route D reset bills are delayed, unit refunds are not.
+- All-`lien` extreme: the lien is not reduced by refunds on other routes.
+- The "refunds today" cell also drops the floor, the lower-of cap, the unit ledger and the loan.
+- Every figure outside the levy cells rests on the full corporate levy from year 1.
 
 ## Touches
 `results/508c-new-design/`, a workflow named `508c-*`. No model change.
 
 ## Stages and session budget
-- S1: plan and cost. Push. S2: the runs. S3: report, pull request.
+- S1: plan and cost. Done.
+- S2: merge `main` into `code/508-new-design`, write the driver, time and test one cell, then the runs. That first cell has declaration with all the new-arm levers together; stop and report if it is refused or wrong. Push.
+- S3: report, pull request.
+
+Cost, scaled from S1's plan (rough): 28 central cells instead of 21, about 235 runner-hours in all.
 
 ## Acceptance criteria
 - The control arm reproduces the merged studies' cells where they overlap, or the difference is explained.
-- A table of both arms, and a plain list of defaults to switch for the author to rule.
+- A table of all arms, and a plain list of defaults to switch for the author to rule.
 
 ## Checks to run
 The driver's smallest case; `standard-checks` on the pull request.
