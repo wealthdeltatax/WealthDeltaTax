@@ -8,6 +8,7 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2026-12-27
 
+- **Attribution: small shares and the payer (author, reported in OA-20261227-04).** Dispersal below the threshold is an intended outcome; the body is liable for any unaccepted share. The base of that charge and its losses stay open.
 - **Attribution of charities and controlled wealth (author).** Control, loosely defined, decides it: an attribution stands while the others attributable agree. The holder carries the wealth itself; an unaccepted share pays the maximum rate; an unpaid lien earns no refund credit and is settled at a change of holder. `project/WDT-attribution.md`. Legacy papers not updated.
 - **Taking on attribution is an ordinary receipt (author):** taxed as a rise, and giving it up is a fall under the usual rules. Consistent with gifts; control is a real advantage; whoever wants the maximum rate avoided finds and pays the holders.
 - **520r (OpenAI notes OA-20261226-12 to -14) accepted (guru): equal burden on companies is not supported at current levy rates.** Hand back-test, 2015-2024, unphased, no behaviour: the state keeps £166bn, against £574bn corporation tax and £825bn with business rates (0.72% of GDP against 2.47% and 3.56%). Matching takes about 3.5 or 5 times the rates. Not matched to listed companies; incidence unresolved. Not a model result.

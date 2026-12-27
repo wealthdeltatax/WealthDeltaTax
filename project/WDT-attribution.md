@@ -9,8 +9,10 @@ Marks: **[council]** a setting the council holds, **[open]** not decided. Nothin
 1.2 Control is the test, not proven ownership. "Control" is left deliberately loose: an attribution stands as long as every other person attributable for the same wealth agrees to it.
 1.3 No one can claim control alone. Ordinary legal protections and existing ways of organising shared control are relied on, and are outside the WDT.
 1.4 Several people may share it, each with a stated share.
-1.5 A share that nobody accepts pays the maximum rate.
+1.5 A share that nobody accepts pays the maximum rate, and the body itself is liable for it.
 1.6 Attribution shares and authority shares should usually match. A large gap is a reason to look, not evidence of wrongdoing (reported in OA-20261227-03).
+
+1.7 Spreading a body among many holders, even to shares below the threshold, is an intended outcome: it disperses wealth and control without compulsion. A small share is not by itself a sign of nominees.
 
 ## 2. What the holder carries
 2.1 The holder carries the wealth itself in their net worth, not only its yearly change. It counts towards their rate.
@@ -27,8 +29,7 @@ Marks: **[council]** a setting the council holds, **[open]** not decided. Nothin
 3.3 A lien is settled when the holder changes. It is not left behind with the organisation.
 
 ## 4. Open
-4.1 **Small shares.** Splitting lowers the tax (`WDT.md` 3.2), so a large body shared among enough people with nothing else could sit below the threshold and pay no entry tax. Whether that is wanted here is not decided.
-4.2 What sets up the first attribution of an existing body, and its starting value.
-4.3 How an unattributed share pays: who is liable, on what base, and whether its losses are refunded.
-4.4 A lien at a handover: before or with the change; part handovers, death, incapacity, insolvency, removal.
-4.5 How the body is valued: asset by asset through the routes (`WDT.md` 4.1), or as one.
+4.1 What sets up the first attribution of an existing body, and its starting value.
+4.2 The base of the maximum-rate charge on an unattributed share, and whether its losses are refunded.
+4.3 A lien at a handover: before or with the change; part handovers, death, incapacity, insolvency, removal.
+4.4 How the body is valued: asset by asset through the routes (`WDT.md` 4.1), or as one.
