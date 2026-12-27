@@ -28,7 +28,7 @@ Marks: **[open]** not decided. Nothing here is modelled.
 
 ## 4. Shares nobody accepts
 4.1 Anyone may refuse an attribution. No one has to take another's proposed share; those concerned may agree a different one.
-4.2 A share that nobody accepts pays the maximum rate, and the body itself is liable for it.
+4.2 A share that nobody accepts pays a flat tax at the maximum rate on rises, and nothing is refunded on falls: a refund needs a person to go to. It is settled as for an unattributed foreign holder (`model-specs/corporate-levy.md`), and the body is liable. Where an unidentified holder owns a company directly, the company owes the tax and carries it as a liability.
 4.3 Whoever wants the maximum rate kept off finds people to take the share on, if they cannot or will not. They may offer a salary, stipend or other benefits to cover the tax, as in any business deal.
 4.4 If no one claims it, the author expects the real beneficiaries to come forward, to be taxed at their ordinary rates. The author's view is that this leaves little room to challenge the treatment, since complaining as the owner means being taxed as one.
 
@@ -54,7 +54,7 @@ Marks: **[open]** not decided. Nothing here is modelled.
 
 ## 9. Open
 9.1 What sets up the first attribution of an existing body with no owner, and its starting value.
-9.2 The base of the maximum-rate charge on an unaccepted share, and whether its losses are refunded.
+9.2 (settled: 4.2.)
 9.3 A lien at a handover: before or with the change; part handovers, death, incapacity, insolvency, removal.
 9.4 How a body is valued, and how its own Route A and C holdings reach those who carry it.
 9.5 The record, timing and evidence for registration and transfer.

@@ -1,7 +1,7 @@
 # 533: Split the I-T5d row and ingest its source check
 
-- **Status:** unassigned
-- **Agent:** none
+- **Status:** ready; agent 4 (author, 2026-12-27)
+- **Agent:** 4
 - **Needs:** none
 - **Length:** 1
 - **Asks:** none

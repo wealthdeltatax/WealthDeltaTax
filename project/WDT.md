@@ -26,9 +26,9 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 3.4 **[open]** How a change is rated: the area under the marginal-rate curve between old and new net worth, or the whole change at the new wealth's rate (end-point). Area brings an honest round trip back to where it started. End-point keeps qualities the author values. **[testing]**
 3.5 Threshold: half the median house price per adult (about £150,000). **[council]** may start it higher and bring it down.
 3.6 No bill or lien takes net worth below the threshold; the rest is written off. While net worth is below it, nothing is assessed; if it rises above, assessment resumes at the next window. **[open]** watching people near the threshold without charging them.
-3.7 A household elects one window of 1, 2, 3, 5 or 7 years for its whole portfolio, annual by default. The change is assessed and settled at the window's end, at the rate read there. Route D keeps its own events. A longer window carries interest at the fund's return on what is delayed, bills and refunds alike, and no extra levy.
-3.8 Leaving the country is covered in CLOSE.
-3.9 Trusts, charities and other controlled wealth: whoever can control it carries it in their net worth; a share nobody accepts pays the maximum rate (`project/WDT-attribution.md`).
+3.7 A household elects one window of 1, 2, 3, 5 or 7 years for its whole portfolio, annual by default. The change is assessed and settled at the window's end, at the rate read there. Route D needs no valuation each window; its events are assessed at the window's end (4.6). A longer window carries interest at the fund's return on what is delayed, bills and refunds alike, and no extra levy.
+3.8 Leaving the country is covered in CLOSE. Its closure bonds stand (4.10).
+3.9 Trusts, charities and other controlled wealth: whoever can control it carries it in their net worth; a share nobody accepts pays a flat maximum rate on rises, with no refunds, as for an unattributed foreign holder (`project/WDT-attribution.md`). Refunds go only to people.
 3.10 Death. The whole estate is valued at the next assessment cycle; the heirs may have that cycle brought forward to the nearest year. The deceased's final net worth is calculated, then all their tax, which is taken from the estate, the estate's manager selling or borrowing as they see fit. The rest is split as the will says. Each heir's change in net worth is calculated on that day and billed, with the normal settlement rules. The passing of the estate itself refunds nothing. A refund due to the deceased from that final valuation is added to what the heirs split, and taxed with it. While an estate is in long dispute the next assessment can be delayed, the assets frozen meanwhile.
 
 ## 4. Valuation, routes and payment
@@ -39,19 +39,20 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 | **fungible** | Route A | Route C |
 | **non-fungible** | Route B | Route D |
 
-4.2 An asset may change route at any window, with no history carried from the old one; the difference in value simply enters the change in net worth. If no professional valuation can be produced, the asset cannot use Route A or B.
+4.2 An asset may change route at any window, with no history carried from the old one; the difference in value simply enters the change in net worth, under the new route's rules. Entering D is a soft reset. Part of an asset may follow its own route (`model-specs/route-moves.md`). If no professional valuation can be produced, the asset cannot use Route A or B.
 4.3 Route A is paid in cash, from the asset if wished.
-4.4 Route B bills: the taxpayer chooses how to find the money, cash for preference. Sell the asset; take a lien until a price is realised; borrow privately; or borrow from a state liquidity facility against it. Separately, at an assessment window any non-fungible asset may move to Route D: the owner declares their own value and settles under Route D when a price is realised (4.6).
+4.4 Route B bills: the taxpayer chooses how to find the money, cash for preference. Sell the asset; take a lien until a price is realised; borrow privately; or borrow from a state liquidity facility against it. Separately, at an assessment window any non-fungible asset may move to Route D: the owner declares their own value and settles under Route D when a price is realised (4.6). A lien carries the fund's return as part of the bill, and falls due at any realised price or at death.
 4.5 Route C is paid in shares, which are then gone. It can be auctioned; a part sale values the whole holding.
-4.6 Route D carries a basis. A bill arises when a price is realised: a sale, an auction (even if the owner keeps the asset), a soft or hard reset, or death. A voluntary reset bill is due at once.
-4.7 A corrective auction that raises a value makes tax due; one that lowers it refunds nothing. An auction that draws no bid means the asset is worth nothing. The council may add a time charge; it is set at zero.
+4.6 Route D carries a basis. A bill arises when a price is realised: a sale, an auction (even if the owner keeps the asset), a soft or hard reset, or death. A sale, auction or hard reset is assessed at the window's end, and a soft reset is a declaration made on assessment day, so nothing short of death is billed before a window's end. A gift is a reset at the figure giver and recipient agree.
+4.7 A corrective auction that raises a value makes tax due; one that lowers it refunds nothing and moves the basis down. It is run by three Valuation Bodies. An auction that draws no bid means the asset is worth nothing. The council may add a time charge; it is set at zero.
 4.8 Death forces an auction of unreset Route D assets. A reset within a council grace period avoids it. A reset at an old high value can cost the holder; a hard reset and gifts are other choices, so this is a trade-off, not a fault.
 4.9 Pensions are inside the base; tax they cannot pay is a lien.
-4.10 A state liquidity facility is still being designed. **[council]** its price, likely the time value; default ends in liquidation under bankruptcy rules; funded from a separate ring-fenced fund that can fail alone; its loan counts as debt.
+4.10 A state liquidity facility is still being designed. **[council]** its price, likely the time value; default ends in liquidation under bankruptcy rules; its loan counts as debt. The facility, liens and closure bonds sit in one separate ring-fenced fund that can fail alone, to be better defined by experts.
 4.11 The valuation profession's rules are covered in VAL.
+4.12 The public valuation register is kept, though the tax no longer needs it to function.
 
 ## 5. Refunds
-5.1 A fall in net worth is refunded, within the cap, the floor and the route's rules. Liens are reduced first.
+5.1 A fall in net worth is refunded, within the cap, the floor and the route's rules. Liens are reduced first; cancelling a lien is not limited by the cap or floor.
 5.2 A and B choose cash or units. C gets units. D chooses after a sale, hard reset or death auction, and gets units after a soft reset. If units have no price (L empty), the refund is paid in cash under the same cap.
 5.3 Cap: refunds never exceed what the fund received from that person. For Route C, shares not yet sold count at the lower of their value when received and at the refund.
 5.4 Floor: the fund keeps at least F(current net worth + tax paid and not refunded) - F(start), F being the area under the marginal-rate curve and start the earlier low.
@@ -76,7 +77,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 8.1 Modelled levers: the fund target, the pace of retiring taxes, rates, the threshold and the reserve settings, with a fixed order of retirement. **[open]** which of these the constitution actually gives it.
 8.2 Policy now selected in the model: cut as fast as the fund allows, toward a fund that can carry the finished plan, holding 40 to 80 years of runway.
 8.3 Responses to strain in the model: pause, lower the threshold, raise the rate, raise the levy, reinstate a tax.
-8.4 How the council is constituted is covered in GOV.
+8.4 How the council is constituted is covered in GOV. The three chambers and the executive bodies stand.
 
 ## 9. Replacing today's taxes
 9.1 First six: corporation tax, council tax, business rates, capital gains tax, inheritance tax, stamp duties.
@@ -121,7 +122,7 @@ Declaring the high figure afresh every year does worse than this: tax is paid on
 | Lien refunds (5.1) | a Route B or forced Route D lien is not reduced by refunds on other routes |
 | Threshold under end-point (3.6) | with `settlement_floor` on, a bill stops at the threshold and the rest is written off (519c); with it off (the default), a bill can take net worth below it |
 | Units in net worth (7.6) | counted in tax, refunds, floor, payer counts and wealth records (519c); left out of the threshold's index and the refund claim |
-| Windows | only the timing of cash changes; Route D reset bills are delayed too and unit refunds are not; no interest is charged |
+| Windows | only the timing of cash changes; unit refunds are not delayed; no interest is charged |
 | Fund reserve (6.2) | six times A is set by the study driver; the register default is three |
 | Selling what the fund receives (6.4) | the fund earns the market return and never sells shares |
 | Unit take-up | assumed, not predicted; a set share of each bill is paid in units |

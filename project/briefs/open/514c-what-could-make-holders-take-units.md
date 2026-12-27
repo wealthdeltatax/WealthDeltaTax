@@ -1,6 +1,6 @@
 # 514: What could make holders take units
 
-- **Status:** hold; agent 3 (author, 2026-12-26); after 508c
+- **Status:** hold; agent 3 (author, 2026-12-27); after 508c
 - **Agent:** 3
 - **Needs:** 508c
 - **Length:** 2

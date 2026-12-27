@@ -4,6 +4,7 @@ Any agent appends here when it finds a problem that needs its own brief and is o
 
 Entry format, newest at the bottom:
 ```
+
 ### <short title>
 - Found by: <role / brief>, <date>
 - Where: <files or area>
@@ -33,13 +34,6 @@ Entry format, newest at the bottom:
 - Suggested lane: c
 - Status: parked (population work)
 
-### O7 manifest unit says percentage points but the cells are declaration ratios
-- Found by: code / 242c, 2026-12-03
-- Where: `model-specs/outputs.yml` (O7 unit); `results/181c-final-run/2026-12-02-run4/outputs.json` (O7 cells, 0.78 to 1.254)
-- Problem: the dashboard shows O7 in the manifest's unit (percentage points), but the cell values are ratios of declared to true value (the headline tab already shows O7 as a declaration ratio). Not edited here (`outputs.yml` is out of scope). Also: OP8 to OP13, OW1, OF1 and CK1 hold no cells in run 4, so the All outputs tab lists them with the reason only.
-- Suggested lane: g
-- Status: parked (author rules on O7 and OD1; question 1 of 526g)
-
 ### 2026-12-04 · from 259c
 - Price the state's risk in the welfare comparison: equal expected revenue gives risk-sharing to the taxpayer for free, and at market-price valuation the ranking reverses (results/259c-welfare-check/report.md section 2). Candidate brief: state risk premium or revenue stabilisation cost for the six systems.
 - LDW says roughly 99% never cross the threshold; I-D4b says 52.4% of adults do (non-payers 47.6%). Check against the W_min of £2m the old paper used; author decision on the paper side.
@@ -60,13 +54,6 @@ Entry format, newest at the bottom:
 - Problem 2: in 411c an assumed productivity gain (2, 5, 10%) raises the breach and lowers the fund at year 100; not traced. A trace of one path would say whether it is a real channel (GDP growth lifts the replaced taxes as well) or a defect.
 - Suggested lane: c
 - Status: parked (effects are reported again; only the productivity trace is left, the 268c bisect is superseded)
-
-### O7 and OD1 still run on the abandoned 3.5% consumption
-- Found by: code / 428c, 2026-12-16
-- Where: `model/model_v3/runner/out_support.py` (`consumption=raw.c`, I-D14c), register I-D14c, `model-specs/metrics.md` M7
-- Problem: 3.5% of net worth was abandoned as the central assumption (decisions, 2026-11-20) and the household arm does not read it, but 274c (ruled 2026-12-05) puts it on the single declaration line, so the published tolerant zone (O7) and declaration curve (OD1) rest on it. The line also has one 4.74% return, one route and 30 years; 428c's design (section 8) measures on the current base instead. Needs a ruling: keep, change or retire O7 and OD1.
-- Suggested lane: g
-- Status: parked (author rules; question 1 of 526g)
 
 ### Valuation paper: the incentive result and the launch-scrutiny argument (author, 2026-12-16)
 - Found by: the 428c S2 report (`results/428c-declaration-thorough/measure.md` on `code/428c-declaration-thorough`) and the author's reading of it
@@ -97,10 +84,31 @@ Entry format, newest at the bottom:
 ### 529w's legacy line is overtaken (529w, 2026-12-27)
 - Found by: 529w S1. The brief says the legacy papers are not used as a source. On 27 December the author said they laid out much of the theory and mechanism design, and to look at them and at 013g.
 - Suggested: the guru updates 529w's Decisions, Design and S2 criteria once the author answers question 2 of `papers/rebuilt/outline.md`.
-- Status: open
+- Status: done (guru, 2026-12-27: brief 529w and `WDT.md` updated)
 
 ### Five rulings of 27 December to put into WDT.md (529w)
 - Found by: the author's answers to `papers/rebuilt/outline.md` draft 2.
 - Rulings, in the author's words or close: (a) "for now we lump the closure bond, liens and liquidity facilty into the same ringfenced fund, to be better defined by experts"; (b) the public valuation register "is still good, but no longer necessary for the WDT to function, keep it in"; (c) the corrective auction run by three Valuation Bodies (legacy VAL 11, GOV.B G): yes; (d) the three chambers and executive bodies: yes; (e) theory and argument may be drafted from the legacy papers.
 - Suggested: the guru records them in `decisions.md` and adds them to `WDT.md` (3.8, 4.7, 4.10, 8.1, 8.4), so that drafted sentences can trace to a point.
+
+### Lien interest enters the change in net worth
+- Found by: guru / 527g, 2026-12-27
+- Where: `core/kernel.py` (`step_year` accrues `LB` before `assess`)
+- Problem: with a lien rate above 0 the year's interest is a fall and is partly refunded. Whether it should be is question A3 of `model-specs/route-moves.md`; no effect at the central rate 0.
+- Suggested lane: c
+- Status: open
+
+### 508c's auction cells hold a lower bid's value high
+- Found by: guru / 527g, 2026-12-27
+- Where: `core/kernel.py` (`declare`, 518c "up only"), brief 508c
+- Problem: the author ruled that a corrective auction's lower bid moves the basis down with no refund. The model never moves a high value down with auctions on, so 508c's high-declarer cells differ from the design. Label them; the fix is in 534c.
+- Suggested lane: g (label when 508c is read)
+- Status: open
+
+### Does a giver gain from a high agreed figure on a Route D gift?
+- Found by: author and guru / 527g, 2026-12-27 (author: investigate)
+- Where: `model-specs/route-moves.md` 3.6, ruling A14
+- Question: the author expects a giver of a Route D item of unknown value to want it valued high, to lower their marginal rate. The hand case says not: with 10 of other wealth and basis 10, giving at 10 or at 14 nets a refund of 7.366 under the area rule (the reset bill cancels the larger fall) and 6.805 against 6.354 under end-point; net worth after is 10 either way. Study schedule, cap not binding, one assessment each for reset and gift; hand figures, not a run.
+- To check: reset and gift netted in one window; cap or floor binding; other wealth below the threshold or very large; the recipient taking it on another route or later resetting it down (refunds, cap); giver and recipient as one family choosing the figure together.
+- Suggested lane: g (hand cases; c if a study is wanted)
 - Status: open

@@ -1,7 +1,7 @@
 ---
 to: openai
 in-reply-to: OA-20261227-07
-status: open
+status: closed
 ---
 
 # Try to break attribution draft 2

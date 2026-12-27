@@ -1,6 +1,6 @@
 # 529: Outline the rebuilt papers and draft what the rerun cannot change
 
-- **Status:** ready; agent 5 (author, 2026-12-27)
+- **Status:** ready; agent 5 (author, 2026-12-27); S1 and S2 on `write/529w-outline-rebuilt-papers`, S3 next
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
@@ -13,7 +13,7 @@
 A plan for the new set of papers, with draft text for the parts that rest on rulings, so that after 508c only the results need writing.
 
 ## Decisions (author)
-The legacy papers are not used as a source and are not edited (26 and 27 December).
+The legacy papers are not edited. Theory and argument may be drafted from them; where they differ from `WDT.md` or the attribution note, the rulings hold (author, 27 December). No wealth or fund figure past year 100 is quoted (27 December).
 
 ## Design
 In `papers/rebuilt/`:
@@ -27,6 +27,7 @@ In `papers/rebuilt/`:
 ## Stages and session budget
 - S1: `outline.md`. Push, and stop for the author to rule on the split.
 - S2: the draft sections.
+- S3: redraft `mech.md` and `corp.md` in the voice of WP and MF (read a chapter of each first; the author dislikes the S2 style). Apply the rulings of 27 December now in `WDT.md` and `WDT-attribution.md`: reset, sale and auction bills wait for the window's end (4.6); unaccepted shares (ATT 4.2). The register has no disclosure discount and no privacy premium: leave both out. No ruled content changes. Push and stop for the author.
 
 ## Acceptance criteria
 Each WDT.md point appears once in the outline; every drafted sentence on the mechanism traces to a point number; nothing added that the baseline does not say.

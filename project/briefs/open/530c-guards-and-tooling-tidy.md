@@ -1,7 +1,7 @@
 # 530: Guards and tooling tidy
 
-- **Status:** hold; after 508c is merged
-- **Agent:** none
+- **Status:** hold; agent 6 (author, 2026-12-27); after 508c is merged
+- **Agent:** 6
 - **Needs:** 508c
 - **Length:** 1
 - **Asks:** none
@@ -19,15 +19,16 @@ Silent settings are refused or recorded, and small tooling faults are gone.
 4. One file for the Python version and pins, read by both workflows.
 5. Add the missing rows to `results/INDEX.md`, or generate it.
 6. Drop the fixed assumption count in the dashboard build test (it already compares ids).
+7. Retire outputs O7 and OD1 (author, 27 December): remove them from `model-specs/outputs.yml`, the code that fills them and the dashboard. Stored run results are not edited.
 
 ## Touches
-`model/model_v3/`, `tests/`, `.github/workflows/`, `results/INDEX.md`.
+`model/model_v3/`, `tests/`, `.github/workflows/`, `results/INDEX.md`, `model-specs/outputs.yml`, `model-specs/metrics.md`, the dashboard build.
 
 ## Stages and session budget
 One stage; pull request.
 
 ## Acceptance criteria
-Default runs byte for byte as before; each refusal has a test.
+Default runs byte for byte as before, apart from O7 and OD1 being absent; each refusal has a test.
 
 ## Checks to run
 `check_agent_docs.py`; `standard-checks` on the pull request.

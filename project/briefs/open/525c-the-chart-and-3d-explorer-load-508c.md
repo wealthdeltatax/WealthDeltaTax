@@ -1,7 +1,7 @@
 # 525: The chart and the 3D explorer load 508c's results
 
-- **Status:** hold; agent 4 (author, 2026-12-27); after 524c and 508c
-- **Agent:** 4
+- **Status:** hold; agent 3 (author, 2026-12-27); after 524c and 508c
+- **Agent:** 3
 - **Needs:** 508c
 - **Length:** 2
 - **Asks:** none
