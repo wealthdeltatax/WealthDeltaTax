@@ -100,8 +100,24 @@ def design_levers(c):
     return lv
 
 
+SEEN = {}                                                                             # what run 10's job row and the block extraction return and the engine drops; read in `work`
+BREACH, SEV, PER, RUNWAY = 0.01, (5.0, 10.0, 20.0), (10, 50, 100), (30.0, 20.0, 10.0, 5.0)     # 385c's: a shortfall over 0.01% of GDP; severity (% of GDP); years in breach; runway from year 50 (years)
+SEV_NAMES, PER_NAMES = ('S1_under5', 'S2_5to10', 'S3_10to20', 'S4_20plus'), ('P1_1to9', 'P2_10to49', 'P3_50to99', 'P4_100plus')
+RUN_NAMES = ('R0_30plus', 'R1_20to30', 'R2_10to20', 'R3_5to10', 'R4_under5')
+
+
 def setup(*a, **k):
     R = ENGINE_SETUP(*a, **k)
+    run_job, extract = R.run_job, R.hl.extract
+
+    def keep_job(j):
+        SEEN['job'] = run_job(j)
+        return SEEN['job']
+
+    def keep_extract(*x, **y):
+        SEEN['extract'] = extract(*x, **y)
+        return SEEN['extract']
+    R.run_job, R.hl.extract = keep_job, keep_extract
     import json
     from model_v3.core import declare as dc, levy as lvm, units as un
     from model_v3.runner import runner as rn, switches as sw
@@ -131,7 +147,60 @@ def setup(*a, **k):
     return R
 
 
+def chart_columns(c, raw):
+    """524c's missing columns, read from the finished walk: 385c's definitions for the line chart, 442c's for the 3D explorer. Nothing is walked again and no existing number is touched."""
+    import numpy as np
+    R, got, (row10, _) = E.ENV['R'], E.ENV['got'], SEEN['job']
+    res = SEEN.get('extract')
+    if res is None:                                                                  # the declaration cells skip the engine's block extraction: run it here, the same short form
+        held = raw.thr
+        object.__setattr__(raw, 'thr', held if held and 'k' in held else None)
+        try:
+            res = R.hl.extract(dict(got['c'], thr=E.ENV['NOW']['ctx'].thr), raw, got['hk'], got['ctx0'], got['th2'], full=False)
+        finally:
+            object.__setattr__(raw, 'thr', held)
+    r, f, hk = raw.r, raw.r['fund'], got['hk']
+    gdp = np.asarray(r['gdp'], float)
+    T, P = gdp.shape
+    g = lambda k: np.asarray(f[k], float)
+    pc = lambda m: 100.0 * float(np.mean(m))
+    med = lambda v: float(np.median(v)) if v.size else float('nan')
+    short = 100.0 * g('unmet') / gdp
+    br = short > BREACH
+    ever, years, gap = br.any(axis=0), br.sum(axis=0), short.max(axis=0)
+    first = np.where(ever, br.argmax(axis=0) + 1, 0)
+    out = dict(breach_by_year_100_pct=pc(ever & (first <= 100)), still_in_breach_at_horizon_pct=pc(br[-1]))
+    out.update({f'sev_{n}_pct': pc((np.digitize(gap, SEV) == k) & ever) for k, n in enumerate(SEV_NAMES)})
+    out.update({f'per_{n}_pct': pc((np.digitize(years, PER) == k) & ever) for k, n in enumerate(PER_NAMES)})
+    rw = np.asarray(res['times']['minrw50'], float)
+    hi = (np.inf,) + RUNWAY
+    out.update({f'run_{n}_pct': pc((rw >= lo) & (rw < h)) for n, lo, h in zip(RUN_NAMES, RUNWAY + (-np.inf,), hi)})
+    maj = np.asarray(res['series']['maj50'], float) >= 0.5
+    out.update(maj50_first_year_median=med((maj.argmax(axis=0) + 1)[maj.any(axis=0)]), maj50_never_pct=pc(~maj.any(axis=0)))
+    six, nine = (np.asarray(R.AR.summary_functions()['times'](hk.time(1.0, names), R.H), float) for names in (list(hk.names)[:6], None))
+    done = lambda t: np.isfinite(t) & (t > 0) & (t <= T)
+    out.update(six_median=med(six[done(six)]), six_never_pct=pc(~done(six)))
+    # 442c's flags: no unpaid refund, no government draw, combined funding (p1) met in every window that fits, and the success filter
+    out.update(unpaid_refund_paths_pct=float(row10['unpaid_refund_paths_pct']), backstop_paths_pct=float(row10['backstop_paths_pct']))
+    T1 = (np.asarray(r['M1a'], float) + np.asarray(r['M1b'], float)) / 100.0 * gdp - g('cost_paid') - g('gov_repaid')
+    D, Fo, rr = g('D'), np.vstack([np.zeros((1, P)), g('stock')[:-1]]), g('rr')
+    gg = gdp / np.vstack([gdp[:1], gdp[:-1]]) - 1.0
+    gg[0] = gg[1]
+    ok = np.ones(P, bool)
+    for lo, hi_ in R.WINDOWS:
+        if hi_ > T:
+            continue
+        w = slice(lo - 1, hi_)
+        okw = T1[w].sum(axis=0) + np.maximum(rr[w].mean(axis=0) - gg[w].mean(axis=0), 0.0) * Fo[w].sum(axis=0) >= D[w].sum(axis=0)
+        out[f'combined_funding_met_pct_w{lo}_{hi_}'] = pc(okw)
+        assert abs(out[f'combined_funding_met_pct_w{lo}_{hi_}'] - row10[f'cf_p1_ok_pct_w{lo}_{hi_}']) < 1e-9, 'combined funding disagrees with run 10'
+        ok &= okw
+    out['kept_by_success_filter_pct'] = pc(done(nine) & ok & ~(g('unpaid') > 1e-9).any(axis=0))
+    return out
+
+
 def work(item):
+    SEEN.clear()
     i, row, ser, err = ENGINE_WORK(item)
     if err:
         return i, row, ser, err
@@ -168,6 +237,7 @@ def work(item):
             for key, a in (('decl_paid_to_death', run['death_paid']), ('decl_wealth_at_death', run['death_wealth'])):
                 x = np.nanmean(a[0][:, :, pay], axis=(0, 1))
                 row[key] = round(float((x * w).sum() / w.sum()), 6)
+        row.update(chart_columns(c, raw))
         return i, row, ser, None
     except Exception as e:
         import traceback
@@ -175,6 +245,15 @@ def work(item):
 
 
 E.design_levers, E.setup, E.work = design_levers, setup, work
+_own = lambda unit, text: ('float64', 'chart', unit, text)
+E.OWN.update(breach_by_year_100_pct=_own('% of paths', 'paths with a shortfall over 0.01% of GDP in any of years 1 to 100'), still_in_breach_at_horizon_pct=_own('% of paths', 'paths short over 0.01% of GDP in the last year'),
+             **{f'sev_{n}_pct': _own('% of paths', 'paths that breach, by largest annual shortfall (% of GDP)') for n in SEV_NAMES}, **{f'per_{n}_pct': _own('% of paths', 'paths that breach, by years in breach') for n in PER_NAMES},
+             **{f'run_{n}_pct': _own('% of paths', 'all paths, by lowest runway from year 50 (years); with the unit ledger L includes the part unit holders own') for n in RUN_NAMES},
+             maj50_first_year_median=_own('year', 'first year at least half of households are ahead by half the old bill; median over paths that get there'), maj50_never_pct=_own('% of paths', 'paths where that year never comes'),
+             six_median=_own('year', 'year six taxes are replaced, median over paths that finish'), six_never_pct=_own('% of paths', 'paths where six are never replaced'),
+             unpaid_refund_paths_pct=_own('% of paths', 'paths with an unpaid refund in any year'), backstop_paths_pct=_own('% of paths', 'paths with a government draw in any year'),
+             kept_by_success_filter_pct=_own('% of paths', "442c's filter: nine replaced, combined funding met in every window, no unpaid refund"),
+             **{f'combined_funding_met_pct_w{lo}_{hi}': _own('% of paths', 'combined funding (p1) met over the window') for lo, hi in ((1, 20), (21, 50), (51, 100), (101, 200), (201, 300))})
 E.KEYS.update(arm508=('str', 'key', '-', '508c arm'), variant=('str', 'key', '-', '508c central variant'), reserve_s=('str', 'key', '-', 'short reserve multiple as the run record states it'))
 
 if __name__ == '__main__':
