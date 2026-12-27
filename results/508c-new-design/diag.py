@@ -1,4 +1,4 @@
-"""508c diagnosis (not a study run): the failed new-area cells at 1,000 paths, seed 20261118; when the I1 check fails, print the year, the caller and the worst lines.
+"""508c diagnosis (not a study run): one new-area cell with the model's own check at 1,000 paths, seed 20261118; when the I1 check fails, print the year, the caller and the worst lines.
   NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/508c-new-design/diag.py --job N --out out"""
 import json
 import runpy
@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 # job: (name, cell, relax). relax: a family gap within 8 ulps of the pension lien is counted, not raised (in this script only; the model is not changed)
-JOBS = [('full', 'central', True), ('decl1-h5', 'decl1-h5', True), ('levy-quarter', 'levy-quarter', True)]
+JOBS = [('bills0', 'bills0', False)]
 job = int(sys.argv[sys.argv.index('--job') + 1])
 out = Path(sys.argv[sys.argv.index('--out') + 1])
 out.mkdir(parents=True, exist_ok=True)

@@ -41,3 +41,18 @@ def test_a_gap_beyond_the_units_rounding_fails_even_on_huge_units():
     b._fam = -0.0018124580383300781 - 0.01                 # 10,000 pounds: not rounding
     with pytest.raises(ValueError, match='I1 fails'):
         hook(0.0017838700620223826, 0.0377538)._check(b)
+
+
+def test_a_huge_lien_passes_with_its_rounding_and_no_more():
+    """508c: a lien of 1e12 is spaced 1.2e-4 apart; the family value may differ from the classes net of it by a few spacings."""
+    pl = 1e12
+    for k, ok in ((3, True), (20, False)):
+        h = hook(pl, 2.0)
+        h.PK, h.PG = np.array([pl - 1.0]), np.array([pl - 1.0])       # almost all of the lien is netted from the kernel's pension; PL - PK = 1 is netted from the units
+        b = Book(0.01, 0.5, 2.0 - (h.PK[0] - h.PG[0]))
+        b._fam = 1.0 + k * np.spacing(pl)                              # classes 2, less the unit part of 1
+        if ok:
+            h._check(b)
+        else:
+            with pytest.raises(ValueError, match='I1 fails'):
+                h._check(b)
