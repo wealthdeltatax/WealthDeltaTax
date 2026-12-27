@@ -154,13 +154,13 @@ class HouseholdHook:
         self.q1, self.acct = self._year(self.q, inc, self.sav, self.acc, gn)
         PL0, PK0, self.PL, self.PK = self.PL, self.PK, pl.accrue(self.PL, book.r_def), pl.accrue(self.PK, book.r_def)    # the lien accrues at the kernel's deferral rate (132c); U = PL - PK is the part netted from the units
         self.PG = pl.accrue(self.PG, book.r_def)                                                   # 433c: the gross-arm part accrues with PK (zero under net)
-        if book.lien_refunds and book.refund_units:                                                # 507c: what a unit refund may pay off this year
-            book.lien_room = np.maximum(self.PL, 0.0) + 0.0 * book.lien_room
         self.nw0, self.T, self.unpaid, self.new, self.accr, self.set_c, self.set_p = sum(self.q[k] for k in CLASSES) - PL0, 0.0, 0 * PL0, 0.0, self.PL - PL0, 0.0, 0.0
         N1, N0, self.ex = self._n(self.q1), N0 - (PL0 - PK0), 0 * PL0
         dead = np.abs(N0) <= 1e-7                                                                  # the class floor (127c): a line whose units are all 0 cannot carry any flow (units grow multiplicatively), so it stays at 0; a line with negative wealth keeps its units. 241c: 'all 0' is within the cap's own tolerance (1e-7, as _check): a cap leaves dust of 1e-12 to 1e-7, whose noise the year's saving reinflates (1e8 fold) or whose sign it cannot cross
         self.wo = np.where(dead, self.PL - self.PK, 0.0)                                                      # a lien on a line with no units left is written off: the ledger reports it (132c)
         N1, self.PL = N1 - (self.PL - self.PK), self.PL - self.wo
+        if book.lien_refunds and book.refund_units:                                                # 507c: what a unit refund may pay off this year, after the dead lines' write-off (508c: set before it, a later refund paid a lien that was gone)
+            book.lien_room = np.maximum(self.PL, 0.0) + 0.0 * book.lien_room
         back = self._restart(book, dead & (N1 > 1e-12))                                              # 137c: a dead line whose year's saving is positive restarts from it (units = saving / price), so the floor does not fire
         self.fl = np.where(dead & ~back, -N1, 0.0)                                                  # what the floor added (+) or removed (-) in the year; an alarm, never tuned away
         for k in CLASSES[:3]:

@@ -43,3 +43,16 @@ def test_the_lien_accrues_at_r_def_and_the_ledger_ties():
     assert np.isclose(h.PL[0], ex * 1.1, atol=1e-9) and np.isclose(h.lien()['accr'][0], 0.1 * ex, atol=1e-9)
     h.settle(book)
     assert np.isclose(h.set_p[0], ex * 1.1, atol=1e-9) and h.PL[0] == 0
+
+
+def test_a_dead_lines_written_off_lien_leaves_no_room_for_a_unit_refund():
+    """508c: `pre` writes off the lien of a line with no units; a unit refund later in the year must not pay it again."""
+    h, book = arm.HouseholdHook(ST, GAIN, 0.0), K.Book(1, {'A': np.array([0.05])}, refund_units=True)
+    book.lien_refunds = True
+    h._start(book)
+    h.q = {k: (v if k == 'pension' else 0.0 * v) for k, v in h.q.items()}
+    h.q['net_financial'] = np.array([0.01])                                       # classes of 0.01 against a lien of 0.01 netted from the units: no units left
+    h.reconcile = lambda b: None                                                  # the lien is planted below, with nothing to pay it from
+    h.PL = np.array([0.01])
+    h.pre(book, 1, np.zeros(1))
+    assert h.PL[0] == 0.0 and h.wo[0] == 0.01 and book.lien_room[0] == 0.0
