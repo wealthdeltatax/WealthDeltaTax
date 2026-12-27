@@ -35,7 +35,7 @@ def test_the_empty_file_rule_fails_on_an_empty_file(tmp_path):
 
 
 def test_decisions_keeps_every_listed_heading():
-    assert len(listed()) > 100
+    assert len(listed()) >= 3   # entries to 2026-12-23 were archived 2026-12-26
     assert missing_headings((ROOT / 'project/decisions.md').read_text(encoding='utf-8'), listed()) == []
 
 

@@ -165,7 +165,8 @@ def lien_kw(ctx):
 
 
 SETTLE = (('route_d_timing', 'd_timing', ('annual', 'reset')), ('route_d_resets', 'd_resets', ('death', 'soft5', 'hard5', 'fall')), ('death_waiver', 'death_waiver', ('none', 'hard', 'any')),
-          ('forced_reset_lien', 'forced_lien', ('off', 'on')), ('settlement_floor', 'floor', ('off', 'on')), ('lien_refunds', 'lien_refunds', ('off', 'on')), ('route_b_payment', 'b_mode', ('sale', 'lien')))
+          ('forced_reset_lien', 'forced_lien', ('off', 'on')), ('settlement_floor', 'floor', ('off', 'on')), ('lien_refunds', 'lien_refunds', ('off', 'on')), ('estate_refund', 'estate_refund', ('off', 'on')), ('route_d_auctions', 'auctions', ('off', 'on')),
+          ('route_b_payment', 'b_mode', ('sale', 'lien')))
 
 
 def settlement(levers):

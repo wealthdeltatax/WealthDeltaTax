@@ -1,6 +1,6 @@
 # 516: Does the code match WDT.md
 
-- **Status:** ready; agent 2 (author, 2026-12-26); before 508c's runs
+- **Status:** done; PR 337 merged and retired 2026-12-26
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1

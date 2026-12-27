@@ -10,11 +10,11 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 516c (Does the code match WDT.md) | 438c |
-| Agent 3 | 517c (Understand the open items of WDT.md sectio…) | 514c |
+| Agent 2 | 523c (Check kept suggestions against the code) | 438c, then 521c |
+| Agent 3 | 514c (What could make holders take units) |  |
 | Agent 4 | free |  |
-| Agent 5 | free |  |
-| Agent 6 | 511c (The large pension lien and units in wealth…) | 508c |
+| Agent 5 | 522r (Archive handled notes and old research fol…) | 520r |
+| Agent 6 | 508c (The new design, rerun in full) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -23,6 +23,10 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 ## Runs started (not waited for; author reads them)
 
 ## Recently done
+- 2026-12-27: 518c (PR 339, estate refunds, declared values, Route D auctions) merged and retired; 508c S2 is clear to start.
+- 2026-12-26: 519c (PR 338, end-point bills stop at the threshold; units in the records) merged and retired; 518c is clear to start (S1 waits for the author's answer).
+- 2026-12-26: 516c (PR 337) and 517c (PR 336) merged and retired.
+- 2026-12-26: author ruled on estates, pre-508c faults, the corporate levy, units and the open items (decisions.md). 518c moved to agent 4; 519c, 520r and 522r briefed for agent 5, 521c and 523c for agent 2. 516c and 517c (PRs 337, 336) go to ops to merge.
 - 2026-12-26: 506c, 507c, 510c, 509r and 513c (PRs 327 to 331) merged and retired; 512c in review (PR 332). Next full run is 511c then 508c (agent 6). 515c ready (agent 5).
 - 2026-12-25: 505c (PR 322, the area-rule study) merged and retired; 504r retired; 506c moved to agent 4.
 - 2026-12-25: 505c S1 (PR 320, the area-rule switch) and 504r (PR 319) merged; Route D, liens and refunds in fund units ruled (decisions.md); 499c and 500c rewritten.
@@ -43,10 +47,10 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - 2026-12-22: 461c (run 12) retired unrun; its work moved to 480c, 488c and 478c; 478c released to agent 6; 487c runs in parallel with 486c.
 - 2026-12-22: 482c retired (PR 294, the threshold calendar plus the council); 483c retired (PR 293, the window share vector); friction rules fixed (budget row for lever briefs, rough-run command).
 
-Older entries are in `project/status-archive.md`.
+Older entries are in `archive/project/2026-12-26/status-archive.md`.
 
 ## Open findings
-See `project/OVERVIEW.md` section 6. Priority list carried over from `project/todo.md`: citation button, CLOSE updates, PDF title page, WFR refactor, WP Appendix B forward links, internal bibliography to Zenodo v2.
+See `project/OVERVIEW.md` section 6. Priority list carried over from `archive/project/2026-12-26/todo.md`: citation button, CLOSE updates, PDF title page, WFR refactor, WP Appendix B forward links, internal bibliography to Zenodo v2.
 
 ## Waiting on the author
 - **417c:** judge the 19 findings (merged, PR 290; low priority).

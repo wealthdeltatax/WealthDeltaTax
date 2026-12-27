@@ -144,7 +144,7 @@ class Book:
 
     def __init__(self, n, V0, alpha0=None, has_cv=False, b_mode='sale', c_cap='units', verify_down='allow',
                  r_def=0.0, inc_allow=0.0, d_timing='annual', d_resets='death', death_waiver='none', waiver_years=5, forced_lien=False, floor=False,
-                 lien_refunds=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None):
+                 lien_refunds=False, estate_refund=False, auctions=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None):
         if refund_units and b_mode == 'income':
             raise ValueError("refund_units is not built for b_mode 'income'")
         if unit_start not in ('entry', 'low') or not 0.0 <= unit_share <= 1.0:
@@ -163,6 +163,7 @@ class Book:
         self.d_timing, self.d_resets, self.death_waiver, self.waiver_years = d_timing, d_resets, death_waiver, waiver_years
         self.forced_lien, self.floor, self.lien_refunds = bool(forced_lien), bool(floor), bool(lien_refunds)
         self.floor_w, self.floor_now = None, None      # 500c: the threshold at the base year (the caller sets it when `floor` is on) and this year's
+        self.estate_refund, self.auctions = bool(estate_refund), bool(auctions)   # 518c: levers estate_refund, route_d_auctions
         self.forcing, self.t = False, 0                # 500c: inside the death auction; the current year
         base = [r for r in ROUTES[:4] if r in V0 and np.any(np.asarray(V0[r]) > 0.0)]
         if not base:
@@ -501,6 +502,9 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
     L = area_tax(rate_fn, idx, W_new, W_prev)
     if L is None:
         L = rate * delta
+        if book.floor and book.floor_now is not None:                             # 519c, WDT 3.6: an end-point bill stops at the threshold, the rest is written off (the area rule's stays below it by construction)
+            cut = np.maximum(L - np.maximum(net_worth(book) - book.floor_now, 0.0), 0.0)
+            L, book.written_off = L - cut, book.written_off + cut
     due = L                                                                        # what the routes settle
     if book.refund_units:
         if book.start is None:
@@ -579,7 +583,9 @@ def declare(book, alpha_C, alpha_D, lam_D=0.0, reset_D=False):
     """
     Set the declared price per unit of each route for this year. A, B, Cv at the true price; C at alpha_C x V;
     D at alpha_D x V, except that a share vD has been auctioned at the true price (hazard lam_D) and that a
-    reset year declares the true price. Returns D_excl (the auction correction) per line.
+    reset year declares the true price. Under `d_timing reset` D keeps its basis; a reset declares alpha_D x V (518c).
+    With `auctions` (518c) the hazard moves a low value up, under either timing, and never a high one down
+    (WDT.md 4.7). Returns D_excl (the auction correction) per line.
     """
     n = book.n
     for r in book.routes:
@@ -591,9 +597,11 @@ def declare(book, alpha_C, alpha_D, lam_D=0.0, reset_D=False):
     D_excl = np.zeros(n)
     if 'D' in book.R:
         x = book.R['D']
-        if book.d_timing == 'reset':                       # 500c: D is carried at its basis until a reset; alpha_D and lam_D do not enter
+        if book.d_timing == 'reset':                       # 500c: D is carried at its basis until a reset (518c: declared at alpha_D x V)
             m = _reset_mask(book, x)
-            x['bp'] = np.where(m, x['V'], x['bp'])
+            x['bp'] = np.where(m, _arr(alpha_D, n) * x['V'], x['bp'])
+            if book.auctions:                              # 518c: the auctioned share of the holding is re-priced, up only
+                x['bp'] = x['bp'] + lam_D * np.maximum(x['V'] - x['bp'], 0.0)
             book.t_reset = np.where(m, book.t, book.t_reset)
             x['dd'] = x['bp'].copy()
             return D_excl
@@ -602,6 +610,9 @@ def declare(book, alpha_C, alpha_D, lam_D=0.0, reset_D=False):
         v_new = 1.0 - (1.0 - lam_D) * (1.0 - v_prev)
         dd_nr = x['V'] * (1.0 + (aD - 1.0) * (1.0 - v_prev))
         dd_act = x['V'].copy() if reset_D else x['V'] * (1.0 + (aD - 1.0) * (1.0 - v_new))
+        if book.auctions and not reset_D:                  # 518c: an auction never lowers a value
+            high = aD > 1.0
+            dd_nr, dd_act = np.where(high, aD * x['V'], dd_nr), np.where(high, aD * x['V'], dd_act)
         x['dd'] = dd_act
         D_excl = x['f'] * (dd_act - dd_nr)
         book.vD = v_new
@@ -831,9 +842,12 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
     book.inc_paid = np.zeros(n)                                # the heir: clean income envelope, a full year's income
     book.inc_left = book.inc_allow * idx
     Wn = book.declared()
+    owed = book.to_lien if book.estate_refund else 0.0          # 518c: a unit refund of the final assessment that paid the pension lien raises the inheritance too
+    book.pen = book.pen + owed
     book.t_reset = np.full(n, -np.inf)                         # 500c: the heir has made no reset
     book.Up, book.start = np.zeros(n), None                    # 499c: the heir inherits the units and is taxed on them; the floor starts from zero
     ops.append(('tax_heir', assess(book, rate_fn, thr, Wn, {r: np.zeros(n) for r in book.routes})))
+    book.pen = book.pen - owed                                 # 518c: the household hook takes it off the lien (reconcile), which restores it
     rebase(book)                                               # post-heir-tax basis
     return ops
 

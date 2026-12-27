@@ -1,6 +1,6 @@
 # 517: Understand the open items of WDT.md section 11
 
-- **Status:** ready; agent 3 (author, 2026-12-26)
+- **Status:** done; PR 336 merged and retired 2026-12-26
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2

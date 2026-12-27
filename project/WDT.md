@@ -21,14 +21,15 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 
 ## 3. Base, threshold, rate and windows
 3.1 The base is the change in net worth. Existing debts, unpaid liens among them, reduce it. The bill being assessed is not deducted first. WDT payments and refunds are left out of the change.
-3.2 A gift or inheritance is a rise for the recipient, who is taxed, and a fall for the giver, who is refunded under the usual rules. Spouses included. Splitting among several recipients lowers the tax, and that is wanted. The result is a heavier charge on inheritance than today's, on purpose.
-3.3 Rate. The entry rate is **[council]**; 4% is the model's illustration and a coherent policy suggestion. The ceiling is **[open]**; 50, 70 and 90% have been tried.
+3.2 A gift or inheritance is a rise for the recipient, who is taxed, and, for a gift in life, a fall for the giver, who is refunded under the usual rules. An estate passing at death is not a fall that is refunded (3.10). Spouses included. Splitting among several recipients lowers the tax, and that is wanted. The result is a heavier charge on inheritance than today's, on purpose. Much of what death forces (3.10) can be avoided by giving before death at times that suit the family.
+3.3 Rate. The entry rate is **[council]**; 4% is the model's illustration and a coherent policy suggestion. The ceiling is **[council]**; 90% is the illustration, 50 and 70% have also been tried.
 3.4 **[open]** How a change is rated: the area under the marginal-rate curve between old and new net worth, or the whole change at the new wealth's rate (end-point). Area brings an honest round trip back to where it started. End-point keeps qualities the author values. **[testing]**
 3.5 Threshold: half the median house price per adult (about £150,000). **[council]** may start it higher and bring it down.
 3.6 No bill or lien takes net worth below the threshold; the rest is written off. While net worth is below it, nothing is assessed; if it rises above, assessment resumes at the next window. **[open]** watching people near the threshold without charging them.
-3.7 A household elects one window of 1, 2, 3, 5 or 7 years for its whole portfolio, annual by default. The change is assessed and settled at the window's end, at the rate read there. Route D keeps its own events. **[open]** any charge or premium for longer windows.
+3.7 A household elects one window of 1, 2, 3, 5 or 7 years for its whole portfolio, annual by default. The change is assessed and settled at the window's end, at the rate read there. Route D keeps its own events. A longer window carries interest at the fund's return on what is delayed, bills and refunds alike, and no extra levy.
 3.8 Leaving the country is covered in CLOSE.
 3.9 Trusts and charities are covered in CORP.A, section C (also E.2 and E.4).
+3.10 Death. The whole estate is valued at the next assessment cycle; the heirs may have that cycle brought forward to the nearest year. The deceased's final net worth is calculated, then all their tax, which is taken from the estate, the estate's manager selling or borrowing as they see fit. The rest is split as the will says. Each heir's change in net worth is calculated on that day and billed, with the normal settlement rules. The passing of the estate itself refunds nothing. A refund due to the deceased from that final valuation is added to what the heirs split, and taxed with it. While an estate is in long dispute the next assessment can be delayed, the assets frozen meanwhile.
 
 ## 4. Valuation, routes and payment
 4.1 Two yes-or-no questions place an asset at each assessment. Is it fungible? Does the owner accept an independent, competitively tendered professional valuation, or declare their own value?
@@ -43,10 +44,10 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 4.4 Route B bills: the taxpayer chooses how to find the money, cash for preference. Sell the asset; take a lien until a price is realised; borrow privately; or borrow from a state liquidity facility against it. Separately, at an assessment window any non-fungible asset may move to Route D: the owner declares their own value and settles under Route D when a price is realised (4.6).
 4.5 Route C is paid in shares, which are then gone. It can be auctioned; a part sale values the whole holding.
 4.6 Route D carries a basis. A bill arises when a price is realised: a sale, an auction (even if the owner keeps the asset), a soft or hard reset, or death. A voluntary reset bill is due at once.
-4.7 A corrective auction that raises a value makes tax due; one that lowers it refunds nothing.
+4.7 A corrective auction that raises a value makes tax due; one that lowers it refunds nothing. The council may add a time charge; it is set at zero.
 4.8 Death forces an auction of unreset Route D assets. A reset within a council grace period avoids it. A reset at an old high value can cost the holder; a hard reset and gifts are other choices, so this is a trade-off, not a fault.
 4.9 Pensions are inside the base; tax they cannot pay is a lien.
-4.10 A state liquidity facility is still being designed. **[council]** its price, likely the time value; default ends in liquidation under bankruptcy rules; funded from L or a separate ring-fenced fund that can fail alone; its loan counts as debt.
+4.10 A state liquidity facility is still being designed. **[council]** its price, likely the time value; default ends in liquidation under bankruptcy rules; funded from a separate ring-fenced fund that can fail alone; its loan counts as debt.
 4.11 The valuation profession's rules are covered in VAL.
 
 ## 5. Refunds
@@ -58,7 +59,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 ## 6. The fund
 6.1 Two reserves. The short one (S) is liquid, earns a safe rate and is for refunds only. The long one (L) is invested, tops up S, and pays toward retired taxes.
 6.2 S is set at six times the reserve unit A. **[model]** A is the five-year average of positive net receipts.
-6.3 A fund needs something to start with. **[model]** a government loan of 5% of GDP, held back from releases until repaid. Private loans, grants, donations or a one-off tax would also do; the real choice is **[open]**.
+6.3 A fund needs something to start with. **[model]** a government loan of 5% of GDP, held back from releases until repaid. Private loans, grants or donations would also do; the real choice is **[open]**.
 6.4 The fund sells what it receives under its own mandate, and may try to sell into a hot market.
 6.5 Growth for its own sake is not the goal, though size may be needed.
 
@@ -81,7 +82,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 9.1 First six: corporation tax, council tax, business rates, capital gains tax, inheritance tax, stamp duties.
 9.2 Then, if the fund allows: income tax, National Insurance, VAT.
 9.3 Refund shortfalls, and any borrowing to cover them, are measured and kept small; an unpaid refund is an outcome, not a single definition of failure. A tax not retired after 300 years is not a breach.
-9.4 **Under development:** a corporate levy on listed companies' gains, credited to UK holders against their WDT, with separate treatment of holdings abroad.
+9.4 **Under development:** a corporate levy on listed companies' gains, credited to UK holders against their WDT, with separate treatment of holdings abroad. It is scaled and phased in as corporation tax and business rates retire, on the assumption, not yet measured, that companies then carry about the same burden as today.
 9.5 The pilot and launch are covered in PHASE1.
 
 ## 10. Accepted residuals
@@ -106,21 +107,26 @@ These are for a figure declared once and never reassessed, under the area rule, 
 Declaring the high figure afresh every year does worse than this: tax is paid on it early and returned late. At double on 10 → 20 the holder ends £5.35m ahead but £1.13m behind discounted at 4.74% (512c, Route C). The largest model result, about 29% more final wealth at death at five times true, is 506c's grandfathered control under the end-point rule.
 
 ## 11. Open
-11.1 Area or end-point (3.4); the rate ceiling (3.3); window charges (3.7); the start-up source (6.3).
-11.2 The liquidity facility (4.10).
-11.3 A time charge on corrective auctions.
-11.4 Units for other government bills.
-11.5 How heavily each decile is affected against today.
+11.1 Area or end-point (3.4); the start-up source (6.3).
+11.2 The design of the liquidity facility (4.10).
+11.3 How heavily each decile is affected against today: a household study follows the full rerun.
 
 ## 12. Where the model differs today
 | Point | Model |
 |---|---|
-| Area rule, new refunds and cap, lien rules, Route D timing | built, off by default until the full rerun (508c) |
-| Route C auction | not in the population runs; a check rate stands in |
-| Windows | only the timing of cash changes; household wealth does not feel the deferral |
-| Unit take-up | assumed, not predicted |
+| Area rule, new refunds and cap, lien rules, Route D timing | built, off by default until the full rerun (508c); the 5.4 floor exists only with unit refunds |
+| Death (3.10) | the heir is taxed; a fall at the final valuation is refunded first; `estate_refund` (518c, off by default) also passes on a unit refund that paid the pension lien; no early assessment cycle or disputes |
+| Route C and Route D auctions | no effect by default: declared values are true; `declaration` with `route_d_auctions on` makes Route D auctions act, upwards only (518c); Route C: no effect |
+| Route changes (4.2), Route B borrowing or move to D (4.4), Route D sale or auction (4.6) | not built |
+| Lien refunds (5.1) | a Route B or forced Route D lien is not reduced by refunds on other routes |
+| Threshold under end-point (3.6) | an ordinary bill can take net worth below it (519c) |
+| Units in net worth (7.6) | counted in tax, refunds and floor; left out of payer counts and wealth records (519c) |
+| Windows | only the timing of cash changes; Route D reset bills are delayed too and unit refunds are not; no interest is charged |
+| Fund reserve (6.2) | six times A is set by the study driver; the register default is three |
+| Selling what the fund receives (6.4) | the fund earns the market return and never sells shares |
+| Unit take-up | assumed, not predicted; a set share of each bill is paid in units |
 | Unit market price | not modelled; the rerun tests discounts; no redemption queue beyond deferral |
 | Liquidity facility | not modelled |
 | Start-up loan | a model assumption |
-| Corporate levy | a flat yield unless switched |
+| Corporate levy | flat by default; the policy runs charge it in full from year 1 while corporation tax is still collected |
 | Households | representative groups, not people |

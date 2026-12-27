@@ -1,0 +1,37 @@
+# 521: Who gains and who pays, by decile, on the new design
+
+- **Status:** hold; agent 2 (author, 2026-12-26); after 508c
+- **Agent:** 2
+- **Needs:** 508c
+- **Length:** 2
+- **Asks:** none
+- **Author/date:** K. Ogata with the guru, 2026-12-26
+- **Depends on:** 508c
+- **Read:** `results/517c-open-items/report.md` section 8; `results/434c-*/`, `results/505c-area-rule/`, `results/515c-*/`; `results/508c-new-design/`
+
+## Goal
+One table per decile of what households pay and are relieved of against today, year by year, before any paper says who gains.
+
+## Decisions (author, 2026-12-26)
+A household study after 508c. Expectation to test (515c): small differences low down, growing with wealth.
+
+## Design
+Rerun 434c's household study on 508c's design, under area and end-point: tax paid and tax relieved, by wealth decile and by income decile, for years 1 to 10, 11 to 30, 31 to 100 and after retirement; the spread inside a decile; the levy's and retired business taxes' incidence stated as an assumption with a low and high case.
+
+## Touches
+`results/521c-deciles/`, a workflow named `521c-*`. No model change.
+
+## Stages and session budget
+S1: plan and cost, push. S2: runs. S3: report.
+
+## Acceptance criteria
+The tables above; where 434c or 515c overlap, the difference is explained.
+
+## Checks to run
+The driver's smallest case; `standard-checks` on the pull request.
+
+## Out of scope
+Changing defaults or the model; papers.
+
+## Open questions
+None.

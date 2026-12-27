@@ -1,6 +1,6 @@
 # 099r: moments from the research already held
 
-Status: extraction note for phase 2 of the household-flow refactor (`model-specs/household-flow-plan.md`, Scenario B). It records moments only; it chooses no parameter and edits no register row. Date 2026-11-21. Machine-readable copy: `research/tables/099r-held-research-moments/moments.csv` (same columns as the table in section 3).
+Status: extraction note for phase 2 of the household-flow refactor (`archive/model-specs/household-flow-plan.md`, Scenario B). It records moments only; it chooses no parameter and edits no register row. Date 2026-11-21. Machine-readable copy: `research/tables/099r-held-research-moments/moments.csv` (same columns as the table in section 3).
 
 ## 1. Method and conventions
 
