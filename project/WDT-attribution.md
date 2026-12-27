@@ -13,9 +13,10 @@ Marks: **[open]** not decided. Nothing here is modelled.
 
 ## 2. Assets that have owners
 2.1 Attribution only decides who gets the bill or refund; it moves no value by itself.
-2.2 An owner's net worth falls only when economic ownership passes by the appropriate legal means. Someone who gives it away but keeps the use has still given it away, and the recipient may sell it.
+2.2 An owner's net worth falls only when economic ownership passes by the appropriate legal means. A transfer need not pass every right with it: occupation, income, a payment for life or a right of first refusal may be kept or granted by contract. Keeping the use does not stop ownership passing, and the recipient may sell what they received. The WDT adds no test of use or benefit and does not judge the bargain.
 2.3 The one who registers allocates it: kept, or shared out. Each holder then decides what to do with their own share; the registrant has no further say over it.
 2.4 A sale at full value changes what each side holds, not what either is worth. A gift is a fall for the giver and a rise for the recipient (`WDT.md` 3.2).
+2.5 Rights under the contract are valued by ordinary rules, on both sides. What the transferor keeps stays in their net worth, so the fall is only the value that actually left (guru's reading of 2.2).
 
 ## 3. Bodies with no economic owner
 3.1 A charity, or a similar body, is carried by whoever controls it (guru's reading of how this fits 2). Control of a company or fund and its assets benefits from the wealth and power that conveys.
@@ -56,3 +57,4 @@ Marks: **[open]** not decided. Nothing here is modelled.
 9.3 A lien at a handover: before or with the change; part handovers, death, incapacity, insolvency, removal.
 9.4 How a body is valued, and how its own Route A and C holdings reach those who carry it.
 9.5 The record, timing and evidence for registration and transfer.
+9.6 How a personal right such as lifetime occupation is valued and declared, and which route it takes.
