@@ -27,6 +27,15 @@ Status: **all pending.** One line per register row flagged `(J)` in `model-specs
 | I-D1a | Mean real total return on wealth, **arithmetic**, level 2 (g; M1a identity, P3) | 3.41 | 4.74 | 6.07 | pending |  |
 | I-D1b | Standard deviation of annual real total return, marginal, level 2 | 7.47 | 8.22 | 8.96 | pending |  |
 | I-D1b2 | Lag-1 autocorrelation of the annual real return, level 2 | 0.19 | 0.30 | 0.42 | pending |  |
+| I-D1h | Scenario range, real return on pension wealth, `r_pension` (household step; no held series | 3.44 | 5.20 | 6.96 | pending |  |
+| I-D1i | Scenario range, real return on net financial wealth, `r_financial` (household step; no hel | 3.44 | 5.20 | 6.96 | pending |  |
+| I-D1j | Scenario assumption, real return on physical wealth (contents and vehicles), `r_physical` | 0 | 0 | 0 | pending |  |
+| I-D1k | Scenario range, pension accrual, aggregate, ONS basis: pension adjustment D.8 over househo | 3.01 | 4.83 | 9.74 | pending |  |
+| I-D1l | Scenario ceiling, pension wealth held by a tail line (D10a, D10b, RL3, RL2, RL1), an absol | not found | 0.386 | not found | pending |  |
+| I-D1m | Scenario range, real annual interest rate on deferred WDT lien balances, `r_def` (househol | 0.00 | 2.00 | 3.00 | pending |  |
+| I-D1n | Scenario switch, pension valuation basis: multiplier on the opening pension stock, IFS gil | 1.00 | 1.96 | 2.02 | pending |  |
+| I-D1o | Scenario range, real holding gain on property (housing), `PROPERTY_GAIN` (household arm; t | -0.0995 | 1.6455 | 3.2454 | pending |  |
+| I-D1p | Scenario axis, the fund's return setting, `fund_return` (household arm; the switch of brie | safe | none (scenario axis) | market | pending |  |
 | I-D4a | Household wealth to GDP, total wealth incl. private pensions (ω numerator; M1a, M2) | 5.80 | 6.14 | 7.5 | fixed at 6.14 | 2026-12-10 |
 | I-D4b | Share of adults at or above W_min = £150,000 (half of £300,000 median house price; M2b, ω) | 49.3 | 52.4 | 64.3 | pending |  |
 | I-D4c | Share of total wealth held by those adults (ω; M1a, M2) | 89.7 | 91.5 | 96.4 | pending |  |
