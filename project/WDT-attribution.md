@@ -14,10 +14,13 @@ Marks: **[council]** a setting the council holds, **[open]** not decided. Nothin
 
 1.7 Spreading a body among many holders, even to shares below the threshold, is an intended outcome: it disperses wealth and control without compulsion. A small share is not by itself a sign of nominees.
 
+1.8 Where an asset has economic owners, attribution only decides who gets the bill or refund; it moves no value by itself. An owner's net worth falls only when economic ownership passes by the appropriate legal means. Someone who gives it away but keeps the use has still given it away, and the recipient may sell it.
+1.9 A body with no economic owner, such as a charity, is carried by whoever controls it (1.1 to 1.3; guru's reading of how 1.8 fits them).
+
 ## 2. What the holder carries
 2.1 The holder carries the wealth itself in their net worth, not only its yearly change. It counts towards their rate.
 2.2 Later rises are taxed and falls refunded under the usual rules. Money a charity spends on its work leaves its net wealth, so it lowers what the holder carries.
-2.3 A giver who gives up control has a fall, as for any gift in life (`WDT.md` 3.2). A giver who keeps control still carries the wealth.
+2.3 A giver who gives up control has a fall, as for any gift in life (`WDT.md` 3.2). A giver who keeps economic ownership still carries the wealth.
 2.4 Accepting a share is an ordinary receipt: a rise, taxed. Giving it up is a fall, refunded under the usual rules, cap included (`WDT.md` 5.3). Only the last assessment is needed to compare against; no ownership history.
 2.5 Why (author): it is consistent, since the wealth leaves one balance sheet for another. Control of a £100m company puts a person in a very different position from someone with the same personal assets and none.
 2.6 Whoever wants the maximum rate kept off a body finds people to take it on, if they cannot or will not. They may offer a salary, stipend or other benefits to cover the tax, as in any business deal. Changes of holder are handled like any other transfer, and no one can pass the wealth round indefinitely without its being accounted for.
