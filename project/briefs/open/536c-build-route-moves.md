@@ -1,8 +1,8 @@
 # 536: Build the route moves: B to D and Route D sales
 
-- **Status:** hold (draft from 527g; waits for 508c to be read)
-- **Agent:** none
-- **Needs:** 527g, 534c
+- **Status:** hold; agent 3 (author, 2026-12-27); after 508c and 534c
+- **Agent:** 3
+- **Needs:** 534c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-27

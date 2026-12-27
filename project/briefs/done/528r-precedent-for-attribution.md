@@ -1,6 +1,6 @@
 # 528: Precedent for attribution
 
-- **Status:** ready; agent 4 (author, 2026-12-27)
+- **Status:** done; PR 343 merged and retired 2026-12-27
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1

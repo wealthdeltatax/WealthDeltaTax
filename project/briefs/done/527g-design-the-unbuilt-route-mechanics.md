@@ -1,6 +1,6 @@
 # 527: Design route changes, Route B borrowing and Route D sales and auctions
 
-- **Status:** review; spec written, rulings recorded
+- **Status:** done; PR 344 merged and retired 2026-12-27
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
