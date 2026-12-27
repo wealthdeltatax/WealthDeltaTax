@@ -1,6 +1,6 @@
 # 526: Clear the suggestions list and check the model-differences table
 
-- **Status:** ready; agent 2 (author, 2026-12-27)
+- **Status:** done; on `main` and retired 2026-12-27
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
