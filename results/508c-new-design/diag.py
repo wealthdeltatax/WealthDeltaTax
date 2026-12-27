@@ -52,23 +52,23 @@ def check(self, book, _orig=arm.HouseholdHook._check):
 
 
 arm.HouseholdHook._check = check
-# hypothesis: book.lien_room is set in `pre` and not reduced when a cash refund in `_pay` takes lien off, so a later unit refund takes it again. Capped here, in this script only.
+# hypothesis: `pre` sets book.lien_room from PL and only then writes off the lien of a dead line, so a unit refund later in the year pays a lien that is gone. Capped after `pre`, in this script only.
 STALE = dict(times=0, most=0.0)
 
 
-def pay(self, q, T, _orig=arm.HouseholdHook._pay):
-    out = _orig(self, q, T)
-    if self.book.lien_refunds:
-        left = np.maximum(self.PL - self.book.to_lien, 0.0)
-        over = self.book.lien_room - left
+def pre(self, book, t, g, _orig=arm.HouseholdHook.pre):
+    out = _orig(self, book, t, g)
+    if book.lien_refunds and book.refund_units:
+        left = np.maximum(self.PL, 0.0)
+        over = book.lien_room - left
         if np.any(over > 1e-9):
             STALE['times'] += 1
             STALE['most'] = max(STALE['most'], float(over.max()))
-        self.book.lien_room = np.minimum(self.book.lien_room, left)
+        book.lien_room = np.minimum(book.lien_room, left)
     return out
 
 
-arm.HouseholdHook._pay = pay
+arm.HouseholdHook.pre = pre
 c = next(c for c in g['central_cells']() if c['one'] == cell and c['arm508'] == 'area')
 c = dict(c, seed=20261118, n=1000)
 _, row, _, err = E.work((0, c))
