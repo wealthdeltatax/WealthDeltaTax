@@ -351,3 +351,10 @@ Entry format, newest at the bottom:
 - Problem: "I1 fails: the book's family value is not the class total, or its pension is not the pension balance" at 1,000 paths; the family tolerance ignores rounding in PL - PK. On the failing path PL is 1e10 to 1e13, unit price 1e11 to 2e12 and route values up to 1e31, which is worth a ruling apart from the check.
 - Suggested lane: c
 - Status: open
+
+### 508c: the class floor's restart revalues a wiped line's stale verified-tranche units
+- Found by: code / 508c, 2026-12-27
+- Where: `model/model_v3/runner/arm.py` `_restart` (137c), the `Cv` route
+- Problem: a dead line can hold up to 1e28 `Cv` units at a price of about 0. The restart restores the price, so they are revalued and offset by equal negative units on routes A to D; lien and positions reach 1e22. Trips I1 in some 508c cells and changes cells that pass. In one 250-path chunk (X3-a area, seed 20261125, paths 500 to 749), dropping the stale units (diagnosis only) removes the trip and moves paths with a shortfall from 3.6% to 2.8%. A res3-b chunk also stops tripping. Whether control arms or earlier studies are affected is not checked.
+- Suggested lane: c
+- Status: open
