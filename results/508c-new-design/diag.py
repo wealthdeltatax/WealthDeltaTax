@@ -52,9 +52,26 @@ def check(self, book, _orig=arm.HouseholdHook._check):
 
 
 arm.HouseholdHook._check = check
+# hypothesis: book.lien_room is set in `pre` and not reduced when a cash refund in `_pay` takes lien off, so a later unit refund takes it again. Capped here, in this script only.
+STALE = dict(times=0, most=0.0)
+
+
+def pay(self, q, T, _orig=arm.HouseholdHook._pay):
+    out = _orig(self, q, T)
+    if self.book.lien_refunds:
+        left = np.maximum(self.PL - self.book.to_lien, 0.0)
+        over = self.book.lien_room - left
+        if np.any(over > 1e-9):
+            STALE['times'] += 1
+            STALE['most'] = max(STALE['most'], float(over.max()))
+        self.book.lien_room = np.minimum(self.book.lien_room, left)
+    return out
+
+
+arm.HouseholdHook._pay = pay
 c = next(c for c in g['central_cells']() if c['one'] == cell and c['arm508'] == 'area')
 c = dict(c, seed=20261118, n=1000)
 _, row, _, err = E.work((0, c))
-result = dict(job=name, ok=row is not None, **SEEN, seconds=row and row['seconds'], rss=row and row['peak_rss_gb'], error=(err or '').strip().splitlines()[-1:] and err.strip()[-600:])
+result = dict(job=name, ok=row is not None, **SEEN, stale=STALE, seconds=row and row['seconds'], rss=row and row['peak_rss_gb'], error=(err or '').strip().splitlines()[-1:] and err.strip()[-600:])
 (out / 'diag.json').write_text(json.dumps(result))
 print('DIAG', json.dumps(result), flush=True)
