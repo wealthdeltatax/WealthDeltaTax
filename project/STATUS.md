@@ -13,7 +13,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 2 | 522r (Archive handled notes and old research fol…) | 523c, then 438c, 521c |
 | Agent 3 | 514c (What could make holders take units) |  |
 | Agent 4 | free |  |
-| Agent 5 | 520r (What companies carry today, against the le…) |  |
+| Agent 5 | free |  |
 | Agent 6 | 508c (The new design, rerun in full) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
