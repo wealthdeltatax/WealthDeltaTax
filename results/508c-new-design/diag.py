@@ -14,7 +14,7 @@ out = Path(sys.argv[sys.argv.index('--out') + 1])
 out.mkdir(parents=True, exist_ok=True)
 name, cell, relax = JOBS[job]
 SEEN = dict(trips=0, worst_gap=0.0, worst_gap_over_ulp_lien=0.0, first_year=None)
-sys.argv = ['x', '--block', 'time']
+sys.argv = ['x', '--block', 'central']
 g = runpy.run_path(str(Path(__file__).parent / 'run.py'), run_name='diag')
 E = g['E']
 E.setup(str(out), 0, 0)
@@ -52,7 +52,7 @@ def check(self, book, _orig=arm.HouseholdHook._check):
 
 
 arm.HouseholdHook._check = check
-c = next(c for c in g['time_cells']() if c['one'] == cell and c['arm508'] == 'area')
+c = next(c for c in g['central_cells']() if c['one'] == cell and c['arm508'] == 'area')
 c = dict(c, seed=20261118, n=1000)
 _, row, _, err = E.work((0, c))
 result = dict(job=name, ok=row is not None, **SEEN, seconds=row and row['seconds'], rss=row and row['peak_rss_gb'], error=(err or '').strip().splitlines()[-1:] and err.strip()[-600:])
