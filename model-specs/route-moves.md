@@ -10,7 +10,7 @@ Brief 527g. Design only. Rules cite `project/WDT.md` by point; a case it does no
 
 ## 1. Route change at a window (4.2)
 
-**Which changes exist.** Fungibility is a fact about the asset; only the valuation answer is the owner's (4.1). So a holder can move **A ↔ C** or **B ↔ D**, nothing else. An asset for which no professional valuation can be produced must be on C (fungible) or D (4.2), by the same rules as a chosen move.
+**Which changes exist.** Fungibility is a fact about the asset; only the valuation answer is the owner's (4.1). So a holder can move **A ↔ C** or **B ↔ D**, nothing else. An asset for which no professional valuation can be produced must be on C (fungible) or D (4.2), by the same rules as a chosen move. So a holder on A at 12 whom no valuer will now value declares on C, and at 9 is treated exactly as in 1.1.
 
 **The rule.** The leaving side is the figure on the previous assessment record; the arriving side is the figure in the current submission. The difference enters the change in net worth (4.2, 2.2). No history moves with the asset.
 
@@ -57,7 +57,7 @@ A lien is a debt of the person (3.1). It stays when the asset moves to D, and fa
 Value 12 with a lien of 1.391 (net worth 10.609). Move to D declaring 12: net worth is still 10.609, nothing new is due, the lien stands.
 
 ### 1.6 Part holdings
-**[A7]** A holding changes route whole, as a part sale values it whole (4.5).
+**[A7]** A holding changes route whole, as a part sale values it whole (4.5). The owner of a holding recorded at 10 moves all 10, not 4 of it.
 
 ## 2. Route B payment (4.4)
 
@@ -74,7 +74,7 @@ Sold at 11.5 and the bill paid from the proceeds: net worth 10.109 against a rec
 - **Balance:** recorded on the assessment record; it reduces net worth (3.1). No bill or lien takes net worth below the threshold; the excess is written off (3.6).
 - **Refunds reduce it first,** from any route (5.1). **[A5]** The reduction is not limited by the cap or floor: it moves no money, and adds nothing to the cap.
 - **Due [A4]:** when a price for the asset is realised: sale, auction, hard reset, or death (from the estate, 3.10). Not at a soft reset or a route change, which produce no price. A sale of part pays the lien from the proceeds as far as they go. After a gift of the asset the lien stays the giver's debt and falls due then.
-- **Interest [A3]:** at the fund's return, counted as part of the WDT bill, so left out of the change.
+- **Interest [A3]:** at the fund's return, counted as part of the WDT bill, so left out of the change. At an illustrative 3% a lien of 1.391 is 1.433 a year later, and the 0.042 is neither a fall nor refunded.
 - **Money received** when a lien is paid counts toward the cap (5.3).
 
 Example: lien 1.391, asset later 9 (net worth 7.609, record 10.609). Owed 1.991. The first 1.391 cancels the lien; the remaining 0.600 could be refunded only up to what was paid, here nothing, so **no cash**.
@@ -96,6 +96,101 @@ With the loan in 2.4's example at the facility's price, the steps and numbers ar
 Elected in the submission (1.3): declaring the old figure, 10, leaves no bill now. **[A8]** A B bill already assessed is not undone by a later move: it is paid or stands as a lien, and the move takes effect from the submission that makes it.
 Example: assessed at 12, bill 1.391 on a lien; next window moves to D declaring 12: the lien of 1.391 stays (1.5).
 
+## 3. Route D events (4.6, 4.7)
+
+D carries a basis (4.6). An event sets a value P; the change P - basis enters the whole net worth at that moment, at that year's rate schedule, and P becomes the basis. D events do not wait for the window (3.7). Any lien is reduced before anything is paid out (5.1); then cap and floor (5.3, 5.4). A bill takes net worth no lower than the threshold (3.6). Bills can be paid in units (7.3).
+
+**Examples:** basis 10, paid 1.324, start 8, no other holding.
+
+| Event | Value used | Bill or refund | When due | Refund form (5.2) |
+|---|---|---|---|---|
+| Sale | price | price - basis | at once **[A9]** | cash or units |
+| Voluntary auction, hard reset **[A10]** | winning bid; no bid, nothing | bid - basis | at once (4.6) | cash or units |
+| Corrective auction | bid, only if higher (4.7) | rise only | that year **[A11]** | none |
+| Soft reset | declared | declared - basis | at once (4.6) | units only |
+| Death, auctioned | winning bid; no bid, nothing | bid - basis | with the estate's tax (3.10) | cash or units |
+| Death, within grace | the reset figure (4.8) | none on this asset | - | - |
+
+### 3.1 Sale
+- At 14: bill F(14) - F(10) = **2.833**, from the proceeds.
+- At 7: owed 1.953; floor allows **1.115**.
+- At 7 with a lien of 1 (record net worth 9, after the sale 6): owed 1.883; 1 cancels the lien **[A5]** and **0.883** is paid, within the 1.324 the floor allows.
+
+A sale also makes any lien on the asset due (2.3).
+
+### 3.2 Voluntary auction and hard reset
+One event: the owner asks, the auction sets the figure, whether or not they keep the asset (4.6). How a keeping owner takes it back is a valuation rule (4.11), not part of the calculation.
+- Bid 14, kept: bill **2.833**, with no sale proceeds; the owner finds it as in 2 **[A12]**.
+- Bid 7: owed 1.953, **1.115** allowed.
+- No bid: the asset is worth nothing (4.7). Owed 4.901; **1.324** refunded, all that was paid; basis 0.
+
+### 3.3 Corrective auction
+- Bid 13: bill **2.107**; basis 13.
+- Bid 7: nothing is refunded (4.7). **[A13]** The basis stays 10.
+- No bid: the asset is worth nothing (4.7), nothing is refunded; **[A13]** the basis stays 10, so the same value is never taxed twice.
+The council's time charge is zero (4.7).
+
+### 3.4 Soft reset
+- To 14: bill **2.833**, at once.
+- To 7: **1.115**, in units.
+- To the old figure: nothing. It still starts the grace period (4.8).
+
+### 3.5 Death (3.10, 4.8)
+The estate is valued at the next assessment (heirs may bring it to the nearest year). Every unreset D asset is auctioned; one reset, soft or hard, within the council's grace period keeps its reset figure. The deceased's final net worth gives the bill; all their tax, liens included, comes from the estate. A refund due from the final valuation joins what the heirs split. Each heir is then taxed on what they receive, from nothing. The passing itself refunds nothing.
+- **Auction 14:** bill 2.833; heirs split 11.167. One heir pays F(11.167) = 5.706.
+- **Auction 7:** refund 1.115; heirs split 8.115; one heir pays 3.651.
+- **Within grace, true value 14:** no auction, no bill; heirs receive the asset at 10; one heir pays F(10) = 4.901.
+- **Auction 14 with a lien of 1.391** (record net worth 8.609, final 12.609): bill 2.755 and the lien 1.391 come from the estate; heirs split 9.854; one heir pays 4.802.
+
+The heir's first submission elects the route; a D basis is the figure the heir received (3.10, 4.2). The heir's cap and floor start clean, both being per person (5.3, 5.4).
+
+### 3.6 Gift in life
+4.6 does not list a gift, yet the gift needs one figure for the giver's fall and the recipient's rise (3.2). **[A14]** The handover is a soft reset by the giver at the figure handed over (or a hard reset), and the recipient's record takes the same figure.
+Basis 10, handed over at 14: the giver pays 2.833 on the reset, then records a fall of 14: owed F(14) = 7.734, refunded up to the 4.157 paid in all (3.2, 5.3). A recipient with nothing is billed 7.734.
+
+## 4. What the model should carry
+
+The model holds representative lines with a fixed share of each route (household arm). `route_d_timing reset` is the design's D (a basis); `annual`, which accrues a balance at every assessment, is not.
+
+### 4.1 Spec against code
+
+| Point | Code today (`kernel.py`) | Design says |
+|---|---|---|
+| 4.2 | route mix fixed for the run | 1 |
+| 4.4 | `sale`, `lien` or `income` for everyone; no loan, no move | 2 |
+| 4.6 | reset and death only; reset is a calendar rule; no sale or voluntary auction | 3 |
+| 5.1 | `_route_tax`: a B or forced D lien is reduced only by its own route | the spec: any refund |
+| 4.4, [A3] | `LB *= 1 + r_def` before `assess`, so lien interest enters the change and is partly refunded; central `r_def` is 0 | left out, if A3 is taken |
+| 4.6 | a window delays a D reset bill (516c) | the spec: at once |
+| 4.7 | `declare`, `annual` with auctions off: the hazard lowers a value and refunds; no corrective no-bid | the spec: raises only |
+| 4.8 | `death_waiver` default `none` | the spec: any reset within grace |
+| 4.6, 4.7 | `forced_lien`: a council option in the code, not in WDT.md | no rule here; death tax comes from the estate (3.10) |
+
+### 4.2 Which change aggregates, and the holder rule each needs [model]
+No size below is measured.
+
+| Behaviour | Expected to move | Model it? | Holder rule **[model]** (an input, not a prediction) |
+|---|---|---|---|
+| Refunds reduce B and D liens | cash refunds, lien balance | yes, small | none |
+| D and corrective bills not windowed | timing of receipts | yes, small | none |
+| B → D move | timing of receipts; death bills | yes: B is the larger non-fungible share | a share of B holdings moves at each window, declaring the previous record |
+| D sale | earlier D receipts; matters most with `route_d_resets death` | yes | a share of each D holding is sold each year at the true value; the cash joins other wealth |
+| Lien due at sale | lien balance, receipts | yes, with a B sale share | the same, for B |
+| A ↔ C, D → B | form of payment and refund; nothing else while declared values are true | later, with declarations | a share moving each window, with a declared ratio on C and D |
+| Private loan, facility | the fund is paid at once; the holder carries a debt | not until 11.2 is settled | a share of B bills borrowed |
+| Voluntary auction | as hard reset | no new behaviour | `hard5` |
+| Gift of a D asset | not separately visible | no | - |
+
+### 4.3 Smallest build order
+Each is a lever, off by default, with off equal to today byte for byte.
+1. `lien_refunds_routes`: any refund first reduces the B and forced D liens.
+2. `route_d_bills_due`: reset and corrective bills leave the windowed payment.
+3. `route_b_to_d_share`: the share of B holdings moving to D each window; needs `route_d_timing reset`.
+4. `route_d_sale_share`: the share of D sold each year, and the same for B with a lien falling due.
+5. Later: A ↔ C and D → B with declarations; borrowing once the facility is designed.
+
+Items 1 and 2 are fixes, already in brief 534c. The rest is drafted as brief 535c. Items 3 and 4 need the line to carry value moving between routes with its basis, the one new mechanism.
+
 ## 5. Questions for the author
 
 | # | Question | Options | Recommendation and why |
@@ -108,3 +203,9 @@ Example: assessed at 12, bill 1.391 on a lien; next window moves to D declaring 
 | A6 | Which value are unsold shares counted at after their owner leaves C? | **the figure per share on the same submission**; the fund's own mark | The submission: 5.3's "at the refund" with no new valuation. |
 | A7 | May part of one holding change route? | **no**; yes | No, as 4.5 values a part sale over the whole. |
 | A8 | Can a move to D undo a B bill already assessed? | **no**; yes | No. A bill once assessed is a debt (3.1). |
+| A9 | When is a D sale's bill due? | **at once**; at the window's end | At once: the price is in hand and D keeps its own events (3.7). |
+| A10 | Are a voluntary auction and a hard reset one event? | **one**; two | One: 5.2 names a sale, hard reset or death auction, and nothing distinguishes the two figures. |
+| A11 | When is a raising corrective auction's bill due? | **that year** (ruled on 502c); the window's end | That year. WDT.md does not say. |
+| A12 | May a D bill with no sale proceeds (auction and keep, corrective) use the Route B payment choices? | **yes**, a lien until a price is realised; cash only | Yes: the owner has a figure and no cash (2.7). A death bill still comes from the estate (3.10). |
+| A13 | After a lower bid or no bid in a corrective auction, what is the basis? | **unchanged**; moved to the bid with no refund | Unchanged. Moving it down without a refund taxes the same value again later. It narrows "worth nothing" (4.7) to a figure that moves no money here; the legacy valuation rules moved the basis. |
+| A14 | How is a gift of a D asset valued? | **a reset at the handover figure**; passes at the basis with no bill; passes at the basis and only the giver is refunded | A reset. One figure for both sides (3.2), and deferral does not pass down a chain of gifts. |
