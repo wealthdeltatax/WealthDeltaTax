@@ -26,6 +26,7 @@ CELLS = dict(
     safe=dict(rate_control=RATE, threshold_path=CALENDAR, council_policy=dict(policy='fast'), council_target=dict(form='T1'), short_reserve_return=1.46),
     less=dict(rate_control=RATE, threshold_path=CALENDAR, council_policy=dict(policy='fast'), council_target=dict(form='T1'), l_target_less=1),
     floor=dict(rate_control=RATE, threshold_path=CALENDAR, short_reserve_return=dict(floor=1.46)),
+    declared=dict(rate_control=RATE, threshold_path=CALENDAR, declaration=dict(alpha=[1.0, 0.5, 2.0], share=[0.5, 0.25, 0.25])),       # 518c
 )
 
 
@@ -83,7 +84,7 @@ def test_the_lever():
         stp.setting(dict(council_stepping=True))
 
 
-@pytest.mark.parametrize('change, word', [(dict(promise=dict(k=3)), 'promise_k'), (dict(fcap=dict(size=True)), 'fund_size_rule'), (dict(arch=('fence',)), 'ringfence'), (dict(declare={1: 1}), 'declaration'), (dict(fund=None), 'waterfall')])
+@pytest.mark.parametrize('change, word', [(dict(promise=dict(k=3)), 'promise_k'), (dict(fcap=dict(size=True)), 'fund_size_rule'), (dict(arch=('fence',)), 'ringfence'), (dict(fund=None), 'waterfall')])
 def test_what_cannot_be_stepped_is_named(change, word):
     ctx = types.SimpleNamespace(**{**dict(arm=dict(arm='household'), fund=dict(mode='waterfall', replacement=('vat',)), promise=None, fcap=None, arch=None, declare=None), **change})
     assert word in stp.refusal(ctx, None)
