@@ -8,6 +8,8 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2026-12-27
 
+- **Route moves (author, on 527g).** The new route's rules take the window's change; entering D is a soft reset; part of an asset may follow its own route. A lien carries the fund's return as part of the bill and falls due at any realised price or death.
+- **Route D (author, on 527g).** A sale is assessed at the window's end; D only needs no valuation each window. A corrective auction's lower bid moves the basis down with no refund. A gift is a reset at the agreed figure. Detail and open questions: `model-specs/route-moves.md` section 5.
 - **Retained rights follow their route (author).** Route B: the professional value. Route D: declared, and an auction with no bid means worth nothing; the WDT asks no more. `WDT.md` 4.7, `WDT-attribution.md` 2.6.
 - **Attribution moves no value (author).** Net worth falls only when economic ownership passes by the appropriate legal means; attribution decides who gets the bill or refund. Giving shares of a home to people below the threshold is then a real gift they may sell: allowed, and the author does not expect it to be wise.
 - **Attribution: small shares and the payer (author, reported in OA-20261227-04).** Dispersal below the threshold is an intended outcome; the body is liable for any unaccepted share. The base of that charge and its losses stay open.
