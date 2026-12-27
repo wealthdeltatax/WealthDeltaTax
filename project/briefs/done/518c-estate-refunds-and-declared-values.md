@@ -1,6 +1,6 @@
 # 518: Estate refunds and declared values in the new design
 
-- **Status:** ready; agent 4 (author, 2026-12-26); before 508c S2
+- **Status:** done; PR 339 merged and retired 2026-12-27
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2

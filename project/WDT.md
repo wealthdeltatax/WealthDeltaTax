@@ -115,8 +115,8 @@ Declaring the high figure afresh every year does worse than this: tax is paid on
 | Point | Model |
 |---|---|
 | Area rule, new refunds and cap, lien rules, Route D timing | built, off by default until the full rerun (508c); the 5.4 floor exists only with unit refunds |
-| Death (3.10) | the heir is taxed; whether a fall found at the final valuation is refunded and passed on is checked and built by 518c |
-| Route C and Route D auctions | no effect in the population runs: declared values are true; under the new Route D timing no auction acts (518c) |
+| Death (3.10) | the heir is taxed; a fall at the final valuation is refunded first; `estate_refund` (518c, off by default) also passes on a unit refund that paid the pension lien; no early assessment cycle or disputes |
+| Route C and Route D auctions | no effect by default: declared values are true; `declaration` with `route_d_auctions on` makes Route D auctions act, upwards only (518c); Route C: no effect |
 | Route changes (4.2), Route B borrowing or move to D (4.4), Route D sale or auction (4.6) | not built |
 | Lien refunds (5.1) | a Route B or forced Route D lien is not reduced by refunds on other routes |
 | Threshold under end-point (3.6) | an ordinary bill can take net worth below it (519c) |

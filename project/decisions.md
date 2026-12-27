@@ -6,6 +6,11 @@ Entries to 2026-12-23: `archive/project/2026-12-26/decisions-to-2026-12-23.md`.
 
 Standing model conventions (author, on 036r; checked by `tests/model/model_v3/accept.sh --r6`): returns are arithmetic means in the generator and the identity check, geometric when quoted as the holder's return; a fall is refunded at tau x loss; the refund envelope resets at death.
 
+## 2026-12-27
+
+- **518c (PR 339) accepted (guru).** A fall at the final valuation was already refunded and in the heir's tax; `estate_refund` closes the one gap, a unit refund that paid the pension lien. `declaration` now runs stepped, so with fund units; a reset declares alpha x value. `route_d_auctions` moves values up only. Both levers off by default; 508c runs them on.
+- **Read in 508c:** under annual timing with auctions on, a high declarer's value stays high until a reset or death.
+
 ## 2026-12-26
 
 - **Death and estates (author):** the estate is valued at the next assessment cycle (heirs may bring it to the nearest year); the deceased's tax comes out of the estate, by sale or borrowing as its manager sees fit; the rest is split by the will and each heir is billed that day. A refund due to the deceased joins the inheritance and is taxed with it. A long dispute delays the next assessment, assets frozen (`WDT.md` 3.10).
