@@ -178,8 +178,11 @@ class HouseholdHook:
         bad = want & (sum(x['V'] for x in rt.values()) <= 0.0)
         for r, x in rt.items():
             x['V'] = np.where(bad, self.mix[r], x['V'])
-        p, kept = sum(x['V'] for x in rt.values()), 0.0 if cv is None else cv['f'] * np.where(bad, rt['C']['V'], cv['V'])      # Cv's units (the verified tranche of C) keep their value
-        cv is None or cv.update(V=np.where(bad, rt['C']['V'], cv['V']))
+        if cv is not None:                                                                           # 508c: where the prices are restored, Cv's units are restated at the new price to what they were worth; repriced as they stood, up to 1e28 units at a price of about 0 became value, offset by negative units on A to D
+            new = np.where(bad, rt['C']['V'], cv['V'])
+            f = np.where(bad, cv['f'] * cv['V'] / np.where(bad, new, 1.0), cv['f'])
+            cv.update(V=new, f=f, sold=cv['sold'] + (cv['f'] - f))
+        p, kept = sum(x['V'] for x in rt.values()), 0.0 if cv is None else cv['f'] * cv['V']         # Cv's units (the verified tranche of C) keep their value
         for x in rt.values():
             u = np.where(want, (1.0 - kept) / np.where(want, p, 1.0) - x['f'], 0.0)
             tg = (1.0 - kept) / np.where(want, p, 1.0)
