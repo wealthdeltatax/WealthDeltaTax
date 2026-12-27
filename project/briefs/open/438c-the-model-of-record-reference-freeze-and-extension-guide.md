@@ -1,7 +1,7 @@
 # 438: The model of record: reference, freeze and extension guide
 
-- **Status:** hold; agent 2 (author, 2026-12-26); after 508c and the author's ruling on the defaults
-- **Agent:** 2
+- **Status:** hold; agent 6 (author, 2026-12-27); after 508c and the author's ruling on the defaults
+- **Agent:** 6
 - **Needs:** 508c
 - **Length:** 3
 - **Asks:** none

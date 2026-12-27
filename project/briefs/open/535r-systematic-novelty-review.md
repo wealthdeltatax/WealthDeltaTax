@@ -1,7 +1,7 @@
 # 535: A systematic novelty review of the mechanisms
 
-- **Status:** hold; low priority, after 529w's outline
-- **Agent:** none
+- **Status:** hold; agent 4 (author, 2026-12-27); low priority, after 529w's outline is merged
+- **Agent:** 4
 - **Needs:** 529w
 - **Length:** 2
 - **Asks:** none

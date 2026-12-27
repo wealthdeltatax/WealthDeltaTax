@@ -49,7 +49,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 4.9 Pensions are inside the base; tax they cannot pay is a lien.
 4.10 A state liquidity facility is still being designed. **[council]** its price, likely the time value; default ends in liquidation under bankruptcy rules; its loan counts as debt. The facility, liens and closure bonds sit in one separate ring-fenced fund that can fail alone, to be better defined by experts.
 4.11 The valuation profession's rules are covered in VAL.
-4.12 The public valuation register is kept, though the tax no longer needs it to function. Disclosing an asset earns a flat discount, a percentage of net worth in proportion to the value disclosed; not disclosing carries no charge. Rates are set to make up what the discount costs. **[council]** its size. **[open]** whether it can exceed the bill.
+4.12 The public valuation register is kept, though the tax no longer needs it to function.
 
 ## 5. Refunds
 5.1 A fall in net worth is refunded, within the cap, the floor and the route's rules. Liens are reduced first; cancelling a lien is not limited by the cap or floor.

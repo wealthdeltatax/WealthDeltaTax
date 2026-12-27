@@ -1,7 +1,7 @@
 # 530: Guards and tooling tidy
 
-- **Status:** hold; after 508c is merged
-- **Agent:** none
+- **Status:** hold; agent 6 (author, 2026-12-27); after 508c is merged
+- **Agent:** 6
 - **Needs:** 508c
 - **Length:** 1
 - **Asks:** none

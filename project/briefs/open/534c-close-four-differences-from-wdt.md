@@ -1,7 +1,7 @@
 # 534: Close four differences between the model and WDT.md
 
-- **Status:** hold; after 508c is read
-- **Agent:** none
+- **Status:** hold; agent 3 (author, 2026-12-27); after 508c is read
+- **Agent:** 3
 - **Needs:** 508c
 - **Length:** 2
 - **Asks:** these can change figures of 508c: rerun any of its cells after the fix, or keep 508c as labelled

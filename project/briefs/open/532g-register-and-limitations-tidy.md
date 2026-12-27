@@ -1,7 +1,7 @@
 # 532: Register and limitations tidy
 
-- **Status:** unassigned
-- **Agent:** none
+- **Status:** ready; agent 2 (author, 2026-12-27)
+- **Agent:** 2
 - **Needs:** none
 - **Length:** 1
 - **Asks:** none
