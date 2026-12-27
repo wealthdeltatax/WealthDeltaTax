@@ -1,4 +1,4 @@
-# 508c: the new design rerun (results/508c-new-design/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts a block only with its tag in the head commit message: [r508t] timing, [r508c] core, [r508m] central, [r508l] tails.
+# 508c: the new design rerun (results/508c-new-design/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts a block only with its tag in the head commit message: [r508t] timing, [r508c] core, [r508m] central, [r508l] tails, [r508d] the diagnosis (diag.py).
 name: 508c new design study
 run-name: ${{ inputs.by || 'code' }} 508c new design study
 on:
@@ -76,3 +76,18 @@ jobs:
       timeout: 355
       print: meta.json rows.csv series.csv
       print_max_kb: 3000
+  diag:
+    if: contains(github.event.head_commit.message, '[r508d]')
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [0, 1, 2, 3, 4, 5, 6, 7]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 508c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/508c-new-design/diag.py --job ${{ matrix.job }} --out out
+      out_dir: out
+      artifact: ${{ format('508c-diag-{0}-{1}', matrix.job, github.run_id) }}
+      timeout: 60
+      print: diag.json
