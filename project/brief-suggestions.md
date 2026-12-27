@@ -90,3 +90,11 @@ Entry format, newest at the bottom:
 - Problem: the author ruled that a corrective auction's lower bid moves the basis down with no refund. The model never moves a high value down with auctions on, so 508c's high-declarer cells differ from the design. Label them; the fix is in 534c.
 - Suggested lane: g (label when 508c is read)
 - Status: open
+
+### Does a giver gain from a high agreed figure on a Route D gift?
+- Found by: author and guru / 527g, 2026-12-27 (author: investigate)
+- Where: `model-specs/route-moves.md` 3.6, ruling A14
+- Question: the author expects a giver of a Route D item of unknown value to want it valued high, to lower their marginal rate. The hand case says not: with 10 of other wealth and basis 10, giving at 10 or at 14 nets a refund of 7.366 under the area rule (the reset bill cancels the larger fall) and 6.805 against 6.354 under end-point; net worth after is 10 either way. Study schedule, cap not binding, one assessment each for reset and gift; hand figures, not a run.
+- To check: reset and gift netted in one window; cap or floor binding; other wealth below the threshold or very large; the recipient taking it on another route or later resetting it down (refunds, cap); giver and recipient as one family choosing the figure together.
+- Suggested lane: g (hand cases; c if a study is wanted)
+- Status: open

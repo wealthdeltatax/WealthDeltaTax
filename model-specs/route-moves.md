@@ -1,6 +1,6 @@
 # Route moves: route changes, Route B payment, Route D events
 
-Brief 527g. Design only. Rules cite `project/WDT.md` by point; a case it does not settle is marked **[A*n*]** and listed in section 5 with the author's ruling (2026-12-27). One is still open (A16); there the text shows the recommendation.
+Brief 527g. Design only. Rules cite `project/WDT.md` by point; a case it does not settle is marked **[A*n*]** and listed in section 5 with the author's ruling (2026-12-27). All are ruled.
 
 ## 0. Conventions
 
@@ -38,10 +38,10 @@ Record 10 on C, professional value 12: bill F(12) - F(10) = 1.391, in cash.
 Shares already paid are gone (4.5) and stay with the fund whatever route the rest takes. Unsold ones count toward the cap at the lower of value when received and value at the refund (5.3). **[A6]** "Value at the refund" is the figure per share on the same submission: after a move to A, the professional one. Example: shares taken at 1.391 are now worth 1.2, and the owner, now on A, records a fall from 12 to 9. Owed 2.063; cap counts 1.2; floor allows 1.124; **refund 1.124, cash or units** (the A rules), where on C it would have been units only.
 
 ### 1.3 B → D
-4.4 allows any non-fungible asset to move to D at a window, settling when a price is realised. **[A2]** The entry declaration is treated as a soft reset: it is the new basis, the difference from the record is billed or refunded at once (4.6), a refund is in units (5.2), and it starts the death grace period (4.8).
+4.4 allows any non-fungible asset to move to D at a window, settling when a price is realised. **[A2]** The entry declaration is treated as a soft reset: it is the new basis, the difference from the record is billed or refunded on that assessment **[A16]**, a refund is in units (5.2), and it starts the death grace period (4.8).
 Record 10, professional value now 12, paid 1.324 (start 8).
 - Declares 10: nothing is due now; basis 10. The rise to 12 is taxed when a price is realised, with no interest (10.1).
-- Declares 12: bill 1.391, due at once; basis 12.
+- Declares 12: bill 1.391, due on that assessment; basis 12.
 - Declares 9: owed 0.672; the floor keeps 1.546, more than was paid, so **no refund**; basis 9.
 
 ### 1.4 D → B
@@ -75,7 +75,7 @@ Sold at 11.5 and the bill paid from the proceeds: net worth 10.109 against a rec
 ### 2.3 Lien
 - **Balance:** recorded on the assessment record; it reduces net worth (3.1). No bill or lien takes net worth below the threshold; the excess is written off (3.6).
 - **Refunds reduce it first,** from any route (5.1). **[A5]** The reduction is not limited by the cap or floor: it moves no money, and adds nothing to the cap.
-- **Due [A4]:** when a price for the asset is realised: sale, auction, hard reset (settled at the window's end for a sale, as A9), or death (from the estate, 3.10). Not at a soft reset or a route change, which produce no price. A sale of part pays the lien from the proceeds as far as they go. After a gift of the asset the lien stays the giver's debt and falls due then.
+- **Due [A4]:** when a price for the asset is realised: sale, auction or hard reset (settled at that window's end), or death (from the estate, 3.10). Not at a soft reset or a route change, which produce no price. A sale of part pays the lien from the proceeds as far as they go. After a gift of the asset the lien stays the giver's debt and falls due then.
 - **Interest [A3]:** at the fund's return, counted as part of the WDT bill, so left out of the change. At an illustrative 3% a lien of 1.391 is 1.433 a year later, and the 0.042 is neither a fall nor refunded.
 - **Money received** when a lien is paid counts toward the cap (5.3).
 
@@ -100,7 +100,7 @@ Example: assessed at 12, bill 1.391 on a lien; next window moves to D declaring 
 
 ## 3. Route D events (4.6, 4.7)
 
-D carries a basis (4.6). An event sets a value P; the change P - basis enters the whole net worth at that moment, at that year's rate schedule, and P becomes the basis. D needs no valuation each window: a basis can stand for years (3.7, 4.6). A sale is assessed at the end of the window in which it happens: the asset leaves the record, the price is recorded and price - basis is the change **[A9]**; what is delayed carries interest at the fund's return (3.7). A voluntary auction or hard reset is assessed the same way, at the window's end, whether the owner sells or keeps **[A10]**; this replaces "due at once" in 4.6 for them. **[A16] open:** soft resets too. Any lien is reduced before anything is paid out (5.1); then cap and floor (5.3, 5.4). A bill takes net worth no lower than the threshold (3.6). Bills can be paid in units (7.3).
+D carries a basis (4.6). An event sets a value P; the change P - basis enters the whole net worth on the next assessment, at the rate read at the window's end (3.7), and P becomes the basis. D needs no valuation each window: a basis can stand for years (3.7, 4.6). A sale is assessed at the end of the window in which it happens: the asset leaves the record, the price is recorded and price - basis is the change **[A9]**; what is delayed carries interest at the fund's return (3.7). A voluntary auction or hard reset is assessed the same way, at the window's end, whether the owner sells or keeps **[A10]**. A soft reset is a declaration made on assessment day **[A16]**. An auction can be held at any time of year: if the asset is kept, its figure is the new basis on the next assessment; if sold, the cash appears on the record as an asset on a route. So nothing short of death is billed before a window's end; this replaces "due at once" in 4.6. Any lien is reduced before anything is paid out (5.1); then cap and floor (5.3, 5.4). A bill takes net worth no lower than the threshold (3.6). Bills can be paid in units (7.3).
 
 **Examples:** basis 10, paid 1.324, start 8, no other holding.
 
@@ -109,7 +109,7 @@ D carries a basis (4.6). An event sets a value P; the change P - basis enters th
 | Sale | price | price - basis | window's end **[A9]** | cash or units |
 | Voluntary auction, hard reset **[A10]** | winning bid; no bid, nothing | bid - basis | window's end | cash or units |
 | Corrective auction | the bid **[A13]** | rise billed; a fall moves the basis only | window's end **[A11]** | none |
-| Soft reset | declared | declared - basis | window's end **[A16] open** | units only |
+| Soft reset | declared | declared - basis | window's end **[A16]** | units only |
 | Death, auctioned | winning bid; no bid, nothing | bid - basis | with the estate's tax (3.10) | cash or units |
 | Death, within grace | the reset figure (4.8) | none on this asset | - | - |
 
@@ -166,7 +166,7 @@ The model holds representative lines with a fixed share of each route (household
 | 4.6 | reset and death only; reset is a calendar rule; no sale or voluntary auction | section 3 |
 | 5.1 | `_route_tax`: a B or forced D lien is reduced only by its own route | any refund (2.3) |
 | 4.4, [A3] | `LB *= 1 + r_def` before `assess`, so lien interest enters the change and is partly refunded; central `r_def` is 0 | left out, if A3 is taken |
-| 4.6 | a window delays a D reset bill (516c) | window's end for auctions and hard resets (A10); soft resets open (A16) |
+| 4.6 | a window delays a D reset bill (516c) | window's end for every reset and auction (A10, A16) |
 | 4.7 | `declare`: with auctions on a high value is never moved down; with them off (`annual`) it moves down and refunds; no corrective no-bid | basis moves to a lower bid with no refund (3.3) |
 | 4.2 | - | a part of a holding may move (1.6) |
 | 4.8 | `death_waiver` default `none` | any reset within grace (3.5) |
@@ -190,16 +190,14 @@ No size below is measured.
 ### 4.3 Smallest build order
 Each is a lever, off by default, with off equal to today byte for byte.
 1. `lien_refunds_routes`: any refund first reduces the B and forced D liens.
-2. Nothing for D bills under windows: A10 and A11 put them at the window's end, as the code does. Soft resets wait for A16.
+2. Nothing for D bills under windows: A10 and A11 put them at the window's end, as the code does. Soft resets the same (A16).
 3. `route_b_to_d_share`: the share of B holdings moving to D each window; needs `route_d_timing reset`.
 4. `route_d_sale_share`: the share of D sold each year, billed at the window's end, and the same for B with a lien falling due.
 5. Later: A ↔ C and D → B with declarations; borrowing once the facility is designed.
 
 Item 1 is a fix, already in brief 534c. The rest is drafted as brief 536c. Items 3 and 4 need the line to carry value moving between routes with its basis, the one new mechanism.
 
-## 5. Questions and rulings (author, 2026-12-27)
-
-### 5.1 Ruled
+## 5. Rulings (author, 2026-12-27)
 
 | # | Question | Ruling |
 |---|---|---|
@@ -218,9 +216,4 @@ Item 1 is a fix, already in brief 534c. The rest is drafted as brief 536c. Items
 | A13 | Basis after a lower bid or no bid in a corrective auction? | Moved to the lower figure, with no refund: the cost of overstating. |
 | A14 | Gift of a D asset? | A reset at the figure the two sides agree. |
 | A15 | Does one part's price set the other parts'? | No; it prices that share only. |
-
-### 5.2 Open
-
-| # | Question | Options | Recommendation and why |
-|---|---|---|---|
-| A16 | Is a soft reset also assessed at the window's end? | **window's end**; at once, as 4.6 says now | Window's end: one rule for every event short of death, checked on assessment day (A10). Entry to D (A2) already happens there. |
+| A16 | When does a reset take effect? | A soft reset is a declaration on assessment day. A hard reset needs an auction, at any time of year; its figure is the basis on the next assessment, and a sale's cash appears there. |

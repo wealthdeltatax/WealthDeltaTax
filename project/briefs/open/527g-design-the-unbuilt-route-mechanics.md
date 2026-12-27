@@ -1,10 +1,10 @@
 # 527: Design route changes, Route B borrowing and Route D sales and auctions
 
-- **Status:** review; spec written, one question open
+- **Status:** review; spec written, rulings recorded
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
-- **Asks:** whether a soft reset is also assessed at the window's end (A16)
+- **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-27
 - **Depends on:** none
 - **Read:** `project/WDT.md` sections 3 to 5, 10 and 12; `project/WDT-attribution.md` 2.6; `model/model_v3/core/kernel.py` (`_route_tax`, `settle_B`, `settle_D`, `rebase`, `declare`, `annual`, `step_death`); `results/516c-code-against-design/report.md`; the three 516c entries in `project/brief-suggestions.md` (window delays a reset bill, liens reduced only by own route, a corrective auction can refund)
