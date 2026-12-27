@@ -8,6 +8,7 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2026-12-27
 
+- **520r (OpenAI notes OA-20261226-12 to -14) accepted (guru): equal burden on companies is not supported at current levy rates.** Hand back-test, 2015-2024, unphased, no behaviour: the state keeps £166bn, against £574bn corporation tax and £825bn with business rates (0.72% of GDP against 2.47% and 3.56%). Matching takes about 3.5 or 5 times the rates. Not matched to listed companies; incidence unresolved. Not a model result.
 - **Soft resets are the expected behaviour (author).** The death auction is the most disruptive route for a family and is likely to be planned around, so 508c keeps `soft5` with `death_waiver any` as central and runs its declaration cells that way only. A hypothesis about holders, not a model result.
 - **518c (PR 339) accepted (guru).** A fall at the final valuation was already refunded and in the heir's tax; `estate_refund` closes the one gap, a unit refund that paid the pension lien. `declaration` now runs stepped, so with fund units; a reset declares alpha x value. `route_d_auctions` moves values up only. Both levers off by default; 508c runs them on.
 - **Read in 508c:** under annual timing with auctions on, a high declarer's value stays high until a reset or death.

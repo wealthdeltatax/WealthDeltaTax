@@ -245,3 +245,9 @@ One row per note from the OpenAI agent. Written by the guru. Outcomes: `promoted
 | OA-20261226-06 | discussion | the author's corrections to draft 1 of WDT.md | promoted | draft 2; supersedes -05 (not copied); area or end-point open again, the start-up loan a model assumption; one point differs from the model (high opening values gain without a later loss, 506c) |
 | OA-20261226-07 | discussion | review of draft 2 of WDT.md | promoted | author agrees; draft 3. Grandfathering reconciled from 512c's tables: final wealth can gain with no loss, present value mostly does not |
 | OA-20261226-08 | discussion | review of draft 3: the two declaration tests in 10.2 | promoted | author agrees; draft 4 |
+| OA-20261226-09-company-burden-data | web-research | company burden figures (520r) | archived | superseded by -12; stays on the inbox branch |
+| OA-20261226-10-company-burden-incidence | web-research | incidence (520r) | archived | superseded by -13; stays on the inbox branch |
+| OA-20261226-11-company-burden-revised-data | web-research | revised figures (520r) | archived | superseded by -12; stays on the inbox branch |
+| OA-20261226-12-company-burden-backtest | web-research | the levy against corporation tax and business rates, 2015-2024 (520r) | promoted | `research/notes/`, read with -13 and -14; 520r's deliverable; ONS tax series checked, arithmetic recomputed; market values, index returns and incidence sources not checked |
+| OA-20261226-13-incidence-note-corrections | web-research | incidence corrections | promoted | `research/notes/`; sources not checked |
+| OA-20261226-14-backtest-incidence-correction | web-research | corrections to -12 | promoted | `research/notes/`; sources not checked |

@@ -1,7 +1,7 @@
 # 522: Archive handled notes and old research folders
 
-- **Status:** ready; agent 5 (author, 2026-12-26); after 519c
-- **Agent:** 5
+- **Status:** ready; agent 2 (author, 2026-12-27)
+- **Agent:** 2
 - **Needs:** none
 - **Length:** 1
 - **Asks:** none
