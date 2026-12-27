@@ -271,7 +271,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "6", name: "Agent 6", note: "508c (The new design, rerun in full), then 438c, 521c, 530c, 531c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 457r, 534c" },
-    { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 464c" }
+    { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 464c, 536c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
@@ -285,7 +285,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "514c", lane: "3", at: 0, len: 2, st: "hold", t: "What could make holders take units", needs: [{ id: "508c" }], why: "How many A and B holders take refunds in units moves the fund's safety a lot (507c, central a: 27.6% of paths reach tier 1 with none, 11.6% with half, none with all).", files: "results/514c-unit-takeup/; core/units.py, core/kernel.py, co…" },
     { id: "521c", lane: "6", at: 0, len: 3, st: "hold", t: "Who gains and who pays, by decile, on the new design", needs: [{ id: "508c" }], why: "One table per decile of what households pay and are relieved of against today, year by year, before any paper says who gains.", files: "results/521c-deciles/, a workflow named 521c-*. No model cha…" },
     { id: "525c", lane: "3", at: 0, len: 2, st: "hold", t: "The chart and the 3D explorer load 508c's results", needs: [{ id: "508c" }], why: "Both views show 508c's computed cells, and still show the studies they show now.", files: "results/508c-new-design/export/ (new), results/230c-dashboar…" },
-    { id: "527g", lane: "3", at: 0, len: 2, st: "ready", t: "Design route changes, Route B borrowing and Route D sales and auctions", needs: [], why: "A specification the code role can build from without asking, for the parts of WDT.md 4.2, 4.4 and 4.6 that section 12 lists as not built.", files: "model-specs/route-moves.md, project/progress/527g.md, projec…" },
+    { id: "527g", lane: "3", at: 0, len: 2, st: "review", t: "Design route changes, Route B borrowing and Route D sales and auctions", needs: [], why: "A specification the code role can build from without asking, for the parts of WDT.md 4.2, 4.4 and 4.6 that section 12 lists as not built.", files: "model-specs/route-moves.md, project/progress/527g.md, projec…" },
     { id: "528r", lane: "4", at: 0, len: 1, st: "ready", t: "Precedent for attribution", needs: [], why: "Show where the attribution rules have working precedent and where they are new, before they go into a paper.", files: "The note, project/progress/528r.md. Proposed references are…" },
     { id: "529w", lane: "5", at: 0, len: 3, st: "ready", t: "Outline the rebuilt papers and draft what the rerun cannot change", needs: [], why: "A plan for the new set of papers, with draft text for the parts that rest on rulings, so that after 508c only the results need writing.", files: "papers/rebuilt/, project/progress/529w.md, project/brief-sug…" },
     { id: "530c", lane: "6", at: 0, len: 1, st: "hold", t: "Guards and tooling tidy", needs: [{ id: "508c" }], why: "Silent settings are refused or recorded, and small tooling faults are gone.", files: "model/model_v3/, tests/, .github/workflows/, results/INDEX.m…" },
@@ -293,7 +293,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "532g", lane: "2", at: 0, len: 1, st: "ready", t: "Register and limitations tidy", needs: [], why: "The specs match the register and the runs they quote.", files: "model-specs/." },
     { id: "533r", lane: "4", at: 0, len: 1, st: "ready", t: "Split the I-T5d row and ingest its source check", needs: [], why: "I-T5d stops presenting two different measures as one range.", files: "data/input-register/, research/source-check/, the generated…" },
     { id: "534c", lane: "3", at: 0, len: 2, st: "hold", t: "Close four differences between the model and WDT.md", needs: [{ id: "508c" }], why: "The model follows the ruled design on the four points that 508c only labels.", files: "model/model_v3/core/, tests/model/model_v3/, project/WDT.md…" },
-    { id: "535r", lane: "4", at: 0, len: 2, st: "hold", t: "A systematic novelty review of the mechanisms", needs: [{ id: "529w" }], why: "The rebuilt papers claim no more originality than a search supports.", files: "research/notes/535r-novelty-review.md, references.bib throug…" }
+    { id: "535r", lane: "4", at: 0, len: 2, st: "hold", t: "A systematic novelty review of the mechanisms", needs: [{ id: "529w" }], why: "The rebuilt papers claim no more originality than a search supports.", files: "research/notes/535r-novelty-review.md, references.bib throug…" },
+    { id: "536c", lane: "G", at: 0, len: 2, st: "hold", t: "Build the route moves: B to D and Route D sales", needs: [{ id: "527g" }, { id: "534c" }], why: "The model carries the route moves that change aggregates (spec 4.2), each a lever, off by default.", files: "To be listed when released, with the brief-template.md check…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
