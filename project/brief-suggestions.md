@@ -344,3 +344,10 @@ Entry format, newest at the bottom:
 - Suggested lane: c (guru to brief)
 - Status: open
 
+
+### 508c: I1 check trips on rounding, and lien and units grow without bound on an extreme path
+- Found by: code / 508c, 2026-12-27
+- Where: `model/model_v3/runner/arm.py` `_check`; unit ledger under the 508c new-design arms
+- Problem: "I1 fails: the book's family value is not the class total, or its pension is not the pension balance" at 1,000 paths; the family tolerance ignores rounding in PL - PK. On the failing path PL is 1e10 to 1e13, unit price 1e11 to 2e12 and route values up to 1e31, which is worth a ruling apart from the check.
+- Suggested lane: c
+- Status: open
