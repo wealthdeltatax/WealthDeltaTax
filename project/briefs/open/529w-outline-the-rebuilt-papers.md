@@ -1,10 +1,10 @@
 # 529: Outline the rebuilt papers and draft what the rerun cannot change
 
-- **Status:** ready; agent 5 (author, 2026-12-27)
+- **Status:** author; outline and first drafts on `write/529w-outline-rebuilt-papers` await review
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
-- **Asks:** none
+- **Asks:** read the MECH and attribution drafts; keep or drop the register's disclosure discount and privacy premium (VAL 9)
 - **Author/date:** K. Ogata with the guru, 2026-12-27
 - **Depends on:** none
 - **Read:** `project/WDT.md`; `project/WDT-attribution.md`; `project/agents/reference/writing/style-guide.md` and `prose-rules.md`
@@ -13,7 +13,7 @@
 A plan for the new set of papers, with draft text for the parts that rest on rulings, so that after 508c only the results need writing.
 
 ## Decisions (author)
-The legacy papers are not used as a source and are not edited (26 and 27 December). No wealth or fund figure past year 100 is quoted (27 December).
+The legacy papers are not edited. Theory and argument may be drafted from them; where they differ from `WDT.md` or the attribution note, the rulings hold (author, 27 December). No wealth or fund figure past year 100 is quoted (27 December).
 
 ## Design
 In `papers/rebuilt/`:

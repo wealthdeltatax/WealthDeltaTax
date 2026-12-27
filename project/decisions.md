@@ -20,6 +20,8 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 - **Soft resets are the expected behaviour (author).** The death auction is the most disruptive route for a family and is likely to be planned around, so 508c keeps `soft5` with `death_waiver any` as central and runs its declaration cells that way only. A hypothesis about holders, not a model result.
 - **518c (PR 339) accepted (guru).** A fall at the final valuation was already refunded and in the heir's tax; `estate_refund` closes the one gap, a unit refund that paid the pension lien. `declaration` now runs stepped, so with fund units; a reset declares alpha x value. `route_d_auctions` moves values up only. Both levers off by default; 508c runs them on.
 - **Read in 508c:** under annual timing with auctions on, a high declarer's value stays high until a reset or death.
+- **Rebuilt papers (author, on 529w).** Split by subject. Theory and argument may be drafted from the legacy papers; where they differ from the rulings, the rulings hold.
+- **Standing design (author, on 529w).** Closure bonds, liens and the liquidity facility sit in one ring-fenced fund, to be defined by experts; the public valuation register is kept; the three-body corrective auction, the three chambers and the executive bodies stand. `WDT.md` 3.8, 4.7, 4.10, 4.12, 8.4.
 
 ## 2026-12-26
 
