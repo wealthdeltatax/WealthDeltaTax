@@ -25,14 +25,14 @@ research/          notes/ (NNNr derivations), scripts/, tables/, hypotheses/, mo
 results/           committed run and study outputs, one folder per study
 tests/             model/ (data, gate, model_v3, tools), website/ (cards, glossary, hooks, layout, nav, pages, retired), project/
 project/           agents/ (role guides + reference/), briefs/ (open/, done/; NNNx-slug, x = role letter), skills/ (.skill files
-                   for claude.ai), tools/ (check_agent_docs, to_markdown, path_refs, build_skills), restructure/ (the file move:
-                   map, proof, tripwire), housekeeping/; OVERVIEW.md, STATUS.md, START_HERE.md, decisions.md, WDT.md,
+                   for claude.ai), tools/ (check_agent_docs, to_markdown, path_refs, build_skills, move_tripwire),
+                   housekeeping/; OVERVIEW.md, STATUS.md, START_HERE.md, decisions.md, WDT.md,
                    brief-suggestions.md, lane-plan.html
 .github/workflows/ deploy.yml: Quarto build and GitHub Pages deploy on push to main
 .claude/skills/    the role skill stubs (source of the .skill files)
 archive/           retired unused files, kept under their old paths (211c); see archive/README.md
 ```
-The v1 and v2 models are removed (tag `legacy-models-2026-11`; restore with `git checkout legacy-models-2026-11 -- model_v2`). Old path to new path for every moved file: `project/restructure/file-layout-map.csv`.
+The v1 and v2 models are removed (tag `legacy-models-2026-11`; restore with `git checkout legacy-models-2026-11 -- model_v2`). Old path to new path for every moved file: `archive/project/restructure/file-layout-map.csv`.
 
 ## 3. Key concepts
 - Paper shortcodes (WP, MF, VAL, GOV, RATES ...) are defined in `website/registry/papers.yml` and `website/site/pages/Project-Map.md`.

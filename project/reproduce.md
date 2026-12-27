@@ -10,8 +10,8 @@ For a reader who has the repository and nothing else. It reproduces one stored r
 | numpy, pyyaml | `numpy==2.5.3 pyyaml==6.0.3` (the cell needs these two and nothing else; the drivers import yaml) | the `pins` input of `study-reusable.yml` |
 | for the tripwire and the model suites | `pytest==9.1.1 openpyxl==3.1.5` on top (the tripwire's pack step imports openpyxl; the workflows also pin `bibtexparser==1.4.3` for the paper tools) | `study-reusable.yml`, `model-checks.yml` (`PIP_PINS`) |
 | numerics flag | `NPY_DISABLE_CPU_FEATURES=X86_V4`, set by the script and by the tripwire if unset | `model/model_v3/numerics.py`; every workflow sets it |
-| system package, tripwire only | `poppler-utils` (`pdftotext`; `sudo apt-get install poppler-utils`); the cell does not need it | the pack step of `project/restructure/move_tripwire.py`; `study-reusable.yml` installs it |
-| git | a shallow clone is enough for the cell; the tripwire's pack step needs the full history (`git fetch --unshallow`) | `project/restructure/move_tripwire.py` |
+| system package, tripwire only | `poppler-utils` (`pdftotext`; `sudo apt-get install poppler-utils`); the cell does not need it | the pack step of `project/tools/move_tripwire.py`; `study-reusable.yml` installs it |
+| git | a shallow clone is enough for the cell; the tripwire's pack step needs the full history (`git fetch --unshallow`) | `project/tools/move_tripwire.py` |
 | data | all of it is in the repository: `data/input-register/inputs.json`, `data/jst/`, `data/country-packs/`, `data/wid/`, `data/rates/` (nothing is downloaded) | `data/` |
 | time | see "Last test" | |
 
@@ -94,4 +94,4 @@ reproduced: every measure is inside three standard errors
 
 The first attempt (run 48856066101) failed for the missing `yaml`; the cell has not been run with a smaller or larger `--paths`, and not on another operating system or CPU (the numerics flag is set, so the same numbers are expected on x86-64 and not claimed elsewhere).
 
-**The tripwire** (`project/restructure/move_tripwire.py`, a full-history clone): `inputs` 0.0 s and `legacy` 52 to 59 s pass in both attempts; the pack step stopped at the missing `openpyxl` (run 48856066101) and then at the missing `pdftotext` (run 48857724259); in run 48858717685 (commit 357adfd5), with `poppler-utils` installed, all four steps passed: `inputs` 0.0 s, `legacy` 51.2 s, `pack` 3.3 s, `evaluation` 16.4 s, `PASS: the tripwire holds` (about 1.5 minutes). The cell of that run gave the same numbers as the second run to the digit (86.0, 212.0, 1.0%, 17.5%, 19.0%), which is what the fixed seed and the numerics flag should give on the same runner type.
+**The tripwire** (`project/tools/move_tripwire.py`, a full-history clone): `inputs` 0.0 s and `legacy` 52 to 59 s pass in both attempts; the pack step stopped at the missing `openpyxl` (run 48856066101) and then at the missing `pdftotext` (run 48857724259); in run 48858717685 (commit 357adfd5), with `poppler-utils` installed, all four steps passed: `inputs` 0.0 s, `legacy` 51.2 s, `pack` 3.3 s, `evaluation` 16.4 s, `PASS: the tripwire holds` (about 1.5 minutes). The cell of that run gave the same numbers as the second run to the digit (86.0, 212.0, 1.0%, 17.5%, 19.0%), which is what the fixed seed and the numerics flag should give on the same runner type.

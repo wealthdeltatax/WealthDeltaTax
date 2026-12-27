@@ -3,4 +3,4 @@ project/agents/friction-log.md merge=union
 project/lane-plan.html linguist-generated=true
 model-specs/parameter-provenance.csv linguist-generated=true
 model-specs/parameter-provenance.md linguist-generated=true
-project/restructure/move-tripwire-baseline.json linguist-generated=true
+project/tools/move-tripwire-baseline.json linguist-generated=true
