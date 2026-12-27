@@ -1,6 +1,6 @@
 # 533: Split the I-T5d row and ingest its source check
 
-- **Status:** ready; agent 4 (author, 2026-12-27)
+- **Status:** done; PR 346 merged and retired 2026-12-28
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1

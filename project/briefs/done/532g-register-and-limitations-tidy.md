@@ -1,6 +1,6 @@
 # 532: Register and limitations tidy
 
-- **Status:** review; agent 2 (author, 2026-12-27)
+- **Status:** done; PR 345 merged and retired 2026-12-28
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
