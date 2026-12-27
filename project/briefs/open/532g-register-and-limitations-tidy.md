@@ -1,6 +1,6 @@
 # 532: Register and limitations tidy
 
-- **Status:** ready; agent 2 (author, 2026-12-27)
+- **Status:** review; agent 2 (author, 2026-12-27)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
