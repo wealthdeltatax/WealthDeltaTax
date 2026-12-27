@@ -23,6 +23,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 ## Runs started (not waited for; author reads them)
 
 ## Recently done
+- 2026-12-27: 524c (PR 342): the two views cannot read 508c unchanged; plan for 525c in results/524c-explorer-inputs/.
 - 2026-12-27: 520r retired (OpenAI notes: equal company burden not supported at current levy rates); 522r moved to agent 2.
 - 2026-12-27: 518c (PR 339, estate refunds, declared values, Route D auctions) merged and retired; 508c S2 is clear to start.
 - 2026-12-26: 519c (PR 338, end-point bills stop at the threshold; units in the records) merged and retired; 518c is clear to start (S1 waits for the author's answer).

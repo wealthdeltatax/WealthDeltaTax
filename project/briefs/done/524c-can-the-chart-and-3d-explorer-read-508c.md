@@ -1,6 +1,6 @@
 # 524: Can the chart and the 3D explorer read 508c's results
 
-- **Status:** ready; agent 4 (author, 2026-12-27)
+- **Status:** done; PR 342 merged and retired 2026-12-27
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1

@@ -2,7 +2,7 @@
 
 - **Status:** hold; agent 4 (author, 2026-12-27); after 524c and 508c
 - **Agent:** 4
-- **Needs:** 524c, 508c
+- **Needs:** 508c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-27
