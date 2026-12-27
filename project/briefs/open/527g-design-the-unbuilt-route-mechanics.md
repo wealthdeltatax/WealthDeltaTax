@@ -1,6 +1,6 @@
 # 527: Design route changes, Route B borrowing and Route D sales and auctions
 
-- **Status:** ready; agent 3 (author, 2026-12-27)
+- **Status:** review; spec written, rulings recorded
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2

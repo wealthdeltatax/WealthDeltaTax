@@ -8,6 +8,8 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2026-12-27
 
+- **Route moves (author, on 527g).** The new route's rules take the window's change; entering D is a soft reset; part of an asset may follow its own route. A lien carries the fund's return as part of the bill and falls due at any realised price or death.
+- **Route D (author, on 527g).** A sale is assessed at the window's end; D only needs no valuation each window. A corrective auction's lower bid moves the basis down with no refund. A gift is a reset at the agreed figure. Auctions and hard resets, sold or kept, are assessed at the window's end; a kept asset's bill may use Route B choices; a part's price prices that part only. A soft reset is made on assessment day, so nothing short of death is billed before a window's end (delayed reset bills are not a fault). Detail: `model-specs/route-moves.md` section 5.
 - **O7 and OD1 are retired (author).** The tolerant zone and declaration curve on 3.5% consumption; 506c and 512c replace them. Removal in 530c; stored run results stay.
 - **No wealth or fund figure past year 100 is quoted in the papers (author)** until a bound on wealth to GDP is designed.
 - **A systematic novelty review is wanted, low priority (author):** 535r, after the outline (529w).
