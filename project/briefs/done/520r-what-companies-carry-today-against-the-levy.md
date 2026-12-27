@@ -1,6 +1,6 @@
 # 520: What companies carry today, against the levy
 
-- **Status:** ready; agent 5 (author, 2026-12-26); after 522r
+- **Status:** done; retired 2026-12-27
 - **Agent:** 5
 - **Needs:** ~522r
 - **Length:** 2
