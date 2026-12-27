@@ -50,7 +50,7 @@ def test_a_huge_lien_passes_with_its_rounding_and_no_more():
         h = hook(pl, 2.0)
         h.PK, h.PG = np.array([pl - 1.0]), np.array([pl - 1.0])       # almost all of the lien is netted from the kernel's pension; PL - PK = 1 is netted from the units
         b = Book(0.01, 0.5, 2.0 - (h.PK[0] - h.PG[0]))
-        b._fam = 1.0 + k * np.spacing(pl)                              # classes 2, less the unit part of 1
+        b._fam = float(-(h.PL[0] - h.PK[0]) + k * np.spacing(pl))           # no non-pension classes: the family value is minus the unit part, about -1
         if ok:
             h._check(b)
         else:
