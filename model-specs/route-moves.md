@@ -120,7 +120,7 @@ A sale also makes any lien on the asset due (2.3).
 
 ### 3.2 Voluntary auction and hard reset
 One event: the owner asks, the auction sets the figure, whether or not they keep the asset (4.6). How a keeping owner takes it back is a valuation rule (4.11), not part of the calculation.
-- Bid 14, kept: bill **2.833**, with no sale proceeds; the owner finds it as in 2 **[A12]**.
+- Bid 14, kept: bill **2.833**, with no sale proceeds; the owner finds it as in section 2 **[A12]**.
 - Bid 7: owed 1.953, **1.115** allowed.
 - No bid: the asset is worth nothing (4.7). Owed 4.901; **1.324** refunded, all that was paid; basis 0.
 
@@ -156,14 +156,14 @@ The model holds representative lines with a fixed share of each route (household
 
 | Point | Code today (`kernel.py`) | Design says |
 |---|---|---|
-| 4.2 | route mix fixed for the run | 1 |
-| 4.4 | `sale`, `lien` or `income` for everyone; no loan, no move | 2 |
+| 4.2 | route mix fixed for the run | section 1 |
+| 4.4 | `sale`, `lien` or `income` for everyone; no loan, no move | section 2 |
 | 4.6 | reset and death only; reset is a calendar rule; no sale or voluntary auction | 3 |
-| 5.1 | `_route_tax`: a B or forced D lien is reduced only by its own route | the spec: any refund |
+| 5.1 | `_route_tax`: a B or forced D lien is reduced only by its own route | any refund (2.3) |
 | 4.4, [A3] | `LB *= 1 + r_def` before `assess`, so lien interest enters the change and is partly refunded; central `r_def` is 0 | left out, if A3 is taken |
-| 4.6 | a window delays a D reset bill (516c) | the spec: at once |
-| 4.7 | `declare`, `annual` with auctions off: the hazard lowers a value and refunds; no corrective no-bid | the spec: raises only |
-| 4.8 | `death_waiver` default `none` | the spec: any reset within grace |
+| 4.6 | a window delays a D reset bill (516c) | at once (section 3) |
+| 4.7 | `declare`, `annual` with auctions off: the hazard lowers a value and refunds; no corrective no-bid | raises only (3.3) |
+| 4.8 | `death_waiver` default `none` | any reset within grace (3.5) |
 | 4.6, 4.7 | `forced_lien`: a council option in the code, not in WDT.md | no rule here; death tax comes from the estate (3.10) |
 
 ### 4.2 Which change aggregates, and the holder rule each needs [model]

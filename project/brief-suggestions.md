@@ -93,3 +93,10 @@ Entry format, newest at the bottom:
 ### A systematic novelty review (OpenAI, 2026-12-18; OA-20261218-07)
 - Note, not a brief. The preliminary scan says: do not claim the mechanisms are new; the integrated, long-horizon framework with an explicit beneficiary measure may be distinctive; priority is not established. A systematic review (dynamic tax-reform coalitions, political-support microsimulation, beneficiary incidence over time, self-financing tax cuts, transfer offsets, sovereign wealth fund political sustainability) would be a research brief for the OpenAI agent. Status: open; not commissioned.
 - Status: parked (author commissions it; question 3 of 526g)
+
+### Lien interest enters the change in net worth
+- Found by: guru / 527g, 2026-12-27
+- Where: `core/kernel.py` (`step_year` accrues `LB` before `assess`)
+- Problem: with a lien rate above 0 the year's interest is a fall and is partly refunded. Whether it should be is question A3 of `model-specs/route-moves.md`; no effect at the central rate 0.
+- Suggested lane: c
+- Status: open
