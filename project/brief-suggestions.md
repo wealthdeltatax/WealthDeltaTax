@@ -93,3 +93,8 @@ Entry format, newest at the bottom:
 ### A systematic novelty review (OpenAI, 2026-12-18; OA-20261218-07)
 - Note, not a brief. The preliminary scan says: do not claim the mechanisms are new; the integrated, long-horizon framework with an explicit beneficiary measure may be distinctive; priority is not established. A systematic review (dynamic tax-reform coalitions, political-support microsimulation, beneficiary incidence over time, self-financing tax cuts, transfer offsets, sovereign wealth fund political sustainability) would be a research brief for the OpenAI agent. Status: open; not commissioned.
 - Status: parked (author commissions it; question 3 of 526g)
+
+### 529w's legacy line is overtaken (529w, 2026-12-27)
+- Found by: 529w S1. The brief says the legacy papers are not used as a source. On 27 December the author said they laid out much of the theory and mechanism design, and to look at them and at 013g.
+- Suggested: the guru updates 529w's Decisions, Design and S2 criteria once the author answers question 2 of `papers/rebuilt/outline.md`.
+- Status: open
