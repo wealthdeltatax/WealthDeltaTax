@@ -119,8 +119,8 @@ Declaring the high figure afresh every year does worse than this: tax is paid on
 | Route C and Route D auctions | no effect by default: declared values are true; `declaration` with `route_d_auctions on` makes Route D auctions act, upwards only (518c); Route C: no effect |
 | Route changes (4.2), Route B borrowing or move to D (4.4), Route D sale or auction (4.6) | not built |
 | Lien refunds (5.1) | a Route B or forced Route D lien is not reduced by refunds on other routes |
-| Threshold under end-point (3.6) | an ordinary bill can take net worth below it (519c) |
-| Units in net worth (7.6) | counted in tax, refunds and floor; left out of payer counts and wealth records (519c) |
+| Threshold under end-point (3.6) | with `settlement_floor` on, a bill stops at the threshold and the rest is written off (519c); with it off (the default), a bill can take net worth below it |
+| Units in net worth (7.6) | counted in tax, refunds, floor, payer counts and wealth records (519c); left out of the threshold's index and the refund claim |
 | Windows | only the timing of cash changes; Route D reset bills are delayed too and unit refunds are not; no interest is charged |
 | Fund reserve (6.2) | six times A is set by the study driver; the register default is three |
 | Selling what the fund receives (6.4) | the fund earns the market return and never sells shares |
