@@ -1,6 +1,6 @@
 # Rebuilt papers: outline
 
-**Brief 529w, stage 1, draft 2, 27 December 2026.** Split by subject (author, 27 December).
+**Brief 529w, draft 3, 27 December 2026.** Split by subject (author, 27 December).
 
 Three sources, in this order of authority:
 
@@ -21,8 +21,8 @@ Eight papers, and a ninth that can wait. Each WDT.md point has one home.
 | 3. VAL | How is wealth measured, and why declare honestly? | economists, valuers, administrators | now, results later |
 | 4. CORP | How are companies and controlled wealth treated? | lawyers, trustees, companies | now |
 | 5. FUND | Where does the money go, and can it pay for itself? | public finance | part waits on 508c |
-| 6. GOV | Who runs it, and what stops capture? | lawyers, policymakers | needs a ruling first |
-| 7. ADOPT | How could it be brought in and survive? | policymakers | needs a ruling first |
+| 6. GOV | Who runs it, and what stops capture? | lawyers, policymakers | now |
+| 7. ADOPT | How could it be brought in and survive? | policymakers | now |
 | 8. RES | What does the model show, who pays, and what would prove it wrong? | referees | waits on 508c, 521c |
 | 9. WIDER | What follows beyond the tax itself? | general, academic | later |
 
@@ -52,9 +52,9 @@ Eight papers, and a ninth that can wait. Each WDT.md point has one home.
 | 5 | Rates and threshold | 3.3, 3.4, 3.5, 3.6 | WP 3.3, 3.4 | R, L; A (3.4 after 508c; 3.6 watching near the threshold) |
 | 6 | Assessment windows | 3.7 | VAL 3 | R |
 | 7 | Valuation routes | 4.1, 4.2, 4.6, 4.7, 4.8 | VAL 2, 4, 6 | R, L; 527g |
-| 8 | Paying the bill | 4.3, 4.4, 4.5, 4.9, 4.10 | VAL 5.2, 13 | R; 527g; A (4.10) |
+| 8 | Paying the bill | 4.3, 4.4, 4.5, 4.9, 4.10 | VAL 5.2, 13 | R; 527g (the fund for liens, closure bonds and the facility is left to experts) |
 | 9 | Refunds | 5.1, 5.2, 5.3, 5.4 | WP 3.5 | R |
-| 10 | Closing a position: exit, bankruptcy, forfeiture, return | 3.8 | CLOSE 2 to 7 | L; A (question 1) |
+| 10 | Closing a position: exit, bankruptcy, forfeiture, return | 3.8 | CLOSE 2 to 7 | L, R (closure bonds stand) |
 | 11 | Objections, limits and further work | 11.1, 11.2 | WP 8, 9 | R, L; A |
 
 ### 3. VAL: measurement and declaration
@@ -65,8 +65,8 @@ Eight papers, and a ninth that can wait. Each WDT.md point has one home.
 | 2 | Why declare honestly: fungible assets | none | VAL 5, 7, VAL.A | L; 508c (declaration cells) |
 | 3 | Why declare honestly: other assets | none | VAL 6, 7 | L; 508c |
 | 4 | Professional valuation and the profession | 4.11 | VAL 10 | L; A |
-| 5 | The auction and its uses | none | VAL 11, GOV.B G | L; 527g; A (question 1) |
-| 6 | Administration, fraud and the register | none | VAL 9, 12 | L; A (question 1) |
+| 5 | The auction and its uses | none | VAL 11, GOV.B G | L, R (stands); 527g |
+| 6 | Administration, fraud and the register | none | VAL 9, 12 | L, R (register kept; the tax does not depend on it) |
 | 7 | Accepted residuals | 10.1, 10.2 | none | R; 508c (model figures in 10.2) |
 | A | Worked examples | none | VAL.B | recalculated on the current rules |
 
@@ -99,8 +99,8 @@ Eight papers, and a ninth that can wait. Each WDT.md point has one home.
 | § | Section | Points | From | Rests on |
 |---|---|---|---|---|
 | 1 | The standard, and designing against capture | none | GOV 1, 2, 4, GOV.A A, B | L |
-| 2 | The council and its levers | 8.1, 8.2, 8.3, 8.4 | GOV 3, 5, GOV.B A, C, D | R; A (8.1, question 1); 508c |
-| 3 | Executive bodies | none | GOV 6, GOV.B B | L; A |
+| 2 | The council and its levers | 8.1, 8.2, 8.3, 8.4 | GOV 3, 5, GOV.B A, C, D | R, L (the three chambers stand); 508c |
+| 3 | Executive bodies | none | GOV 6, GOV.B B | L, R (stand) |
 | 4 | Legal setting: the UK | none | JUR 1 | L |
 
 ### 7. ADOPT: bringing it in
@@ -108,7 +108,7 @@ Eight papers, and a ninth that can wait. Each WDT.md point has one home.
 | § | Section | Points | From | Rests on |
 |---|---|---|---|---|
 | 1 | Why wealth taxes fail politically | none | POL 2 to 4 | L |
-| 2 | What in the design answers that | none | POL 5 to 7 | L; A (follows GOV) |
+| 2 | What in the design answers that | none | POL 5 to 7 | L |
 | 3 | Pilot and launch | 9.5 | PHASE1, WP 7 | L; A |
 | 4 | First movers, modular adoption, leaving capital | none | FM, MOD, WP 7.3 | L |
 
@@ -158,11 +158,19 @@ Not carried into the new papers.
 | Liquidity facility inside the fund, secured credit (VAL 13) | A separate ring-fenced fund, still being designed (4.10) |
 | Entity tests for charities and trusts (CORP.A C, E) | Attribution by control (3.9, ATT) |
 
+## Author rulings, 27 December (not yet in WDT.md)
+
+- **Closure bonds, liens and the liquidity facility** sit in one ring-fenced fund, to be better defined by experts.
+- **The public valuation register** is kept. The WDT no longer needs it to function.
+- **The corrective auction** run by three Valuation Bodies stands.
+- **The three chambers and the executive bodies** stand.
+- **Drafting** may take theory and argument from the legacy papers.
+
+## Drafts
+
+- `mech.md`: MECH sections 1, 3, 4, 7, 8 and 9.
+- `corp.md`: CORP sections 4 to 7, and the open points of 9.
+
 ## For the author
 
-1. **Legacy design that the rulings do not mention.** Does each still stand? A one-line answer each is enough. Until then it is a gap.
-   - The closure bonds for exit, bankruptcy and death (CLOSE 5).
-   - The public valuation register, with a rate discount for disclosure and a premium for privacy (VAL 9). Point 2.2 keeps records private, so this looks replaced.
-   - The corrective auction run by three Valuation Bodies (VAL 11, GOV.B G). Point 4.7 does not say who triggers it.
-   - The three chambers and the executive bodies (GOV). This settles most of 8.1 and 8.4.
-2. **Drafting.** The brief says the legacy papers are not a source and every mechanism sentence traces to a point. For stage 2, may I draft theory and argument from them, keeping mechanism sentences traced to WDT.md? I recommend yes.
+The register's rate discount for disclosure and premium for privacy (VAL 9): kept with the register, or dropped? Until you say, VAL carries the register and leaves the rates as a gap.

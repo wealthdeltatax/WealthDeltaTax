@@ -98,3 +98,9 @@ Entry format, newest at the bottom:
 - Found by: 529w S1. The brief says the legacy papers are not used as a source. On 27 December the author said they laid out much of the theory and mechanism design, and to look at them and at 013g.
 - Suggested: the guru updates 529w's Decisions, Design and S2 criteria once the author answers question 2 of `papers/rebuilt/outline.md`.
 - Status: open
+
+### Five rulings of 27 December to put into WDT.md (529w)
+- Found by: the author's answers to `papers/rebuilt/outline.md` draft 2.
+- Rulings, in the author's words or close: (a) "for now we lump the closure bond, liens and liquidity facilty into the same ringfenced fund, to be better defined by experts"; (b) the public valuation register "is still good, but no longer necessary for the WDT to function, keep it in"; (c) the corrective auction run by three Valuation Bodies (legacy VAL 11, GOV.B G): yes; (d) the three chambers and executive bodies: yes; (e) theory and argument may be drafted from the legacy papers.
+- Suggested: the guru records them in `decisions.md` and adds them to `WDT.md` (3.8, 4.7, 4.10, 8.1, 8.4), so that drafted sentences can trace to a point.
+- Status: open
