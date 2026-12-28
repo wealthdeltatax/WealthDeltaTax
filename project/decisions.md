@@ -8,6 +8,7 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2026-12-28
 
+- **Path slices (author).** Investigate and apply splitting each study cell across the runner's four cores: 541c (go or no-go), then 542c. Neither touches 508c.
 - **Coarse-to-fine (author, on 538c S1, before 508c's rows were read).** Option B; the lever thresholds of the report's section 5; tails from every arm's worst six on ten seeds. The automated driver waits for the 508c backtest.
 - **Council target (author).** Measure what reading the other paths' medians does (539c) before changing anything.
 - **Speedups (author).** Plan their application: 540c.
