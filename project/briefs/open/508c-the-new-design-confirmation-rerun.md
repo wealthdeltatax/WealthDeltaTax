@@ -1,8 +1,8 @@
 # 508: The new design, rerun in full
 
-- **Status:** ready; agent 6 (author, 2026-12-26); S1 done, S2 next
+- **Status:** ready; agent 6 (author, 2026-12-28); first core run finishing; S3 next: fix the failed cells, then rerun in full on the faster code
 - **Agent:** 6
-- **Needs:** none
+- **Needs:** ~540c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-25
@@ -56,12 +56,18 @@ This brief replaces S1's plan where they differ (the plan predates 518c and 519c
 Add the missing columns of `results/524c-explorer-inputs/report.md` section 1 (branch `code/524-explorer-inputs`, PR 342) to all blocks, core included, in the driver's `work()`, with `E.KEYS` or `E.OWN` entries. No model change: leave out any that needs one and say so. On one cell, check that the existing numbers are unchanged and the new columns are filled. Push without starting a run; **the author cancels core run 52107826233 and restarts it.**
 
 ## Touches
-`results/508c-new-design/`, a workflow named `508c-*`. No model change.
+`results/508c-new-design/`, a workflow named `508c-*`. No model change beyond the fixes the author agreed (the I1 check and restart) and those of S3 point 2.
 
 ## Stages and session budget
 - S1: plan and cost. Done.
 - S2: merge `main` into `code/508-new-design`, write the driver, time and test one cell, then the runs. That first cell has declaration with all the new-arm levers together; stop and report if it is refused or wrong. Push.
-- S3: report, pull request.
+- S3 (author, 2026-12-28), replaces "central, tails" after the first core run:
+  1. Let core run 52176463481 finish; start no central or tails from it. Commit its rows as `rows-core-first.csv`.
+  2. Diagnose every failed cell (I1) and fix the cause, not only the check. A fix that leaves every passing cell's numbers as they were goes ahead. One that adds a rule or bound to the model, or moves passing cells, stops for the author first. Test each fix.
+  3. After 540c is merged, merge `main`, so both speedups and the fix are in one commit.
+  4. Rerun core, central and tails in full from that commit (tag as before). Tails: the union of the worst six scenarios of the area and of the end-point arm, both arms, 489c's new seeds (538c's ruling, applied here by the guru).
+  5. Compare every rerun core cell-seed with `rows-core-first.csv`: identical apart from what the fix moves, each difference listed.
+- S4: report, pull request.
 
 Cost, scaled from S1's plan (rough): 28 central cells instead of 21, about 235 runner-hours in all.
 

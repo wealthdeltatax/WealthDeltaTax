@@ -1,6 +1,6 @@
 # 539: What the council's target does by reading the other paths
 
-- **Status:** ready; agent 2 (author, 2026-12-28); runs wait until 508c's are done
+- **Status:** ready; agent 2 (author, 2026-12-28); runs wait until 508c's full rerun is done
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2

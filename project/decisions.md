@@ -8,6 +8,8 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2026-12-28
 
+- **508c is fixed and rerun in full (author).** The speedups (537c, 540c) are evaluated and applied to 508c, a full rerun accepted if needed, and its failed cells are checked, fixed and rerun. Replaces "508c runs unchanged, as the baseline"; the first core run is kept as the comparison. Order: 540c's proof, then 508c's rerun, then the runs of 539c and 541c.
+- **Path slices (author).** Investigate and apply splitting each study cell across the runner's four cores: 541c (go or no-go), then 542c. Neither touches 508c.
 - **Coarse-to-fine (author, on 538c S1, before 508c's rows were read).** Option B; the lever thresholds of the report's section 5; tails from every arm's worst six on ten seeds. The automated driver waits for the 508c backtest.
 - **Council target (author).** Measure what reading the other paths' medians does (539c) before changing anything.
 - **Speedups (author).** Plan their application: 540c.

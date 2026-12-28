@@ -1,7 +1,7 @@
 # 540: Apply the speedups
 
-- **Status:** ready; agent 3 (author, 2026-12-28); runs wait until 508c's are done
-- **Agent:** 3
+- **Status:** ready; agent 4 (author, 2026-12-28); S1 code and proof driver on `code/540-speedups`; the proof runs now, ahead of 508c's rerun
+- **Agent:** 4
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none
@@ -19,7 +19,7 @@ The next full study costs a fraction of 508c's runner time, with the same number
 4. **Sizing.** From measured seconds and memory, say the jobs, cells per job and timeouts a full rerun needs, and what that costs in runner-hours and clock time. Put it where the next study driver will be copied from.
 
 ## Touches
-`model/model_v3/`, `tests/model/model_v3/`, `results/540c-speedups/`, a workflow named `540c-*`, `project/progress/540c.md`.
+`model/model_v3/`, `tests/model/model_v3/`, `results/540c-speedups/`, `project/github/study-caller.yml.template` (point 4 only), a workflow named `540c-*`, `project/progress/540c.md`.
 
 ## Stages and session budget
 - S1: points 1 and 2, on `code/537-walk-cost`. Push.
@@ -32,7 +32,7 @@ Identical outputs for every cell listed, apart from any point 2 corrects, shown 
 `standard-checks` and `timing-check`.
 
 ## Out of scope
-508c's branch and runs; coarse-to-fine (538c); the council target (539c). Merging before 508c is merged.
+508c's branch and runs; coarse-to-fine (538c); the council target (539c). (2026-12-28: the pull request merges as soon as the proof passes; 508c's rerun waits for it.)
 
 ## Open questions
 None.
