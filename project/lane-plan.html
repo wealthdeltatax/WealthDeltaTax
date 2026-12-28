@@ -264,8 +264,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "538c (Run future studies coarse first, then refi…)" },
-    { id: "3", name: "Agent 3", note: "537c (Make the new-design walk cheaper before th…), then 514c, 525c, 534c, 536c" },
+    { id: "2", name: "Agent 2", note: "538c (Run future studies coarse first, then refi…), then 539c" },
+    { id: "3", name: "Agent 3", note: "537c (Make the new-design walk cheaper before th…), then 540c, 514c, 525c, 534c, 536c" },
     { id: "4", name: "Agent 4", note: "535r (A systematic novelty review of the mechani…)" },
     { id: "5", name: "Agent 5", note: "529w (Outline the rebuilt papers and draft what…)" },
     { id: "6", name: "Agent 6", note: "508c (The new design, rerun in full), then 438c, 521c, 530c, 531c" },
@@ -288,11 +288,13 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "529w", lane: "5", at: 0, len: 3, st: "ready", t: "Outline the rebuilt papers and draft what the rerun cannot change", needs: [], why: "A plan for the new set of papers, with draft text for the parts that rest on rulings, so that after 508c only the results need writing.", files: "papers/rebuilt/, project/progress/529w.md, project/brief-sug…" },
     { id: "530c", lane: "6", at: 0, len: 1, st: "hold", t: "Guards and tooling tidy", needs: [{ id: "508c" }], why: "Silent settings are refused or recorded, and small tooling faults are gone.", files: "model/model_v3/, tests/, .github/workflows/, results/INDEX.m…" },
     { id: "531c", lane: "6", at: 0, len: 1, st: "hold", t: "Split the runner and the waterfall so lever briefs stop colliding", needs: [{ id: "508c" }, { id: "530c", soft: true }], why: "A new lever adds a module and one line, not an edit to the same lines of `runner.py` and `core/waterfall.py`.", files: "model/model_v3/runner/, core/waterfall.py, model-specs/archi…" },
-    { id: "534c", lane: "3", at: 0, len: 2, st: "hold", t: "Close four differences between the model and WDT.md", needs: [{ id: "508c" }], why: "The model follows the ruled design on the four points that 508c only labels.", files: "model/model_v3/core/, tests/model/model_v3/, project/WDT.md…" },
+    { id: "534c", lane: "3", at: 0, len: 2, st: "hold", t: "Close four differences between the model and WDT.md", needs: [{ id: "508c" }, { id: "540c", soft: true }], why: "The model follows the ruled design on the four points that 508c only labels.", files: "model/model_v3/core/, tests/model/model_v3/, project/WDT.md…" },
     { id: "535r", lane: "4", at: 0, len: 2, st: "ready", t: "A systematic novelty review of the mechanisms", needs: [], why: "The rebuilt papers claim no more originality than a search supports.", files: "research/notes/535r-novelty-review.md, references.bib throug…" },
     { id: "536c", lane: "3", at: 0, len: 2, st: "hold", t: "Build the route moves: B to D and Route D sales", needs: [{ id: "534c" }], why: "The model carries the route moves that change aggregates (spec 4.2), each a lever, off by default.", files: "To be listed when released, with the brief-template.md check…" },
     { id: "537c", lane: "3", at: 0, len: 2, st: "ready", t: "Make the new-design walk cheaper before the next full rerun", needs: [], why: "A full rerun of the new design costs much less.", files: "model/model_v3/, tests/model/model_v3/, results/537c-walk-co…" },
-    { id: "538c", lane: "2", at: 0, len: 2, st: "ready", t: "Run future studies coarse first, then refine", needs: [], why: "508c's data will be produced again whenever assumptions or sources change.", files: "results/538c-coarse-to-fine/, project/progress/538c.md, proj…" }
+    { id: "538c", lane: "2", at: 0, len: 2, st: "ready", t: "Run future studies coarse first, then refine", needs: [], why: "508c's data will be produced again whenever assumptions or sources change.", files: "results/538c-coarse-to-fine/, project/progress/538c.md, proj…" },
+    { id: "539c", lane: "2", at: 0, len: 2, st: "ready", t: "What the council's target does by reading the other paths", needs: [], why: "Know how far published figures rest on the council seeing what no council could.", files: "results/539c-council-reads/, a workflow named 539c-*, projec…" },
+    { id: "540c", lane: "3", at: 0, len: 2, st: "ready", t: "Apply the speedups", needs: [], why: "The next full study costs a fraction of 508c's runner time, with the same numbers.", files: "model/model_v3/, tests/model/model_v3/, results/540c-speedup…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
