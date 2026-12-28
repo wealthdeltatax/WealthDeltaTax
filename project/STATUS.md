@@ -11,8 +11,8 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 538c (Run future studies coarse first, then refi…) | 539c |
-| Agent 3 | 540c (Apply the speedups) | 514c, then 525c, 534c, 536c |
-| Agent 4 | free |  |
+| Agent 3 | 541c (Can a study cell be split across a runner'…) | 514c, then 525c, 534c, 536c |
+| Agent 4 | 540c (Apply the speedups) |  |
 | Agent 5 | 529w (Outline the rebuilt papers and draft what…) |  |
 | Agent 6 | 508c (The new design, rerun in full) | 438c, then 521c, 530c, 531c |
 | OpenAI agent (notes only) | free |  |
