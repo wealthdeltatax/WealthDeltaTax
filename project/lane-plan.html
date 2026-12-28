@@ -270,8 +270,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "5", name: "Agent 5", note: "529w (Outline the rebuilt papers and draft what…)" },
     { id: "6", name: "Agent 6", note: "508c (The new design, rerun in full), then 438c, 521c, 530c, 531c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 457r, 534c" },
-    { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 464c" }
+    { id: "E", name: "You · decisions", note: "decisions for 457r, 534c, 541c" },
+    { id: "G", name: "Held", note: "541c (Can a study cell be split across a runner'…), then 417c, 464c, 542c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
@@ -294,7 +294,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "537c", lane: "3", at: 0, len: 2, st: "ready", t: "Make the new-design walk cheaper before the next full rerun", needs: [], why: "A full rerun of the new design costs much less.", files: "model/model_v3/, tests/model/model_v3/, results/537c-walk-co…" },
     { id: "538c", lane: "2", at: 0, len: 2, st: "ready", t: "Run future studies coarse first, then refine", needs: [], why: "508c's data will be produced again whenever assumptions or sources change.", files: "results/538c-coarse-to-fine/, project/progress/538c.md, proj…" },
     { id: "539c", lane: "2", at: 0, len: 2, st: "ready", t: "What the council's target does by reading the other paths", needs: [], why: "Know how far published figures rest on the council seeing what no council could.", files: "results/539c-council-reads/, a workflow named 539c-*, projec…" },
-    { id: "540c", lane: "3", at: 0, len: 2, st: "ready", t: "Apply the speedups", needs: [], why: "The next full study costs a fraction of 508c's runner time, with the same numbers.", files: "model/model_v3/, tests/model/model_v3/, results/540c-speedup…" }
+    { id: "540c", lane: "3", at: 0, len: 2, st: "ready", t: "Apply the speedups", needs: [], why: "The next full study costs a fraction of 508c's runner time, with the same numbers.", files: "model/model_v3/, tests/model/model_v3/, results/540c-speedup…" },
+    { id: "541c", lane: "G", at: 0, len: 2, st: "unassigned", t: "Can a study cell be split across a runner's four cores?", needs: [{ id: "540c", soft: true }], why: "Know whether one cell-seed can run as path slices on all four cores with exactly today's numbers, and what that saves.", files: "results/541c-path-slices/, .github/workflows/541c-path-slice…" },
+    { id: "542c", lane: "G", at: 0, len: 2, st: "hold", t: "Run study cells in path slices", needs: [{ id: "541c" }, { id: "540c", soft: true }], why: "The next full study costs less runner time and clock time, with today's numbers.", files: "results/484c-pilot/engine.py, model/model_v3/ (only what 541…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -425,7 +427,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
     {"id": "457r", "t": "457r: Source confirmation, the remainder", "tag": "decision", "when": "Needed for 457r", "why": "", "steps": [], "qs": ["the files in research/drop (list: WANTED.csv)"], "bar": "457r"},
-    {"id": "534c", "t": "534c: Close four differences between the model a…", "tag": "decision", "when": "Needed for 534c", "why": "The model follows the ruled design on the four points that 508c only labels.", "steps": [], "qs": ["these can change figures of 508c: rerun any of its cells after the fix, or keep 508c as labelled"], "bar": "534c"}
+    {"id": "534c", "t": "534c: Close four differences between the model a…", "tag": "decision", "when": "Needed for 534c", "why": "The model follows the ruled design on the four points that 508c only labels.", "steps": [], "qs": ["these can change figures of 508c: rerun any of its cells after the fix, or keep 508c as labelled"], "bar": "534c"},
+    {"id": "541c", "t": "541c: Can a study cell be split across a runner'…", "tag": "decision", "when": "Needed for 541c", "why": "Know whether one cell-seed can run as path slices on all four cores with exactly today's numbers, and what that saves.", "steps": [], "qs": ["name an agent", "keep or change the 1.5 times bar under Acceptance"], "bar": "541c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};
