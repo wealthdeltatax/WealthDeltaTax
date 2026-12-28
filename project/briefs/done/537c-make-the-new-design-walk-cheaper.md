@@ -1,6 +1,6 @@
 # 537: Make the new-design walk cheaper before the next full rerun
 
-- **Status:** ready; agent 3 (author, 2026-12-28); merge after 508c is merged
+- **Status:** done; PR 348 merged and retired 2026-12-28
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 1

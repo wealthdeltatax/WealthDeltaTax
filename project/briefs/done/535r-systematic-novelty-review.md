@@ -1,6 +1,6 @@
 # 535: A systematic novelty review of the mechanisms
 
-- **Status:** ready; agent 4 (author, 2026-12-28)
+- **Status:** done; PR 347 merged and retired 2026-12-28
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2
