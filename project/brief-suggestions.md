@@ -102,3 +102,11 @@ Entry format, newest at the bottom:
 ### 533r: `source_check_453.py` recipe text still says the share is I-T5d
 - Where: `project/tools/source_check_453.py`, the I-T5f recipe string ("share to income over 125,140, I-T5d; not held").
 - Problem: since 533r, I-T5d holds only the top-5,000 share; the 52% is HMRC 2024-25 (ST6). Text only; no number changes.
+
+### The council's T2 target reads the other paths of its run
+- Found by: code / 538c S1, 2026-12-28
+- Where: `core/council_policy.py` `see` (the median return and median GDP growth of year t over the run's paths); `core/fund_gap.py` `rates` takes the same kind of median
+- Problem: one path's council acts on what happens in the other simulated paths, which no council could see. A path's record therefore depends on the number and choice of paths in its run (8 paths against 4 and 4: 14 and 15 of 30 per-path columns differ; 0 with the medians held, `results/538c-coarse-to-fine/additive.py`), so runs below a seed's 1,000 paths cannot be added up. The effect at 1,000 paths was not measured.
+- To check: what the council should read (the path's own history, or a fixed reference), and how far published T2 figures move.
+- Suggested lane: c
+- Status: open
