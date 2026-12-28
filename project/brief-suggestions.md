@@ -105,7 +105,7 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/runner/arm.py` `_check`; unit ledger under the 508c new-design arms
 - Problem: "I1 fails: the book's family value is not the class total, or its pension is not the pension balance" at 1,000 paths; the family tolerance ignores rounding in PL - PK. On the failing path PL is 1e10 to 1e13, unit price 1e11 to 2e12 and route values up to 1e31, which is worth a ruling apart from the check.
 - Suggested lane: c
-- Status: open
+- Status: open (fixed on code/508-new-design, 2026-12-28: rounding repair and the lien cap of WDT 3.6; effect on earlier studies not checked)
 
 ### 508c: the class floor's restart revalues a wiped line's stale verified-tranche units
 - Found by: code / 508c, 2026-12-27
@@ -117,3 +117,10 @@ Entry format, newest at the bottom:
 - Where: `project/tools/source_check_453.py`, the I-T5f recipe string ("share to income over 125,140, I-T5d; not held").
 - Problem: since 533r, I-T5d holds only the top-5,000 share; the 52% is HMRC 2024-25 (ST6). Text only; no number changes.
 - 2026-12-28, code (537c), for the guru: the batched walk (`revenue._walk_batched`, default up to 150 paths when the fund does not step the walk) drops every change to the share tranches: `_putv` returns a 2-D array unchanged. So under `refund_cap_shares=lower` it gives other numbers than the phase-by-phase walk (20 paths, the 510c smoke entry, main `db0bd8d`: `WDT_PHASE_BATCH=0` and `1` outputs differ; with `received` they are identical). 537c leaves it as it is. The 508c study cell walks unbatched. A fix: write per-line 2-D arrays back, with a batched-equals-unbatched test.
+
+### 508c: Route B and D liens are capped at the threshold only when collected
+- Found by: code / 508c, 2026-12-28
+- Where: `core/kernel.py` `LB`, `LD`; `runner/arm.py` `settle`
+- Problem: 508c caps the pension lien at the threshold each year (WDT 3.6). Route B and forced Route D liens still grow until a death or the horizon, where collection stops at the threshold. `settle`'s room also leaves out fund units, which the yearly cap counts.
+- Suggested lane: c
+- Status: open
