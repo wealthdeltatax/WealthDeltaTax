@@ -39,7 +39,7 @@ def check(h, book):
     if h.c is None:                                                                              # 508c: restate what is rounding, and only on the lines refused
         moved(h, h.q)
         room, fam = ROUND * np.spacing(np.maximum(h.big, 1e-300)), book.family_true()
-        a, b = bad & (fg <= room) & (fam > 0) & (N > 0), pbad & (pg <= room)
+        a, b = bad & (fg <= room) & (fam != 0), pbad & (pg <= room)             # the total may be 0 or a little below it: a line with no classes left, its lien parts differing by a spacing (prices 0 or of the other sign, as `settle` leaves them)
         if np.any(a):
             h._scale(book, np.where(a, N / np.where(a, fam, 1.0), 1.0))
         if np.any(b):

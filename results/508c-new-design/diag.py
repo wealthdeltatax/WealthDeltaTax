@@ -58,8 +58,35 @@ def check(h, book, _o=booking.check):
 
 
 hh.household_step, arm.HouseholdHook._check = step, check
+FIRST = []
+
+
+def watch(name):
+    o = getattr(arm.HouseholdHook, name)
+
+    def run(self, *a, **k):
+        before = None if FIRST or not hasattr(self, 'q') else {n: np.array(v, float) for n, v in self.q.items()}
+        out = o(self, *a, **k)
+        if not FIRST:
+            q = out if name == '_pay' else out[0] if name == '_year' else self.q
+            v = np.asarray(q['net_financial'], float)
+            if np.nanmin(v) < -1e6:
+                i = int(np.nanargmin(v))
+                arg = a[0] if name == '_pay' else (before or {})
+                rec = dict(op=name, year=int(self.book.t), line=i, after={n: at(x, i) for n, x in q.items()}, before=None if before is None else {n: at(x, i) for n, x in before.items()},
+                           given={n: at(x, i) for n, x in arg.items()} if isinstance(arg, dict) else None, T=at(a[1], i) if name == '_pay' else None, val=at(a[1], i) if name == 'redeem' else None,
+                           inc=at(a[1], i) if name == '_year' and np.ndim(a[1]) else None, sav=at(a[2], i) if name == '_year' and np.ndim(a[2]) == 1 else None,
+                           scale=None if getattr(self, 'scale', None) is None else [at(x, i) for x in self.scale], PL=at(self.PL, i), PK=at(self.PK, i), U=at(self.book.U, i), price=at(self.book.price, i), fam=at(self.book.family_true(), i))
+                FIRST.append(rec)
+                print('FIRST', json.dumps(rec), flush=True)
+        return out
+    setattr(arm.HouseholdHook, name, run)
+
+
+for name in ('_year', '_pay', 'redeem', 'settle', 'reconcile', 'pre', 'post'):
+    watch(name)
 c = dict(next(c for c in g['core_cells']() if c['cell'] == cell), seed=int(seed), n=1000)
 _, row, _, err = E.work((0, c))
-result = dict(cell=cell, seed=seed, completed=row is not None, floor_written_off_bn_p50=row.get('floor_written_off_bn_p50') if row else None, seen=SEEN[:3], error=None if row else err.strip()[-600:])
+result = dict(cell=cell, seed=seed, completed=row is not None, floor_written_off_bn_p50=row.get('floor_written_off_bn_p50') if row else None, seen=SEEN[:3], first=FIRST, error=None if row else err.strip()[-600:])
 (out / 'diag.json').write_text(json.dumps(result))
 print('DIAG', json.dumps(result), flush=True)

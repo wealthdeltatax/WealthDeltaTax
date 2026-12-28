@@ -73,3 +73,15 @@ def test_a_refused_line_within_the_rounding_of_the_amounts_moved_is_restated_and
         else:
             with pytest.raises(ValueError, match='I1 fails'):
                 h._check(b)
+
+
+def test_508c_a_rounding_residue_around_zero_is_restated_to_the_class_total_of_either_sign():
+    """A line with no classes left whose lien parts differ by one spacing: the total is 0 or just below it, and the units' value is rounding noise above it."""
+    for total in (0.0, -2.44140625e-4):
+        h = hook(-total, 2.0)
+        h.q['net_financial'] = np.array([0.0])
+        b = Book(1.0, 1.0, 2.0)
+        b.R = {'A': {'f': np.array([1.0]), 'V': np.array([8e-5])}}
+        h.big = np.array([1.2e12])
+        h._check(b)
+        assert np.isclose(b.family_true()[0], total, atol=1e-18)
