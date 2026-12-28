@@ -1,6 +1,6 @@
 # 538: Run future studies coarse first, then refine
 
-- **Status:** ready; agent 2 (author, 2026-12-28)
+- **Status:** ready; agent 2 (author, 2026-12-28); S1 on `code/538-coarse-to-fine`, thresholds ruled, S2 after 508c
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
@@ -15,6 +15,8 @@
 ## Decisions (author, 2026-12-28)
 508c runs unchanged, as the baseline. Nothing here edits or stops it.
 
+Ruled on S1's report section 5, before 508c's rows were read: **option B** for the core cells; its thresholds for when a lever moves the result; tails from the worst six of every arm, ten seeds each. **No automated driver yet:** S2 is the backtest on 508c, and a driver only if the author asks after it.
+
 ## Design
 1. **Levels.** Say what coarse and fine mean on each axis: paths, seeds, scenarios, lever values. Every level adds to the one before; nothing is run twice.
 2. **What refines.** Rules fixed before a run: near a decision boundary, a difference from the comparator above a stated size (compare cells on the same seed), seeds that disagree, any rare outcome. A list of cells always run in full. Tails chosen from every arm.
@@ -27,7 +29,7 @@
 
 ## Stages and session budget
 - S1: seed spread and backtest on 488c and 489c; proposed levels and thresholds. Push and stop for the author to rule on the thresholds.
-- S2: after 508c, the backtest on it; then the driver for coarse-to-fine runs, with a smallest case.
+- S2: after 508c, the backtest on it with the ruled rules unchanged. Report, pull request.
 
 ## Acceptance criteria
 Thresholds are written before the 508c backtest is read. Every claim of a saving shows what would have been missed.
