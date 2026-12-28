@@ -1,10 +1,10 @@
 # 541: Can a study cell be split across a runner's four cores?
 
-- **Status:** unassigned; local work can start; Actions runs wait until 508c's are done and PR 348 has merged
-- **Agent:** none
+- **Status:** ready; agent 3 (author, 2026-12-28); S1 on `code/541-path-slices`; Actions runs wait until 508c's full rerun is done
+- **Agent:** 3
 - **Needs:** ~540c
 - **Length:** 2
-- **Asks:** name an agent; keep or change the 1.5 times bar under Acceptance
+- **Asks:** keep or change the 1.5 times bar under Acceptance
 - **Author/date:** K. Ogata with the guru, 2026-12-28
 - **Depends on:** 537c (PR 348) for the timings; 540c for its two-worker figures (S2)
 - **Read:** `results/484c-pilot/engine.py` (`work`); `results/292c-headline/run.py` (`run_cell`); `model/model_v3/core/council_policy.py` (`see`); `results/539c-council-reads/reads.md` on `code/539-council-reads`; `results/508c-new-design/run.py` on `code/508-new-design`; `project/progress/540c.md` on `code/540-speedups`
