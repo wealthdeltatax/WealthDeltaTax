@@ -164,8 +164,7 @@ class HouseholdHook:
         dead = np.abs(N0) <= 1e-7                                                                  # the class floor (127c): a line whose units are all 0 cannot carry any flow (units grow multiplicatively), so it stays at 0; a line with negative wealth keeps its units. 241c: 'all 0' is within the cap's own tolerance (1e-7, as _check): a cap leaves dust of 1e-12 to 1e-7, whose noise the year's saving reinflates (1e8 fold) or whose sign it cannot cross
         self.wo = np.where(dead, self.PL - self.PK, 0.0)                                                      # a lien on a line with no units left is written off: the ledger reports it (132c)
         N1, self.PL = N1 - (self.PL - self.PK), self.PL - self.wo
-        if book.lien_refunds and book.refund_units:                                                # 507c: what a unit refund may pay off this year, after the dead lines' write-off (508c: set before it, a later refund paid a lien that was gone)
-            book.lien_room = np.maximum(self.PL, 0.0) + 0.0 * book.lien_room
+        if book.lien_refunds and book.refund_units: book.lien_room = np.maximum(self.PL, 0.0) + 0.0 * book.lien_room  # 507c: what a unit refund may pay off this year, after the dead lines' write-off (508c: set before it, a later refund paid a lien that was gone)
         back = self._restart(book, dead & (N1 > 1e-12))                                              # 137c: a dead line whose year's saving is positive restarts from it (units = saving / price), so the floor does not fire
         self.fl = np.where(dead & ~back, -N1, 0.0)                                                  # what the floor added (+) or removed (-) in the year; an alarm, never tuned away
         for k in CLASSES[:3]:
@@ -184,9 +183,8 @@ class HouseholdHook:
         for r, x in rt.items():
             x['V'] = np.where(bad, self.mix[r], x['V'])
         if cv is not None:                                                                           # 508c: where the prices are restored, Cv's units are restated at the new price to what they were worth; repriced as they stood, up to 1e28 units at a price of about 0 became value, offset by negative units on A to D
-            new = np.where(bad, rt['C']['V'], cv['V'])
-            f = np.where(bad, cv['f'] * cv['V'] / np.where(bad, new, 1.0), cv['f'])
-            cv.update(V=new, f=f, sold=cv['sold'] + (cv['f'] - f))
+            f = np.where(bad, cv['f'] * cv['V'] / np.where(bad, rt['C']['V'], 1.0), cv['f'])
+            cv.update(V=np.where(bad, rt['C']['V'], cv['V']), f=f, sold=cv['sold'] + (cv['f'] - f))
         p, kept = sum(x['V'] for x in rt.values()), 0.0 if cv is None else cv['f'] * cv['V']         # Cv's units (the verified tranche of C) keep their value
         for x in rt.values():
             u = np.where(want, (1.0 - kept) / np.where(want, p, 1.0) - x['f'], 0.0)
@@ -263,8 +261,7 @@ class HouseholdHook:
 
     def _check(self, book):
         N = self._n(self.q) - (0.0 if self.c is not None else self.PL - self.PK)                  # the family value is net of the lien's unit part
-        mag = sum((np.abs(x['f']) * np.abs(x['V']) for x in getattr(book, 'R', {}).values()), 0.0)                         # 449c: the book's value is a sum of units times prices; a line wiped near zero can hold units of 1e8 to 1e13 that cancel to its pounds, and the sum then carries their rounding (about 1e-14 of the units' value: 29 pounds on a line of 500 at a flat rate of 0.38 with the lien). The check allows that, nothing more; a line with units of the size of its value (every line at the base) keeps 1e-7
-        lien = 0.0 if self.c is not None else 8.0 * np.spacing(np.maximum(np.abs(self.PL), np.abs(self.PK)))  # 508c: N holds PL - PK, so it carries their rounding; a lien of 1e10 to 1e13 on an extreme path is off by up to 3 float spacings
+        mag, lien = sum((np.abs(x['f']) * np.abs(x['V']) for x in getattr(book, 'R', {}).values()), 0.0), 0.0 if self.c is not None else 8.0 * np.spacing(np.maximum(np.abs(self.PL), np.abs(self.PK)))  # 449c: the book's value is a sum of units times prices; a line wiped near zero can hold units of 1e8 to 1e13 that cancel to its pounds, and the sum then carries their rounding (about 1e-14 of the units' value: 29 pounds on a line of 500 at a flat rate of 0.38 with the lien). The check allows that, nothing more; a line with units of the size of its value (every line at the base) keeps 1e-7. 508c: lien: N holds PL - PK, so it carries their rounding; a lien of 1e10 to 1e13 on an extreme path is off by up to 3 float spacings
         if np.any(np.abs(book.family_true() - N) > np.maximum(np.maximum(np.maximum(1e-7, 1e-12 * mag), lien), 1e-9 * np.maximum(np.abs(N), sum(np.abs(v) for v in self.q.values())))) or (self.c is None and np.any(np.abs(book.pen - (self.q['pension'] - (self.PK - self.PG))) > np.maximum(np.maximum(1e-12, 1e-12 * np.abs(self.PK)), 1e-9 * np.abs(self.q['pension'])))):   # 295c: relative at a large balance (a rounding of 1.8e-12 on 7,814 stopped year 199)
             raise ValueError("I1 fails: the book's family value is not the class total, or its pension is not the pension balance")
 
