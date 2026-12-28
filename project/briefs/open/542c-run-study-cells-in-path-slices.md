@@ -2,7 +2,7 @@
 
 - **Status:** hold; waits for 541c's go
 - **Agent:** none
-- **Needs:** 541c, ~540c
+- **Needs:** 541c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-28

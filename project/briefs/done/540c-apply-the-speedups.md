@@ -1,6 +1,6 @@
 # 540: Apply the speedups
 
-- **Status:** ready; agent 4 (author, 2026-12-28); S1 code and proof driver on `code/540-speedups`; the proof runs now, ahead of 508c's rerun
+- **Status:** done; PR 349 merged and retired 2026-12-28
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2

@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 3 (author, 2026-12-28); S1 on `code/541-path-slices`; Actions runs wait until 508c's full rerun is done
 - **Agent:** 3
-- **Needs:** ~540c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** keep or change the 1.5 times bar under Acceptance
 - **Author/date:** K. Ogata with the guru, 2026-12-28

@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 6 (author, 2026-12-28); first core run finishing; S3 next: fix the failed cells, then rerun in full on the faster code
 - **Agent:** 6
-- **Needs:** ~540c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-25
