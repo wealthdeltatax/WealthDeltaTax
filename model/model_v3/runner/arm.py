@@ -211,7 +211,7 @@ class HouseholdHook:
         if np.any(a):                                                                              # 500c lien_refunds: a refund reduces the pension lien before it reaches the classes
             T = T + a
         q1, _, un = hh.apply_payment(q, T, w)
-        booking.moved(self, T)
+        booking.moved(self, q, T)
         self.T, self.new = self.T + T - un, self.new + un
         self.PL = pl.add(self.PL, un)                                                              # the kernel took the whole tax from the line's units (net of the lien): what the classes cannot pay is carried as a lien on the pension (132c)
         for k in CLASSES[:3]:

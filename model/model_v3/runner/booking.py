@@ -13,9 +13,9 @@ import numpy as np
 ROUND = 1024.0                                  # float spacings of the year's largest amount: the eight failed cells of the first 508c core run needed at most 193
 
 
-def moved(h, extra=0.0):
-    """Keep, line by line, the largest amount held or moved this year: the classes, the lien's two parts and the payment `extra`."""
-    h.big = np.maximum(h.big, sum(np.abs(v) for v in h.q.values()) + np.abs(h.PL) + np.abs(h.PK) + np.abs(extra))
+def moved(h, q, extra=0.0):
+    """Keep, line by line, the largest amount held or moved this year: the classes, the lien's two parts and the payment `extra`, on the balances `q`."""
+    h.big = np.maximum(getattr(h, 'big', 0.0), sum(np.abs(v) for v in q.values()) + np.abs(h.PL) + np.abs(h.PK) + np.abs(extra))
 
 
 def gaps(h, book):
@@ -37,7 +37,7 @@ def check(h, book):
     if not (np.any(bad) or np.any(pbad)):
         return
     if h.c is None:                                                                              # 508c: restate what is rounding, and only on the lines refused
-        moved(h)
+        moved(h, h.q)
         room, fam = ROUND * np.spacing(np.maximum(h.big, 1e-300)), book.family_true()
         a, b = bad & (fg <= room) & (fam > 0) & (N > 0), pbad & (pg <= room)
         if np.any(a):

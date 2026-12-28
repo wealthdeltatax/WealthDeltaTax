@@ -5,7 +5,6 @@ import runpy
 import sys
 from pathlib import Path
 
-
 here = Path(__file__).parent
 job = int(sys.argv[sys.argv.index('--job') + 1])
 out = Path(sys.argv[sys.argv.index('--out') + 1])
