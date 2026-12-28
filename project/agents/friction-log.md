@@ -46,3 +46,5 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: agent-code.md, Study runs ("any file of a finished run, is read by one dispatch" of `read.yml`).
 - Happened: `read-reusable.yml` runs `sha256sum art/*`, which fails when the artifact holds a folder (run 52291550969; artifacts of 540c-speedups hold an after folder).
 - Cost: three failed reads and a one-off compare workflow. Suggest: hash files with `find art -type f`, and let `decode_read.py` take a relative path.
+
+- 2026-12-29, code, 543c: the study template does not say that `study-reusable.yml` runs the driver with `python -I`, so a driver written to `PYTHONPATH=model` fails on its first run (run 52388834660). The driver must add `model/` to `sys.path` itself.
