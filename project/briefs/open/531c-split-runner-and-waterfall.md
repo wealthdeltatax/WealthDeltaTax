@@ -34,3 +34,7 @@ Anything not listed.
 
 ## Open questions
 None.
+
+## After 508c's rerun (guru with the author, 2026-12-28)
+
+Recount the line figures after 508c merges. The I1 check moved to `runner/booking.py`.

@@ -1,6 +1,6 @@
 # 530: Guards and tooling tidy
 
-- **Status:** hold; agent 6 (author, 2026-12-27); after 508c is merged
+- **Status:** hold; agent 6 (author, 2026-12-28); after 508c is merged, and after 521c
 - **Agent:** 6
 - **Needs:** 508c
 - **Length:** 1
@@ -38,3 +38,7 @@ Anything not listed.
 
 ## Open questions
 None.
+
+## After 508c's rerun (guru with the author, 2026-12-28)
+
+Item 3 may be partly done: 508c added the yearly lien write-off to the account residual. Check what is left.

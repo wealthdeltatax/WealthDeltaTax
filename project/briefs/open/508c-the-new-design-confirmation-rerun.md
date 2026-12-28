@@ -67,7 +67,7 @@ Add the missing columns of `results/524c-explorer-inputs/report.md` section 1 (b
   3. After 540c is merged, merge `main`, so both speedups and the fix are in one commit.
   4. Rerun core, central and tails in full from that commit (tag as before). Tails: the union of the worst six scenarios of the area and of the end-point arm, both arms, 489c's new seeds (538c's ruling, applied here by the guru).
   5. Compare every rerun core cell-seed with `rows-core-first.csv`: identical apart from what the fix moves, each difference listed.
-- S4: report, pull request.
+- S4: report, pull request. The report labels the auction cells: the model holds a lower bid's value high (fixed in 534c).
 
 Cost, scaled from S1's plan (rough): 28 central cells instead of 21, about 235 runner-hours in all.
 

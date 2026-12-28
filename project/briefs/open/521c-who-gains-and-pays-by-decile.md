@@ -1,8 +1,8 @@
 # 521: Who gains and who pays, by decile, on the new design
 
-- **Status:** hold; agent 6 (author, 2026-12-27); after 508c
+- **Status:** hold; agent 6 (author, 2026-12-28); after 508c and the 534c reruns
 - **Agent:** 6
-- **Needs:** 508c
+- **Needs:** 508c, 534c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-26
@@ -35,3 +35,7 @@ Changing defaults or the model; papers.
 
 ## Open questions
 None.
+
+## After 508c's rerun (guru with the author, 2026-12-28)
+
+Show liens written off, by decile. Label defined-benefit pensions, annuities and the State Pension as not covered (`research/notes/OA-20261228-02-wdt-pension-trap.md`).

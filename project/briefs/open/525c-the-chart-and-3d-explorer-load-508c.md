@@ -1,8 +1,8 @@
 # 525: The chart and the 3D explorer load 508c's results
 
-- **Status:** hold; agent 3 (author, 2026-12-27); after 524c and 508c
+- **Status:** hold; agent 3 (author, 2026-12-28); after 524c, 508c and the 534c reruns
 - **Agent:** 3
-- **Needs:** 508c
+- **Needs:** 508c, 534c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-27
@@ -32,3 +32,7 @@ The two views' tests and headless checks; `standard-checks`.
 
 ## Open questions
 None.
+
+## After 508c's rerun (guru with the author, 2026-12-28)
+
+Load the rerun's rows and the 534c reruns, never `rows-core-first.csv`. Label tier 1 as lower-is-better: the share of paths where the long reserve had to pay a refund.

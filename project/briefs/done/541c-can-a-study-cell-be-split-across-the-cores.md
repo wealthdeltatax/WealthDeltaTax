@@ -1,6 +1,6 @@
 # 541: Can a study cell be split across a runner's four cores?
 
-- **Status:** hold; agent 3 (author, 2026-12-28); S1 done on `code/541-path-slices`; S2 runs after 508c's full rerun
+- **Status:** done; retired unrun (author, 2026-12-28): a full run now takes about 4 to 5 hours, so splitting a cell is not worth it; S1 stays on `code/541-path-slices`, unmerged
 - **Agent:** 3
 - **Needs:** 508c
 - **Length:** 2

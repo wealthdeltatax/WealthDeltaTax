@@ -42,3 +42,7 @@ Editing 508c or its runs; a full study run; speeding up the model (537c).
 
 ## Open questions
 The thresholds (end of S1).
+
+## After 508c's rerun (guru with the author, 2026-12-28)
+
+Test against the rerun's rows. A full run now takes hours, not days: state the saving against the new cost.

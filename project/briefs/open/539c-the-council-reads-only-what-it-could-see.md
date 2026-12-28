@@ -35,3 +35,7 @@ Changing the model or a default; 508c.
 
 ## Open questions
 None.
+
+## After 508c's rerun (guru with the author, 2026-12-28)
+
+Merge `main` with 508c first. The "as now" arm expects merged cells to reproduce: if the rerun's control cells differ from the older ones, compare against the rerun.

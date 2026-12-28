@@ -1,8 +1,8 @@
 # 514: What could make holders take units
 
-- **Status:** hold; agent 3 (author, 2026-12-27); after 508c
+- **Status:** hold; agent 3 (author, 2026-12-28); after 508c and the 534c reruns
 - **Agent:** 3
-- **Needs:** 508c
+- **Needs:** 508c, 534c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-26
@@ -38,3 +38,7 @@ The market price (509r); wider use of units for other taxes.
 
 ## Open questions
 None before S1.
+
+## After 508c's rerun (guru with the author, 2026-12-28)
+
+The starting figures are 507c's, from an older model. 508c changed unit refunds (the restart and lien-room fixes) and capped the pension lien. Check 507c's figures against the rerun before building on them; whether they move is not known.
