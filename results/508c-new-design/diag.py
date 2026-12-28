@@ -1,5 +1,5 @@
-"""508c S3.2 diagnosis (not a study run, nothing here is a result): rerun one cell that failed I1 in core run 52176463481 at 1,000 paths, with the check recording each trip and going on (diag_cells.txt: cell seed).
-For each trip: who called, the worst lines, and the gap against one float spacing of the largest amount the line's classes held or moved that year (`big`).
+"""508c S3.2 diagnosis (not a study run, nothing here is a result): rerun one cell that failed I1 in core run 52176463481 at 1,000 paths, with a fix on trial (in this script only) (diag_cells.txt: cell seed).
+Reports the lines restated and how far off they were.
   NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/508c-new-design/diag.py --job N --out out"""
 import json
 import runpy
@@ -19,7 +19,7 @@ E = g['E']
 E.setup(str(out), 0, 0)
 from model_v3.runner import arm
 
-TRIPS, COUNT, BIG = [], {}, {}
+BIG = {}
 
 
 def big(self, q, extra=0.0):
@@ -37,34 +37,39 @@ def pay(self, q, T, _o=arm.HouseholdHook._pay):
     return q1
 
 
+DONE = dict(lines=0, ulps=0.0, family_rel=0.0, pension_gap=0.0)
+
+
 def check(self, book, _o=arm.HouseholdHook._check):
+    """The fix on trial, here only: a line the check would refuse, off by no more than 1024 float spacings of the largest amount it held or moved this year, is restated to the identity (route units to the class total; the kernel's pension to the balance net of the lien). No other line is touched."""
     try:
         return _o(self, book)
     except ValueError:
-        caller = sys._getframe(1).f_code.co_name
-        COUNT[caller] = COUNT.get(caller, 0) + 1
-        if len(TRIPS) >= 12:
-            return
-        size = big(self, self.q)
+        size = np.maximum(big(self, self.q), 1e-300)
+        room = 1024.0 * np.spacing(size)
         N = self._n(self.q) - (self.PL - self.PK)
         fam = book.family_true()
         mag = sum(np.abs(x['f'] * x['V']) for x in book.R.values()) + 0.0 * fam
         fg = np.abs(fam - N)
-        pg = np.abs(book.pen - (self.q['pension'] - (self.PK - self.PG)))
-        for part, x, tol in (('family', fg, np.maximum(np.maximum(1e-7, 1e-12 * mag), 1e-9 * np.maximum(np.abs(N), sum(np.abs(v) for v in self.q.values())))),
-                             ('pension', pg, np.maximum(np.maximum(1e-12, 1e-12 * np.abs(self.PK)), 1e-9 * np.abs(self.q['pension'])))):
-            bad = np.flatnonzero(x > tol)
-            if not bad.size:
-                continue
-            i = int(bad[np.argmax(x[bad] / np.broadcast_to(tol, x.shape)[bad])])
-            f = lambda v: float(np.broadcast_to(v, x.shape)[i])
-            TRIPS.append(dict(year=int(book.t), caller=caller, part=part, lines=int(bad.size), line=i, gap=f(x), tol=f(tol), ulps_of_big=f(x / np.spacing(np.maximum(size, 1e-300))), big=f(size),
-                              family=f(fam), N=f(N), mag=f(mag), PL=f(self.PL), PK=f(self.PK), pen=f(book.pen), pension=f(self.q['pension']), U=f(book.U), price=f(book.price)))
+        a = (fg > np.maximum(np.maximum(1e-7, 1e-12 * mag), 1e-9 * np.maximum(np.abs(N), sum(np.abs(v) for v in self.q.values())))) & (fg <= room) & (fam > 0) & (N > 0)
+        want = self.q['pension'] - (self.PK - self.PG)
+        pg = np.abs(book.pen - want)
+        b = (pg > np.maximum(np.maximum(1e-12, 1e-12 * np.abs(self.PK)), 1e-9 * np.abs(self.q['pension']))) & (pg <= room)
+        if a.any():
+            self._scale(book, np.where(a, N / np.where(a, fam, 1.0), 1.0))
+            DONE['lines'] += int(a.sum())
+            DONE['ulps'] = max(DONE['ulps'], float((fg / np.spacing(size))[a].max()))
+            DONE['family_rel'] = max(DONE['family_rel'], float((fg[a] / N[a]).max()))
+        if b.any():
+            book.pen, book.penp = np.where(b, want, book.pen), book.penp + np.where(b, want - book.pen, 0.0)
+            DONE['lines'] += int(b.sum())
+            DONE['pension_gap'] = max(DONE['pension_gap'], float(pg[b].max()))
+        return _o(self, book)
 
 
 arm.HouseholdHook._pay, arm.HouseholdHook._check = pay, check
 c = dict(next(c for c in g['core_cells']() if c['cell'] == cell), seed=int(seed), n=1000)
 _, row, _, err = E.work((0, c))
-result = dict(cell=cell, seed=seed, completed=row is not None, count=COUNT, trips=TRIPS, error=None if row else err.strip()[-600:])
+result = dict(cell=cell, seed=seed, completed=row is not None, restated=DONE, error=None if row else err.strip()[-600:])
 (out / 'diag.json').write_text(json.dumps(result))
 print('DIAG', json.dumps(result), flush=True)
