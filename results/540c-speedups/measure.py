@@ -1,11 +1,10 @@
 """540c: seconds and peak memory a cell-seed before and after the speedups, on one machine, and whether rows.csv and series.csv are the same.
-The cells and the driver are 508c's at SHA (read from its branch, never written), first seed. `before` is that tree; `after` is that tree with the model files this checkout changed since BASE.
+The cells and the driver are 508c's at SHA (read from its branch, never written), first seed. `before` is that tree; `after` is that tree with what this checkout changed in the model since BASE.
   python -I results/540c-speedups/measure.py --job N [--paths N] --out out"""
 import argparse
 import csv
 import json
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -45,8 +44,7 @@ ap.add_argument('--paths', type=int, default=0)
 ap.add_argument('--out', default='out')
 a = ap.parse_args()
 changed = git('diff', '--name-only', BASE, 'HEAD', '--', 'model/model_v3').decode().split()
-for f in changed:
-    assert git('show', f'{SHA}:{f}') == git('show', f'{BASE}:{f}'), f'508c has its own {f}: this comparison would drop it'
+patch = git('diff', BASE, 'HEAD', '--', 'model/model_v3')                  # as a patch: 508c has its own changes in some of these files
 out = (ROOT / a.out).resolve()
 out.mkdir(parents=True, exist_ok=True)
 tree = Path(tempfile.mkdtemp()) / 'tree'
@@ -54,8 +52,7 @@ git('worktree', 'add', '--detach', str(tree), SHA)
 res = dict(cell=CELLS[a.job], paths=a.paths or 1000, sha=SHA, changed=changed)
 for side in ('before', 'after'):
     if side == 'after':
-        for f in changed:
-            shutil.copy(ROOT / f, tree / f)
+        subprocess.run(['git', 'apply'], cwd=tree, input=patch, check=True)
     d = out / side
     cmd = [sys.executable, '-I', '-c', RUN, CELLS[a.job], '--out', str(d), '--workers', '1', '--fresh']
     subprocess.run(cmd + (['--paths', str(a.paths)] if a.paths else []), cwd=tree, check=True, env=dict(os.environ, NPY_DISABLE_CPU_FEATURES='X86_V4'))
