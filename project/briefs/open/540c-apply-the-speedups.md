@@ -19,7 +19,7 @@ The next full study costs a fraction of 508c's runner time, with the same number
 4. **Sizing.** From measured seconds and memory, say the jobs, cells per job and timeouts a full rerun needs, and what that costs in runner-hours and clock time. Put it where the next study driver will be copied from.
 
 ## Touches
-`model/model_v3/`, `tests/model/model_v3/`, `results/540c-speedups/`, a workflow named `540c-*`, `project/progress/540c.md`.
+`model/model_v3/`, `tests/model/model_v3/`, `results/540c-speedups/`, `project/github/study-caller.yml.template` (point 4 only), a workflow named `540c-*`, `project/progress/540c.md`.
 
 ## Stages and session budget
 - S1: points 1 and 2, on `code/537-walk-cost`. Push.
