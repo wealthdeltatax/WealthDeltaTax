@@ -280,14 +280,12 @@ def _share_cut(book):
     old = book.t - book.share_sale if book.share_sale is not None else -1
     if old >= 0:
         book.sold = book.sold + book.tr_R[:, old] * (book.asset_p / book.tr_p[:, old])
-        book.tr_R = book.tr_R.copy()
         book.tr_R[:, old] = 0.0
     book.cut = book.EC - book.sold - (book.tr_R[:, :k] * np.minimum(p / book.tr_p[:, :k], 1.0)).sum(axis=1)
 
 
 def _share_receipt(book, val):
     """510c: record the value of shares received this year, with the price they came at."""
-    book.tr_R, book.tr_p = book.tr_R.copy(), book.tr_p.copy()
     book.tr_R[:, book.t] += val
     book.tr_p[:, book.t] = np.where(val > 0.0, book.asset_p, book.tr_p[:, book.t])
 
@@ -298,7 +296,10 @@ def _spend(book, val):
     e = val - a
     if book.tr_R is not None:                                  # 510c: a refund uses up shares at what they count for now, sold and unsold alike
         left = 1.0 - np.clip(_div(e, book.EC - book.cut), 0.0, 1.0)
-        book.tr_R, book.sold = (book.tr_R * left[:, None]).astype(np.float32), book.sold * left
+        i = np.flatnonzero(left != 1.0)                        # 537c: only the lines whose shares a refund used, and the years filled so far (the rest are zeros)
+        if i.size:
+            book.tr_R[i, :book.t + 1] = book.tr_R[i, :book.t + 1] * left[i, None]
+            book.sold = book.sold * left
     book.E_cash, book.EC = book.E_cash - a, book.EC - e
 
 
