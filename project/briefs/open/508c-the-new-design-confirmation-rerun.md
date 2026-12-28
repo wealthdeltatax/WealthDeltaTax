@@ -1,6 +1,6 @@
 # 508: The new design, rerun in full
 
-- **Status:** ready; agent 6 (author, 2026-12-28); first core run finishing; S3 next: fix the failed cells, then rerun in full on the faster code
+- **Status:** underway; agent 6 (author, 2026-12-28); first core run done (991 of 999); the diagnosis run passed all eight failed cells; next: fix into the model, merge `main`, full rerun
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3

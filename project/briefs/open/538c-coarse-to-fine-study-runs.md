@@ -1,8 +1,8 @@
 # 538: Run future studies coarse first, then refine
 
-- **Status:** ready; agent 2 (author, 2026-12-28); S1 on `code/538-coarse-to-fine`, thresholds ruled, S2 after 508c
+- **Status:** hold; agent 2 (author, 2026-12-28); S1 done, thresholds ruled; S2 after 508c's full rerun
 - **Agent:** 2
-- **Needs:** none
+- **Needs:** 508c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-28

@@ -1,8 +1,8 @@
 # 539: What the council's target does by reading the other paths
 
-- **Status:** ready; agent 2 (author, 2026-12-28); runs wait until 508c's full rerun is done
+- **Status:** hold; agent 2 (author, 2026-12-28); S1 done on `code/539-council-reads`; S2 runs after 508c's full rerun
 - **Agent:** 2
-- **Needs:** none
+- **Needs:** 508c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-28

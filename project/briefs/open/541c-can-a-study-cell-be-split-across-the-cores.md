@@ -1,8 +1,8 @@
 # 541: Can a study cell be split across a runner's four cores?
 
-- **Status:** ready; agent 3 (author, 2026-12-28); S1 on `code/541-path-slices`; Actions runs wait until 508c's full rerun is done
+- **Status:** hold; agent 3 (author, 2026-12-28); S1 done on `code/541-path-slices`; S2 runs after 508c's full rerun
 - **Agent:** 3
-- **Needs:** none
+- **Needs:** 508c
 - **Length:** 2
 - **Asks:** keep or change the 1.5 times bar under Acceptance
 - **Author/date:** K. Ogata with the guru, 2026-12-28
