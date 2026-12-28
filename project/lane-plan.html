@@ -265,7 +265,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "" },
-    { id: "3", name: "Agent 3", note: "514c (What could make holders take units), then 525c, 534c, 536c" },
+    { id: "3", name: "Agent 3", note: "514c (What could make holders take units), then 525c, 534c, 537c, 536c" },
     { id: "4", name: "Agent 4", note: "535r (A systematic novelty review of the mechani…)" },
     { id: "5", name: "Agent 5", note: "529w (Outline the rebuilt papers and draft what…)" },
     { id: "6", name: "Agent 6", note: "508c (The new design, rerun in full), then 438c, 521c, 530c, 531c" },
@@ -290,7 +290,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "531c", lane: "6", at: 0, len: 1, st: "hold", t: "Split the runner and the waterfall so lever briefs stop colliding", needs: [{ id: "508c" }, { id: "530c", soft: true }], why: "A new lever adds a module and one line, not an edit to the same lines of `runner.py` and `core/waterfall.py`.", files: "model/model_v3/runner/, core/waterfall.py, model-specs/archi…" },
     { id: "534c", lane: "3", at: 0, len: 2, st: "hold", t: "Close four differences between the model and WDT.md", needs: [{ id: "508c" }], why: "The model follows the ruled design on the four points that 508c only labels.", files: "model/model_v3/core/, tests/model/model_v3/, project/WDT.md…" },
     { id: "535r", lane: "4", at: 0, len: 2, st: "hold", t: "A systematic novelty review of the mechanisms", needs: [{ id: "529w" }], why: "The rebuilt papers claim no more originality than a search supports.", files: "research/notes/535r-novelty-review.md, references.bib throug…" },
-    { id: "536c", lane: "3", at: 0, len: 2, st: "hold", t: "Build the route moves: B to D and Route D sales", needs: [{ id: "534c" }], why: "The model carries the route moves that change aggregates (spec 4.2), each a lever, off by default.", files: "To be listed when released, with the brief-template.md check…" }
+    { id: "536c", lane: "3", at: 0, len: 2, st: "hold", t: "Build the route moves: B to D and Route D sales", needs: [{ id: "534c" }], why: "The model carries the route moves that change aggregates (spec 4.2), each a lever, off by default.", files: "To be listed when released, with the brief-template.md check…" },
+    { id: "537c", lane: "3", at: 0, len: 2, st: "hold", t: "Make the new-design walk cheaper before the next full rerun", needs: [{ id: "508c" }], why: "A full rerun of the new design costs much less.", files: "model/model_v3/, tests/model/model_v3/, results/537c-walk-co…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
