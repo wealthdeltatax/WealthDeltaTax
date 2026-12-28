@@ -1,4 +1,4 @@
-# 540c: seconds, peak memory and outputs of six 508c cells before and after the speedups (results/540c-speedups/measure.py). A study run: a push starts it only with [r540] in the head commit message.
+# 540c: seconds, peak memory and outputs of six 508c cells before and after the speedups, and two cells on two workers (results/540c-speedups/measure.py). A study run: a push starts it only with [r540] in the head commit message.
 # Not to be started before 508c's runs are done (brief 540c).
 name: 540c speedups
 run-name: ${{ inputs.by || 'code' }} 540c speedups
@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job: [0, 1, 2, 3, 4, 5]
+        job: [0, 1, 2, 3, 4, 5, 6]
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 540c
