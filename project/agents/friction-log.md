@@ -41,3 +41,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: none: missing (reading a study run's logs).
 - Happened: `gh run view <run> --log` on a 48-job run failed with "too many API requests" and left an empty file; the manifest step then crashed on it.
 - Cost: one broken read. Suggest: fetch per job (`gh run view --job <id> --log`), listing ids with `gh api .../runs/<id>/jobs?per_page=100`.
+
+### 2026-12-28 · 539c · code
+- Instruction: AGENTS.md Names (run name is brief number first) against `project/github/study-caller.yml.template` (`run-name` role first).
+- Happened: a workflow copied from the template gets the older order; 488c's has it too.
+- Cost: one edit; no run affected. Suggest: the template's `run-name` puts the brief first.
