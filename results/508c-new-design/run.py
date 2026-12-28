@@ -1,6 +1,6 @@
-"""508c S2: the new design rerun. ANALYSIS ONLY, no model change. Three arms on current main (control, new-area, new-endpoint) on 488c's cells; 489c's tail size on the six worst new-area scenarios; on the two centrals,
+"""508c S2: the new design rerun. ANALYSIS ONLY, no model change. Three arms on current main (control, new-area, new-endpoint) on 488c's cells; 489c's tail size on the union of the worst six scenarios of each new arm; on the two centrals,
 behaviour extremes, one lever at a time, tau_0 5.5%, declaration cells and two levy cells. Cells are 488c's, loaded through 505c's module; only the levers below differ.
-  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/508c-new-design/run.py --block core|central|tails|time --groups N --group K --workers 1 --fresh --out out      (--plan; --paths, --horizon, --only: smoke)"""
+  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/508c-new-design/run.py --block core|central|tails|time --groups N --group K --workers 2 --fresh --out out      (--plan; --paths, --horizon, --only: smoke)"""
 import csv
 import importlib.util
 import sys
@@ -66,15 +66,16 @@ def central_cells():
 
 
 def chosen():
-    """The six worst scenarios of the recommended policy in the new-area core rows, 489c's order."""
+    """The union of the six worst scenarios of the recommended policy in each new arm's core rows, 489c's order (538c's ruling, 508c S3.4): the area arm's six, then any the end-point arm adds."""
     by = {}
     for r in csv.DictReader(open(HERE / 'rows-core.csv')):
         arm, p, s = r['cell'].split('|')
-        if arm == 'area' and p == S.T.POLICY:
-            by.setdefault(s, []).append(r)
-    assert len(by) == len(C.SCENARIOS) and all(len(v) == 3 for v in by.values())
-    key = lambda s: tuple(sum(float(r[k]) for r in by[s]) / len(by[s]) for k in S.T.ORDER)
-    return sorted(by, key=key, reverse=True)[:6]
+        if arm != 'control' and p == S.T.POLICY:
+            by.setdefault((arm, s), []).append(r)
+    assert len(by) == 2 * len(C.SCENARIOS) and all(len(v) == 3 for v in by.values())
+    key = lambda arm: lambda s: tuple(sum(float(r[k]) for r in by[arm, s]) / len(by[arm, s]) for k in S.T.ORDER)
+    six = [s for arm in ('area', 'endpoint') for s in sorted([s for a, s in by if a == arm], key=key(arm), reverse=True)[:6]]
+    return list(dict.fromkeys(six))
 
 
 def tail_cells():
