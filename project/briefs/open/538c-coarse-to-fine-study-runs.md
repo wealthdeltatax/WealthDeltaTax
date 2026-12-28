@@ -13,7 +13,7 @@
 508c's data will be produced again whenever assumptions or sources change. The next run should cost much less for the same conclusions: a coarse pass, finer runs only where needed, data built up from there.
 
 ## Decisions (author, 2026-12-28)
-508c runs unchanged, as the baseline. Nothing here edits or stops it.
+508c is the baseline. Nothing here edits or stops it. Later the same day the author ruled that 508c applies the speedups and reruns in full (508c S3): S2 uses the rerun rows.
 
 Ruled on S1's report section 5, before 508c's rows were read: **option B** for the core cells; its thresholds for when a lever moves the result; tails from the worst six of every arm, ten seeds each. **No automated driver yet:** S2 is the backtest on 508c, and a driver only if the author asks after it.
 
