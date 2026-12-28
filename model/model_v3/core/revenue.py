@@ -107,6 +107,9 @@ def _put(full, sub, s, N, skip=()):
 def _putv(f, v, s, N, k):
     if isinstance(v, dict):
         return {j: _putv(f.get(j), x, s, N, j) for j, x in v.items()}
+    if isinstance(v, np.ndarray) and v.ndim == 2 and v.shape[0] == s.stop - s.start and np.shape(f) == (N,) + v.shape[1:]:
+        f[s] = v                                                                      # 540c: the share tranches, lines by years
+        return f
     if isinstance(v, np.ndarray) and v.shape != (s.stop - s.start,):
         return f                                                                      # not per line (never cut): unchanged
     if isinstance(v, np.ndarray):
