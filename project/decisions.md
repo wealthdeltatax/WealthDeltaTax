@@ -8,6 +8,7 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2026-12-28
 
+- **What calls a corrective auction (author).** Three Valuation Bodies each judge a declared value; only if all three say it is wrong the same way is it auctioned. They name no correct figure. Replaces a statistical boundary as the check studied in 543c. `WDT.md` 4.7.
 - **Declaration checks, for study (author).** The chance of a check rises with how anomalous a declaration is; find how far a holder can stray unchecked and what that is worth (543c). Not yet a design rule.
 - **Order after 508c (author).** 508c's report, then 534c and the reruns it needs, then 521c, 525c, 514c, then 530c, 531c and last 438c. 541c and 542c (path slices) are dropped: a full run now takes hours.
 - **508c is fixed and rerun in full (author).** The speedups (537c, 540c) are evaluated and applied to 508c, a full rerun accepted if needed, and its failed cells are checked, fixed and rerun. Replaces "508c runs unchanged, as the baseline"; the first core run is kept as the comparison. Order: 540c's proof, then 508c's rerun, then the runs of 539c and 541c.

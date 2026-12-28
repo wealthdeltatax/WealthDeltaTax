@@ -14,16 +14,16 @@ Find the envelope: how far a holder can declare from the true value without trip
 
 ## Decisions (author, 2026-12-28)
 - Expect the sensitive range to be near a ratio of 1 (about ±10% is taken to be moderately tax neutral for payers: a hypothesis to test). Extremes are still wanted.
-- The chance of a check rises with how anomalous the declaration is. Boundaries follow conventional anomaly practice, such as 1 or 2 standard deviations.
+- The chance of a check rises with how far off the declaration is. It is the three bodies' unanimous call, not a statistical test against other holders (replaces the first draft's 1 to 3 standard deviations).
 - Coarse first, then finer where it matters.
 
 ## Design
-1. **The measure.** A declaration is anomalous against what an independent source expects for a comparable asset over the same period, never against other declarations, which holders could move together. `z = ln(declared / expected) / σ`, with σ the spread of true values around that expectation.
-2. **σ.** Source it by asset type (property, private company, chattels, others) and by the years since the last declaration, with citations. Where there is no source, carry a range and say so.
-3. **Boundaries.** |z| of 1, 2 and 3, and one conventional fence from the sources. For each, say what share of honest holders is flagged: under a normal spread about 32% at 1, 5% at 2, 0.3% at 3. Check chance: a base rate inside, a higher one outside; also one smooth curve.
+1. **The check (author, 2026-12-28; `WDT.md` 4.7).** Each of three Valuation Bodies judges the declared figure; the corrective auction is called only when all three say it is wrong the same way. They name no correct figure. So the chance of a check follows from how good the bodies are: give each an error `e` of spread σ (log of its estimate over the true value) and a margin `m` it needs before it says "wrong". With d = ln(true / declared), and independent errors, the chance of an "under-declared" call is Φ((d − m)/σ)³, and of an "over-declared" call Φ((−d − m)/σ)³. At m = σ: about 0.8% of honest holders are called (both directions); 12.5% of those off by σ, 60% by 2σ, 93% by 3σ.
+2. **σ, m and independence.** Source σ by asset type (property, private company, chattels, others) with citations; where there is no source, carry a range and say so. m at 0, 0.5σ, σ and 2σ (at m = 0 a quarter of honest holders are called). Errors that the bodies share (same data, same method) raise both false calls and misses: correlation 0, 0.3 and 0.6. Also the share of declarations the bodies can look at.
+3. **The auction.** The central case: it finds the true value. Variants, over-declared side first: a thin market bids below true value, or not at all (4.7: then worth nothing), which moves the basis down with no refund, also for an honest holder wrongly called. Say what a keeping owner's right to match would do to bidders' reason to enter (4.11 has no rule yet).
 4. **Gain.** One holder, computed exactly on the study schedule, area and end-point, redeclaring every five years and once at entry. Ratios 0.90 to 1.10 in steps of 0.025, then 0.5, 0.8, 1.2, 1.5, 2, 5, 10; refine where the gain or the flag share changes fast. Several sizes of wealth and paths of true value, including a large rise and a fall. Gain in present value against honest declaration, and after the expected cost of being checked.
-5. **The envelope.** For each boundary and σ: the largest misstatement left unflagged in each direction, and the gain there. Separately, what repeating it at every declaration does: a check on each step alone can be walked past; test a cumulative one.
-6. **Model (S2, after the author rules).** A lever, off by default: the check chance depends on the declaration's z. The household model has no spread between assets of a class, so σ is its input. Run only the ratios near a boundary, both rules, central scenarios, paired with 508c's cells.
+5. **The envelope.** There is no hard edge: for each σ, m and correlation, the chance of a call and the expected gain after it, along the ratio; the misstatement with the largest expected gain in each direction, and the share of honest holders called. What repeating it at every declaration does, including when the bodies judge the figure and not the step.
+6. **Model (S2, after the author rules).** A lever, off by default: the check chance follows point 1 from the declared/true ratio. The household model has no spread between assets of a class, so σ and m are its inputs. Run only the ratios near a boundary, both rules, central scenarios, paired with 508c's cells.
 
 ## Touches
 `results/543c-declaration-envelope/`, a workflow named `543c-*`, `project/progress/543c.md`, `project/brief-suggestions.md`. S2 only: `core/declare.py`, `core/kernel.py`, `levers.json`, `lever_smoke/`, `tests/model/model_v3/`, `model-specs/lever-register.md`.
@@ -33,7 +33,7 @@ Find the envelope: how far a holder can declare from the true value without trip
 - S2: point 6, pull request.
 
 ## Acceptance criteria
-A table per asset type: boundary, largest unflagged misstatement up and down, gain there, share of honest holders flagged. Every σ is sourced or marked as assumed. Ratio 1 gives zero gain. The hand figures of `WDT.md` 10.2 reproduce.
+A table per asset type: σ, m, correlation; the best misstatement up and down, its chance of a call and expected gain; share of honest holders called. Every σ is sourced or marked as assumed. Ratio 1 gives zero gain. The hand figures of `WDT.md` 10.2 reproduce.
 
 ## Checks to run
 The driver's smallest case; `check_agent_docs.py`; `standard-checks` on the pull request.
@@ -42,4 +42,4 @@ The driver's smallest case; `check_agent_docs.py`; `standard-checks` on the pull
 508c's declaration cells and runs; penalties and detection by any other route; a change to the design or to `WDT.md`.
 
 ## Open questions
-Which boundary the study treats as central (end of S1).
+Which margin m and correlation the study treats as central (end of S1).
