@@ -1,12 +1,12 @@
 # 535: A systematic novelty review of the mechanisms
 
-- **Status:** hold; agent 4 (author, 2026-12-27); low priority, after 529w's outline is merged
+- **Status:** ready; agent 4 (author, 2026-12-28)
 - **Agent:** 4
-- **Needs:** 529w
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-27
-- **Depends on:** 529w
+- **Depends on:** 529w's outline, on `write/529w-outline-rebuilt-papers`
 - **Read:** OA-20261218-07 (`project/inbox/`); `papers/rebuilt/outline.md`; `research/literature.md`
 
 ## Goal
