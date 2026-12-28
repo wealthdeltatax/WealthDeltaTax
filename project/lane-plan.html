@@ -266,11 +266,11 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "538c (Run future studies coarse first, then refi…), then 539c" },
     { id: "3", name: "Agent 3", note: "534c (Close four differences between the model a…), then 514c, 525c, 536c" },
-    { id: "4", name: "Agent 4", note: "" },
+    { id: "4", name: "Agent 4", note: "543c (How far can a declaration stray before it…)" },
     { id: "5", name: "Agent 5", note: "529w (Outline the rebuilt papers and draft what…)" },
     { id: "6", name: "Agent 6", note: "508c (The new design, rerun in full), then 530c, 521c, 531c, 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 457r" },
+    { id: "E", name: "You · decisions", note: "decisions for 457r, 543c" },
     { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 464c" }
   ];
   // lanes:end
@@ -291,7 +291,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "534c", lane: "3", at: 0, len: 2, st: "hold", t: "Close four differences between the model and WDT.md", needs: [{ id: "508c" }], why: "The model follows the ruled design on the four points that 508c only labels.", files: "model/model_v3/core/, tests/model/model_v3/, project/WDT.md…" },
     { id: "536c", lane: "3", at: 0, len: 2, st: "hold", t: "Build the route moves: B to D and Route D sales", needs: [{ id: "534c" }], why: "The model carries the route moves that change aggregates (spec 4.2), each a lever, off by default.", files: "To be listed when released, with the brief-template.md check…" },
     { id: "538c", lane: "2", at: 0, len: 2, st: "hold", t: "Run future studies coarse first, then refine", needs: [{ id: "508c" }], why: "508c's data will be produced again whenever assumptions or sources change.", files: "results/538c-coarse-to-fine/, project/progress/538c.md, proj…" },
-    { id: "539c", lane: "2", at: 0, len: 2, st: "hold", t: "What the council's target does by reading the other paths", needs: [{ id: "508c" }], why: "Know how far published figures rest on the council seeing what no council could.", files: "results/539c-council-reads/, a workflow named 539c-*, projec…" }
+    { id: "539c", lane: "2", at: 0, len: 2, st: "hold", t: "What the council's target does by reading the other paths", needs: [{ id: "508c" }], why: "Know how far published figures rest on the council seeing what no council could.", files: "results/539c-council-reads/, a workflow named 539c-*, projec…" },
+    { id: "543c", lane: "4", at: 0, len: 2, st: "ready", t: "How far can a declaration stray before it is checked, and what is that worth?", needs: [], why: "Find the envelope: how far a holder can declare from the true value without tripping a check that targets statistical outliers, and how much they gain inside it.", files: "results/543c-declaration-envelope/, a workflow named 543c-*,…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -421,7 +422,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "skills", "t": "Re-upload the five role skills to your claude.ai account", "tag": "now", "when": "Before the next agent session that loads a role skill", "why": "The account copies of the role skills name guide paths that no longer exist (seen with `wdt-code` and `wdt-guru`). The repo copies are correct.", "steps": ["Upload the five `project/skills/*.skill` files (rebuilt 2026-12-05, brief 275c: stubs now 7 lines) to your claude.ai account, replacing the old copies"], "qs": []},
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
-    {"id": "457r", "t": "457r: Source confirmation, the remainder", "tag": "decision", "when": "Needed for 457r", "why": "", "steps": [], "qs": ["the files in research/drop (list: WANTED.csv)"], "bar": "457r"}
+    {"id": "457r", "t": "457r: Source confirmation, the remainder", "tag": "decision", "when": "Needed for 457r", "why": "", "steps": [], "qs": ["the files in research/drop (list: WANTED.csv)"], "bar": "457r"},
+    {"id": "543c", "t": "543c: How far can a declaration stray before it…", "tag": "decision", "when": "Needed for 543c", "why": "Find the envelope: how far a holder can declare from the true value without tripping a check that targets statistical outliers, and how much they gain inside it.", "steps": [], "qs": ["rule on the boundary and the model change at the end of S1"], "bar": "543c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};
