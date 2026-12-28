@@ -13,7 +13,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from model_v3.core import household as hh, pension_lien as pl
-from model_v3.runner import flow_switches as fsw, line_anchor as la, line_growth as lg, switches as sw
+from model_v3.runner import booking, flow_switches as fsw, line_anchor as la, line_growth as lg, switches as sw
 
 CLASSES = ('property', 'net_financial', 'physical', 'pension')
 WITHHELD = {}                                                                                       # outputs that read the legacy c and have no base on the account: none since 126c (M3, M12, M13, M15 and M9 are on it)
@@ -108,6 +108,8 @@ class HouseholdHook:
         self.rs = [0.0] * 5                                                                       # 362c (ledger N12), counted only: rescales that fired (|f - 1| > 1e-9) after a settlement, line-years run, sum of |f - 1| over those, then the same two at a phase's opening
         self.household = c is None                                                                # revenue.run_lines settles the horizon, reconciles it in the last year and keeps the ledger (120c)
 
+    _check, big = booking.check, 0.0                                                                  # I1 (booking.py); `big`: the year's largest amount by line (508c)
+
     def _gn(self, g):
         """The year's class gains: the scenario rates; with `mu` (128c) net financial and pension add the path's deviation g - mu (loading 1), so the mean return is the scenario rate. Property and physical stay fixed."""
         if self.mu is None:
@@ -143,7 +145,7 @@ class HouseholdHook:
         self.rs[i], self.rs[j] = self.rs[i] + (d > 1e-9).sum(), self.rs[j] + d[d > 1e-9].sum()
 
     def pre(self, book, t, g):
-        self.rs[1] += book.n
+        self.rs[1], self.big, self.capped = self.rs[1] + book.n, 0.0, 0.0
         self._start(book) if book is not self.book else self.reconcile(book)                       # value a reset moved after the last post is paid from the classes first (a death's, in the year)
         inc, N0, defl = self.inc * (1.0 + self.gr) ** (t - 1), self._n(self.q), dict(cpi=0.0, hfce=0.0)
         if self.c is not None:
@@ -209,6 +211,7 @@ class HouseholdHook:
         if np.any(a):                                                                              # 500c lien_refunds: a refund reduces the pension lien before it reaches the classes
             T = T + a
         q1, _, un = hh.apply_payment(q, T, w)
+        booking.moved(self, T)
         self.T, self.new = self.T + T - un, self.new + un
         self.PL = pl.add(self.PL, un)                                                              # the kernel took the whole tax from the line's units (net of the lien): what the classes cannot pay is carried as a lien on the pension (132c)
         for k in CLASSES[:3]:
@@ -258,12 +261,6 @@ class HouseholdHook:
             self.PL, self.PK, self.PG, self.new, self.ex, book.pen = self.PL + ex, self.PK + ex, self.PG + g, self.new + ex, self.ex + ex, book.pen - (ex - g)
             return
         self.PL, self.PK, self.new, self.ex, book.pen = self.PL + ex, self.PK + ex, self.new + ex, self.ex + ex, book.pen - ex
-
-    def _check(self, book):
-        N = self._n(self.q) - (0.0 if self.c is not None else self.PL - self.PK)                  # the family value is net of the lien's unit part
-        mag, lien = sum((np.abs(x['f']) * np.abs(x['V']) for x in getattr(book, 'R', {}).values()), 0.0), 0.0 if self.c is not None else 8.0 * np.spacing(np.maximum(np.abs(self.PL), np.abs(self.PK)))  # 449c: the book's value is a sum of units times prices; a line wiped near zero can hold units of 1e8 to 1e13 that cancel to its pounds, and the sum then carries their rounding (about 1e-14 of the units' value: 29 pounds on a line of 500 at a flat rate of 0.38 with the lien). The check allows that, nothing more; a line with units of the size of its value (every line at the base) keeps 1e-7. 508c: lien: N holds PL - PK, so it carries their rounding; a lien of 1e10 to 1e13 on an extreme path is off by up to 3 float spacings
-        if np.any(np.abs(book.family_true() - N) > np.maximum(np.maximum(np.maximum(1e-7, 1e-12 * mag), lien), 1e-9 * np.maximum(np.abs(N), sum(np.abs(v) for v in self.q.values())))) or (self.c is None and np.any(np.abs(book.pen - (self.q['pension'] - (self.PK - self.PG))) > np.maximum(np.maximum(1e-12, 1e-12 * np.abs(self.PK)), 1e-9 * np.abs(self.q['pension'])))):   # 295c: relative at a large balance (a rounding of 1.8e-12 on 7,814 stopped year 199)
-            raise ValueError("I1 fails: the book's family value is not the class total, or its pension is not the pension balance")
 
     def reconcile(self, book):
         """Value the kernel moved outside `post` (a death's tax, settlements, the heir's tax; the horizon's: call it after settle_terminal) is paid from the classes, in the year's account. Pension passes to the heir unchanged."""
@@ -328,6 +325,7 @@ class HouseholdHook:
             raise ValueError('the legacy rule on classes moves no value to the state: the rate must be zero')
         self.q = self.q1 if self.c is not None else self._pay(self.q1, T)
         self._unit_lien(book)
+        booking.cap_lien(self, book)
         self._check(book)
 
     def account(self):
@@ -335,7 +333,7 @@ class HouseholdHook:
         q0, dnw = self.q1, sum(self.q[k] for k in CLASSES) - self.PL - self.nw0
         fin, nonpen = q0['net_financial'], sum(q0[k] for k in CLASSES[:3])
         return dict(dNW=dnw, S=self.acct['S'], CG=self.acct['CG'], T_WDT=self.T, unpaid=self.unpaid, pay_over_fin=np.where(self.T == 0, 0.0, hh._ratio(self.T, fin)), pay_over_nonpension=np.where(self.T == 0, 0.0, hh._ratio(self.T, nonpen)),
-                    residual=dnw - (self.acct['S'] + self.acct['CG'] - self.T + self.fl - self.new - self.accr), floor=self.fl, PL=self.PL, lien_new=self.new, settled_classes=self.set_c, settled_pension=self.set_p)
+                    residual=dnw - (self.acct['S'] + self.acct['CG'] - self.T + self.fl - self.new - self.accr + self.capped), floor=self.fl, PL=self.PL, lien_new=self.new, settled_classes=self.set_c, settled_pension=self.set_p)
 
     def system(self, kind, rate, G, payer):
         """A comparator tax on the account (126c, M13): terminal wealth (pension included) and the lifetime tax, both (L,), of the lines over G years under `kind` ('none'; 'stock_wealth_tax' on the opening net worth, pension included;

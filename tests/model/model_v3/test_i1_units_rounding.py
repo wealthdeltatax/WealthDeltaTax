@@ -56,3 +56,20 @@ def test_a_huge_lien_passes_with_its_rounding_and_no_more():
         else:
             with pytest.raises(ValueError, match='I1 fails'):
                 h._check(b)
+
+
+def test_a_refused_line_within_the_rounding_of_the_amounts_moved_is_restated_and_beyond_it_fails():
+    """508c: the gap is measured against the largest amount the line held or moved this year (`big`); 1024 float spacings of it pass."""
+    for k, ok in ((100, True), (5000, False)):
+        h = hook(0.0, 2.0)
+        h.q['net_financial'] = np.array([1.0])
+        b = Book(1.0, 1.0, 2.0)
+        b.R = {'A': {'f': np.array([1.0]), 'V': np.array([1.0])}}
+        h.big = np.array([1e10])                                                 # moved earlier in the year
+        b.R['A']['V'] = 1.0 + k * np.spacing(h.big)
+        if ok:
+            h._check(b)
+            assert np.isclose(b.family_true()[0], 1.0, rtol=1e-15)
+        else:
+            with pytest.raises(ValueError, match='I1 fails'):
+                h._check(b)
