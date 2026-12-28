@@ -1,4 +1,4 @@
-"""543c S1 tables: the chance of a unanimous call laid over run.py's cells. python results/543c-declaration-envelope/tables.py DIR (reads runs.npz; writes tables.md, envelope.csv, gains.csv)."""
+"""543c S1 tables: the chance of a unanimous call laid over run.py's cells. python -I results/543c-declaration-envelope/tables.py DIR (reads runs.npz; writes tables.md, envelope.csv, gains.csv)."""
 import csv
 import math
 import sys
@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-import run as R                                                        # noqa: E402  (run.py needs PYTHONPATH=model)
+import run as R                                                        # noqa: E402  (run.py puts model/ on the path)
 from model_v3.core import schedule as sc                               # noqa: E402
 
 # spread of one body's estimate about the true value, sd of the log: low, central, high. design.md gives the sources and what is assumed.

@@ -1,5 +1,5 @@
 """543c S1: what a misdeclared Route D figure is worth against the three bodies' unanimous call (WDT.md 4.7). One holder at a time, computed on the kernel of model/model_v3/core; design.md has the choices.
-Run from the repo root: PYTHONPATH=model python results/543c-declaration-envelope/run.py --out DIR [--smoke] (writes runs.npz; tables.py reads it). --workers is accepted and unused."""
+Run from the repo root: python -I results/543c-declaration-envelope/run.py --out DIR [--smoke] (writes runs.npz; tables.py reads it). --workers is accepted and unused."""
 import argparse
 import importlib.util
 import sys
@@ -7,9 +7,10 @@ from pathlib import Path
 
 import numpy as np
 
-from model_v3.core import kernel as K
-
 HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE.parents[1] / "model"))                  # the runner uses python -I, which ignores PYTHONPATH
+from model_v3.core import kernel as K                              # noqa: E402
+
 spec = importlib.util.spec_from_file_location('hand510c', HERE.parent / '510c-rate-rules' / 'hand.py')
 H = importlib.util.module_from_spec(spec)
 sys.modules['hand510c'] = H
