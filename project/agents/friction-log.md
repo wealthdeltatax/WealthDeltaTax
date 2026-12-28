@@ -41,3 +41,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: none: missing (reading a study run's logs).
 - Happened: `gh run view <run> --log` on a 48-job run failed with "too many API requests" and left an empty file; the manifest step then crashed on it.
 - Cost: one broken read. Suggest: fetch per job (`gh run view --job <id> --log`), listing ids with `gh api .../runs/<id>/jobs?per_page=100`.
+
+### 2026-12-28 · 540c · code
+- Instruction: agent-code.md, Study runs ("any file of a finished run, is read by one dispatch" of `read.yml`).
+- Happened: `read-reusable.yml` runs `sha256sum art/*`, which fails when the artifact holds a folder (run 52291550969; artifacts of 540c-speedups hold an after folder).
+- Cost: three failed reads and a one-off compare workflow. Suggest: hash files with `find art -type f`, and let `decode_read.py` take a relative path.
