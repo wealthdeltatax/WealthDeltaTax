@@ -1,0 +1,40 @@
+# 541c: one cell a job, whole and split on one runner (results/541c-path-slices/measure.py). A study run, started only by hand or by a push with [r541] in its head commit message and the commit to measure in results/541c-path-slices/ref.txt.
+# Not to be started before 508c's full rerun is done (brief 541c).
+name: 541c path slices
+run-name: ${{ inputs.by || 'code' }} 541c path slices
+on:
+  push:
+    branches: ['code/541*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-541c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r541]') }}
+  cancel-in-progress: false
+jobs:
+  ref:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r541]')
+    runs-on: ubuntu-latest
+    outputs: {ref: '${{ steps.r.outputs.ref }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: |
+          ref=$(tr -d '[:space:]' < results/541c-path-slices/ref.txt)
+          [ -n "$ref" ] || { echo 'results/541c-path-slices/ref.txt names no commit'; exit 1; }
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+  study:
+    needs: ref
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 541c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/541c-path-slices/measure.py --ref ${{ needs.ref.outputs.ref }} --job ${{ matrix.job }} --out out
+      out_dir: out
+      artifact: ${{ format('541c-{0}-{1}', matrix.job, github.run_id) }}
+      timeout: 120
+      print: result.json

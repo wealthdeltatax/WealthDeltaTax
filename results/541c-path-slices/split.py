@@ -3,7 +3,7 @@
 import argparse
 import csv
 import json
-import pickle
+import shutil
 import subprocess
 import sys
 import time
@@ -18,7 +18,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('tree')
 ap.add_argument('out')
 ap.add_argument('--cell', default='W0-a-r4.74-l1')
-ap.add_argument('--parts', default='5,7')
+ap.add_argument('--parts', default='5,7', help='slice sizes, all different (merge.parts)')
 ap.add_argument('--horizon', type=int, default=120)
 ap.add_argument('--no-handover', action='store_true', help='negative control: each slice reads only its own r and gdp')
 ap.add_argument('--child', type=int, default=0, help='this process walks slice N and saves it (set by the parent)')
@@ -56,8 +56,10 @@ def whole_reads():
     np.savez(out / 'reads.npz', **got)
 
 
+serial = {'setup': time.time() - t0}
 if not a.child and len(sizes) > 1:
     whole_reads()
+    serial['reads'] = time.time() - t0
 if len(sizes) > 1 and not a.no_handover:
     W = np.load(out / 'reads.npz')
     R_w, gdp_w, see = W['r'], W['gdp'], cp.Policy.see
@@ -76,37 +78,33 @@ def walk_objects(res):
     return dict(raw=raw, hk=hk, ctx=NOW['ctx'])
 
 
-report = dict(differs=[], missing=[])
-np_joined = [0]
+report = dict(differs=[], missing=[], joined=0)
 if a.child:
     def save(*x, **y):
-        with open(out / f'slice{a.child}.pkl', 'wb') as fh:
-            pickle.dump(M.collect(walk_objects(engine_run_cell(*x, **y))), fh, protocol=5)
+        M.save(M.collect(walk_objects(engine_run_cell(*x, **y))), out / f'slice{a.child}')
         raise Stop
     R.hl.run_cell = save
     S.E.work((0, job))
-    sys.exit(0 if (out / f'slice{a.child}.pkl').exists() else 1)
+    sys.exit(0 if (out / f'slice{a.child}' / 'places.pkl').exists() else 1)
 kids = [subprocess.Popen([sys.executable, '-I', str(Path(__file__).resolve()), tree, str(out), '--cell', a.cell, '--parts', a.parts, '--horizon', str(a.horizon), '--child', str(i)] + (['--no-handover'] if a.no_handover else [])) for i in range(1, len(sizes))]
-serial = {}
 
 
 def joined(*x, **y):
     res = engine_run_cell(*x, **y)
+    tail = res[2:]
     serial['walk0'] = time.time() - t0
     assert all(k.wait() == 0 for k in kids), 'a slice failed'
     serial['all_walked'] = time.time() - t0
-    others = []
-    for i in range(1, len(sizes)):
-        with open(out / f'slice{i}.pkl', 'rb') as fh:
-            others.append(pickle.load(fh))
-        (out / f'slice{i}.pkl').unlink()
-    mine = M.collect(walk_objects(res))
-    np_joined[0] = sum(isinstance(v, np.ndarray) and any(np.shape(o.get(at)) != v.shape for o in others) for at, v in mine.items())
+    others = [M.load(out / f'slice{i}') for i in range(1, len(sizes))]
     objs = M.join(walk_objects(res), others, sizes, report)
+    del others
+    for i in range(1, len(sizes)):
+        shutil.rmtree(out / f'slice{i}')
     got.update(raw=objs['raw'], hk=objs['hk'])
     NOW['ctx'] = objs['ctx']
     serial['joined'] = time.time() - t0
-    return (objs['raw'], objs['hk']) + res[2:]
+    res = None
+    return (objs['raw'], objs['hk']) + tail
 
 
 if kids:
@@ -120,5 +118,5 @@ for n, rows in (('rows', [row]), ('series', ser)):
         w = csv.DictWriter(fh, fieldnames=sorted({k for r in rows for k in r}))
         w.writeheader()
         w.writerows([{k: S.E.num(v) if hasattr(S.E, 'num') else v for k, v in r.items()} for r in rows])
-json.dump(dict(cell=name, joined_arrays=np_joined[0], parts=sizes, horizon=a.horizon, wall=time.time() - t0, **serial, differs=[[list(map(str, at)), str(v)[:200]] for at, v in report['differs']], missing=[list(map(str, at)) for at in report['missing']]), open(out / 'split.json', 'w'), indent=1)
+json.dump(dict(cell=name, joined_arrays=report['joined'], parts=sizes, horizon=a.horizon, wall=time.time() - t0, **serial, differs=[[list(map(str, at)), str(v)[:200]] for at, v in report['differs']], missing=[list(map(str, at)) for at in report['missing']]), open(out / 'split.json', 'w'), indent=1)
 print(f'{name} parts {sizes}: wall {time.time() - t0:.0f} s; places differing {len(report["differs"])}, missing {len(report["missing"])}')

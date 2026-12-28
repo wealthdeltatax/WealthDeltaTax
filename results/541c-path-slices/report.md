@@ -33,8 +33,12 @@ Every row and series statistic (means, percentiles, shares of paths) is taken ov
 
 Negative control (central, 5 + 7, no handover): 151 row columns and 111 series columns differ.
 
-## Open for S2 (points 3 to 5)
-- **Slice sizes.** `merge.py` finds the path axis by the slices having different sizes. Equal slices (250 each) need a named axis for each place, or sizes such as 248 to 252.
-- **Memory is the risk.** Four slices walk side by side, then the parent holds the joined whole. Joining writes out the zero death records that 540c leaves untouched, and unpickling holds a second copy for a moment. Measure first; write the slices' arrays as files read in place if it does not fit.
+**On the faster code:** the 14 cells are identical too with main (537c) merged into a local copy of 508c's branch (`64f4f124`); the model then differs from main in 508c's `arm.py` only.
+
+## Ready for S2 (points 3 to 5)
+- **Slice sizes** differ by a few paths (248, 249, 251, 252 for 1,000 in four), which names the path axis (`merge.parts`).
+- **Join and memory:** the slices' arrays are files read in place, an array held in two places is joined once, and a zero row of a three-way array is not written (`merge.py`, `test_merge.py`). Whether four slices fit on a runner is not measured.
+- **Run:** `measure.py` (one cell a job, whole against 4 and 2 slices; two at once for the central and the control; seconds, the machine's peak memory, identity) and workflow `541c-path-slices.yml`. Not started. It needs `ref.txt` to name the commit 508c's full rerun uses.
+- 540c is now agent 4's; its changes are not in this code yet. Merge main again before S2.
 - **Serial part:** setting up and drawing before the walk, the join, and the statistics. Not timed: at 12 paths it says nothing.
 - Not run: 1,000 paths; an end-point W4; levers outside these cells.
