@@ -1,0 +1,42 @@
+# 540c: are the two-worker job's rows.csv and series.csv the same as the one-worker jobs' (run 52286362366)? Reads artifacts only; a push starts it only with [r540cmp].
+name: 540c compare workers
+run-name: code 540c compare workers
+on:
+  push:
+    branches: ['code/540*']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    if: contains(github.event.head_commit.message, '[r540cmp]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download and compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for j in 1 2 6; do gh run download 52286362366 --repo "$GITHUB_REPOSITORY" -n "540c-$j-52286362366" -D "j$j"; done
+          cat > compare.py <<'PY'
+          import csv
+          import sys
+          COST = {'seconds', 'block_seconds', 'peak_rss_gb'}
+          bad = False
+          for name in ('rows', 'series'):
+              load = lambda j: list(csv.DictReader(open(f'j{j}/after/{name}.csv')))
+              pair = load(6)
+              seen = 0
+              for j in (1, 2):
+                  one = load(j)
+                  cells = {r['cell'] for r in one}
+                  two = [r for r in pair if r['cell'] in cells]
+                  seen += len(two)
+                  strip = lambda rs: [{k: v for k, v in r.items() if k not in COST} for r in rs]
+                  same = bool(one) and strip(one) == strip(two)
+                  bad |= not same
+                  print(f'RESULT {name} job {j}: {len(one)} rows with one worker, {len(two)} with two, identical: {same}')
+              bad |= seen != len(pair)
+          sys.exit(1 if bad else 0)
+          PY
+          python -I compare.py
