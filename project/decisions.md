@@ -6,8 +6,22 @@ Entries to 2026-12-23: `archive/project/2026-12-26/decisions-to-2026-12-23.md`.
 
 Standing model conventions (author, on 036r; checked by `tests/model/model_v3/accept.sh --r6`): returns are arithmetic means in the generator and the identity check, geometric when quoted as the holder's return; a fall is refunded at tau x loss; the refund envelope resets at death.
 
+## 2026-12-28
+
+- **508c is fixed and rerun in full (author).** The speedups (537c, 540c) are evaluated and applied to 508c, a full rerun accepted if needed, and its failed cells are checked, fixed and rerun. Replaces "508c runs unchanged, as the baseline"; the first core run is kept as the comparison. Order: 540c's proof, then 508c's rerun, then the runs of 539c and 541c.
+- **Path slices (author).** Investigate and apply splitting each study cell across the runner's four cores: 541c (go or no-go), then 542c. Neither touches 508c.
+- **Coarse-to-fine (author, on 538c S1, before 508c's rows were read).** Option B; the lever thresholds of the report's section 5; tails from every arm's worst six on ten seeds. The automated driver waits for the 508c backtest.
+- **Council target (author).** Measure what reading the other paths' medians does (539c) before changing anything.
+- **Speedups (author).** Plan their application: 540c.
+
 ## 2026-12-27
 
+- **Route moves (author, on 527g).** The new route's rules take the window's change; entering D is a soft reset; part of an asset may follow its own route. A lien carries the fund's return as part of the bill and falls due at any realised price or death.
+- **Route D (author, on 527g).** A sale is assessed at the window's end; D only needs no valuation each window. A corrective auction's lower bid moves the basis down with no refund. A gift is a reset at the agreed figure. Auctions and hard resets, sold or kept, are assessed at the window's end; a kept asset's bill may use Route B choices; a part's price prices that part only. A soft reset is made on assessment day, so nothing short of death is billed before a window's end (delayed reset bills are not a fault). Detail: `model-specs/route-moves.md` section 5.
+- **O7 and OD1 are retired (author).** The tolerant zone and declaration curve on 3.5% consumption; 506c and 512c replace them. Removal in 530c; stored run results stay.
+- **No wealth or fund figure past year 100 is quoted in the papers (author)** until a bound on wealth to GDP is designed.
+- **A systematic novelty review is wanted, low priority (author):** 535r, after the outline (529w).
+- **Retained rights follow their route (author).** Route B: the professional value. Route D: declared, and an auction with no bid means worth nothing; the WDT asks no more. `WDT.md` 4.7, `WDT-attribution.md` 2.6.
 - **Attribution moves no value (author).** Net worth falls only when economic ownership passes by the appropriate legal means; attribution decides who gets the bill or refund. Giving shares of a home to people below the threshold is then a real gift they may sell: allowed, and the author does not expect it to be wise.
 - **Attribution: small shares and the payer (author, reported in OA-20261227-04).** Dispersal below the threshold is an intended outcome; the body is liable for any unaccepted share. The base of that charge and its losses stay open.
 - **Attribution of charities and controlled wealth (author).** Control, loosely defined, decides it: an attribution stands while the others attributable agree. The holder carries the wealth itself; an unaccepted share pays the maximum rate; an unpaid lien earns no refund credit and is settled at a change of holder. `project/WDT-attribution.md`. Legacy papers not updated.
@@ -16,6 +30,11 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 - **Soft resets are the expected behaviour (author).** The death auction is the most disruptive route for a family and is likely to be planned around, so 508c keeps `soft5` with `death_waiver any` as central and runs its declaration cells that way only. A hypothesis about holders, not a model result.
 - **518c (PR 339) accepted (guru).** A fall at the final valuation was already refunded and in the heir's tax; `estate_refund` closes the one gap, a unit refund that paid the pension lien. `declaration` now runs stepped, so with fund units; a reset declares alpha x value. `route_d_auctions` moves values up only. Both levers off by default; 508c runs them on.
 - **Read in 508c:** under annual timing with auctions on, a high declarer's value stays high until a reset or death.
+- **Rebuilt papers (author, on 529w).** Split by subject. Theory and argument may be drafted from the legacy papers; where they differ from the rulings, the rulings hold.
+- **Standing design (author, on 529w).** Closure bonds, liens and the liquidity facility sit in one ring-fenced fund, to be defined by experts; the public valuation register is kept; the three-body corrective auction, the three chambers and the executive bodies stand. `WDT.md` 3.8, 4.7, 4.10, 4.12, 8.4.
+- **Unaccepted shares (author).** A flat tax at the maximum rate, no refunds on falls, since a refund needs a person; settled as for an unattributed foreign holder; an unidentified direct holder of a company leaves the tax on the company as a liability. `WDT-attribution.md` 4.2.
+- **Disclosure (author).** No disclosure discount and no privacy premium: a behavioural lever, left out entirely.
+- **Paper style (author).** WP and MF are the best examples of the style wanted; the current plain style is accepted for plans, not papers.
 
 ## 2026-12-26
 

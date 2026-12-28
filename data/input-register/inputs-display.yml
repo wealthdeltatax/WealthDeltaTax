@@ -259,7 +259,7 @@ inputs:
   I-T5a: {unit: years, decimals: 0, display_unit: "years", scale: 1, note: "no numeric low/central/high in the register; display spec unused until a value exists"}
   I-T5b: {unit: pct, decimals: 0, display_unit: "%", scale: 1, note: "no numeric low/central/high in the register; display spec unused until a value exists"}
   I-T5c: {unit: pct, decimals: 0, display_unit: "%", scale: 1}
-  I-T5d: {unit: pct, decimals: 1, display_unit: "% of gains", scale: 1, note: "one or more of low/central/high is not numeric"}
+  I-T5d: {unit: pct, decimals: 1, display_unit: "% of gains", scale: 1}
   I-T5e: {unit: pct_per_year, decimals: 1, display_unit: "% a year", scale: 1}
   I-T5f: {unit: pct_per_year, decimals: 1, display_unit: "% a year", scale: 1}
   I-T6b: {unit: pct, decimals: 1, display_unit: "% of total wealth", scale: 1}

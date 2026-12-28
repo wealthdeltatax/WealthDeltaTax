@@ -102,7 +102,7 @@ A **classifier** turns a continuous outcome into yes or no by a threshold and is
 
 ## 6. Other limits of the reading
 
-- **One seed for the point, three for the grid.** The headline point is 10,000 paths on one seed; the grid cells and the ribbons are 1,000 paths on three seeds. Sampling error is stated per table; no cell is a probability.
+- **One seed for the point, three for the grid.** The headline point is 10,000 paths on one seed; the grid cases are 10,000 paths; the ribbon and cube cells are 1,000 paths on three seeds. Sampling error is stated per table; no cell is a probability.
 - **M5 and M8 in life.** The headline reads the tax burden and the comparison with the retired taxes in life (the net WDT of the year without the settlement at death). The with-death reading (M2d) is separate and is larger (the 117-window static read: 22.2% a year with death against 2.8% in life, `project/decisions.md`).
 - **Income by wealth is an approximation** (independence within a band; joint tables are published by quintile only: `lever-register.md`; 434c sweeps the correlation), so the retirement's gain to a household by income decile is approximate.
 - **The bloc and `maj50` are proxies.** They are modelled net positions of income deciles, not a measured voting coalition (OA-20261211-02, item 6). The threshold-descent speed evidence does not validate `maj50` (`lever-register.md`, row 09).
@@ -124,7 +124,7 @@ Written 2026-12-12 after the headline run (288c, run 8). Every figure below is c
 
 ### 8.1 The run
 
-Run [48854526971](https://github.com/wealthdeltatax/WealthDeltaTax/actions/runs/48854526971) (brief 288c, commit `26d53309`, chunk 1000, 4 parts, 2026-12-11), both situations; x 5, 10, 20, 30 by levy N1, N2, N3 (grid cells of 1,000 paths on 3 seeds); the point (x 10, N1) 10,000 paths on seed 20261118; 300 years; `line_anchor` external, `line_growth` cohort, backstop unlimited, `pace_carry` on, `incidence_scope` nine, fund A2 s 6 with the cap flag off (a labelled choice), effects zero. Acceptance: 614 jobs, 32 of 32 cases, flow identities failed in none, `failed` empty. It was compared by the run's read-only identity job with a second run (chunk 2000, one worker, 12 parts, run 48881889432); the author accepted `flows.csv` to rounding (6 of 153,600 rows, at most 1e-9). Source for this subsection: `results/181c-final-run/2026-12-11-run8/run-record.md`, `run-info.json`.
+Run [48854526971](https://github.com/wealthdeltatax/WealthDeltaTax/actions/runs/48854526971) (brief 288c, commit `26d53309`, chunk 1000, 4 parts, 2026-12-11), both situations; x 5, 10, 20, 30 by levy N1, N2, N3 (grid cases of 10,000 paths; ribbon and cube cells 1,000 paths on 3 seeds); the point (x 10, N1) 10,000 paths on seed 20261118; 300 years; `line_anchor` external, `line_growth` cohort, backstop unlimited, `pace_carry` on, `incidence_scope` nine, fund A2 s 6 with the cap flag off (a labelled choice), effects zero. Acceptance: 614 jobs, 32 of 32 cases, flow identities failed in none, `failed` empty. It was compared by the run's read-only identity job with a second run (chunk 2000, one worker, 12 parts, run 48881889432); the author accepted `flows.csv` to rounding (6 of 153,600 rows, at most 1e-9). Source for this subsection: `results/181c-final-run/2026-12-11-run8/run-record.md`, `run-info.json`.
 
 ### 8.2 What the run found (the statements for the first paper)
 
@@ -143,7 +143,7 @@ Source: `results/181c-final-run/2026-12-11-run8/run-record.md` (statements 1 to 
 | 7 | A government draw (the backstop) | 1.0% of paths | 0.07% |
 | 9 | Payers at year 30 | 53.5% of households | 61.0% |
 
-Grid cells have 3,000 paths: about 1.5 points of sampling error. The draw shares are for the headline fund (A2 s 6, cap off); 359c's base fund gives 6.7% and 2.8%. Statement 8 (the net effective rate of the first 30 years, overall band, median path: 1.48% of wealth a year in life against 21.5% with death, 14.5 times) is never to be shown unlabelled: `m2_reading.csv` carries the cash-flow reading.
+The grid cases (x by levy by situation) have 10,000 paths each (`point.json`: grid cases 10000): a 95% half-width of at most 1 point. The 1,000-path, three-seed figure is the ribbon and cube cells. The draw shares are for the headline fund (A2 s 6, cap off); 359c's base fund gives 6.7% and 2.8%. Statement 8 (the net effective rate of the first 30 years, overall band, median path: 1.48% of wealth a year in life against 21.5% with death, 14.5 times) is never to be shown unlabelled: `m2_reading.csv` carries the cash-flow reading.
 
 **The page's earlier figures against run 8.** Section 7 quotes 359c's grid (political failure in (a), N1 at x 5, 10, 20, 30 of under 1, 18.1, 69.2 and 87.8%). Run 8 gives 1.5, 16.5, 64.1 and 84.0% for the same cells. The two differ in settings (run 8 retires the nine taxes in the non-payer saving, uses cohort lines and the external anchor, and a different fund); neither replaces the other, and each figure is quoted with its source and settings. The headline numbers of the first paper are run 8's.
 

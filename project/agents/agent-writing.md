@@ -12,6 +12,7 @@ Drafts, edits and formatting of the written work in `papers/legacy/`, and the pa
 4. Read only the source files the task names.
 
 ## Rules
+- Voice: `1_` (WP) and `2_` (MF) in `papers/legacy/` are the best examples of the style the author wants (27 December); read a chapter of each before drafting a paper. The clipped style of plans and briefs is not the style of a paper.
 - Draft already compressed and free of AI tells (both rule sets in one pass). Do not draft verbosely and plan to compress later.
 - Formatting an existing paper: determine main paper or appendix, report issues by category and severity, then fix in one pass or type by type as the author directs.
 - Run `python website/build/check_wdt_format.py papers/legacy/<paper>.md` and fix every finding, or confirm it is intentional.

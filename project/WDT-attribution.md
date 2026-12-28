@@ -13,9 +13,11 @@ Marks: **[open]** not decided. Nothing here is modelled.
 
 ## 2. Assets that have owners
 2.1 Attribution only decides who gets the bill or refund; it moves no value by itself.
-2.2 An owner's net worth falls only when economic ownership passes by the appropriate legal means. Someone who gives it away but keeps the use has still given it away, and the recipient may sell it.
+2.2 An owner's net worth falls only when economic ownership passes by the appropriate legal means. A transfer need not pass every right with it: occupation, income, a payment for life or a right of first refusal may be kept or granted by contract. Keeping the use does not stop ownership passing, and the recipient may sell what they received. The WDT adds no test of use or benefit and does not judge the bargain.
 2.3 The one who registers allocates it: kept, or shared out. Each holder then decides what to do with their own share; the registrant has no further say over it.
 2.4 A sale at full value changes what each side holds, not what either is worth. A gift is a fall for the giver and a rise for the recipient (`WDT.md` 3.2).
+2.5 Rights under the contract are valued by ordinary rules, on both sides. What the transferor keeps stays in their net worth, so the fall is only the value that actually left (guru's reading of 2.2).
+2.6 A retained right follows the rules of the route it is placed on. On Route B the holder has accepted a professional valuation. On Route D the holder declares; if it comes to an auction and nobody bids, it is worth nothing. The WDT asks no further question: anyone who saw value in it would bid, hoping to get it at a discount.
 
 ## 3. Bodies with no economic owner
 3.1 A charity, or a similar body, is carried by whoever controls it (guru's reading of how this fits 2). Control of a company or fund and its assets benefits from the wealth and power that conveys.
@@ -26,7 +28,7 @@ Marks: **[open]** not decided. Nothing here is modelled.
 
 ## 4. Shares nobody accepts
 4.1 Anyone may refuse an attribution. No one has to take another's proposed share; those concerned may agree a different one.
-4.2 A share that nobody accepts pays the maximum rate, and the body itself is liable for it.
+4.2 A share that nobody accepts pays a flat tax at the maximum rate on rises, and nothing is refunded on falls: a refund needs a person to go to. It is settled as for an unattributed foreign holder (`model-specs/corporate-levy.md`), and the body is liable. Where an unidentified holder owns a company directly, the company owes the tax and carries it as a liability.
 4.3 Whoever wants the maximum rate kept off finds people to take the share on, if they cannot or will not. They may offer a salary, stipend or other benefits to cover the tax, as in any business deal.
 4.4 If no one claims it, the author expects the real beneficiaries to come forward, to be taxed at their ordinary rates. The author's view is that this leaves little room to challenge the treatment, since complaining as the owner means being taxed as one.
 
@@ -52,7 +54,7 @@ Marks: **[open]** not decided. Nothing here is modelled.
 
 ## 9. Open
 9.1 What sets up the first attribution of an existing body with no owner, and its starting value.
-9.2 The base of the maximum-rate charge on an unaccepted share, and whether its losses are refunded.
+9.2 (settled: 4.2.)
 9.3 A lien at a handover: before or with the change; part handovers, death, incapacity, insolvency, removal.
 9.4 How a body is valued, and how its own Route A and C holdings reach those who carry it.
 9.5 The record, timing and evidence for registration and transfer.

@@ -36,7 +36,7 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | pack files | 11 | 10 | 0 | 0 | 1 |
 | all | 525 | 143 | 75 | 209 | 98 |
 
-Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 20 register rows have no single central value (text or list rows); their value cell is empty.
+Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 19 register rows have no single central value (text or list rows); their value cell is empty.
 
 ## The rows with no source (394c)
 
@@ -651,7 +651,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | I-T5a | Median holding period of disposed assets by class, 2023-24 (014g 7) |  | years |  |  | ST6 | 2026-11-17 | literature |  |  |
 | I-T5b | Share of disposed assets held 5 years or less, 2023-24 (014g 7) |  | % |  |  | ST6 | 2026-11-17 | literature |  |  |
 | I-T5c | Share of people paying CGT in 2020 who had no gain in the previous ten years (014g 7) | 50 | % | 50 | 50 | ST7 | 2026-11-17 | literature |  |  |
-| I-T5d | Share of gains received by the 5,000 largest gainers in 2020, and by taxpayers with taxab… |  | % of gains | 52.2 |  | ST7, ST6 | 2026-11-17 | literature |  |  |
+| I-T5d | Share of gains received by the 5,000 largest gainers in 2020 (014g 7) | 52.2 | % of gains | 52.2 | 52.2 | ST7 | 2026-11-17 | literature |  |  |
 | I-T5e | Annual realised gains over total gain-bearing wealth, all households (014g 7) | 1.7 | % a year | 0.9 | 1.7 | ST6, ST10 | 2026-11-17 | assumption |  |  |
 | I-T5f | Annual realised gains over D10 gain-bearing wealth (014g 7) | 2.1 | % a year | 1.1 | 2.2 | ST6, ST10 | 2026-11-17 | assumption |  |  |
 | I-T6b | Private pension wealth as % of total wealth, wealth D6-7 (014g 8: exempt class) | 32.5 | % of total wealth | 32.5 | 35 | ST10 |  | data |  |  |

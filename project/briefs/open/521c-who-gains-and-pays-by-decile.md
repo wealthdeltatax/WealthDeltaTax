@@ -1,7 +1,7 @@
 # 521: Who gains and who pays, by decile, on the new design
 
-- **Status:** hold; agent 2 (author, 2026-12-26); after 508c
-- **Agent:** 2
+- **Status:** hold; agent 6 (author, 2026-12-27); after 508c
+- **Agent:** 6
 - **Needs:** 508c
 - **Length:** 2
 - **Asks:** none

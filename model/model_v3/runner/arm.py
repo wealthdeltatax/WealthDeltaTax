@@ -31,6 +31,8 @@ def withheld(label):
 TAKES_D10 = ('D10a', 'D10b', 'RL3', 'RL2', 'RL1')                  # the tail lines take D10's class mix (labelled an assumption, design 2.2)
 
 
+_SAME = [None]      # 540c: the last year's deviation any hook recorded (never written in place)
+
 class LegacyHook:
     """The legacy arm: every class grows at g, then a share c is consumed, W(1 + g)(1 - c)."""
 
@@ -150,6 +152,9 @@ class HouseholdHook:
             return g, -self.c
         gn = returns(self.q, self._gn(g))
         self.dv = None if self.mu is None else np.asarray(g, float) - self.mu
+        if _SAME[0] is not None and np.array_equal(self.dv, _SAME[0]):                             # 540c: phases walking in step meet the same year's returns: one array for all of them
+            self.dv = _SAME[0]
+        _SAME[0] = self.dv
         self.gh.append(self.dv)
         self.q1, self.acct = self._year(self.q, inc, self.sav, self.acc, gn)
         PL0, PK0, self.PL, self.PK = self.PL, self.PK, pl.accrue(self.PL, book.r_def), pl.accrue(self.PK, book.r_def)    # the lien accrues at the kernel's deferral rate (132c); U = PL - PK is the part netted from the units
