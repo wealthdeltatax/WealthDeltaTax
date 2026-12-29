@@ -55,7 +55,7 @@ from model_v3.runner import fund_switches as fs
 from model_v3.runner import prereqs as pre
 from model_v3.runner import switches as sw
 from model_v3.runner import transfers as tx
-from model_v3.runner.context import RET, RUN, SHAPE, T, Ctx, RunnerError, _history, context, horizon, incidence_method, incidence_scope, promise  # noqa: F401  (531c: re-exported)
+from model_v3.runner.context import RET, RUN, SHAPE, T, Ctx, RunnerError, _area, _history, context, horizon, incidence_method, incidence_scope, promise  # noqa: F401  (531c: re-exported)
 from model_v3.runner.groups import GROUPS
 from model_v3.runner.pool import pmap, reps
 
