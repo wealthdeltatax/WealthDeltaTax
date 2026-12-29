@@ -1,0 +1,8 @@
+{
+ "brief": "549c",
+ "name": "inflation taxed at 4 percent",
+ "args": [
+  "--lever",
+  "inflation_tax=0.04"
+ ]
+}

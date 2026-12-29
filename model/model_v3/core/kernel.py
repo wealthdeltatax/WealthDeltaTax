@@ -144,7 +144,9 @@ class Book:
 
     def __init__(self, n, V0, alpha0=None, has_cv=False, b_mode='sale', c_cap='units', verify_down='allow',
                  r_def=0.0, inc_allow=0.0, d_timing='annual', d_resets='death', death_waiver='none', waiver_years=5, forced_lien=False, floor=False,
-                 lien_refunds=False, estate_refund=False, auctions=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None, lien_refunds_routes=False, auction_fall=False, units_in_base=False, b_to_d=0.0, d_sale=0.0):
+                 lien_refunds=False, estate_refund=False, auctions=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None, lien_refunds_routes=False, auction_fall=False, units_in_base=False, b_to_d=0.0, d_sale=0.0, inflation=0.0):
+        if not 0.0 <= inflation < 1.0:
+            raise ValueError(f'inflation must lie in [0, 1), not {inflation!r}')
         if refund_units and b_mode == 'income':
             raise ValueError("refund_units is not built for b_mode 'income'")
         if unit_start not in ('entry', 'low') or not 0.0 <= unit_share <= 1.0:
@@ -160,6 +162,7 @@ class Book:
         if d_timing not in D_TIMINGS or d_resets not in D_RESETS or death_waiver not in D_WAIVERS:
             raise ValueError(f'd_timing {d_timing!r}, d_resets {d_resets!r} or death_waiver {death_waiver!r} is not one of {D_TIMINGS}, {D_RESETS}, {D_WAIVERS}')
         self.n = n
+        self.inflation = float(inflation)                               # 549c: lever inflation_tax
         self.d_timing, self.d_resets, self.death_waiver, self.waiver_years = d_timing, d_resets, death_waiver, waiver_years
         self.forced_lien, self.floor, self.lien_refunds = bool(forced_lien), bool(floor), bool(lien_refunds)
         self.floor_w, self.floor_now = None, None      # 500c: the threshold at the base year (the caller sets it when `floor` is on) and this year's
@@ -246,6 +249,21 @@ class Book:
                 out['min_uo'] = min(out['min_uo'], float(self.uo[r].min()))
                 out['uo_excess'] = max(out['uo_excess'], float((self.uo[r] - self.R[r]['s']).max()))
         return out
+
+
+def deflate(book):
+    """549c (results/549c-inflation/list.md): a new year under `inflation` p. Every stored sum a nominal law would read unchanged (the basis, the refund caps, the floor's start, unpaid accruals) is divided by 1 + p; values, quantities, liens (they carry a real rate) and records are not. p = 0: nothing is touched."""
+    if not book.inflation:
+        return
+    k = 1.0 + book.inflation
+    for x in book.R.values():
+        x.update({key: x[key] / k for key in ('Wp', 'ppu', 'bp') if key in x})
+    for a in ('penp', 'Up', 'LBp', 'LDp', 'E_cash', 'EC', 'inc_paid', 'A_D'):
+        setattr(book, a, getattr(book, a) / k)
+    if book.start is not None:
+        book.start = book.start / k
+    if book.tr_R is not None:                                      # the tranches: value received and price at receipt, both in today's money
+        book.tr_R, book.tr_p, book.sold = book.tr_R / k, book.tr_p / k, book.sold / k
 
 
 # ─────────────────────────────────────────────────────────────
@@ -352,9 +370,11 @@ def refund_cap(book):
 
 def refund_claim(book, rate_fn, idx, W, phi):
     """313c: per line, the refund owed if wealth W fell by the share phi at the start of the year: tau(W (1 - phi) / idx) x phi x W (the rate at the fallen wealth, zero below the threshold), capped by `refund_cap`. `idx` is the factor the rate reads in `assess`."""
-    due = area_tax(rate_fn, idx, W, W * (1.0 - phi))                               # 505c: under the area rule, the area of the fall
+    p = book.inflation                                                             # 549c: the taxed fall is the real fall less p / (1 + p)
+    fall = max(phi - p / (1.0 + p), 0.0) if p else phi
+    due = area_tax(rate_fn, idx, W * (1.0 - phi + fall) if p else W, W * (1.0 - phi))   # 505c: under the area rule, the area of the fall
     if due is None:
-        due = np.asarray(rate_fn(W * (1.0 - phi) / idx), dtype=float) * phi * W
+        due = np.asarray(rate_fn(W * (1.0 - phi) / idx), dtype=float) * fall * W
     return np.minimum(due, refund_cap(book))
 
 
@@ -861,6 +881,7 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
         book.price = book.price * (1.0 + _arr(g, book.n))      # 499c: the unit price moves with the path's return
     if hook is not None:
         g, share = hook.pre(book, t, g)
+    deflate(book)                                              # 549c: after `pre`, which sets a new book's opening pension basis
     book.LB = book.LB * (1.0 + book.r_def)                     # deferred balance accrues (lien)
     book.LD = book.LD * (1.0 + book.r_def)
     book.t = t

@@ -1,6 +1,6 @@
 # 549c S1: what `inflation_tax` deflates, and the rule
 
-Read from `code/546-batched-tranches` (5ffe7fa). No code yet.
+Read from `code/546-batched-tranches` (5ffe7fa), before the code. Built in S2 (`kernel.deflate`).
 
 ## Rule
 Lever `inflation_tax`: p, a rate a year (0 to below 1), default 0.
@@ -50,10 +50,10 @@ p = 0 skips the step, so it is byte-equal by construction. A death falls in the 
 1. The brief names "paid records". The paid records a rule reads are the caps (`E_cash`, `EC`). `Book.paid` and `Book.refunded` are read only by outputs (`core/support.py`), so dividing them would change the real measures, not the tax.
 2. Route C's unit cap (`uo`, `c_cap units`) is a count of shares, so it does not erode. Under it a Route C refund can exceed the cash-deflated amount received.
 
-## To settle in S2
-- `refund_claim` (313c, only with a promise cover): the taxed fall for a real fall phi is phi - p/(1+p), floored at 0. Proposed: use it.
-- Identity I3 reads the rate times the real gain (`wgain`). At p > 0 the taxed base is larger than the real gain. S2 checks whether I3 still holds or needs the same base.
-- `burden.py` M3 stays tax over **real** gains: that is the measure the sensitivity is for.
+## Settled in S2
+- `refund_claim` (313c, only with a promise cover): the taxed fall for a real fall phi is phi - p/(1+p), floored at 0.
+- Identity I3 (`revenue.identity`, read by tests only) sets the tax against the rate times the **real** gain. At p > 0 the taxed base is larger, so I3 does not hold; it is left as it is.
+- `burden.py` M3 stays tax over real gains: that is the measure the sensitivity is for.
 - Comparators (stock tax, gains tax) stay as they are: not this tax.
 
 ## Hand case for S2
@@ -63,6 +63,6 @@ One line, Route A, flat 10% rate, no threshold, p = 4%, start 100, returns +10%,
 |---|---|---|---|---|---|---|
 | 1 | 110.0000 | 96.1538 | 13.8462 | 1.3846 | 1.3846 | 108.6154 |
 | 2 | 107.5292 | 104.4379 | 3.0914 | 0.3091 | 1.6405 | 107.2201 |
-| 3 | 75.0541 | 103.0962 | -28.0422 | -2.8042 due, -1.5774 paid | 0.0000 | 76.6315 |
+| 3 | 75.0541 | 103.0962 | -28.0422 | -2.8042 due, -1.1759 paid | 0.4015 | 76.2300 |
 
-Year 2 is a real fall taxed as a rise. In year 3 the cap binds at the deflated 1.6405 / 1.04.
+Year 2 is a real fall taxed as a rise. In year 3 the state's stake on the route (1.1759 after the fall) binds, below the deflated cap 1.6405 / 1.04 = 1.5774; the cap left is 0.4015.
