@@ -48,3 +48,12 @@ Whether 2σ stays the central margin, and which correlation is central (end of S
 - On Route D, the chance of a look rises with the time since the last declaration or reset (author). Keep it apart from the chance that a look calls the auction. A held figure is judged against today's predicted value (author; replaces "as a variant only" of S1's ruling: it is now central). Rotation among bodies means fresh errors at each look is the central case; keep "one draw for life" as the variant for errors the bodies share. Report how often an honest holder of an old figure is called.
 - Beside the six hand paths, price the holder on the study's simulated paths: expected gain, the share of paths where the ratio beats honesty, and the bad-case loss (guru). Repeat looks at one asset may share errors (the "one draw for life" variant).
 - Two holders (author): (a) declares once: the entry figure checked at m = 1σ, then held, with looks more likely as it ages; (b) redeclares every five years, at ratio 1 or otherwise. The entry margin of 1σ applies to both, as the same event (guru); later looks stay at 2σ (guru). Every entry figure is looked at. Report the share of honest holders called at entry.
+
+## S1b (author, 2026-12-29; ready now, needs nothing from 508c or 534c)
+On `code/543c-declaration-envelope`, after merging `main`. No change under `model/`. Extend `ext.py` and `report-ext.md`:
+1. Report the first-body flag rate apart from the auction rate, along the ratio, at entry and later, and the valuations made per asset (one per look, two more per flag), at entry and over the holding.
+2. A variant where a holder who redeclares keeps misstating at the same ratio after an auction, beside the present "truthful after any call" (which stays as the other case).
+3. Say that a later entrant's figure (foreign wealth, crossing the threshold) is priced as the opening one, on the assumption that it too starts untaxed; no new run.
+4. Name as limits: looks by age stand in for a priority queue with limited capacity; no dispute or appeal route is modelled, so a false call's cost is not the taxpayer's final cost; declaring low to stay under the threshold is not priced (`WDT.md` 11.4).
+
+The look rate (2% a year of age; 1% and 5% beside it) is confirmed (author). Correlation 0.3 is provisional: keep 0 and 0.6.
