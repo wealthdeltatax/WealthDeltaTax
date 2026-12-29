@@ -1,6 +1,6 @@
 # 538: Run future studies coarse first, then refine
 
-- **Status:** hold; agent 2 (author, 2026-12-28); S1 done, thresholds ruled; S2 after 508c's full rerun
+- **Status:** ready; agent 2 (author, 2026-12-28); S2 when 508c is merged
 - **Agent:** 2
 - **Needs:** 508c
 - **Length:** 2
@@ -46,3 +46,8 @@ The thresholds (end of S1).
 ## After 508c's rerun (guru with the author, 2026-12-28)
 
 Test against the rerun's rows. A full run now takes hours, not days: state the saving against the new cost.
+
+## Released 2026-12-29: order and conflicts (author, with the guru)
+
+- S2 reads rows only and needs few runners. It may be read on the rerun's core rows once they are complete, but reports only with the tails in.
+- No code conflict: no model change.

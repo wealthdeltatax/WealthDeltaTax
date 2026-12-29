@@ -1,8 +1,8 @@
 # 534: Close four differences between the model and WDT.md
 
-- **Status:** hold; agent 3 (author, 2026-12-28); after 508c is read; first of the briefs behind it
+- **Status:** ready; agent 3 (author, 2026-12-29); after 531c
 - **Agent:** 3
-- **Needs:** 508c
+- **Needs:** ~531c, ~508c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-27
@@ -42,3 +42,11 @@ None.
 - Fifth item: Route B and forced Route D liens are capped at the threshold each year, as 508c now caps the pension lien (WDT 3.6; `runner/booking.py`). Today they are capped only when collected (`project/brief-suggestions.md`, 508c).
 - With item 4: the threshold room in `settle` leaves out fund units, which the yearly cap counts.
 - After the merge, rerun the 508c cells these fixes affect, with them on (author). Say which cells they are.
+
+## Released 2026-12-29: order and conflicts (author, with the guru)
+
+- Build on a branch from `code/508-new-design`, not `main`: 508c's model fixes are not merged. If 508c changes the model again, merge its branch in. Open the pull request only after 508c is merged, after merging `main`. Agent 3 builds 531c, 534c, 536c, 514c in that order, each branch stacked on the one before, and they merge in that order. `runner/runner.py` is at 671 of 675 lines: new lever readers go in the modules 531c makes, not in it.
+- The fifth item is already done: by the author's ruling of 2026-12-29, 508c writes off every lien, Route B included, down to the threshold each year. Do not build it again; test that the other items keep it. The units part of item 4 (the threshold room in `settle`) is still to do.
+- Possible conflict: item 2 works on the lien code 508c changed (`runner/arm.py`, `runner/booking.py`).
+- Possible conflict: item 3 changes Route D auctions (`core/declare.py`, `core/kernel.py`), which 543c S2 also changes. This brief goes first.
+- The rerun of the affected 508c cells comes after the merge and takes runners: see the run order in `project/STATUS.md`.
