@@ -201,7 +201,7 @@ core/fund_design.py            250    200
 core/fund_levers.py            110      0
 core/fund_size.py               90     90
 core/household.py             120    150
-core/kernel.py                 1010    450
+core/kernel.py                 1020   450
 core/levy.py                    190    160
 core/pack.py                   360    300
 core/pension_lien.py            80     95
@@ -226,7 +226,7 @@ out/writer.py                  220    120
 overrides.py                    25     45
 rules and budget tests           0    210
 run.py                         240     80
-runner/arm.py                  410    330
+runner/arm.py                  420    330
 runner/booking.py               90     90
 runner/context.py              190      0
 runner/flow_switches.py        200    150

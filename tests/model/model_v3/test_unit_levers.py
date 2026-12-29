@@ -36,14 +36,14 @@ def test_the_cap_limits_a_years_redemption_and_the_gate_closes_the_window_in_a_c
 
 
 def test_a_unit_pays_a_bill_at_a_premium():
-    """A bill of 1 at a premium of 25%: 0.8 of units (price 1) settles it; without the premium 1."""
+    """A bill of 1 at a premium of 25%: 0.8 of units (price 1) settles it; without the premium 1. The refund cap rises by the units' worth (548c)."""
     for prem, left in ((0.0, 1.0), (0.25, 1.2)):
         b = units_book(**(dict(premium=prem) if prem else {}))
         b.R['A']['V'] = np.array([12.0])
         b.R['A']['dd'] = b.R['A']['V']
         b.Up = K.unit_value(b)                                                              # the units were on the last record
         K.assess(b, FLAT, 1.0)
-        assert b.U[0] == pytest.approx(left) and b.paid[0] == pytest.approx(1.0) and b.u_paid[0] == pytest.approx(2.0 - left)
+        assert b.U[0] == pytest.approx(left) and b.paid[0] == b.E_cash[0] == b.u_paid[0] == pytest.approx(2.0 - left)
 
 
 def test_a_dividend_is_cash_on_the_units_and_a_gain_at_the_next_assessment():
@@ -66,3 +66,10 @@ def test_the_funds_ledger_pays_the_dividend_from_l_and_the_return_arm_ignores_re
     u.strike(1, np.array([50.0]), np.array([0.1]))                                          # L grown tenfold by receipts
     assert u.price[1, 0] == pytest.approx(55.0 if rule == 'fund' else 5.5 * 1.1)
     assert u.redeem(0, np.array([5.0]))[0] == pytest.approx(0.3) and u.n[0] == 0.0
+
+
+def test_the_price_rule_is_refused_without_fund_units():
+    for rule in ('return', 'nonsense'):
+        with pytest.raises(ValueError, match='fund_units'):
+            un.setting(dict(fund_units='off', unit_price_rule=rule))
+    assert un.setting(dict(fund_units='off', unit_price_rule='fund')) is None
