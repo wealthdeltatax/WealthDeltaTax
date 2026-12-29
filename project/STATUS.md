@@ -13,8 +13,8 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 2 | 525c (The chart and the 3D explorer load 508c's…) | 538c, then 539c |
 | Agent 3 | 531c (Split the runner and the waterfall so leve…) | 534c, then 536c, 514c, 546c |
 | Agent 4 | 543c (How far can a declaration stray before it…) | 544c |
-| Agent 5 | 548c (A second reading of the stacked model buil…) | 529w, then 521c, 530c |
-| Agent 6 | 508c (The new design, rerun in full) | 547c, then 438c |
+| Agent 5 | 529w (Outline the rebuilt papers and draft what…) | 521c, then 530c |
+| Agent 6 | 508c (The new design, rerun in full) | 438c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 

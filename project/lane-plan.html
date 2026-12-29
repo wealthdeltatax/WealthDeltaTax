@@ -267,8 +267,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "2", name: "Agent 2", note: "525c (The chart and the 3D explorer load 508c's…), then 538c, 539c" },
     { id: "3", name: "Agent 3", note: "531c (Split the runner and the waterfall so leve…), then 534c, 536c, 514c, 546c" },
     { id: "4", name: "Agent 4", note: "543c (How far can a declaration stray before it…), then 544c" },
-    { id: "5", name: "Agent 5", note: "548c (A second reading of the stacked model buil…), then 529w, 521c, 530c" },
-    { id: "6", name: "Agent 6", note: "508c (The new design, rerun in full), then 547c, 438c" },
+    { id: "5", name: "Agent 5", note: "529w (Outline the rebuilt papers and draft what…), then 521c, 530c" },
+    { id: "6", name: "Agent 6", note: "508c (The new design, rerun in full), then 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 457r, 543c" },
     { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 464c" }
@@ -294,9 +294,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "539c", lane: "2", at: 0, len: 2, st: "ready", t: "What the council's target does by reading the other paths", needs: [{ id: "508c" }], why: "Know how far published figures rest on the council seeing what no council could.", files: "results/539c-council-reads/, a workflow named 539c-*, projec…" },
     { id: "543c", lane: "4", at: 0, len: 2, st: "under", t: "How far can a declaration stray before it is checked, and what is that worth?", needs: [], why: "Find the envelope: how far a holder can declare from the true value without tripping a check that targets statistical outliers, and how much they gain inside it.", files: "results/543c-declaration-envelope/, a workflow named 543c-*,…" },
     { id: "544c", lane: "4", at: 0, len: 1, st: "ready", t: "Long studies leave a runner free for checks", needs: [{ id: "508c", soft: true }], why: "A long study uses at most 19 of the 20 hosted runners (GitHub Free's limit on concurrent jobs), so a check can start at once, and gives up more as checks ask for them.", files: "project/github/study-caller.yml.template; callers of studies…" },
-    { id: "546c", lane: "3", at: 0, len: 1, st: "ready", t: "The batched walk drops changes to the share tranches", needs: [{ id: "514c", soft: true }], why: "A run gives the same numbers whether it walks batched or phase by phase.", files: "model/model_v3/core/revenue.py, tests/model/model_v3/." },
-    { id: "547c", lane: "6", at: 0, len: 1, st: "ready", t: "Which merged results the two unit faults reach", needs: [], why: "Know which merged figures could be wrong before any paper quotes them.", files: "results/547c-fault-exposure/, project/progress/547c.md." },
-    { id: "548c", lane: "5", at: 0, len: 1, st: "ready", t: "A second reading of the stacked model builds before they merge", needs: [], why: "Faults in the four builds are found by someone who did not write them, while fixing them is still cheap.", files: "results/548c-build-review/report.md, project/progress/548c.m…" }
+    { id: "546c", lane: "3", at: 0, len: 1, st: "hold", t: "The batched walk drops changes to the share tranches", needs: [{ id: "514c", soft: true }], why: "A run gives the same numbers whether it walks batched or phase by phase.", files: "model/model_v3/core/revenue.py, tests/model/model_v3/." }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

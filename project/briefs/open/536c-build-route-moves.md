@@ -38,3 +38,9 @@ None; the spec's questions are ruled.
 
 - Build on a branch from `code/508-new-design`, not `main`: 508c's model fixes are not merged. If 508c changes the model again, merge its branch in. Open the pull request only after 508c is merged, after merging `main`. Agent 3 builds 531c, 534c, 536c, 514c in that order, each branch stacked on the one before, and they merge in that order. `runner/runner.py` is at 671 of 675 lines: new lever readers go in the modules 531c makes, not in it.
 - Possible conflict: `runner/arm.py` (508c, 534c), `core/kernel.py` (534c, 514c, 543c S2).
+
+## Fix before merge (guru, from 548c, 2026-12-29)
+`results/548c-build-review/report.md`, 536c:
+1. A lien that moved to Route D must fall due when a D price is realised (`route-moves.md` A4: the lien stays with the person).
+2. A refund on a D or B sale at a loss must not be lost under `refund_form today` for want of the state's stake on Route A.
+A test for each from the report's case. Finding 3 (no grace period on a move) stays as the lever's note has it.
