@@ -8,7 +8,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 import ext as E                                                        # noqa: E402
 
-COLS = ('gain', 'se', 'cost', 'beats', 'bad', 'entry', 'later', 'ever')
+COLS = ('gain', 'se', 'cost', 'beats', 'bad', 'entry', 'later', 'ever', 'entry_flag', 'looks', 'flags', 'calls')
 
 
 def pct(v, d=1):
@@ -43,6 +43,20 @@ def main(out_dir):
                    [[k, s, ps] + [pct(float(get('central', k, s, ps)[n][one]), 2) for n in ('entry', 'later', 'ever')] for k in kinds for s in E.STRATEGIES for ps in E.PATHSETS])
     lines += ['## What the honest holder pays, central', '', 'Present value of net tax and call fees, share of the opening value.', '']
     lines += table(['type', 'paths'] + list(E.STRATEGIES), [[k, ps] + [pct(float(get('central', k, s, ps)['cost'][one]), 2) for s in E.STRATEGIES] for k in kinds for ps in E.PATHSETS])
+    lines += ['## First-body flags apart from auctions, central, simulated paths', '',
+              'Flag: the first blind estimate differs by more than the margin (1 sigma at entry, 2 sigma later). Valuations per asset: one for each look, two more for each flag. "over the holding" is after entry, years 1 to 29.', '']
+    for k in kinds:
+        for s in E.STRATEGIES:
+            d, rows = get('central', k, s, 'simulated'), []
+            for r in (0.5, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 2.0, 5.0):
+                if not np.isclose(ratios, r).any():
+                    continue
+                n = int(np.argmin(abs(ratios - r)))
+                per = lambda v: pct(float(v / d['looks'][n]), 2)
+                rows.append([f'{r:g}', pct(d['entry_flag'][n]), pct(d['entry'][n], 2), per(d['flags'][n]), per(d['calls'][n]), f"{d['looks'][n]:.1f}", f"{d['flags'][n]:.2f}", f"{d['calls'][n]:.2f}",
+                             f"{1 + 2 * d['entry_flag'][n]:.2f}", f"{d['looks'][n] + 2 * d['flags'][n]:.1f}"])
+            lines += [f'### {k}, {s}', ''] + table(['ratio', 'entry: flagged', 'entry: auction', 'later, per look: flagged', 'later, per look: auction', 'later looks', 'later flags', 'later auctions',
+                                                    'valuations at entry', 'valuations over the holding'], rows)
     for ps in E.PATHSETS:
         lines += [f'## Best misstatement, central, {ps} paths', '']
         lines += table(['type', 'holder', 'best over', 'gain', 'beats', 'bad case', 'best under', 'gain', 'beats', 'bad case'],

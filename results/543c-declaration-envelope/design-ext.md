@@ -4,15 +4,21 @@ Brief "For S2" (author and guru, 2026-12-29) and `WDT.md` 4.7, 10.1 as reworded.
 
 ## Holders
 - **Declares once:** the entry figure, then held. **Every 5 years:** soft reset at `ratio x true` in years 5 to 25.
-- Both: after any call, later declarations are truthful. A holder who declares once keeps the auction price as the standing figure, which ages again.
+- Both: after any call, later declarations are truthful. Case `keeps misstating after an auction`: a holder who redeclares goes on at the same ratio (S1b). A holder who declares once keeps the auction price as the standing figure, which ages again.
 - Each compared with ratio 1 for the same holder, path by path and draw by draw.
 
 ## The check
 - Entry: every figure looked at, margin 1 sigma for all three bodies.
 - Later: each year 1 to 29, chance of a look = `hazard x age` of the standing figure in years (age 0 the year it is declared), margin 2 sigma, judged against the true value that year (the bodies' estimates err about it).
-- **Assumed:** hazard 2% a year of age (10% a year for a 5 year old figure); 1% and 5% beside it. No source. `I-D14b` (5% a year, itself a judgement) is the nearest setting.
+- Hazard 2% a year of age (10% a year for a 5 year old figure), confirmed for study (author, 2026-12-29); 1% and 5% beside it. No source. `I-D14b` (5% a year, itself a judgement) is the nearest setting.
 - **Assumed:** a new declaration after entry gets no look in its own year; a case gives it one for certain.
-- Errors: correlation 0.3 (author), afresh at each look. "One draw for life" fixes the three errors per asset.
+- Errors: correlation 0.3 (author, provisional; 0 and 0.6 beside it), afresh at each look. "One draw for life" fixes the three errors per asset.
+
+## The blind protocol (WDT.md 4.7, S1b)
+No body sees the declared value. A first blind estimate across the margin (a flag) brings in two more; the auction needs all three across it the same way. The auction chance is therefore as before; the flag is one body's chance, `flag_chance`. Flags are added up as chances over the looks made (with one draw for life, as the first body's fixed error).
+
+## Later entrants (S1b)
+Wealth that enters later (from abroad, or by crossing the threshold) gets the same one-off 1 sigma check. Its figure is priced as the opening one, **on the assumption** that it too starts untaxed. No separate run.
 
 ## Paths
 - Hand: the six of `run.py`, not weighted.

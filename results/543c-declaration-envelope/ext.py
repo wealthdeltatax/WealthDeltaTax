@@ -20,16 +20,17 @@ SIGMA = {'property': (0.07, 0.10, 0.15), 'private company': (0.25, 0.45, 0.60), 
 STRATEGIES = ('declares once', 'every 5 years')
 PATHSETS = ('hand', 'simulated')
 SIM = (4.74, 8.22, 0.30)                                               # I-D1a, I-D1b, I-D1b2: real return mean, sd (percent), lag-1
-CENTRAL = dict(sigma=1, m_entry=1.0, m=2.0, rho=0.3, hazard=0.02, price=1.0, fee=0.02, size=10.0, end='sale', rule='area', life=False, on_declaration=False)
+CENTRAL = dict(sigma=1, m_entry=1.0, m=2.0, rho=0.3, hazard=0.02, price=1.0, fee=0.02, size=10.0, end='sale', rule='area', life=False, on_declaration=False, persist=False)
 CASES = {'central': {}, 'sigma low': dict(sigma=0), 'sigma high': dict(sigma=2), 'entry margin 2 sigma': dict(m_entry=2.0), 'later margin 1 sigma': dict(m=1.0), 'later margin 3 sigma': dict(m=3.0),
          'correlation 0': dict(rho=0.0), 'correlation 0.6': dict(rho=0.6), 'look rate 1% a year of age': dict(hazard=0.01), 'look rate 5% a year of age': dict(hazard=0.05),
          'one error draw for life': dict(life=True), 'each new declaration also looked at': dict(on_declaration=True), 'price 0.8 of true': dict(price=0.8), 'fee GBP 100k': dict(fee=0.1),
+         'keeps misstating after an auction': dict(persist=True),
          'GBP 0.5m': dict(size=0.5), 'GBP 100m': dict(size=100.0), 'ended by death': dict(end='death'), 'end-point rule': dict(rule='end-point')}
 Z, W = np.polynomial.hermite_e.hermegauss(120)
 W = W / W.sum()
 phi = np.vectorize(lambda v: 0.5 * (1 + math.erf(v / math.sqrt(2))))
 GRID = np.linspace(-40, 40, 8001)
-_tables = {}
+_tables, _flags = {}, {}
 
 
 def chance(u, m, rho):
@@ -42,6 +43,11 @@ def chance(u, m, rho):
     return np.interp(u, GRID, _tables[m, rho])
 
 
+def flag_chance(u, m):
+    """Chance that the first body's blind estimate differs from the declaration by more than the margin, either way (WDT.md 4.7). Errors shared between bodies do not move it."""
+    return np.interp(u, GRID, _flags.setdefault(m, phi(GRID - m) + phi(-GRID - m)))
+
+
 def paths_of(pathset, n):
     """(T + 1, paths) true values from 1. Simulated: the study's level 1 AR(1) on the central return rows, stream level1_paths."""
     if pathset == 'hand':
@@ -52,7 +58,7 @@ def paths_of(pathset, n):
 
 def simulate(ratios, V, reps, strategy, sigma, p):
     """Every ratio x path x draw as one line; the draws are common to all ratios. Returns cost (PV of net tax and fees, GBP m), called at entry,
-    called later, each (ratios, paths, reps)."""
+    called later, each (ratios, paths, reps), and a dict of the first body's flags and the looks, same shape."""
     nr, np_ = len(ratios), V.shape[1]
     shape = (nr, np_, reps)
     tile = lambda a: np.broadcast_to(a, shape).reshape(-1).copy()
@@ -61,7 +67,7 @@ def simulate(ratios, V, reps, strategy, sigma, p):
     rng = np.random.default_rng(np.random.SeedSequence([rt.SEED, 543, len(V.T)]))
     look_u, call_u = (rng.random((T, np_, reps)) for _ in range(2))
     err = rng.standard_normal((np_, reps)) * math.sqrt(p['rho']) + rng.standard_normal((3, np_, reps)) * math.sqrt(1 - p['rho'])
-    low, high = tile(err.min(axis=0)[None]), tile(err.max(axis=0)[None])
+    low, high, first = (tile(e[None]) for e in (err.min(axis=0), err.max(axis=0), err[0]))
     rule = S1.RULES[p['rule']]
     book = K.Book(len(r), {'D': values[0]}, **KW)
     x = book.R['D']
@@ -69,6 +75,7 @@ def simulate(ratios, V, reps, strategy, sigma, p):
     called, at_entry, later = (np.zeros(len(r), bool) for _ in range(3))
     declared_at = np.zeros(len(r))
     fees = np.zeros(len(r))
+    entry_flag, looks, flags, calls = (np.zeros(len(r)) for _ in range(4))
     total, disc = [], (1 + DISC) ** -np.minimum(np.arange(T + 3), T + 1.0)
 
     def assess():
@@ -82,6 +89,13 @@ def simulate(ratios, V, reps, strategy, sigma, p):
             hit = looked & ((u + low > m) | (-u - high > m))           # under-declared: every body's figure above; over: every one below
         else:
             hit = looked & (tile(call_u[t][None]) < chance(u, m, p['rho']))
+        flagged = ((u + first > m) | (-u - first > m)).astype(float) if p['life'] else flag_chance(u, m)
+        if t == 0:
+            entry_flag[:] = flagged * looked
+        else:
+            looks[:] += looked
+            flags[:] += flagged * looked
+            calls[:] += hit
         if not hit.any():
             return hit
         found = p['price'] * x['V']
@@ -98,7 +112,7 @@ def simulate(ratios, V, reps, strategy, sigma, p):
         K.step_year(book, rule, 1.0, values[t] / values[t - 1] - 1.0, 0.0, t=t)
         redeclare = t < T and t % 5 == 0 and strategy == 'every 5 years'
         if redeclare or (t == T and p['end'] == 'sale'):
-            x['bp'] = np.where(called | (t == T), 1.0, r) * x['V']
+            x['bp'] = np.where((called & (not p['persist'])) | (t == T), 1.0, r) * x['V']
             book.t_reset = np.full(len(r), float(t))
             declared_at[:] = t
             assess()
@@ -120,13 +134,14 @@ def simulate(ratios, V, reps, strategy, sigma, p):
     flows = np.diff(np.array(total), axis=0, prepend=0.0)
     cost = disc @ flows + fees
     assert np.isfinite(cost).all()
-    return cost.reshape(shape), at_entry.reshape(shape), later.reshape(shape)
+    more = dict(entry_flag=entry_flag, looks=looks, flags=flags, calls=calls)
+    return cost.reshape(shape), at_entry.reshape(shape), later.reshape(shape), {n: v.reshape(shape) for n, v in more.items()}
 
 
 def cell(job):
     case, kind, strategy, pathset, ratios, npaths, reps = job
     p = {**CENTRAL, **CASES[case]}
-    cost, entry, later = simulate(ratios, paths_of(pathset, npaths), reps, strategy, SIGMA[kind][p['sigma']], p)
+    cost, entry, later, more = simulate(ratios, paths_of(pathset, npaths), reps, strategy, SIGMA[kind][p['sigma']], p)
     one = int(np.argmin(abs(ratios - 1)))
     gain = -(cost - cost[one]) / p['size']                             # share of the opening value, paired line by line with ratio 1
     per_path = gain.mean(axis=2)                                       # (ratios, paths)
@@ -136,7 +151,8 @@ def cell(job):
         se = per_path.std(axis=1) / math.sqrt(per_path.shape[1])
     out = dict(gain=per_path.mean(axis=1), se=se, cost=cost.mean(axis=(1, 2)) / p['size'], beats=(per_path > 1e-9).mean(axis=1),
                bad=np.quantile(gain.reshape(len(ratios), -1), 0.05, axis=1), entry=entry.mean(axis=(1, 2)), later=later.mean(axis=(1, 2)),
-               ever=(entry | later).mean(axis=(1, 2)), per_path=per_path if pathset == 'hand' else np.zeros(0))
+               ever=(entry | later).mean(axis=(1, 2)), per_path=per_path if pathset == 'hand' else np.zeros(0),
+               **{n: v.mean(axis=(1, 2)) for n, v in more.items()})
     return '|'.join((case, kind, strategy, pathset)), out
 
 
