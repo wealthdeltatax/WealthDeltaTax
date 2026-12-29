@@ -8,6 +8,7 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2026-12-29
 
+- **Unit premiums and the auction lever (author, on 548c).** A unit paying a bill at a premium raises the refund cap only by the unit's worth (`WDT.md` 5.3; 514c). A holder whose declared figure matches today's value loses nothing at a corrective auction; `auction_fall` stays, read as a worst case because it picks at random (534c).
 - **Who pays for a corrective auction (author).** The state, if the price is within the margin that triggered the call (1σ at entry, 2σ later) of the declared value; otherwise the owner. Basis and tax stand either way. Replaces "the owner bears the fee" for corrective auctions. Modelled in 543c S1d, with the state's side of each strategy (author, later the same day). `WDT.md` 4.7.
 - **545r's spreads adopted for 543c (author), and 521c's two S1 choices accepted.** Briefs 543c (S1c), 534c (end-point declaration cells), 521c. 545r merged (PR 350) and retired; 530c's first part merged (PR 351).
 - **How a correction is taxed (author).** The declared figure is assessed at its window and becomes the basis. A later corrective auction taxes only the change from it: declared £12m, found £20m, tax on £8m. Under end-point the £8m is rated at £20m and the earlier £10m to £12m rise stays at £12m's rate; this is wanted, and one reason the author prefers end-point (area or end-point stays open until the data is in). Not re-rated, as OA-20261229-04 proposed. `WDT.md` 4.7.

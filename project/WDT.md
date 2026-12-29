@@ -54,7 +54,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 ## 5. Refunds
 5.1 A fall in net worth is refunded, within the cap, the floor and the route's rules. Liens are reduced first; cancelling a lien is not limited by the cap or floor.
 5.2 A and B choose cash or units. C gets units. D chooses after a sale, hard reset or death auction, and gets units after a soft reset. If units have no price (L empty), the refund is paid in cash under the same cap.
-5.3 Cap: refunds never exceed what the fund received from that person. For Route C, shares not yet sold count at the lower of their value when received and at the refund.
+5.3 Cap: refunds never exceed what the fund received from that person. For Route C, shares not yet sold count at the lower of their value when received and at the refund. A unit that pays a bill at a premium raises that cap only by what the unit is worth.
 5.4 Floor: the fund keeps at least F(current net worth + tax paid and not refunded) - F(start), F being the area under the marginal-rate curve and start the earlier low.
 
 ## 6. The fund

@@ -60,4 +60,4 @@ None.
 `results/548c-build-review/report.md`, 534c:
 2. With `units_in_base on`, a lien left unpaid must not leave the floor's write-off record while the holder still has units.
 3. At death, liens are reduced by the refund before they are collected (`WDT.md` 5.1), the forced Route D lien included.
-A test for each. Finding 1 waits for the author: do not change `auction_fall` yet.
+A test for each. Finding 1 (author, 2026-12-29): no change to `auction_fall`. Its random hazard calls any fall, however small, so report its cost as a worst case; 543c S2 brings the three-body check.
