@@ -18,8 +18,9 @@ jobs:
     with:
       brief: 543c
       role: ${{ inputs.by || 'code' }}
-      driver: results/543c-declaration-envelope/ext.py --workers {nproc} --out out
-      tables: results/543c-declaration-envelope/ext_tables.py out
+      driver: results/543c-declaration-envelope/state.py --workers {nproc} --out out
+      tables: results/543c-declaration-envelope/state_tables.py out
       out_dir: out
-      artifact: 543c-declaration-extension-results
-      print: tables-ext.md
+      artifact: 543c-declaration-state-results
+      print: tables-state.md state.csv
+      print_max_kb: 900

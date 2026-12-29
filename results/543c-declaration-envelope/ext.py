@@ -58,9 +58,11 @@ def paths_of(pathset, n):
     return np.vstack([np.ones(n), np.cumprod(1 + g, axis=0)])
 
 
-def simulate(ratios, V, reps, strategy, sigma, p):
+def simulate(ratios, V, reps, strategy, sigma, p, detail=None):
     """Every ratio x path x draw as one line; the draws are common to all ratios. Returns cost (PV of net tax and fees, GBP m), called at entry,
-    called later, each (ratios, paths, reps), and a dict of the first body's flags and the looks, same shape."""
+    called later, each (ratios, paths, reps), and a dict of the first body's flags and the looks, same shape.
+    detail: a dict to fill (S1d) with arrays (years 0 to T + 2, lines): paid and refunded (that year's flow), the fees of the calls by who bears them under WDT.md 4.7
+    (fee_state: the price is within the triggering margin of the declared value; fee_owner: the rest), and the valuations made."""
     nr, np_ = len(ratios), V.shape[1]
     shape = (nr, np_, reps)
     tile = lambda a: np.broadcast_to(a, shape).reshape(-1).copy()
@@ -79,6 +81,13 @@ def simulate(ratios, V, reps, strategy, sigma, p):
     fees = np.zeros(len(r))
     entry_flag, looks, flags, calls = (np.zeros(len(r)) for _ in range(4))
     total, disc = [], (1 + DISC) ** -np.minimum(np.arange(T + 3), T + 1.0)
+    fee_state, fee_owner, vals = (np.zeros((T + 3, len(r))) for _ in range(3))
+    sides = []                                                         # cumulative (paid, refunded), one per record
+
+    def record():
+        total.append(book.paid - book.refunded)
+        if detail is not None:
+            sides.append((book.paid.copy(), book.refunded.copy()))
 
     def assess():
         x['dd'] = x['bp'].copy()
@@ -98,9 +107,13 @@ def simulate(ratios, V, reps, strategy, sigma, p):
             looks[:] += looked
             flags[:] += flagged * looked
             calls[:] += hit
+        vals[t] += looked * (1.0 + 2.0 * flagged)
         if not hit.any():
             return hit
         found = p['price'] * x['V']
+        within = np.abs(np.log(found / x['dd'])) <= m * sigma             # the declared value, before this auction moves it
+        fee_state[t] += np.where(hit & within, p['fee'], 0.0)
+        fee_owner[t] += np.where(hit & ~within, p['fee'], 0.0)
         x['Wp'] = x['Wp'] - x['f'] * np.where(hit & (x['dd'] > found), x['dd'] - found, 0.0)      # down: the basis moves, nothing is refunded
         x['bp'] = np.where(hit, found, x['bp'])
         assess()
@@ -109,7 +122,7 @@ def simulate(ratios, V, reps, strategy, sigma, p):
         return hit
 
     at_entry = look(0, p['m_entry'], np.ones(len(r), bool))            # every opening figure is looked at
-    total.append(book.paid - book.refunded)
+    record()
     for t in range(1, T + 1):
         K.step_year(book, rule, 1.0, values[t] / values[t - 1] - 1.0, 0.0, t=t)
         redeclare = t < T and t % 5 == 0 and strategy == 'every 5 years'
@@ -124,18 +137,22 @@ def simulate(ratios, V, reps, strategy, sigma, p):
             if redeclare and p['on_declaration']:
                 odds = np.where(age == 0, 1.0, odds)
             later |= look(t, p['m'], tile(look_u[t][None]) < odds)
-        total.append(book.paid - book.refunded)
+        record()
     if p['end'] == 'death':
         K.step_death(book, rule, 1.0)
-        total.append(book.paid - book.refunded)
+        record()
         K.step_year(book, rule, 1.0, np.zeros(len(r)), 0.0, t=T + 1)
         x['bp'] = x['V'] * np.ones(len(r))
         assess()
-    total.append(book.paid - book.refunded)
+    record()
     total += [total[-1]] * (T + 3 - len(total))
     flows = np.diff(np.array(total), axis=0, prepend=0.0)
     cost = disc @ flows + fees
     assert np.isfinite(cost).all()
+    if detail is not None:
+        sides += [sides[-1]] * (T + 3 - len(sides))
+        paid, refunded = (np.diff(np.array(s), axis=0, prepend=0.0) for s in zip(*sides))
+        detail.update(paid=paid, refunded=refunded, fee_state=fee_state, fee_owner=fee_owner, valuations=vals)
     more = dict(entry_flag=entry_flag, looks=looks, flags=flags, calls=calls)
     return cost.reshape(shape), at_entry.reshape(shape), later.reshape(shape), {n: v.reshape(shape) for n, v in more.items()}
 
