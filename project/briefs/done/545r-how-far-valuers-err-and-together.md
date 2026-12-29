@@ -1,6 +1,6 @@
 # 545: How far do professional valuers err, and do they err together?
 
-- **Status:** ready; agent 2 (author, 2026-12-29)
+- **Status:** done; PR 350 merged and retired 2026-12-29
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1

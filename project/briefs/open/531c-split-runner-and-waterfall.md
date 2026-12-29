@@ -1,6 +1,6 @@
 # 531: Split the runner and the waterfall so lever briefs stop colliding
 
-- **Status:** ready; agent 3 (author, 2026-12-29); first of the model builds
+- **Status:** hold; built on `code/531-split-runner`, checks green; merges after 508c
 - **Agent:** 3
 - **Needs:** ~508c
 - **Length:** 1

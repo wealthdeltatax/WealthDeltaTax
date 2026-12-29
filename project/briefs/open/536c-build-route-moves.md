@@ -1,6 +1,6 @@
 # 536: Build the route moves: B to D and Route D sales
 
-- **Status:** ready; agent 3 (author, 2026-12-29); after 534c is built
+- **Status:** hold; built on `code/536-route-moves`, checks green; merges after 534c
 - **Agent:** 3
 - **Needs:** ~534c, ~508c
 - **Length:** 2

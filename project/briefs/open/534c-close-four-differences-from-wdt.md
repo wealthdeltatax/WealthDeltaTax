@@ -1,6 +1,6 @@
 # 534: Close four differences between the model and WDT.md
 
-- **Status:** ready; agent 3 (author, 2026-12-29); after 531c
+- **Status:** hold; built on `code/534-close-differences`, checks green; merges after 531c
 - **Agent:** 3
 - **Needs:** ~531c, ~508c
 - **Length:** 2
@@ -50,3 +50,8 @@ None.
 - Possible conflict: item 2 works on the lien code 508c changed (`runner/arm.py`, `runner/booking.py`).
 - Possible conflict: item 3 changes Route D auctions (`core/declare.py`, `core/kernel.py`), which 543c S2 also changes. This brief goes first.
 - The rerun of the affected 508c cells comes after the merge and takes runners: see the run order in `project/STATUS.md`.
+
+## Added to the rerun after the merge (author, 2026-12-29)
+- Run 508c's declaration cells (ratios 0.5, 1, 2; hazards 5% and 20%) on new-endpoint as well as new-area, on the same seeds and paths, so only the assessment rule differs.
+- Report, under each rule: the tax an upward correction adds, the basis moved down with no refund (item 3), and receipts, for honest and misdeclaring holders.
+- A correction is taxed as the change from the declared basis (`WDT.md` 4.7), not re-rated. Say what a low declaration followed by a correction saves under end-point by splitting the rise.

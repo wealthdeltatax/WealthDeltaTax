@@ -1,6 +1,6 @@
 # 514: What could make holders take units
 
-- **Status:** ready; agent 3 (author, 2026-12-29); build after 536c; study after 508c and 534c are merged
+- **Status:** hold; levers built on `code/514-unit-levers`; merge after 536c, study after 508c and 534c
 - **Agent:** 3
 - **Needs:** ~534c, ~536c, ~508c
 - **Length:** 2

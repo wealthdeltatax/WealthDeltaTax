@@ -1,6 +1,6 @@
 # 530: Guards and tooling tidy
 
-- **Status:** ready; agent 5 (author, 2026-12-29); items 4 to 6 now, the rest after 534c
+- **Status:** hold; part 1 merged (PR 351); the rest after 534c is merged
 - **Agent:** 5
 - **Needs:** ~531c, ~534c
 - **Length:** 1

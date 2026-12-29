@@ -1,6 +1,6 @@
 # 521: Who gains and who pays, by decile, on the new design
 
-- **Status:** ready; agent 5 (author, 2026-12-29); S1 now; runs after 508c and 534c are merged
+- **Status:** hold; S1 done on `code/521-deciles`; S2 after 508c and 534c are merged
 - **Agent:** 5
 - **Needs:** ~508c
 - **Length:** 2
@@ -45,3 +45,6 @@ Show liens written off, by decile. Label defined-benefit pensions, annuities and
 - Moved to agent 5. S1 (plan, cost, driver) now. S2 starts only when 508c and 534c are merged and the affected 508c cells are rerun.
 - No model change, so no code conflict. The driver must read the lien and unit output fields as 508c and 534c leave them: check them again after merging `main`.
 - S2 takes many runners: see the run order in `project/STATUS.md`.
+
+## Ruled for S2 (author, 2026-12-29)
+The two choices in `project/progress/521c.md` are accepted: the low and high incidence cases as S1 set them, and "after retirement" read as after all nine taxes are retired.
