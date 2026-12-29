@@ -8,7 +8,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 import ext as E                                                        # noqa: E402
 
-COLS = ('gain', 'se', 'beats', 'bad', 'entry', 'later', 'ever')
+COLS = ('gain', 'se', 'cost', 'beats', 'bad', 'entry', 'later', 'ever')
 
 
 def pct(v, d=1):
@@ -36,11 +36,13 @@ def main(out_dir):
         return [f'{ratios[n]:g}', pct(d['gain'][n], 2), pct(d['beats'][n], 0), pct(d['bad'][n], 1)]
 
     lines = ['# 543c S1 extension tables', '', 'Gain: mean present value (4.74%) of net tax and fees saved against ratio 1 for the same holder, share of the opening value. '
-             '"beats": share of paths whose expected gain is above zero. "bad case": 5th percentile of the gain over paths and draws. Central: entry margin 1 sigma, later 2 sigma, '
+             '"none": no ratio that side gains more than two standard errors (hand paths: of the draws; simulated: across paths). "beats": share of paths whose expected gain is above zero. "bad case": 5th percentile of the gain over paths and draws. Central: entry margin 1 sigma, later 2 sigma, '
              'correlation 0.3, look rate 2% a year of the figure\'s age, errors afresh at each look, price true, fee GBP 20k, GBP 10m, sale at year 30, area rule. design-ext.md.', '']
     lines += ['## Honest holders (ratio 1), central', '']
     lines += table(['type', 'holder', 'paths', 'called at entry', 'called later, at least once', 'called ever'],
                    [[k, s, ps] + [pct(float(get('central', k, s, ps)[n][one]), 2) for n in ('entry', 'later', 'ever')] for k in kinds for s in E.STRATEGIES for ps in E.PATHSETS])
+    lines += ['## What the honest holder pays, central', '', 'Present value of net tax and call fees, share of the opening value.', '']
+    lines += table(['type', 'paths'] + list(E.STRATEGIES), [[k, ps] + [pct(float(get('central', k, s, ps)['cost'][one]), 2) for s in E.STRATEGIES] for k in kinds for ps in E.PATHSETS])
     for ps in E.PATHSETS:
         lines += [f'## Best misstatement, central, {ps} paths', '']
         lines += table(['type', 'holder', 'best over', 'gain', 'beats', 'bad case', 'best under', 'gain', 'beats', 'bad case'],

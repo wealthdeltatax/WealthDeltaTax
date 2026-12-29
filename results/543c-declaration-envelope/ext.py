@@ -130,7 +130,11 @@ def cell(job):
     one = int(np.argmin(abs(ratios - 1)))
     gain = -(cost - cost[one]) / p['size']                             # share of the opening value, paired line by line with ratio 1
     per_path = gain.mean(axis=2)                                       # (ratios, paths)
-    out = dict(gain=per_path.mean(axis=1), se=per_path.std(axis=1) / math.sqrt(per_path.shape[1]), beats=(per_path > 1e-9).mean(axis=1),
+    if pathset == 'hand':                                              # the hand paths are fixed: only the draws are noise
+        se = np.sqrt(gain.var(axis=2).sum(axis=1) / reps) / per_path.shape[1]
+    else:
+        se = per_path.std(axis=1) / math.sqrt(per_path.shape[1])
+    out = dict(gain=per_path.mean(axis=1), se=se, cost=cost.mean(axis=(1, 2)) / p['size'], beats=(per_path > 1e-9).mean(axis=1),
                bad=np.quantile(gain.reshape(len(ratios), -1), 0.05, axis=1), entry=entry.mean(axis=(1, 2)), later=later.mean(axis=(1, 2)),
                ever=(entry | later).mean(axis=(1, 2)), per_path=per_path if pathset == 'hand' else np.zeros(0))
     return '|'.join((case, kind, strategy, pathset)), out
