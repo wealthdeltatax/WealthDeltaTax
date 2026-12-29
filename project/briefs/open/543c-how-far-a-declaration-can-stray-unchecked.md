@@ -43,3 +43,7 @@ The driver's smallest case; `check_agent_docs.py`; `standard-checks` on the pull
 
 ## Open questions
 Whether 2σ stays the central margin, and which correlation is central (end of S1).
+
+## For S2 (author and guru, 2026-12-29)
+- On Route D, the chance of a look rises with the time since the last declaration or reset (author). Keep it apart from the chance that a look calls the auction. The judging date of a held figure is open: show both.
+- Beside the six hand paths, price the holder on the study's simulated paths: expected gain, the share of paths where the ratio beats honesty, and the bad-case loss (guru). Repeat looks at one asset may share errors (the "one draw for life" variant).
