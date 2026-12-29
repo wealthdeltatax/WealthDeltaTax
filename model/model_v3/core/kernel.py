@@ -144,7 +144,7 @@ class Book:
 
     def __init__(self, n, V0, alpha0=None, has_cv=False, b_mode='sale', c_cap='units', verify_down='allow',
                  r_def=0.0, inc_allow=0.0, d_timing='annual', d_resets='death', death_waiver='none', waiver_years=5, forced_lien=False, floor=False,
-                 lien_refunds=False, estate_refund=False, auctions=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None, lien_refunds_all=False, auction_fall=False, units_in_base=False):
+                 lien_refunds=False, estate_refund=False, auctions=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None, lien_refunds_routes=False, auction_fall=False, units_in_base=False):
         if refund_units and b_mode == 'income':
             raise ValueError("refund_units is not built for b_mode 'income'")
         if unit_start not in ('entry', 'low') or not 0.0 <= unit_share <= 1.0:
@@ -165,7 +165,7 @@ class Book:
         self.floor_w, self.floor_now = None, None      # 500c: the threshold at the base year (the caller sets it when `floor` is on) and this year's
         self.estate_refund, self.auctions = bool(estate_refund), bool(auctions)   # 518c: levers estate_refund, route_d_auctions
         self.forcing, self.t = False, 0                # 500c: inside the death auction; the current year
-        self.lien_refunds_all, self.auction_fall, self.units_in_base = bool(lien_refunds_all), bool(auction_fall), bool(units_in_base)   # 534c
+        self.lien_refunds_routes, self.auction_fall, self.units_in_base = bool(lien_refunds_routes), bool(auction_fall), bool(units_in_base)   # 534c
         base = [r for r in ROUTES[:4] if r in V0 and np.any(np.asarray(V0[r]) > 0.0)]
         if not base:
             raise ValueError('no route has a positive value')
@@ -539,7 +539,7 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
     if np.any(fb):
         w = {r: np.where(fb, np.maximum(Wn[r], 0.0), w[r]) for r in book.routes}
         tot = sum(w.values())
-    if book.lien_refunds_all:
+    if book.lien_refunds_routes:
         due = _liens_first(book, due)
     fl = Flows(n, rate=rate, delta=delta, W_new=W_new, L=L)
     for r in book.routes:                           # ROUTES order: pooled E_cash / EC depend on it

@@ -13,7 +13,7 @@
   "--lever",
   "route_b_payment=lien",
   "--lever",
-  "lien_refunds_all=on",
+  "lien_refunds_routes=on",
   "--lever",
   "settlement_floor=on",
   "--lever",

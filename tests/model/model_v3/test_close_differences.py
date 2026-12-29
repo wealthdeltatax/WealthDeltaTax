@@ -16,10 +16,10 @@ def book(**kw):
 
 def test_the_levers_are_off_by_default_and_read_from_the_lever_file():
     b = book()
-    assert (b.lien_refunds_all, b.auction_fall, b.units_in_base) == (False, False, False)
-    assert sw.settlement({}) is None and sw.settlement(dict(lien_refunds_all='off', auction_fall='off', units_in_base='off')) is None
-    got = sw.settlement(dict(lien_refunds_all='on', units_in_base='on', auction_fall='on', route_d_auctions='on'))
-    assert got == dict(lien_refunds_all=True, units_in_base=True, auction_fall=True, auctions=True)
+    assert (b.lien_refunds_routes, b.auction_fall, b.units_in_base) == (False, False, False)
+    assert sw.settlement({}) is None and sw.settlement(dict(lien_refunds_routes='off', auction_fall='off', units_in_base='off')) is None
+    got = sw.settlement(dict(lien_refunds_routes='on', units_in_base='on', auction_fall='on', route_d_auctions='on'))
+    assert got == dict(lien_refunds_routes=True, units_in_base=True, auction_fall=True, auctions=True)
     with pytest.raises(ValueError, match='route_d_auctions'):
         sw.settlement(dict(auction_fall='on'))
 
@@ -27,7 +27,7 @@ def test_the_levers_are_off_by_default_and_read_from_the_lever_file():
 @pytest.mark.parametrize('on', (False, True))
 def test_a_refund_on_route_a_reduces_the_route_b_lien_first(on):
     """A falls by 0.4 at a rate of 0.5: 0.2 is owed back. A lien of 0.15 stands on B. On: the lien goes and 0.05 is paid; off: the lien stays and 0.2 is paid."""
-    b = book(lien_refunds_all=on)
+    b = book(lien_refunds_routes=on)
     b.LB, b.LBp = np.array([0.15]), np.array([0.15])
     b.E_cash = np.array([1.0])
     b.R['A']['V'] = np.array([0.6])
@@ -40,7 +40,7 @@ def test_a_refund_on_route_a_reduces_the_route_b_lien_first(on):
 
 
 def test_a_refund_beyond_the_cap_still_cancels_the_lien_and_takes_the_forced_d_lien_next():
-    b = K.Book(1, {'A': np.array([1.0]), 'B': np.array([1.0]), 'D': np.array([1.0])}, b_mode='lien', lien_refunds_all=True, forced_lien=True)
+    b = K.Book(1, {'A': np.array([1.0]), 'B': np.array([1.0]), 'D': np.array([1.0])}, b_mode='lien', lien_refunds_routes=True, forced_lien=True)
     b.LB, b.LD = np.array([0.1]), np.array([0.1])
     assert np.isclose(K._liens_first(b, np.array([-0.15]))[0], 0.0) and b.LB[0] == 0.0 and np.isclose(b.LD[0], 0.05)     # no cash was ever paid in: the cap is 0 and the lien still falls
     assert K._liens_first(b, np.array([0.3]))[0] == 0.3 and np.isclose(b.LD[0], 0.05)                                    # a bill touches no lien
@@ -74,10 +74,10 @@ def test_units_count_in_the_asset_threshold_index_and_the_refund_claim():
 
 
 def test_the_yearly_cap_of_the_liens_still_writes_off_with_the_new_levers_on():
-    """508c's write-off down to the threshold (every lien, Route B included) stands beside lien_refunds_all."""
+    """508c's write-off down to the threshold (every lien, Route B included) stands beside lien_refunds_routes."""
     pos = dict(property=np.array([0.0]), net_financial=np.array([1.0]), physical=np.array([0.0]), pension=np.array([0.0]))
     h = arm.HouseholdHook(dict(pos=pos, income=np.array([0.0]), sav=np.array([0.0]), acc=np.array([0.0])), dict(property=0.0, net_financial=0.0, physical=0.0, pension=0.0), 0.0)
-    b = K.Book(1, {'A': np.array([1.0])}, lien_refunds_all=True, floor=True)
+    b = K.Book(1, {'A': np.array([1.0])}, lien_refunds_routes=True, floor=True)
     h._start(b)
     b.floor_now, b.LB, b.LBp = 0.6, np.array([0.7]), np.array([0.7])
     booking.cap_lien(h, b)
