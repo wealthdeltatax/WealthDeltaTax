@@ -265,9 +265,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "525c (The chart and the 3D explorer load 508c's…), then 538c, 539c" },
-    { id: "3", name: "Agent 3", note: "531c (Split the runner and the waterfall so leve…), then 534c, 536c, 514c, 546c" },
+    { id: "3", name: "Agent 3", note: "531c (Split the runner and the waterfall so leve…), then 534c, 536c, 514c, 546c, 549c" },
     { id: "4", name: "Agent 4", note: "543c (How far can a declaration stray before it…), then 544c" },
-    { id: "5", name: "Agent 5", note: "529w (Outline the rebuilt papers and draft what…), then 521c, 530c" },
+    { id: "5", name: "Agent 5", note: "550c (What one outcome per group hides), then 529w, 521c, 530c" },
     { id: "6", name: "Agent 6", note: "508c (The new design, rerun in full), then 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 457r, 543c" },
@@ -294,7 +294,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "539c", lane: "2", at: 0, len: 2, st: "ready", t: "What the council's target does by reading the other paths", needs: [{ id: "508c" }], why: "Know how far published figures rest on the council seeing what no council could.", files: "results/539c-council-reads/, a workflow named 539c-*, projec…" },
     { id: "543c", lane: "4", at: 0, len: 2, st: "under", t: "How far can a declaration stray before it is checked, and what is that worth?", needs: [], why: "Find the envelope: how far a holder can declare from the true value without tripping a check that targets statistical outliers, and how much they gain inside it.", files: "results/543c-declaration-envelope/, a workflow named 543c-*,…" },
     { id: "544c", lane: "4", at: 0, len: 1, st: "ready", t: "Long studies leave a runner free for checks", needs: [{ id: "508c", soft: true }], why: "A long study uses at most 19 of the 20 hosted runners (GitHub Free's limit on concurrent jobs), so a check can start at once, and gives up more as checks ask for them.", files: "project/github/study-caller.yml.template; callers of studies…" },
-    { id: "546c", lane: "3", at: 0, len: 1, st: "hold", t: "The batched walk drops changes to the share tranches", needs: [{ id: "514c", soft: true }], why: "A run gives the same numbers whether it walks batched or phase by phase.", files: "model/model_v3/core/revenue.py, tests/model/model_v3/." }
+    { id: "546c", lane: "3", at: 0, len: 1, st: "hold", t: "The batched walk drops changes to the share tranches", needs: [{ id: "514c", soft: true }], why: "A run gives the same numbers whether it walks batched or phase by phase.", files: "model/model_v3/core/revenue.py, tests/model/model_v3/." },
+    { id: "549c", lane: "3", at: 0, len: 3, st: "ready", t: "What taxing inflation would do", needs: [{ id: "546c", soft: true }], why: "A sensitivity the council can read: receipts, refunds, payers, retirement pace and the fund when the tax applies to the change in cash value instead of the change after inflation.", files: "model/model_v3/core/, the lever register, results/549c-infla…" },
+    { id: "550c", lane: "5", at: 0, len: 2, st: "ready", t: "What one outcome per group hides", needs: [], why: "Measure how far receipts, refunds and bill payment differ when households in one group get different returns, compared with the model's single representative.", files: "results/550c-spread/, a workflow named 550c-* if the local r…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
