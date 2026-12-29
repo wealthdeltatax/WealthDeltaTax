@@ -82,3 +82,27 @@ def test_the_yearly_cap_of_the_liens_still_writes_off_with_the_new_levers_on():
     b.floor_now, b.LB, b.LBp = 0.6, np.array([0.7]), np.array([0.7])
     booking.cap_lien(h, b)
     assert np.isclose(b.LB[0], 0.4) and np.isclose(b.written_off[0], 0.3)
+
+
+@pytest.mark.parametrize('on', (False, True))
+def test_a_lien_the_classes_cannot_pay_stays_in_the_floors_record_when_units_count(on):
+    """548c: classes 1, units 10, threshold 0.5, pension lien 3. Whatever is not collected is in `written_off`: 2.5 without units in the room, 2.0 with them."""
+    pos = dict(property=np.array([0.0]), net_financial=np.array([1.0]), physical=np.array([0.0]), pension=np.array([0.0]))
+    h = arm.HouseholdHook(dict(pos=pos, income=np.array([0.0]), sav=np.array([0.0]), acc=np.array([0.0])), dict(property=0.0, net_financial=0.0, physical=0.0, pension=0.0), 0.0)
+    b = K.Book(1, {'A': np.array([1.0])}, floor=True, units_in_base=on, refund_units=True)
+    h._start(b)
+    h.set_c, h.set_p, h.wo, h.PK, h.PG, h.rcv = *(np.zeros(1) for _ in range(5)), {k: np.zeros(1) for k in arm.CLASSES[:3]}
+    b.floor_now, b.price, b.U, h.PL = 0.5, np.array([1.0]), np.array([10.0]), np.array([3.0])
+    h.settle(b)
+    assert np.isclose(b.written_off[0], 2.0 if on else 2.5) and np.isclose(h.wo[0], b.written_off[0])
+
+
+@pytest.mark.parametrize('on', (False, True))
+def test_at_death_the_refund_reduces_the_forced_d_lien_before_it_is_collected(on):
+    """548c: A and D worth 1, a forced D lien of 0.2, A at 0.6 in the death year and never billed. On: the 0.2 refund cancels the lien and nothing is sold; off: the lien is collected."""
+    b = K.Book(1, {'A': np.array([1.0]), 'D': np.array([1.0])}, forced_lien=True, lien_refunds_routes=on)
+    b.LD, b.LDp = np.array([0.2]), np.array([0.2])
+    b.R['A']['V'] = np.array([0.6])
+    b.R['A']['dd'] = b.R['A']['V']
+    K.step_death(b, FLAT, 1.0)
+    assert b.LD[0] == 0.0 and np.isclose(b.R['D']['f'][0], 1.0 if on else 0.8)

@@ -827,7 +827,8 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
     ops = []
     n = book.n
     _set_floor(book, thr)
-    if book.forced_lien:
+    first = book.lien_refunds_routes                                               # 534c, WDT 5.1: the death's refund reduces the forced lien before it is collected
+    if book.forced_lien and not first:
         ops.append(('death_forced', settle_forced(book)))
     if death_verify and 'Cv' in book.R:
         ops.append(('verify_death', verify_C(book, 1.0)))
@@ -850,6 +851,9 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
         ops.append(('tax_death', assess(book, rate_fn, thr, Wn2, Wp2)))
         book.forcing = False
         rebase(book)
+    if book.forced_lien and first:
+        ops.append(('death_forced', settle_forced(book)))
+    if 'D' in book.R:
         ops.append(('death_D', settle_D(book)))
     ops.append(('death_B', settle_B(book)))
     book.uo = {'C': np.zeros(n), 'Cv': np.zeros(n)}
