@@ -85,6 +85,21 @@ def watch(name):
 
 for name in ('_year', '_pay', 'redeem', 'settle', 'reconcile', 'pre', 'post'):
     watch(name)
+HIST, LINE = [], 10341
+
+
+def scale(self, book, f, _o=arm.HouseholdHook._scale):
+    fam, v = np.asarray(book.family_true(), float), np.asarray(f, float)
+    if v.ndim and v.size > LINE and len(HIST) < 25 and (abs(v[LINE]) > 1e3 or v[LINE] < 0):
+        st = sys._getframe(1)
+        rec = dict(by=[st.f_code.co_name, st.f_back.f_code.co_name, st.f_back.f_back.f_code.co_name], year=int(book.t), factor=float(v[LINE]), fam=at(fam, LINE), N=at(self._n(self.q) - (self.PL - self.PK), LINE),
+                   PL=at(self.PL, LINE), PK=at(self.PK, LINE), U=at(book.U, LINE), price=at(book.price, LINE), q={n: at(x, LINE) for n, x in self.q.items()}, routes={r: [at(x['f'], LINE), at(x['V'], LINE)] for r, x in book.R.items()})
+        HIST.append(rec)
+        print('SCALE', json.dumps(rec), flush=True)
+    return _o(self, book, f)
+
+
+arm.HouseholdHook._scale = scale
 c = dict(next(c for c in g['core_cells']() if c['cell'] == cell), seed=int(seed), n=1000)
 _, row, _, err = E.work((0, c))
 result = dict(cell=cell, seed=seed, completed=row is not None, floor_written_off_bn_p50=row.get('floor_written_off_bn_p50') if row else None, seen=SEEN[:3], first=FIRST, error=None if row else err.strip()[-600:])
