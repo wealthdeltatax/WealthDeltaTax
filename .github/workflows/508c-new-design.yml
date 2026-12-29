@@ -41,7 +41,7 @@ jobs:
       driver: results/508c-new-design/run.py --block core --groups 42 --group ${{ matrix.group }} --workers 2 --fresh --out out
       out_dir: out
       artifact: ${{ format('508c-core-{0}-{1}', matrix.group, github.run_id) }}
-      timeout: 150
+      timeout: 210
       print: meta.json rows.csv series.csv
       print_max_kb: 3000
   central:
@@ -57,7 +57,7 @@ jobs:
       driver: results/508c-new-design/run.py --block central --groups 7 --group ${{ matrix.group }} --workers 2 --fresh --out out
       out_dir: out
       artifact: ${{ format('508c-central-{0}-{1}', matrix.group, github.run_id) }}
-      timeout: 150
+      timeout: 210
       print: meta.json rows.csv series.csv
       print_max_kb: 3000
   tails:
@@ -73,7 +73,7 @@ jobs:
       driver: results/508c-new-design/run.py --block tails --groups 7 --group ${{ matrix.group }} --workers 2 --fresh --out out
       out_dir: out
       artifact: ${{ format('508c-tails-{0}-{1}', matrix.group, github.run_id) }}
-      timeout: 150
+      timeout: 210
       print: meta.json rows.csv series.csv
       print_max_kb: 3000
   diag:

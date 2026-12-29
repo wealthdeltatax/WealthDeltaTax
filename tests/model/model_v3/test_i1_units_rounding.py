@@ -2,6 +2,7 @@
 import numpy as np
 import pytest
 
+from model_v3.runner import booking
 from model_v3.runner.arm import CLASSES, HouseholdHook
 
 
@@ -85,3 +86,10 @@ def test_508c_a_rounding_residue_around_zero_is_restated_to_the_class_total_of_e
         h.big = np.array([1.2e12])
         h._check(b)
         assert np.isclose(b.family_true()[0], total, atol=1e-18)
+
+
+def test_the_dead_line_floor_includes_the_liens_float_spacing():
+    """508c: N holds PL - PK, so with a large lien an empty line can show a class total above 1e-7 (the four failed cells: 1, 7, 520 and 4,600 spacings)."""
+    PL = np.array([1e9, 1.8e5, 1e9, 0.0, 0.0])
+    N = np.array([-np.spacing(1e9), -4600 * np.spacing(1.8e5), 1e-2, 5e-8, 2e-7])
+    assert booking.empty(N, PL, PL).tolist() == [True, True, False, True, False]
