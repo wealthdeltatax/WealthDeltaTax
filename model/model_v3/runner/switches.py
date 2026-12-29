@@ -166,7 +166,8 @@ def lien_kw(ctx):
 
 SETTLE = (('route_d_timing', 'd_timing', ('annual', 'reset')), ('route_d_resets', 'd_resets', ('death', 'soft5', 'hard5', 'fall')), ('death_waiver', 'death_waiver', ('none', 'hard', 'any')),
           ('forced_reset_lien', 'forced_lien', ('off', 'on')), ('settlement_floor', 'floor', ('off', 'on')), ('lien_refunds', 'lien_refunds', ('off', 'on')), ('estate_refund', 'estate_refund', ('off', 'on')), ('route_d_auctions', 'auctions', ('off', 'on')),
-          ('route_b_payment', 'b_mode', ('sale', 'lien')))
+          ('route_b_payment', 'b_mode', ('sale', 'lien')),
+          ('lien_refunds_all', 'lien_refunds_all', ('off', 'on')), ('auction_fall', 'auction_fall', ('off', 'on')), ('units_in_base', 'units_in_base', ('off', 'on')))
 
 
 def settlement(levers):
@@ -178,6 +179,8 @@ def settlement(levers):
             raise ValueError(f'{key} must be one of {values}, not {v!r}')
         if v != values[0]:
             out[kw] = True if values == ('off', 'on') else v
+    if out.get('auction_fall') and not out.get('auctions'):
+        raise ValueError('auction_fall needs route_d_auctions on: without it no corrective auction acts')
     form, share, start = levers.get('refund_form', 'today'), levers.get('refund_unit_share', 0.5), levers.get('refund_start', 'entry')
     if form not in ('today', 'units') or start not in ('entry', 'low') or isinstance(share, bool) or not isinstance(share, (int, float)) or not 0 <= share <= 1:
         raise ValueError(f'refund_form is today or units, refund_start entry or low, refund_unit_share in [0, 1]: {form!r}, {start!r}, {share!r}')

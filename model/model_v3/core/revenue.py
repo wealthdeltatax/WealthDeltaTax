@@ -199,14 +199,14 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
     wo = np.zeros(N)                                   # 500c: the floor's write-offs up to last year
     for t in range(1, T + 1):
         il = np.tile(np.repeat(idx[t - 1], L), V)
-        W0 = book.family_true() + book.pen
-        th = _threshold(il, W0, w, V, P, L, a1, asset) * TH.row(ph, t - 1, L, V)   # the threshold's factor: the index x the path's phase (298c; ones when fixed)
+        W0, u0 = book.family_true() + book.pen, K.unit_value(book)
+        Wi = W0 + u0 if book.units_in_base else W0          # 534c, WDT 7.6: units in the threshold's index and the refund claim
+        th = _threshold(il, Wi, w, V, P, L, a1, asset) * TH.row(ph, t - 1, L, V)   # the threshold's factor: the index x the path's phase (298c; ones when fixed)
         mu = None if mm is None else TH.row(mm, t - 1, L, V)                # 399c: the rate multiplier of the year (None: off)
         rf = _scaled(rate_fn, mu)
-        u0 = K.unit_value(book)                             # 519c: the payer and base records count the units held; the walk's own W0 does not
-        pay = W0 + u0 >= wmin * th
+        pay = W0 + u0 >= wmin * th                          # 519c: the payer and base records count the units held; the walk's own W0 does not
         gr = np.tile(np.repeat(g[t - 1], L), V)
-        if claim_phi > 0: out['claim'][t - 1] += agg(K.refund_claim(book, rf, th, W0, claim_phi))
+        if claim_phi > 0: out['claim'][t - 1] += agg(K.refund_claim(book, rf, th, Wi, claim_phi))
         pt, xv, hv, lv, dv, ass = (np.zeros(N) for _ in range(6))
         for kind, fl in K.step_year(book, rf, il, gr, c, al, al, lam_C, lam_D, False, hook, t, th):
             if tap: tap.add(kind, fl)
@@ -366,13 +366,13 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
             il = np.repeat(idx[t - 1], L)
             if strike:                                                                 # 507c: the fund's price of the year
                 book.price, book.price_given = np.repeat(strike[t - 1], L), True
-            W0 = book.family_true() + book.pen                                          # the assessed base: units plus the pension balance (zero in the legacy arm)
-            th = _threshold(il, W0, w, 1, P, L, a1, asset) * TH.row(ph_t, t - 1, L)
+            W0, u0 = book.family_true() + book.pen, K.unit_value(book)                 # the assessed base: units plus the pension balance (zero in the legacy arm)
+            Wi = W0 + u0 if book.units_in_base else W0                                  # 534c
+            th = _threshold(il, Wi, w, 1, P, L, a1, asset) * TH.row(ph_t, t - 1, L)
             rf = _scaled(rate_fn, None if mm is None else TH.row(mm, t - 1, L))
-            u0 = K.unit_value(book)                                                     # 519c: the payer and base records count the units held; the walk's own W0 does not
-            pay = W0 + u0 >= wmin * th
+            pay = W0 + u0 >= wmin * th                                                  # 519c: the payer and base records count the units held; the walk's own W0 does not
             gr = np.repeat(g[t - 1], L)
-            if claim_phi > 0: out['claim'][t - 1] += agg((1.0 if f is None else f) * K.refund_claim(book, rf, th, W0, claim_phi))
+            if claim_phi > 0: out['claim'][t - 1] += agg((1.0 if f is None else f) * K.refund_claim(book, rf, th, Wi, claim_phi))
             pt, xv, hv, lv, dv, ass = (np.zeros(n) for _ in range(6))
             for kind, fl in K.step_year(book, rf, il, gr, c, al, al, lam_C, lam_D, False, hook, t, th):
                 if tap: tap.add(kind, fl)

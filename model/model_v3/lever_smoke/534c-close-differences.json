@@ -1,0 +1,30 @@
+{
+ "brief": "534c",
+ "name": "refunds reduce every lien, an auction fall, units in the base",
+ "args": [
+  "--lever",
+  "route_d_timing=reset",
+  "--lever",
+  "route_d_auctions=on",
+  "--lever",
+  "auction_fall=on",
+  "--lever",
+  "forced_reset_lien=on",
+  "--lever",
+  "route_b_payment=lien",
+  "--lever",
+  "lien_refunds_all=on",
+  "--lever",
+  "settlement_floor=on",
+  "--lever",
+  "refund_form=units",
+  "--lever",
+  "units_in_base=on",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}
