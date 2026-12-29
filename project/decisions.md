@@ -8,6 +8,7 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2026-12-29
 
+- **Entry checks and declaring once (author).** The opening (grandfathered) declaration is once-off and public: check it at a 1σ margin, standing for closer scrutiny and a readier valuation body. A holder may then declare once and hold, with looks more likely as the declaration ages; judging against today's value largely ends quiet holding of growing assets, which is accepted. The other holder to study redeclares every five years, honestly or not. Each Valuation Body is ideally a black box with its own institutional culture. `WDT.md` 4.7, 10.1.
 - **Checks and a declaration's age (author).** On Route D only, the chance of being looked at rises with the time since the last declaration. That is not a higher chance of being found wrong. A holder tired of checks redeclares (soft or hard reset). Every figure is judged against today's predicted value (author). Also a future requirement (author): as many Valuation Bodies as is practical, sharing results, rotating so one body does not check the same asset again.
 
 ## 2026-12-28
