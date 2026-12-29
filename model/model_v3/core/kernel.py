@@ -216,6 +216,7 @@ class Book:
         self.U, self.price, self.Up = z(), z() + 1.0, z()    # 499c: fund units held, their price, their value at the last assessment
         self.lien_room, self.to_lien = z(), z()              # 507c lien_refunds: the pension lien a unit refund may pay down (the household hook sets it) and what it has paid, not yet taken off
         self.holders, self.u_redeemed, self.vint = holders, z(), []   # 507c: units.holders' dict or None; cumulative value redeemed; units issued in each of the last vesting_years years
+        self.u_dividend = z()                                # 514c: cumulative cash paid on units held
         self.asset_p = z() + 1.0                             # 510c: what a share received in tax is worth, moving with the path's return; the fund's unit price (507c) is not an asset's price
         self.price_given = False                             # 507c: the fund strikes the price (revenue.run_lines sets it each year); off, it moves with the path's return
         self.start, self.keep = None, z()                    # 499c: the floor's starting wealth (set at the first assessment) and what the fund keeps
@@ -577,9 +578,10 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
         book.keep = np.maximum(floor, 0.0)
         if book.tr_R is not None:
             _share_cut(book)
-        pay = np.minimum(np.maximum(L, 0.0) * (1.0 if book.holders is None else book.holders['bill_share']), unit_value(book))   # units pay the bill first; they come back to the state (507c: the share of a bill paid in units)
-        book.U = book.U - _div(pay, book.price)
-        book.u_paid, book.paid, book.E_cash = book.u_paid + pay, book.paid + pay, book.E_cash + pay
+        prem = 1.0 + (0.0 if book.holders is None else book.holders.get('premium', 0.0))       # 514c: a unit pays a bill at prem x its price
+        pay = np.minimum(np.maximum(L, 0.0) * (1.0 if book.holders is None else book.holders['bill_share']), unit_value(book) * prem)   # units pay the bill first; they come back to the state (507c: the share of a bill paid in units)
+        book.U = book.U - _div(pay, book.price * prem)
+        book.u_paid, book.paid, book.E_cash = book.u_paid + pay / prem, book.paid + pay, book.E_cash + pay
         due = L - pay
     w = {r: np.where(up, np.maximum(d[r], 0.0), np.where(down, np.maximum(-d[r], 0.0), 0.0)) for r in book.routes}
     tot = sum(w.values())
@@ -810,10 +812,23 @@ def redeem(book, g):
     h = book.holders
     locked = sum(book.vint) if book.vint else 0.0
     share = np.where(_arr(g, book.n) < h['crash_return_pct'] / 100.0, h['crash_share'], h['redeem_share'])
+    if 'cap' in h:                                             # 514c: a yearly cap, and no redemption in a year whose return is below the gate
+        share = np.where(_arr(g, book.n) < h['cap']['closes_below_pct'] / 100.0, 0.0, np.minimum(share, h['cap']['share']))
     units = np.where(book.price > 0.0, share, 0.0) * np.maximum(book.U - locked, 0.0)
     val = units * book.price
     book.U, book.u_redeemed = book.U - units, book.u_redeemed + val
     return val
+
+
+def pay_dividend(book, hook):
+    """514c: cash on the units held, a share of their value: it joins the household's net financial balance and, unlike a redemption, is a gain, so the last record stays where it was and the next assessment sees it. A line with no family value gets none."""
+    val = book.holders['dividend'] * unit_value(book)
+    val = np.where(book.family_true() > 1e-9 * val, val, 0.0)
+    kept = {r: x['Wp'] for r, x in book.R.items()}
+    val = hook.redeem(book, val)
+    for r, x in book.R.items():
+        x['Wp'] = kept[r]
+    book.u_dividend = book.u_dividend + val
 
 
 def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_C=0.0, lam_D=0.0, reset_D=False, hook=None, t=0, thr=None):
@@ -861,6 +876,8 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
         if hook is not None:
             val = hook.redeem(book, val)
         book.Up = unit_value(book)
+        if 'dividend' in book.holders and hook is not None:
+            pay_dividend(book, hook)
     if reset_D:
         ops.append(('reset_D', settle_D(book)))
         if 'D' in book.R:                                      # a reset sells units: re-base Route D
