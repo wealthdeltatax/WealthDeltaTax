@@ -8,7 +8,7 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2026-12-29
 
-- **Checks and a declaration's age (author).** On Route D only, the chance of being looked at rises with the time since the last declaration. That is not a higher chance of being found wrong. A holder tired of checks redeclares (soft or hard reset). Open: whether the bodies judge the figure against the value on the day it was declared or today's.
+- **Checks and a declaration's age (author).** On Route D only, the chance of being looked at rises with the time since the last declaration. That is not a higher chance of being found wrong. A holder tired of checks redeclares (soft or hard reset). Every figure is judged against today's predicted value (author). Also a future requirement (author): as many Valuation Bodies as is practical, sharing results, rotating so one body does not check the same asset again.
 
 ## 2026-12-28
 
