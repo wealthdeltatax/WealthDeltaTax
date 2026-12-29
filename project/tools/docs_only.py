@@ -28,8 +28,8 @@ RESULTS_READ = ('296c-beneficiary-bloc', 'cell-baseline', '285c-corporate-levy-c
                 '391c-fund-cap-council', '292c-headline', '255c-headline-corrected', '136c-household-vs-legacy', 'kernel-wiring', '434c-ldw-household', '299c-phased-design', '364c-proactive-council', '386c-proactive-council-threshold',
                 '310c-promise-constraint', '235c-rate-trace', '421c-receipts-trace', '247c-reinvest', '266c-retirement-order', '397c-schedule-authority', '217c-screening', '192c-speedup', '385c-threshold-grid', '267c-tolerant-zone')
 # 407c S4 (b), (c): what brings the tripwire, and the byte-equality tests (marker `equality`), back into a run
-TRIPWIRE_PATHS = ('model/', 'data/', 'model-specs/', 'tests/model/', 'project/tools/move_tripwire.py', 'project/tools/move-tripwire-baseline.json', '.github/workflows/model-checks.yml')
-EQUALITY_PATHS = ('model/model_v3/runner/', 'model/model_v3/core/', 'model/model_v3/numerics.py', 'tests/model/model_v3/', '.github/workflows/model-checks.yml')
+TRIPWIRE_PATHS = ('model/', 'data/', 'model-specs/', 'tests/model/', 'project/tools/move_tripwire.py', 'project/tools/move-tripwire-baseline.json', '.github/workflows/model-checks.yml', 'requirements.txt')
+EQUALITY_PATHS = ('model/model_v3/runner/', 'model/model_v3/core/', 'model/model_v3/numerics.py', 'tests/model/model_v3/', '.github/workflows/model-checks.yml', 'requirements.txt')
 
 WORKFLOW_FILE = 'model-checks.yml'
 JOB_NAME = 'standard-checks (suites, checks, tripwire)'                                      # the job and its heavy steps: a test checks them against the workflow
