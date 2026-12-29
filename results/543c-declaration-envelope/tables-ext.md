@@ -38,6 +38,122 @@ Present value of net tax and call fees, share of the opening value.
 | other | hand | 46.85% | 50.11% |
 | other | simulated | 67.00% | 67.49% |
 
+## First-body flags apart from auctions, central, simulated paths
+
+Flag: the first blind estimate differs by more than the margin (1 sigma at entry, 2 sigma later). Valuations per asset: one for each look, two more for each flag. "over the holding" is after entry, years 1 to 29.
+
+### property, declares once
+
+| ratio | entry: flagged | entry: auction | later, per look: flagged | later, per look: auction | later looks | later flags | later auctions | valuations at entry | valuations over the holding |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.5 | 100.0% | 100.00% | 63.82% | 52.18% | 3.9 | 2.50 | 2.04 | 3.00 | 8.9 |
+| 0.8 | 89.2% | 75.12% | 65.29% | 54.00% | 3.9 | 2.52 | 2.08 | 2.78 | 8.9 |
+| 0.9 | 54.1% | 22.15% | 66.80% | 55.66% | 3.8 | 2.54 | 2.11 | 2.08 | 8.9 |
+| 1 | 31.7% | 3.43% | 63.82% | 52.18% | 3.9 | 2.50 | 2.04 | 1.63 | 8.9 |
+| 1.1 | 50.7% | 18.18% | 61.53% | 49.62% | 4.0 | 2.46 | 1.98 | 2.01 | 8.9 |
+| 1.25 | 89.2% | 75.12% | 62.30% | 50.45% | 4.0 | 2.48 | 2.01 | 2.78 | 8.9 |
+| 1.5 | 99.9% | 99.70% | 63.82% | 52.20% | 3.9 | 2.50 | 2.04 | 3.00 | 8.9 |
+| 2 | 100.0% | 100.00% | 63.82% | 52.18% | 3.9 | 2.50 | 2.04 | 3.00 | 8.9 |
+| 5 | 100.0% | 100.00% | 63.82% | 52.18% | 3.9 | 2.50 | 2.04 | 3.00 | 8.9 |
+
+### property, every 5 years
+
+| ratio | entry: flagged | entry: auction | later, per look: flagged | later, per look: auction | later looks | later flags | later auctions | valuations at entry | valuations over the holding |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.5 | 100.0% | 100.00% | 38.99% | 23.74% | 1.2 | 0.46 | 0.28 | 3.00 | 2.1 |
+| 0.8 | 89.2% | 75.12% | 46.33% | 31.17% | 1.2 | 0.55 | 0.37 | 2.78 | 2.3 |
+| 0.9 | 54.1% | 22.15% | 50.42% | 34.41% | 1.2 | 0.60 | 0.41 | 2.08 | 2.4 |
+| 1 | 31.7% | 3.43% | 38.99% | 23.74% | 1.2 | 0.46 | 0.28 | 1.63 | 2.1 |
+| 1.1 | 50.7% | 18.18% | 32.58% | 17.01% | 1.2 | 0.39 | 0.20 | 2.01 | 2.0 |
+| 1.25 | 89.2% | 75.12% | 38.21% | 22.84% | 1.2 | 0.45 | 0.27 | 2.78 | 2.1 |
+| 1.5 | 99.9% | 99.70% | 39.05% | 23.80% | 1.2 | 0.46 | 0.28 | 3.00 | 2.1 |
+| 2 | 100.0% | 100.00% | 38.99% | 23.74% | 1.2 | 0.46 | 0.28 | 3.00 | 2.1 |
+| 5 | 100.0% | 100.00% | 38.99% | 23.74% | 1.2 | 0.46 | 0.28 | 3.00 | 2.1 |
+
+### private company, declares once
+
+| ratio | entry: flagged | entry: auction | later, per look: flagged | later, per look: auction | later looks | later flags | later auctions | valuations at entry | valuations over the holding |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.5 | 71.1% | 43.45% | 35.82% | 17.62% | 5.6 | 2.02 | 0.99 | 2.42 | 9.7 |
+| 0.8 | 37.4% | 7.17% | 34.55% | 15.22% | 6.0 | 2.06 | 0.91 | 1.75 | 10.1 |
+| 0.9 | 33.0% | 4.08% | 31.71% | 13.35% | 6.2 | 1.98 | 0.83 | 1.66 | 10.2 |
+| 1 | 31.7% | 3.43% | 29.04% | 11.60% | 6.5 | 1.89 | 0.76 | 1.63 | 10.3 |
+| 1.1 | 32.8% | 4.00% | 26.92% | 10.16% | 6.8 | 1.83 | 0.69 | 1.66 | 10.4 |
+| 1.25 | 37.4% | 7.17% | 24.17% | 8.69% | 7.1 | 1.71 | 0.61 | 1.75 | 10.5 |
+| 1.5 | 48.9% | 16.62% | 21.75% | 7.31% | 7.3 | 1.59 | 0.54 | 1.98 | 10.5 |
+| 2 | 71.1% | 43.45% | 22.52% | 7.61% | 7.2 | 1.63 | 0.55 | 2.42 | 10.5 |
+| 5 | 99.5% | 98.83% | 29.12% | 11.67% | 6.5 | 1.89 | 0.76 | 2.99 | 10.3 |
+
+### private company, every 5 years
+
+| ratio | entry: flagged | entry: auction | later, per look: flagged | later, per look: auction | later looks | later flags | later auctions | valuations at entry | valuations over the holding |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.5 | 71.1% | 43.45% | 25.56% | 9.26% | 1.2 | 0.30 | 0.11 | 2.42 | 1.8 |
+| 0.8 | 37.4% | 7.17% | 12.64% | 1.55% | 1.2 | 0.15 | 0.02 | 1.75 | 1.5 |
+| 0.9 | 33.0% | 4.08% | 9.12% | 0.69% | 1.2 | 0.11 | 0.01 | 1.66 | 1.4 |
+| 1 | 31.7% | 3.43% | 7.08% | 0.38% | 1.2 | 0.08 | 0.00 | 1.63 | 1.4 |
+| 1.1 | 32.8% | 4.00% | 6.26% | 0.19% | 1.2 | 0.07 | 0.00 | 1.66 | 1.3 |
+| 1.25 | 37.4% | 7.17% | 6.69% | 0.29% | 1.2 | 0.08 | 0.00 | 1.75 | 1.4 |
+| 1.5 | 48.9% | 16.62% | 9.92% | 0.82% | 1.2 | 0.12 | 0.01 | 1.98 | 1.4 |
+| 2 | 71.1% | 43.45% | 16.62% | 3.44% | 1.2 | 0.20 | 0.04 | 2.42 | 1.6 |
+| 5 | 99.5% | 98.83% | 7.71% | 0.96% | 1.2 | 0.09 | 0.01 | 2.99 | 1.4 |
+
+### chattels and art, declares once
+
+| ratio | entry: flagged | entry: auction | later, per look: flagged | later, per look: auction | later looks | later flags | later auctions | valuations at entry | valuations over the holding |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.5 | 90.5% | 78.12% | 39.72% | 22.06% | 5.3 | 2.12 | 1.18 | 2.81 | 9.6 |
+| 0.8 | 44.0% | 11.92% | 42.49% | 24.16% | 5.1 | 2.16 | 1.23 | 1.88 | 9.4 |
+| 0.9 | 34.7% | 5.17% | 39.91% | 21.96% | 5.3 | 2.11 | 1.16 | 1.69 | 9.5 |
+| 1 | 31.7% | 3.43% | 37.24% | 19.27% | 5.6 | 2.08 | 1.07 | 1.63 | 9.7 |
+| 1.1 | 34.1% | 4.88% | 34.41% | 17.16% | 5.8 | 2.01 | 1.00 | 1.68 | 9.8 |
+| 1.25 | 44.0% | 11.92% | 31.57% | 14.87% | 6.1 | 1.94 | 0.91 | 1.88 | 10.0 |
+| 1.5 | 64.7% | 34.77% | 30.36% | 14.11% | 6.2 | 1.90 | 0.88 | 2.29 | 10.0 |
+| 2 | 90.5% | 78.12% | 34.90% | 17.49% | 5.8 | 2.03 | 1.02 | 2.81 | 9.9 |
+| 5 | 100.0% | 100.00% | 37.24% | 19.27% | 5.6 | 2.08 | 1.07 | 3.00 | 9.7 |
+
+### chattels and art, every 5 years
+
+| ratio | entry: flagged | entry: auction | later, per look: flagged | later, per look: auction | later looks | later flags | later auctions | valuations at entry | valuations over the holding |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.5 | 90.5% | 78.12% | 21.07% | 9.72% | 1.2 | 0.25 | 0.12 | 2.81 | 1.7 |
+| 0.8 | 44.0% | 11.92% | 21.67% | 6.15% | 1.2 | 0.26 | 0.07 | 1.88 | 1.7 |
+| 0.9 | 34.7% | 5.17% | 14.81% | 2.95% | 1.2 | 0.18 | 0.04 | 1.69 | 1.5 |
+| 1 | 31.7% | 3.43% | 10.33% | 1.28% | 1.2 | 0.12 | 0.02 | 1.63 | 1.4 |
+| 1.1 | 34.1% | 4.88% | 8.48% | 0.75% | 1.2 | 0.10 | 0.01 | 1.68 | 1.4 |
+| 1.25 | 44.0% | 11.92% | 9.53% | 0.96% | 1.2 | 0.11 | 0.01 | 1.88 | 1.4 |
+| 1.5 | 64.7% | 34.77% | 15.28% | 2.91% | 1.2 | 0.18 | 0.03 | 2.29 | 1.6 |
+| 2 | 90.5% | 78.12% | 17.34% | 5.37% | 1.2 | 0.21 | 0.06 | 2.81 | 1.6 |
+| 5 | 100.0% | 100.00% | 10.33% | 1.28% | 1.2 | 0.12 | 0.02 | 3.00 | 1.4 |
+
+### other, declares once
+
+| ratio | entry: flagged | entry: auction | later, per look: flagged | later, per look: auction | later looks | later flags | later auctions | valuations at entry | valuations over the holding |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.5 | 83.8% | 64.28% | 37.88% | 20.42% | 5.5 | 2.07 | 1.12 | 2.68 | 9.6 |
+| 0.8 | 40.9% | 9.57% | 39.24% | 20.47% | 5.4 | 2.11 | 1.10 | 1.82 | 9.6 |
+| 0.9 | 33.9% | 4.65% | 36.80% | 18.21% | 5.6 | 2.07 | 1.02 | 1.68 | 9.8 |
+| 1 | 31.7% | 3.43% | 33.93% | 16.10% | 5.9 | 2.01 | 0.95 | 1.63 | 9.9 |
+| 1.1 | 33.5% | 4.45% | 31.27% | 14.18% | 6.2 | 1.94 | 0.88 | 1.67 | 10.1 |
+| 1.25 | 40.9% | 9.57% | 28.47% | 12.11% | 6.5 | 1.84 | 0.78 | 1.82 | 10.2 |
+| 1.5 | 57.8% | 26.47% | 26.79% | 11.02% | 6.7 | 1.79 | 0.74 | 2.16 | 10.3 |
+| 2 | 83.8% | 64.28% | 29.76% | 13.08% | 6.4 | 1.89 | 0.83 | 2.68 | 10.2 |
+| 5 | 100.0% | 100.00% | 33.93% | 16.10% | 5.9 | 2.01 | 0.95 | 3.00 | 9.9 |
+
+### other, every 5 years
+
+| ratio | entry: flagged | entry: auction | later, per look: flagged | later, per look: auction | later looks | later flags | later auctions | valuations at entry | valuations over the holding |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.5 | 83.8% | 64.28% | 24.85% | 11.60% | 1.2 | 0.30 | 0.14 | 2.68 | 1.8 |
+| 0.8 | 40.9% | 9.57% | 17.60% | 3.75% | 1.2 | 0.21 | 0.04 | 1.82 | 1.6 |
+| 0.9 | 33.9% | 4.65% | 12.14% | 1.57% | 1.2 | 0.14 | 0.02 | 1.68 | 1.5 |
+| 1 | 31.7% | 3.43% | 8.78% | 0.80% | 1.2 | 0.10 | 0.01 | 1.63 | 1.4 |
+| 1.1 | 33.5% | 4.45% | 7.42% | 0.44% | 1.2 | 0.09 | 0.01 | 1.67 | 1.4 |
+| 1.25 | 40.9% | 9.57% | 8.17% | 0.57% | 1.2 | 0.10 | 0.01 | 1.82 | 1.4 |
+| 1.5 | 57.8% | 26.47% | 12.91% | 1.95% | 1.2 | 0.15 | 0.02 | 2.16 | 1.5 |
+| 2 | 83.8% | 64.28% | 18.28% | 4.91% | 1.2 | 0.22 | 0.06 | 2.68 | 1.6 |
+| 5 | 100.0% | 100.00% | 8.78% | 0.80% | 1.2 | 0.10 | 0.01 | 3.00 | 1.4 |
+
 ## Best misstatement, central, hand paths
 
 | type | holder | best over | gain | beats | bad case | best under | gain | beats | bad case |
@@ -322,6 +438,7 @@ Present value of net tax and call fees, share of the opening value.
 | each new declaration also looked at | 1.15 | 1.46% | none |  | 3.43% | 99.40% |
 | price 0.8 of true | 1.075 | 0.69% | none |  | 3.43% | 99.40% |
 | fee GBP 100k | 1.1 | 1.27% | none |  | 3.43% | 99.40% |
+| keeps misstating after an auction | 1.15 | 1.46% | none |  | 3.43% | 99.40% |
 | GBP 0.5m | 1.05 | 0.21% | none |  | 3.43% | 99.40% |
 | GBP 100m | 1.15 | 1.85% | none |  | 3.43% | 99.40% |
 | ended by death | 1.1 | 0.35% | none |  | 3.43% | 99.40% |
@@ -345,6 +462,7 @@ Present value of net tax and call fees, share of the opening value.
 | each new declaration also looked at | none |  | none |  | 3.43% | 25.20% |
 | price 0.8 of true | none |  | 0.975 | 0.04% | 3.43% | 25.10% |
 | fee GBP 100k | none |  | none |  | 3.43% | 24.88% |
+| keeps misstating after an auction | none |  | 0.95 | 0.12% | 3.43% | 24.88% |
 | GBP 0.5m | none |  | none |  | 3.43% | 24.88% |
 | GBP 100m | none |  | none |  | 3.43% | 24.88% |
 | ended by death | none |  | 0.925 | 0.63% | 3.43% | 24.88% |
@@ -368,6 +486,7 @@ Present value of net tax and call fees, share of the opening value.
 | each new declaration also looked at | 2 | 9.02% | none |  | 3.43% | 71.03% |
 | price 0.8 of true | 1.75 | 6.82% | none |  | 3.43% | 71.33% |
 | fee GBP 100k | 2 | 8.77% | none |  | 3.43% | 71.03% |
+| keeps misstating after an auction | 2 | 9.02% | none |  | 3.43% | 71.03% |
 | GBP 0.5m | 1.5 | 1.83% | none |  | 3.43% | 71.03% |
 | GBP 100m | 2 | 10.79% | none |  | 3.43% | 71.03% |
 | ended by death | 2 | 1.96% | none |  | 3.43% | 71.03% |
@@ -391,6 +510,7 @@ Present value of net tax and call fees, share of the opening value.
 | each new declaration also looked at | none |  | 0.8 | 0.54% | 3.43% | 0.85% |
 | price 0.8 of true | none |  | 0.8 | 0.70% | 3.43% | 0.45% |
 | fee GBP 100k | none |  | 0.8 | 0.53% | 3.43% | 0.45% |
+| keeps misstating after an auction | none |  | 0.8 | 0.79% | 3.43% | 0.45% |
 | GBP 0.5m | none |  | 0.8 | 1.16% | 3.43% | 0.45% |
 | GBP 100m | none |  | none |  | 3.43% | 0.45% |
 | ended by death | none |  | 0.7 | 4.94% | 3.43% | 0.45% |
@@ -414,6 +534,7 @@ Present value of net tax and call fees, share of the opening value.
 | each new declaration also looked at | 1.5 | 5.37% | none |  | 3.43% | 87.60% |
 | price 0.8 of true | 1.5 | 3.75% | none |  | 3.43% | 87.83% |
 | fee GBP 100k | 1.5 | 5.20% | none |  | 3.43% | 87.60% |
+| keeps misstating after an auction | 1.5 | 5.37% | none |  | 3.43% | 87.60% |
 | GBP 0.5m | 1.35 | 1.14% | none |  | 3.43% | 87.60% |
 | GBP 100m | 1.5 | 6.56% | none |  | 3.43% | 87.60% |
 | ended by death | 1.35 | 1.16% | none |  | 3.43% | 87.60% |
@@ -437,6 +558,7 @@ Present value of net tax and call fees, share of the opening value.
 | each new declaration also looked at | none |  | 0.85 | 0.31% | 3.43% | 1.93% |
 | price 0.8 of true | none |  | 0.85 | 0.43% | 3.43% | 1.52% |
 | fee GBP 100k | none |  | 0.9 | 0.29% | 3.43% | 1.52% |
+| keeps misstating after an auction | none |  | 0.8 | 0.61% | 3.43% | 1.52% |
 | GBP 0.5m | none |  | 0.85 | 0.73% | 3.43% | 1.52% |
 | GBP 100m | none |  | none |  | 3.43% | 1.52% |
 | ended by death | none |  | 0.8 | 3.17% | 3.43% | 1.52% |
@@ -460,6 +582,7 @@ Present value of net tax and call fees, share of the opening value.
 | each new declaration also looked at | 1.75 | 6.44% | none |  | 3.43% | 82.95% |
 | price 0.8 of true | 1.5 | 4.75% | none |  | 3.43% | 83.25% |
 | fee GBP 100k | 1.75 | 6.16% | none |  | 3.43% | 82.95% |
+| keeps misstating after an auction | 1.75 | 6.44% | none |  | 3.43% | 82.95% |
 | GBP 0.5m | 1.35 | 1.45% | none |  | 3.43% | 82.95% |
 | GBP 100m | 1.75 | 7.79% | none |  | 3.43% | 82.95% |
 | ended by death | 1.5 | 1.33% | none |  | 3.43% | 82.95% |
@@ -483,6 +606,7 @@ Present value of net tax and call fees, share of the opening value.
 | each new declaration also looked at | none |  | 0.85 | 0.42% | 3.43% | 1.35% |
 | price 0.8 of true | none |  | 0.8 | 0.54% | 3.43% | 0.95% |
 | fee GBP 100k | none |  | 0.85 | 0.41% | 3.43% | 0.95% |
+| keeps misstating after an auction | none |  | 0.8 | 0.72% | 3.43% | 0.95% |
 | GBP 0.5m | none |  | 0.8 | 0.89% | 3.43% | 0.95% |
 | GBP 100m | none |  | none |  | 3.43% | 0.95% |
 | ended by death | none |  | 0.7 | 3.84% | 3.43% | 0.95% |

@@ -1,6 +1,6 @@
 # 543c S1 extension: two holders under the check of 2026-12-29
 
-Run 52494659290, brief 543c, commit c63dac0, artifact sha256 01682da76453fd57c5ea4d4f9bc821d8efeb6c64b11f761c3c96c36ee06750cd. Full tables: `tables-ext.md`; choices: `design-ext.md`. No model change. **This replaces S1's answer (`report.md`) as the central case.**
+Run 52503990438, brief 543c (with S1b), commit 36b3710, artifact sha256 c418dbeffae378964bc4f7f1aee9670b9281d463f6b527cfab3aa378d2dde6f8. Full tables: `tables-ext.md`; choices: `design-ext.md`. No model change. **This replaces S1's answer (`report.md`) as the central case.** The gains and honest shares are the same as run 52494659290's: the blind protocol leaves the auction chance unchanged.
 
 ## Answer
 Central, 1,000 simulated paths, GBP 10m. Ratio is declared over true; gain is against an honest holder of the same kind, present value, per cent of the opening value.
@@ -28,6 +28,36 @@ Central, 1,000 simulated paths, GBP 10m. Ratio is declared over true; gain is ag
 - **At entry** the honest share called is 0.6% with no correlation, 3.4% at 0.3, 8.4% at 0.6.
 - A redeclaring property holder is still called about one time in four over 30 years, on a figure a few years old in a moving market.
 
+## Flags and valuations (S1b)
+An honest holder, central, simulated paths. The first body flags far more often than an auction follows.
+
+| | property | private company | chattels and art | other |
+|---|---|---|---|---|
+| entry: flagged / auction | 31.7% / 3.4% | 31.7% / 3.4% | 31.7% / 3.4% | 31.7% / 3.4% |
+| declares once, per later look | 64% / 52% | 29% / 12% | 37% / 19% | 34% / 16% |
+| every 5 years, per later look | 39% / 24% | 7.1% / 0.4% | 10% / 1.3% | 8.8% / 0.8% |
+| valuations at entry | 1.6 | 1.6 | 1.6 | 1.6 |
+| valuations after entry, declares once | 8.9 | 10.3 | 9.7 | 9.9 |
+| valuations after entry, every 5 years | 2.1 | 1.4 | 1.4 | 1.4 |
+
+- At entry about one honest holder in three is flagged, and about one flag in nine ends in an auction.
+- Valuation work falls mostly on held figures: an asset declared once takes 4 to 7 times as many later valuations as one redeclared (about 9 to 10 against 1.4 to 2.1).
+
+## A holder who keeps misstating (S1b)
+Redeclaring every 5 years at the same ratio even after an auction, against "truthful after any call":
+
+| type | truthful after: best under, gain | keeps misstating: best under, gain |
+|---|---|---|
+| property | none | 0.95, 0.12% |
+| private company | 0.8, 0.57% | 0.8, 0.79% |
+| chattels and art | 0.85, 0.33% | 0.8, 0.61% |
+| other | 0.85, 0.44% | 0.8, 0.72% |
+
+Carrying on pays a little more, still under 1% of the opening value. Over-declaring does not pay either way.
+
+## Later entrants (S1b)
+Wealth entering later (from abroad, or by crossing the threshold) gets the same 1 sigma check. Its figure is priced as the opening one above, **assuming** it too starts untaxed. No separate run.
+
 ## What moves it
 - **Look rate** (1% to 5% a year of age) moves the best gains little and the honest calls a lot: redeclaring property 14% to 52%.
 - **Later margin** moves honest calls: redeclaring property 41% at 1 sigma, 12% at 3 sigma.
@@ -35,6 +65,9 @@ Central, 1,000 simulated paths, GBP 10m. Ratio is declared over true; gain is ag
 - **A price of 0.8 of true** halves the property entry gain.
 
 ## Limits
-- The look rate is assumed; so are most of the sigma values (`design.md`).
+- Looks by age stand in for a priority queue with limited capacity.
+- No dispute or appeal route is modelled, so a false call's cost here is not the taxpayer's final cost.
+- Declaring low to stay under the threshold, and so never meeting an entry check, is not priced (`WDT.md` 11.4).
+- The look rate (2% a year of age) is confirmed for study, not measured. Correlation 0.3 is provisional (0 and 0.6 are in the tables). Most sigma values are assumed (`design.md`).
 - Simulated paths are returns on wealth as a whole; a single asset varies more, which would mean more honest calls on old figures.
 - One asset, sold at year 30 (a death case is in the tables).
