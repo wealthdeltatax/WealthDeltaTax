@@ -86,3 +86,6 @@ On `code/543c-declaration-envelope`, central values of S1c. No change under `mod
 7. No system-wide total: these are single assets under chosen ratios, with no mix of behaviour.
 
 Lead the report with a short table at the holder's best ratio of S1c.
+
+## Wording (author, 2026-12-29)
+A held figure that has drifted from today's value is a misdeclaration, however honest when made. From the next stage, report calls on it as stale figures, apart from calls on a figure that was accurate when judged.

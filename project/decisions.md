@@ -8,6 +8,7 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2026-12-29
 
+- **A stale figure (author).** A declaration honest when made that no longer matches today's value is a misdeclaration; the normal rules apply (a lower price moves the basis down with no refund). Reports should say "stale figure", not "honest holder called", for a held figure that has drifted. `WDT.md` 4.7.
 - **Unit premiums and the auction lever (author, on 548c).** A unit paying a bill at a premium raises the refund cap only by the unit's worth (`WDT.md` 5.3; 514c). A holder whose declared figure matches today's value loses nothing at a corrective auction; `auction_fall` stays, read as a worst case because it picks at random (534c).
 - **Who pays for a corrective auction (author).** The state, if the price is within the margin that triggered the call (1σ at entry, 2σ later) of the declared value; otherwise the owner. Basis and tax stand either way. Replaces "the owner bears the fee" for corrective auctions. Modelled in 543c S1d, with the state's side of each strategy (author, later the same day). `WDT.md` 4.7.
 - **545r's spreads adopted for 543c (author), and 521c's two S1 choices accepted.** Briefs 543c (S1c), 534c (end-point declaration cells), 521c. 545r merged (PR 350) and retired; 530c's first part merged (PR 351).
