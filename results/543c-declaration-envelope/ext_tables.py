@@ -61,6 +61,18 @@ def main(out_dir):
         lines += [f'## Best misstatement, central, {ps} paths', '']
         lines += table(['type', 'holder', 'best over', 'gain', 'beats', 'bad case', 'best under', 'gain', 'beats', 'bad case'],
                        [[k, s] + best(get('central', k, s, ps), True) + best(get('central', k, s, ps), False) for k in kinds for s in E.STRATEGIES])
+    if 'S1b sigma, central' in cases:
+        both = (('S1b', 'S1b sigma, central'), ('S1c', 'central'))
+        lines += ["## S1c against S1b: the central sigma changed (545r's values)", '', 'S1b rows use the earlier central sigma with everything else the same.', '']
+        rows = []
+        for k in kinds:
+            for s in E.STRATEGIES:
+                for ps in E.PATHSETS:
+                    for name, c in both:
+                        d = get(c, k, s, ps)
+                        sig = (E.SIGMA_S1B if name == 'S1b' else E.SIGMA)[k][1]
+                        rows.append([k, s, ps, name, f'{sig:.2f}'] + best(d, True)[:2] + best(d, False)[:2] + [pct(float(d['later'][one]), 2), pct(float(d['cost'][one]), 2)])
+        lines += table(['type', 'holder', 'paths', 'stage', 'sigma', 'best over', 'gain', 'best under', 'gain', 'honest called later', 'honest pays'], rows)
     for k in kinds:
         for s in E.STRATEGIES:
             d = get('central', k, s, 'simulated')

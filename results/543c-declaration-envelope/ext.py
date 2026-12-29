@@ -16,13 +16,15 @@ from model_v3.core import kernel as K, returns as rt                   # noqa: E
 
 T, DISC, KW = S1.T, S1.DISC, S1.KW
 RATIOS = np.array([0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.925, 0.95, 0.975, 1.0, 1.025, 1.05, 1.075, 1.1, 1.15, 1.2, 1.25, 1.35, 1.5, 1.75, 2.0, 2.5, 3.0, 5.0, 10.0])
-SIGMA = {'property': (0.07, 0.10, 0.15), 'private company': (0.25, 0.45, 0.60), 'chattels and art': (0.20, 0.30, 0.40), 'other': (0.20, 0.35, 0.50)}
+# (low, central, high). S1c: 545r's values, judgement from proxies, not measurements (results/545r-valuer-error/report.md). SIGMA_S1B: kept as comparison cases.
+SIGMA = {'property': (0.07, 0.10, 0.17), 'private company': (0.22, 0.30, 0.50), 'chattels and art': (0.20, 0.40, 0.50), 'other': (0.20, 0.35, 0.50)}
+SIGMA_S1B = {'property': (0.07, 0.10, 0.15), 'private company': (0.25, 0.45, 0.60), 'chattels and art': (0.20, 0.30, 0.40), 'other': (0.20, 0.35, 0.50)}
 STRATEGIES = ('declares once', 'every 5 years')
 PATHSETS = ('hand', 'simulated')
 SIM = (4.74, 8.22, 0.30)                                               # I-D1a, I-D1b, I-D1b2: real return mean, sd (percent), lag-1
-CENTRAL = dict(sigma=1, m_entry=1.0, m=2.0, rho=0.3, hazard=0.02, price=1.0, fee=0.02, size=10.0, end='sale', rule='area', life=False, on_declaration=False, persist=False)
-CASES = {'central': {}, 'sigma low': dict(sigma=0), 'sigma high': dict(sigma=2), 'entry margin 2 sigma': dict(m_entry=2.0), 'later margin 1 sigma': dict(m=1.0), 'later margin 3 sigma': dict(m=3.0),
-         'correlation 0': dict(rho=0.0), 'correlation 0.6': dict(rho=0.6), 'look rate 1% a year of age': dict(hazard=0.01), 'look rate 5% a year of age': dict(hazard=0.05),
+CENTRAL = dict(sigma=1, m_entry=1.0, m=2.0, rho=0.3, hazard=0.02, price=1.0, fee=0.02, size=10.0, end='sale', rule='area', life=False, on_declaration=False, persist=False, s1b=False)
+CASES = {'central': {}, 'sigma low': dict(sigma=0), 'sigma high': dict(sigma=2), 'S1b sigma, low': dict(sigma=0, s1b=True), 'S1b sigma, central': dict(s1b=True), 'S1b sigma, high': dict(sigma=2, s1b=True), 'entry margin 2 sigma': dict(m_entry=2.0), 'later margin 1 sigma': dict(m=1.0), 'later margin 3 sigma': dict(m=3.0),
+         'correlation 0': dict(rho=0.0), 'correlation 0.6': dict(rho=0.6), 'correlation 0.8 (stress)': dict(rho=0.8), 'look rate 1% a year of age': dict(hazard=0.01), 'look rate 5% a year of age': dict(hazard=0.05),
          'one error draw for life': dict(life=True), 'each new declaration also looked at': dict(on_declaration=True), 'price 0.8 of true': dict(price=0.8), 'fee GBP 100k': dict(fee=0.1),
          'keeps misstating after an auction': dict(persist=True),
          'GBP 0.5m': dict(size=0.5), 'GBP 100m': dict(size=100.0), 'ended by death': dict(end='death'), 'end-point rule': dict(rule='end-point')}
@@ -141,7 +143,7 @@ def simulate(ratios, V, reps, strategy, sigma, p):
 def cell(job):
     case, kind, strategy, pathset, ratios, npaths, reps = job
     p = {**CENTRAL, **CASES[case]}
-    cost, entry, later, more = simulate(ratios, paths_of(pathset, npaths), reps, strategy, SIGMA[kind][p['sigma']], p)
+    cost, entry, later, more = simulate(ratios, paths_of(pathset, npaths), reps, strategy, (SIGMA_S1B if p['s1b'] else SIGMA)[kind][p['sigma']], p)
     one = int(np.argmin(abs(ratios - 1)))
     gain = -(cost - cost[one]) / p['size']                             # share of the opening value, paired line by line with ratio 1
     per_path = gain.mean(axis=2)                                       # (ratios, paths)
@@ -182,7 +184,7 @@ def main():
     ratios, npaths, hand_reps, sim_reps = RATIOS, 1000, 500, 4
     cases, kinds = list(CASES), list(SIGMA)
     if a.smoke:
-        ratios, npaths, hand_reps, sim_reps, cases, kinds = np.array([0.9, 1.0, 1.25]), 20, 10, 1, ['central'], ['property']
+        ratios, npaths, hand_reps, sim_reps, cases, kinds = np.array([0.9, 1.0, 1.25]), 20, 10, 1, ['central', 'S1b sigma, central'], ['property']
     jobs = [(c, k, s, ps, ratios, npaths, hand_reps if ps == 'hand' else sim_reps) for c in cases for k in kinds for s in STRATEGIES for ps in PATHSETS]
     out = {}
     with get_context('spawn').Pool(a.workers) as pool:

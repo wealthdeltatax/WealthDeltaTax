@@ -1,6 +1,18 @@
 # 543c S1 extension: choices
 
-Brief "For S2" (author and guru, 2026-12-29) and `WDT.md` 4.7, 10.1 as reworded. No model change. `ext.py` draws the call events on the kernel; `ext_tables.py` reports. It supersedes S1's central case (`report.md`), which looked once at each declaration at 2 sigma and uncorrelated errors. `design.md` holds what is unchanged (sigma and its sources, the schedule, the auction).
+Brief "For S2" (author and guru, 2026-12-29) and `WDT.md` 4.7, 10.1 as reworded. No model change. `ext.py` draws the call events on the kernel; `ext_tables.py` reports. It supersedes S1's central case (`report.md`), which looked once at each declaration at 2 sigma and uncorrelated errors. `design.md` holds what is unchanged (the schedule, the auction) and the earlier sigma and their sources.
+
+## Sigma (S1c)
+545r's values, adopted by the author (2026-12-29). **They are judgement from proxies, not measurements** (`results/545r-valuer-error/report.md`).
+
+| type | low, central, high | S1b (kept as comparison cases) |
+|---|---|---|
+| property | 0.07, 0.10, 0.17 | 0.07, 0.10, 0.15 |
+| private company | 0.22, 0.30, 0.50 | 0.25, 0.45, 0.60 |
+| chattels and art | 0.20, 0.40, 0.50 | 0.20, 0.30, 0.40 |
+| other | 0.20, 0.35, 0.50 | unchanged (no source found) |
+
+The margins are multiples of sigma, so the honest entry call rate does not move with sigma.
 
 ## Holders
 - **Declares once:** the entry figure, then held. **Every 5 years:** soft reset at `ratio x true` in years 5 to 25.
@@ -12,7 +24,7 @@ Brief "For S2" (author and guru, 2026-12-29) and `WDT.md` 4.7, 10.1 as reworded.
 - Later: each year 1 to 29, chance of a look = `hazard x age` of the standing figure in years (age 0 the year it is declared), margin 2 sigma, judged against the true value that year (the bodies' estimates err about it).
 - Hazard 2% a year of age (10% a year for a 5 year old figure), confirmed for study (author, 2026-12-29); 1% and 5% beside it. No source. `I-D14b` (5% a year, itself a judgement) is the nearest setting.
 - **Assumed:** a new declaration after entry gets no look in its own year; a case gives it one for certain.
-- Errors: correlation 0.3 (author, provisional; 0 and 0.6 beside it), afresh at each look. "One draw for life" fixes the three errors per asset.
+- Errors: correlation 0.3 (author, provisional; 0 and 0.6 beside it, 0.8 as a stress case; no direct estimate exists), afresh at each look. "One draw for life" fixes the three errors per asset.
 
 ## The blind protocol (WDT.md 4.7, S1b)
 No body sees the declared value. A first blind estimate across the margin (a flag) brings in two more; the auction needs all three across it the same way. The auction chance is therefore as before; the flag is one body's chance, `flag_chance`. Flags are added up as chances over the looks made (with one draw for life, as the first body's fixed error).
