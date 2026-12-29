@@ -1,1 +1,6 @@
 area|fast-T2|X2-y30-a 20261201
+control|fast-T2|X2-y30-a 20261201
+endpoint|fast-T2|X2-y30-a 20261201
+area|fast-T2|res3-a-r4.74 20261201
+control|fast-T2|res3-a-r4.74 20261201
+endpoint|fast-T2|res3-a-r4.74 20261201

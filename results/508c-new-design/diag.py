@@ -1,5 +1,6 @@
 """508c diagnosis (not a study run, nothing here is a result): rerun one cell-seed that failed in core run 52377719972 at 1,000 paths on the model as it is, and print the failing line's figures (diag_cells.txt: cell seed).
   NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/508c-new-design/diag.py --job N --out out"""
+import csv
 import json
 import runpy
 import sys
@@ -85,23 +86,37 @@ def watch(name):
 
 for name in ('_year', '_pay', 'redeem', 'settle', 'reconcile', 'pre', 'post'):
     watch(name)
-HIST, LINE = [], 10341
+HITS = dict(lines=0, calls=0, cash=0.0)
 
 
-def scale(self, book, f, _o=arm.HouseholdHook._scale):
-    fam, v = np.asarray(book.family_true(), float), np.asarray(f, float)
-    if v.ndim and v.size > LINE and len(HIST) < 25 and (abs(v[LINE]) > 1e3 or v[LINE] < 0):
-        st = sys._getframe(1)
-        rec = dict(by=[st.f_code.co_name, st.f_back.f_code.co_name, st.f_back.f_back.f_code.co_name], year=int(book.t), factor=float(v[LINE]), fam=at(fam, LINE), N=at(self._n(self.q) - (self.PL - self.PK), LINE),
-                   PL=at(self.PL, LINE), PK=at(self.PK, LINE), U=at(book.U, LINE), price=at(book.price, LINE), q={n: at(x, LINE) for n, x in self.q.items()}, routes={r: [at(x['f'], LINE), at(x['V'], LINE)] for r, x in book.R.items()})
-        HIST.append(rec)
-        print('SCALE', json.dumps(rec), flush=True)
-    return _o(self, book, f)
+def redeem(self, book, val):
+    """TRIAL, not in the model: a family value under 1e-9 of the redeemed cash counts as none (the cash stays as units, what the model already does at 0 or below)."""
+    fam = book.family_true()
+    none = (fam > 0) & (fam <= 1e-9 * np.abs(val))
+    ok = (fam > 0) & ~none
+    if np.any(none & (val != 0)):
+        HITS.update(lines=HITS['lines'] + int((none & (val != 0)).sum()), calls=HITS['calls'] + 1, cash=HITS['cash'] + float(np.sum(np.where(none, val, 0.0))))
+    back = np.where(ok, 0.0, val)
+    book.U, book.u_redeemed = book.U + back / np.where(book.price > 0.0, book.price, 1.0), book.u_redeemed - back
+    val = val - back
+    if np.any(val):
+        self.q = {**self.q, 'net_financial': self.q['net_financial'] + val}
+        self._scale(book, np.where(ok, (fam + val) / np.where(ok, fam, 1.0), 1.0))
+        self._check(book)
+    return val
 
 
-arm.HouseholdHook._scale = scale
+arm.HouseholdHook.redeem = redeem
 c = dict(next(c for c in g['core_cells']() if c['cell'] == cell), seed=int(seed), n=1000)
 _, row, _, err = E.work((0, c))
-result = dict(cell=cell, seed=seed, completed=row is not None, floor_written_off_bn_p50=row.get('floor_written_off_bn_p50') if row else None, seen=SEEN[:3], first=FIRST, error=None if row else err.strip()[-600:])
+def same(row):
+    """The columns that differ from the first core run's row of this cell-seed, if it has one (its cap-free model: the control arm only should be identical)."""
+    old = next((r for r in csv.DictReader(open(here / 'rows-core-first.csv')) if (r['cell'], r['seed']) == (cell, seed)), None)
+    if row is None or old is None:
+        return None
+    return [k for k in old if k not in ('seconds', 'block_seconds', 'peak_rss_gb') and k in row and str(row[k]) != old[k]][:8]
+
+
+result = dict(cell=cell, seed=seed, completed=row is not None, floor_written_off_bn_p50=row.get('floor_written_off_bn_p50') if row else None, same_as_first=same(row), seen=SEEN[:3], first=FIRST, hits=HITS, error=None if row else err.strip()[-600:])
 (out / 'diag.json').write_text(json.dumps(result))
 print('DIAG', json.dumps(result), flush=True)
