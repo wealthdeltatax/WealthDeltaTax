@@ -1,8 +1,8 @@
 # 530: Guards and tooling tidy
 
-- **Status:** hold; agent 6 (author, 2026-12-28); after 508c is merged, and after 521c
-- **Agent:** 6
-- **Needs:** 508c
+- **Status:** hold; part 1 merged (PR 351); the rest after 534c is merged
+- **Agent:** 5
+- **Needs:** ~531c, ~534c
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-27
@@ -42,3 +42,10 @@ None.
 ## After 508c's rerun (guru with the author, 2026-12-28)
 
 Item 3 may be partly done: 508c added the yearly lien write-off to the account residual. Check what is left.
+
+## Released 2026-12-29: order and conflicts (author, with the guru)
+
+- Moved to agent 5. Two pull requests.
+- Now, from `main`: items 4, 5 and 6 (version pins, `results/INDEX.md`, the dashboard test). Do not edit 508c's workflow or a workflow of a run in progress; 508c's takes the shared pin file when it is merged.
+- After 534c is merged: items 1, 2, 3 and 7. They sit where 531c, 534c and 508c work (`runner/`, `core/kernel.py`), so building them sooner would collide.
+- No longer waits for 521c.

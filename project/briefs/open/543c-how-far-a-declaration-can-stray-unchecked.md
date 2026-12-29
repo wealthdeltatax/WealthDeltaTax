@@ -1,6 +1,6 @@
 # 543: How far can a declaration stray before it is checked, and what is that worth?
 
-- **Status:** ready; agent 4 (author, 2026-12-28); S1 needs nothing from 508c's rerun
+- **Status:** underway; agent 4 (author, 2026-12-28); S1c now; S2 after 508c and 534c are merged
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2
@@ -57,3 +57,20 @@ On `code/543c-declaration-envelope`, after merging `main`. No change under `mode
 4. Name as limits: looks by age stand in for a priority queue with limited capacity; no dispute or appeal route is modelled, so a false call's cost is not the taxpayer's final cost; declaring low to stay under the threshold is not priced (`WDT.md` 11.4).
 
 The look rate (2% a year of age; 1% and 5% beside it) is confirmed (author). Correlation 0.3 is provisional: keep 0 and 0.6.
+
+## Released 2026-12-29: order and conflicts (author, with the guru)
+
+- S1b needs nothing and takes few runners.
+- S2 changes `core/declare.py`, `core/kernel.py` and `levers.json`, which 534c (item 3), 536c and 514c also change. Start it after 534c is merged; if 536c or 514c is open, merge `main` again after each.
+
+## S1c (author, 2026-12-29; ready now)
+On `code/543c-declaration-envelope`. No change under `model/`. Rerun `ext.py` with 545r's values as the central case, and report the change against S1b:
+
+| sigma (low, central, high) | now | was (keep as comparison cases) |
+|---|---|---|
+| property | 0.07, 0.10, 0.17 | 0.07, 0.10, 0.15 |
+| private company | 0.22, 0.30, 0.50 | 0.25, 0.45, 0.60 |
+| chattels and art | 0.20, 0.40, 0.50 | 0.20, 0.30, 0.40 |
+| other | 0.20, 0.35, 0.50 | unchanged |
+
+Correlation 0.3 central, with 0, 0.6 and a stress case of 0.8. The values are judgement from proxies, not measurements (`results/545r-valuer-error/report.md`): say so. The margin scales with sigma, so the honest entry call rate does not move with it.

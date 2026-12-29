@@ -1,8 +1,8 @@
 # 544: Long studies leave a runner free for checks
 
-- **Status:** unassigned
-- **Agent:** none
-- **Needs:** none
+- **Status:** ready; agent 4 (author, 2026-12-29); built; measurement when no study is running
+- **Agent:** 4
+- **Needs:** ~508c
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-28
@@ -39,3 +39,9 @@ The split jobs in `model-checks.yml`; a runner pool or self-hosted runners; old 
 
 ## Open questions
 None.
+
+## Released 2026-12-29: order and conflicts (author, with the guru)
+
+- Assigned to agent 4. The build is on `code/544-free-runner`; what is left is the measurement and the pull request.
+- Do not push the measurement while any study runs, 508c included: it would take runners and spoil the reading.
+- Possible conflict: `project/github/study-caller.yml.template` and `project/agents/agent-code.md`; other studies' new callers must set `max-parallel` once this is merged.

@@ -1,8 +1,8 @@
 # 525: The chart and the 3D explorer load 508c's results
 
-- **Status:** hold; agent 3 (author, 2026-12-28); after 524c, 508c and the 534c reruns
-- **Agent:** 3
-- **Needs:** 508c, 534c
+- **Status:** ready; agent 2 (author, 2026-12-29); S1 export now; views after the rows are final
+- **Agent:** 2
+- **Needs:** ~508c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-27
@@ -36,3 +36,9 @@ None.
 ## After 508c's rerun (guru with the author, 2026-12-28)
 
 Load the rerun's rows and the 534c reruns, never `rows-core-first.csv`. Label tier 1 as lower-is-better: the share of paths where the long reserve had to pay a refund.
+
+## Released 2026-12-29: order and conflicts (author, with the guru)
+
+- Moved to agent 2. S1 may start now against the column layout of 508c's rows. `rows-core-first.csv` is only a layout sample: draw and publish nothing from it.
+- S2 waits for the rerun's rows and the 534c reruns.
+- Possible conflict: 534c and 514c may add columns. The export takes columns by name and names any it cannot fill.
