@@ -38,6 +38,7 @@ from model_v3.core import pack as pk
 G = 30
 BANDS = {'D4-5': 'D4_5', 'D6-7': 'D6_7', 'D8-9': 'D8_9', 'D10': 'D10'}   # pack band -> output band
 DECILES = tuple(f'D{i}' for i in range(1, 11))
+HORIZONS = ('transition', 'short', 'long')   # 531c: the one copy; runner.py and out_burden.py read it
 METHODS = ('proportional', 'etb')      # 315c: the lever `incidence`
 SCOPES = ('six', 'nine')               # 354c: the lever `incidence_scope`
 CUT_INCOME, CUT_LIQUID = (5, 10, 20), (25, 50, 100)
