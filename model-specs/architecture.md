@@ -201,7 +201,7 @@ core/fund_design.py            250    200
 core/fund_levers.py            110      0
 core/fund_size.py               90     90
 core/household.py             120    150
-core/kernel.py                 930    450
+core/kernel.py                 990    450
 core/levy.py                    190    160
 core/pack.py                   360    300
 core/pension_lien.py            80     95
@@ -242,7 +242,7 @@ runner/pool.py                  50    135
 runner/prereqs.py               70      0
 runner/runner.py               675    160
 runner/sweeps.py               280    100
-runner/switches.py             265     60
+runner/switches.py             275     60
 runner/transfers.py            160    129
 tests/model/model_v3/accept.sh         0     30
 tests/model/model_v3/test_converge.py 0     60

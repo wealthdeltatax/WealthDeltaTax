@@ -144,7 +144,7 @@ class Book:
 
     def __init__(self, n, V0, alpha0=None, has_cv=False, b_mode='sale', c_cap='units', verify_down='allow',
                  r_def=0.0, inc_allow=0.0, d_timing='annual', d_resets='death', death_waiver='none', waiver_years=5, forced_lien=False, floor=False,
-                 lien_refunds=False, estate_refund=False, auctions=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None, lien_refunds_routes=False, auction_fall=False, units_in_base=False):
+                 lien_refunds=False, estate_refund=False, auctions=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None, lien_refunds_routes=False, auction_fall=False, units_in_base=False, b_to_d=0.0, d_sale=0.0):
         if refund_units and b_mode == 'income':
             raise ValueError("refund_units is not built for b_mode 'income'")
         if unit_start not in ('entry', 'low') or not 0.0 <= unit_share <= 1.0:
@@ -166,6 +166,9 @@ class Book:
         self.estate_refund, self.auctions = bool(estate_refund), bool(auctions)   # 518c: levers estate_refund, route_d_auctions
         self.forcing, self.t = False, 0                # 500c: inside the death auction; the current year
         self.lien_refunds_routes, self.auction_fall, self.units_in_base = bool(lien_refunds_routes), bool(auction_fall), bool(units_in_base)   # 534c
+        self.b_to_d, self.d_sale = float(b_to_d), float(d_sale)                                # 536c: shares of holdings moving B to D and sold, each year
+        if (self.b_to_d or self.d_sale) and d_timing != 'reset':
+            raise ValueError('route_b_to_d_share and route_d_sale_share need route_d_timing reset: Route D must carry a basis')
         base = [r for r in ROUTES[:4] if r in V0 and np.any(np.asarray(V0[r]) > 0.0)]
         if not base:
             raise ValueError('no route has a positive value')
@@ -382,6 +385,51 @@ def _floored(book, due, liability=0.0):
 def shortfall_lines(book):
     """How many lines have a payment shortfall (unpaid_B > 0): a tax the line could not pay from its non-pension wealth. Zero when the model is right."""
     return int(np.count_nonzero(book.unpaid_B > 0.0))
+
+
+def _shift(book, src, dst, share):
+    """536c (route-moves.md 1.6): the share `share` of the holding on `src` moves to `dst` at its true value, taking that share of the last record with it. Returns (lines that moved, the value moved, the record moved)."""
+    a, b = book.R[src], book.R[dst]
+    ok = (a['f'] > 0.0) & (a['V'] > 0.0) & (b['V'] > 0.0)
+    m = np.where(ok, share * a['f'], 0.0)
+    val, rec = m * a['V'], np.where(ok, share * a['Wp'], 0.0)
+    u = _div(val, b['V'])
+    a['f'], a['tot'], a['Wp'] = a['f'] - m, a['tot'] - m, a['Wp'] - rec
+    b['f'], b['tot'], b['Wp'] = b['f'] + u, b['tot'] + u, b['Wp'] + rec
+    return ok, val, rec
+
+
+def move_b_to_d(book):
+    """536c, WDT 4.4 (route-moves.md 1.3): a share of Route B moves to D at the window, declaring the previous record: nothing is due on the part moved, its basis is that record, and the gain since is billed when a price is realised. A lien stays (A8)."""
+    if not (book.b_to_d and 'B' in book.R and 'D' in book.R):
+        return
+    x = book.R['D']
+    old = x['f'] * x['bp']
+    ok, val, rec = _shift(book, 'B', 'D', book.b_to_d)
+    x['bp'] = np.where(ok & (x['f'] > 0.0), _div(old + rec, x['f']), x['bp'])
+
+
+def sell(book):
+    """536c (route-moves.md 3.1): a share of the Route D holding is sold at its true value and joins Route A with its record, so price less basis is in this assessment's change, billed or refunded on A. The same share of Route B is sold.
+    Returns the proceeds of the B sale, per line."""
+    if not (book.d_sale and 'A' in book.R):
+        return np.zeros(book.n)
+    if 'D' in book.R:
+        _shift(book, 'D', 'A', book.d_sale)
+    return _shift(book, 'B', 'A', book.d_sale)[1] if 'B' in book.R else np.zeros(book.n)
+
+
+def _lien_at_sale(book, fl, proceeds):
+    """536c (route-moves.md 2.3, A4): a realised price makes the Route B lien due: it is paid from the proceeds as far as they go, out of Route A, down to the threshold. The payment is a WDT receipt and is left out of the change."""
+    x = book.R['A']
+    due = np.minimum(np.minimum(book.LB, proceeds), x['f'] * x['V'])
+    if not np.any(due):
+        return
+    pay = _floored(book, due, due)
+    _move(book, fl, 'A', _div(pay, x['V']))
+    book.E_cash = book.E_cash + pay
+    _credit(book, fl, 'A', pay)
+    book.LB = book.LB - due
 
 
 def _liens_first(book, due):
@@ -788,6 +836,8 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
     _set_floor(book, idx if thr is None else thr)
     book.inc_left = book.inc_allow * idx                       # this year's income available to the WDT (income)
     ops.append(('growth', grow_and_consume(book, g, consumption, share)))
+    proceeds = sell(book)                                      # 536c: sales during the year, then the move at its end (both off by default)
+    move_b_to_d(book)
     D_excl = declare(book, alpha_C, alpha_D, lam_D, reset_D)
     if 'Cv' in book.R:
         ops.append(('verify', verify_C(book, lam_C)))
@@ -798,6 +848,9 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
         Wp['D'] = np.where(m, Wp['D'] + np.maximum(D_excl, Wn['D'] - Wp['D']), Wp['D'])
     fl = assess(book, rate_fn, idx if thr is None else thr, Wn, Wp)
     ops.append(('tax', fl))
+    if np.any(proceeds):
+        _lien_at_sale(book, fl, proceeds)
+        book.LBp = book.LB.copy()
     rebase(book)
     if hook is not None:
         hook.post(book, fl)
