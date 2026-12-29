@@ -282,9 +282,9 @@ class HouseholdHook:
         self._check(book)
 
     def redeem(self, book, val):
-        """507c: redeemed units' cash `val` joins the household's net financial balance; the route units are rescaled to it, so it is no gain. A line with no family value keeps its units' cash out of the walk (put back as units)."""
+        """507c: redeemed units' cash `val` joins the household's net financial balance; the route units are rescaled to it, so it is no gain. A line with no family value, or one under 1e-9 of the cash (508c: it cannot be told from 0, and rescaling to it multiplies its prices without limit), keeps its units' cash out of the walk (put back as units)."""
         fam = book.family_true()
-        ok = fam > 0
+        ok = fam > 1e-9 * np.abs(val)
         back = np.where(ok, 0.0, val)
         book.U, book.u_redeemed = book.U + back / np.where(book.price > 0.0, book.price, 1.0), book.u_redeemed - back
         val = val - back

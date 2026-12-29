@@ -1,12 +1,12 @@
 """
-booking.py -- the household hook's bookkeeping guards (model v3, brief 508c): the I1 check with its rounding repair, and the yearly cap of the pension lien at the threshold
+booking.py -- the household hook's bookkeeping guards (model v3, brief 508c): the I1 check with its rounding repair, and the yearly cap of the liens at the threshold
 =========================================================================================================
 Layer 3.55: numpy only (no project import); functions of a `runner.arm.HouseholdHook` (`h`) and its kernel book.
 
 `check` is I1: the book's family value is the class total net of the lien's unit part, and the kernel's pension is the pension balance net of the lien. A line it would refuse, off by no more than ROUND float spacings
 of the largest amount the line held or moved in the year, is restated to the identity (the difference of large amounts carries their rounding); any other refusal raises.
 
-`cap_lien` is WDT 3.6 for the lien as it grows (`settlement_floor` on): no lien takes net worth below the threshold, the rest is written off. Before it a lien was capped only when collected, at a death or the horizon.
+`cap_lien` is WDT 3.6 for the liens as they grow (`settlement_floor` on): no lien takes net worth below the threshold, the rest is written off. Before it a lien was capped only when collected, at a death or the horizon.
 """
 import numpy as np
 
@@ -51,11 +51,17 @@ def check(h, book):
 
 
 def cap_lien(h, book):
-    """Write off what the lien takes below the threshold (WDT 3.6). Net worth: the classes, the pension and the fund units held, less the lien and the Route B and D liens."""
-    if not book.floor or book.floor_now is None or not np.any(h.PL):
+    """Write off what the liens take below the threshold (WDT 3.6, each year's assessment): the pension lien first, then the Route B lien, then the forced Route D lien. A later rise opens a new lien.
+    Net worth: the classes, the pension and the fund units held, less the liens."""
+    if not book.floor or book.floor_now is None or not (np.any(h.PL) or np.any(book.LB) or np.any(book.LD)):
         return
-    net = h._n(h.q) + h.q['pension'] + book.U * book.price - book.LB - book.LD
-    cut = np.maximum(h.PL - np.maximum(net - book.floor_now, 0.0), 0.0)
+    over = h._n(h.q) + h.q['pension'] + book.U * book.price - book.floor_now                      # what the liens together may take
+    cut = np.maximum(h.PL - np.maximum(over - book.LB - book.LD, 0.0), 0.0)
     if np.any(cut):
         h._cancel(h.q, cut, no_cash=True)                                                        # no money moves: the ledger shows it with the write-offs
         h.set_c, h.wo, book.written_off, h.capped = h.set_c - cut, h.wo + cut, book.written_off + cut, h.capped + cut
+    cutB = np.maximum(book.LB - np.maximum(over, 0.0), 0.0)
+    cutD = np.maximum(book.LD - np.maximum(over - (book.LB - cutB), 0.0), 0.0)
+    if np.any(cutB) or np.any(cutD):                                                             # the last-declared balance falls with it: a write-off is no gain at the next assessment
+        book.LB, book.LBp, book.LD, book.LDp = book.LB - cutB, book.LBp - cutB, book.LD - cutD, book.LDp - cutD
+        book.written_off = book.written_off + cutB + cutD

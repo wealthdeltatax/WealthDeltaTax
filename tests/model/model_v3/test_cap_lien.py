@@ -91,3 +91,22 @@ def test_508c_a_lien_within_the_cap_and_a_book_without_the_floor_are_left_as_the
         before = (h.PL.copy(), book.pen.copy(), book.family_true().copy())
         booking.cap_lien(h, book)
         assert all(np.array_equal(a, b) for a, b in zip(before, (h.PL, book.pen, book.family_true())))
+
+
+def test_508c_route_b_and_forced_route_d_liens_are_capped_after_the_pension_lien_and_the_write_off_is_no_gain():
+    h, book = lien_on(0.15, 2.0)                                                 # 5.01 of net assets: 4.86 above the threshold
+    book.LB, book.LBp, book.LD, book.LDp = (np.array([x]) for x in (3.0, 3.0, 4.0, 4.0))
+    booking.cap_lien(h, book)
+    h._check(book)
+    assert h.PL[0] == 0.0 and book.LB[0] == 3.0 and np.isclose(book.LD[0], 1.86) and np.isclose(book.LDp[0], 1.86)
+    assert np.isclose(book.written_off[0], 2.0 + 2.14) and np.isclose(K.net_worth(book)[0], 0.15)
+
+
+def test_508c_cash_redeemed_into_a_line_with_next_to_no_family_value_stays_as_units():
+    h, book = lien_on(None, 0.0)
+    h._scale(book, 4e-6 / book.family_true())
+    h.q = {**h.q, 'net_financial': np.array([4e-6]), 'pension': np.array([0.0])}
+    book.U, book.price, book.u_redeemed = np.array([10.0]), np.array([1000.0]), np.array([10000.0])
+    V = book.R['A']['V'].copy()
+    assert h.redeem(book, np.array([10000.0]))[0] == 0.0
+    assert book.U[0] == 20.0 and book.u_redeemed[0] == 0.0 and np.array_equal(book.R['A']['V'], V)
