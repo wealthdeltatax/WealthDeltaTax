@@ -20,6 +20,8 @@ def setting(levers):
     """None for `fund_units` off; else dict(loan_gdp, loan_years, loan_rate_pct)."""
     v = levers.get('fund_units', 'off')
     if v == 'off':
+        if levers.get('unit_price_rule', 'fund') != 'fund':
+            raise ValueError('unit_price_rule needs fund_units')
         return None
     num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
     if not (isinstance(v, dict) and set(v) == set(KEYS) and all(num(v[k]) for k in KEYS) and v['loan_gdp'] > 0 and v['loan_rate_pct'] >= 0 and isinstance(v['loan_years'], int) and v['loan_years'] >= 1):

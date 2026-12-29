@@ -219,7 +219,7 @@
   "top_spending": "off",
   "top_spending_note": "Brief 503c, a measurement arm, no rule. off, or {\"return\": share, \"capital\": percent}: the top lines (D10b and the rich-list tiers) consume each year that share of the year's holding gain (when positive) plus that percent of their wealth, from the non-pension classes. Household arm. Not with top_gift.",
   "unit_bill_premium": 0,
-  "unit_bill_premium_note": "Brief 514c, core/units.py, core/kernel.py. 0 (default, off) or p in (0, 1]: a unit pays a WDT bill at (1 + p) x its official price. Needs unit_holders.",
+  "unit_bill_premium_note": "Brief 514c, core/units.py, core/kernel.py. 0 (default, off) or p in (0, 1]: a unit pays a WDT bill at (1 + p) x its official price; the refund cap rises only by the price. Needs unit_holders.",
   "unit_dividend": 0,
   "unit_dividend_note": "Brief 514c, core/units.py, core/kernel.py (`pay_dividend`). 0 (default, off) or d in (0, 1]: each year d of the value of the units held is paid to the holder in cash, from L; a rise in net worth, so taxed. Needs unit_holders.",
   "unit_holders": "off",

@@ -79,3 +79,25 @@ def test_a_sale_makes_the_route_b_lien_due_from_its_proceeds_and_leaves_the_paym
     ops = dict(K.step_year(b, RATE, 1.0, np.zeros(1), 0.0))
     assert b.LB[0] == 0.0 and b.LBp[0] == 0.0 and np.isclose(b.family_true()[0], 9.0) and np.isclose(b.paid[0], 1.0)
     assert np.isclose(ops['tax'].delta[0], 0.0, atol=1e-12) and np.isclose(sum(x['Wp'][0] for x in b.R.values()), 9.0)
+
+
+def test_a_lien_that_moved_to_d_falls_due_when_d_is_sold():
+    """548c: a lien of 0.3, the whole B holding moved to D, half of D sold: the lien is paid from the proceeds."""
+    b = holding('B', b_mode='lien', b_to_d=1.0, d_sale=0.5)
+    b.LB, b.LBp = np.array([0.3]), np.array([0.3])
+    K.move_b_to_d(b)
+    K.step_year(b, RATE, 1.0, np.zeros(1), 0.0)
+    assert b.LB[0] == 0.0 and np.isclose(b.paid[0], 0.3)
+
+
+def test_a_loss_on_a_d_sale_is_refunded_from_the_stake_that_moves_with_it():
+    """548c: A and D worth 1, A never billed, the state holds 0.2 of the D units, D at 0.6, all of D sold. 0.16 is owed; the stake covers 0.12, as a reset does."""
+    b = K.Book(1, {'A': np.array([1.0]), 'D': np.array([1.0])}, d_timing='reset', d_sale=1.0)
+    x = b.R['D']
+    x['f'], x['s'], x['V'] = x['f'] - 0.2, x['s'] + 0.2, np.array([0.6])
+    x['Wp'] = x['f'] * x['bp']
+    b.E_cash = np.array([1.0])
+    K.sell(b)
+    K.declare(b, 1.0, 1.0)
+    fl = K.assess(b, lambda w: 0.5 + 0.0 * w, 1.0)
+    assert np.isclose(fl.L[0], -0.16) and np.isclose(b.refunded[0], 0.12) and b.check()['units'] < 1e-12
