@@ -124,3 +124,10 @@ Entry format, newest at the bottom:
 - Problem: 508c caps the pension lien at the threshold each year (WDT 3.6). Route B and forced Route D liens still grow until a death or the horizon, where collection stops at the threshold. `settle`'s room also leaves out fund units, which the yearly cap counts.
 - Suggested lane: c
 - Status: open
+
+### 508c: a unit redemption can scale a line's prices without limit
+- Found by: code / 508c, 2026-12-29
+- Where: `model/model_v3/runner/arm.py` `redeem` (507c)
+- Problem: when redeemed cash joins a line whose family value is next to nothing (4e-6 against 1.7e6), the route prices are multiplied by about 4e11; 60 years later the line is assessed 5e28 and the run stops. Studies with unit refunds before 508c are not checked.
+- Suggested lane: c
+- Status: open
