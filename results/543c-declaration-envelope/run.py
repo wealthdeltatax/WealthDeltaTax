@@ -1,5 +1,6 @@
 """543c S1: what a misdeclared Route D figure is worth against the three bodies' unanimous call (WDT.md 4.7). One holder at a time, computed on the kernel of model/model_v3/core; design.md has the choices.
-Run from the repo root: python -I results/543c-declaration-envelope/run.py --out DIR [--smoke] (writes runs.npz; tables.py reads it). --workers is accepted and unused."""
+Run from the repo root: python -I results/543c-declaration-envelope/run.py --out DIR [--smoke] (writes runs.npz; tables.py reads it). --workers is accepted and unused.
+Superseded as the central case by ext.py (author, 2026-12-29); kept as the record of run 52392506935, and ext.py imports its rules and paths."""
 import argparse
 import importlib.util
 import sys

@@ -1,0 +1,22 @@
+# 543c S1 extension: choices
+
+Brief "For S2" (author and guru, 2026-12-29) and `WDT.md` 4.7, 10.1 as reworded. No model change. `ext.py` draws the call events on the kernel; `ext_tables.py` reports. It supersedes S1's central case (`report.md`), which looked once at each declaration at 2 sigma and uncorrelated errors. `design.md` holds what is unchanged (sigma and its sources, the schedule, the auction).
+
+## Holders
+- **Declares once:** the entry figure, then held. **Every 5 years:** soft reset at `ratio x true` in years 5 to 25.
+- Both: after any call, later declarations are truthful. A holder who declares once keeps the auction price as the standing figure, which ages again.
+- Each compared with ratio 1 for the same holder, path by path and draw by draw.
+
+## The check
+- Entry: every figure looked at, margin 1 sigma for all three bodies.
+- Later: each year 1 to 29, chance of a look = `hazard x age` of the standing figure in years (age 0 the year it is declared), margin 2 sigma, judged against the true value that year (the bodies' estimates err about it).
+- **Assumed:** hazard 2% a year of age (10% a year for a 5 year old figure); 1% and 5% beside it. No source. `I-D14b` (5% a year, itself a judgement) is the nearest setting.
+- **Assumed:** a new declaration after entry gets no look in its own year; a case gives it one for certain.
+- Errors: correlation 0.3 (author), afresh at each look. "One draw for life" fixes the three errors per asset.
+
+## Paths
+- Hand: the six of `run.py`, not weighted.
+- Simulated: 1,000 paths of the study's level 1 generator on the central rows (`I-D1a` 4.74%, `I-D1b` 8.22%, `I-D1b2` 0.3), stream `level1_paths`, 4 draws of the looks each; hand paths 500 draws each. These are returns on wealth as a whole, so a single asset varies more than they show.
+
+## Checks
+`ext.py` asserts on every run: with no look and no entry check it equals `run.py`'s never-called cells; a line's result does not change when other lines are called.

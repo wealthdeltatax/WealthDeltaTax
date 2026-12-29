@@ -18,8 +18,8 @@ jobs:
     with:
       brief: 543c
       role: ${{ inputs.by || 'code' }}
-      driver: results/543c-declaration-envelope/run.py --workers {nproc} --out out
-      tables: results/543c-declaration-envelope/tables.py out
+      driver: results/543c-declaration-envelope/ext.py --workers {nproc} --out out
+      tables: results/543c-declaration-envelope/ext_tables.py out
       out_dir: out
-      artifact: 543c-declaration-envelope-results
-      print: envelope.csv
+      artifact: 543c-declaration-extension-results
+      print: tables-ext.md
