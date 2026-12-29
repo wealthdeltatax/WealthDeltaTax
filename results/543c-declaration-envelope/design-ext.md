@@ -38,3 +38,11 @@ Wealth that enters later (from abroad, or by crossing the threshold) gets the sa
 
 ## Checks
 `ext.py` asserts on every run: with no look and no entry check it equals `run.py`'s never-called cells; a line's result does not change when other lines are called.
+
+## The state's side (S1d)
+`state.py` runs `ext.simulate` at the S1c central values and keeps, year by year, tax collected (`book.paid`), refunds paid (`book.refunded`, fund units at their value when passed), call fees by who bears them, and valuations. `state_tables.py` reports. The fee does not touch wealth, so one run gives the holder's gain both ways.
+- Fee: the state bears it when |ln(price / declared)| is at most margin x sigma (1 at entry, 2 later), the declared value being the one standing before the call; else the owner.
+- State position: tax less refunds less state-borne fees. An owner-paid fee recovers a cost and nets to nothing. Against ratio 1, every quantity is signed so that positive is better for the state.
+- Discount 4.74%, 1.75% and none, by year; the year after 30 is discounted as year 31. Ratios and draws are the same at each.
+- Valuations: one per look, two more per flag (expected). Their cost per head at which the two holders change places = difference in state position / difference in discounted valuations.
+

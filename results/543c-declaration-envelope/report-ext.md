@@ -1,8 +1,47 @@
-# 543c S1c: two holders under the check of 2026-12-29, with 545r's spreads
+# 543c S1c and S1d: two holders under the check of 2026-12-29, and the state's side
 
-Run 52516498312, brief 543c (S1c), commit b02db74, artifact sha256 1d9b35689c0161a6691bb083f2fa8bfe8ce2a2c878a0c8b506d970e405c5bb1e. Full tables: `tables-ext.md`; choices: `design-ext.md`. No model change. **This is the central case.** It replaces S1b (run 52503990438) and S1's `report.md`. The central sigma is now 545r's: private company 0.30 (was 0.45), chattels and art 0.40 (was 0.30), property and other unchanged. **These are judgement from proxies, not measurements** (`results/545r-valuer-error/report.md`). The S1b sigma cases in this run reproduce S1b's figures.
+S1d: run 52522258636, commit 2281758, artifact sha256 50b59fb212750d1d3b05db0ab218dd9493eb02b34d9174eca28c48c33ba0ad69; tables `tables-state.md`, every ratio in `state.csv`. S1c (below): run 52516498312. Choices: `design-ext.md`. No model change.
 
-## Answer
+## The state's side at the holder's best ratio (S1d)
+S1c central values, 1,000 simulated paths, GBP 10m, one asset at a time. Present value, per cent of the opening value, against an honest holder of the same kind. Positive is better for whoever the column names. Holder's gain is at 4.74%.
+
+| type, holder, ratio | holder gain: owner pays all / fee rule | state, 4.74% | state, 1.75% | state, no discount |
+|---|---|---|---|---|
+| property, declares once, 1.15 | +1.46 / +1.45 | -1.5 | -0.7 | +0.5 |
+| private company, declares once, 1.5 | +5.37 / +5.37 | -5.4 | -4.4 | -2.0 |
+| chattels and art, declares once, 1.75 | +7.70 / +7.69 | -7.7 | -7.9 | -6.0 |
+| other, declares once, 1.75 | +6.44 / +6.43 | -6.5 | -6.3 | -4.5 |
+| private company, every 5 years, 0.85 | +0.33 / +0.34 | -0.4 | +4.4 | +10.7 |
+| chattels and art, every 5 years, 0.85 | +0.51 / +0.51 | -0.5 | +4.6 | +11.4 |
+| other, every 5 years, 0.85 | +0.44 / +0.45 | -0.5 | +4.5 | +11.1 |
+
+(Property redeclaring every 5 years has no ratio that gains on simulated paths.)
+
+- **Declaring high once:** at 4.74% the state loses about what the holder gains, nearly all of it in tax collected. It gains on only 13 to 17% of paths.
+- **Declaring low every 5 years:** at 4.74% a small loss to the state. At 1.75% and undiscounted the state gains on over 90% of paths: it collects less tax early and pays fewer refunds, and the difference in timing favours a state that borrows more cheaply than the fund earns.
+- **The fee rule changes the holder's gain by 0.02 points at most** and no best ratio. It saves an honest holder 0.01 to 0.03% of the opening value: most calls on an old figure find the value has moved beyond the margin, so the owner still pays.
+
+## The state and an honest holder: declares once or every 5 years
+State position (net tax less the fees the state bears), once less every 5 years, simulated paths.
+
+| discount | property | private company | chattels and art | other |
+|---|---|---|---|---|
+| 4.74% | +0.1 (no clear difference) | -0.6 (no clear difference) | -0.7 (no clear difference) | -0.6 (no clear difference) |
+| 1.75% | +9.6 | +16.2 | +20.4 | +18.3 |
+| none | +20.5 | +36.0 | +45.7 | +40.8 |
+
+- On the six hand paths at 4.74% the result differs by type: property +1.1, the others -2.6 to -4.3.
+- Tax and refunds are both lower for a holder who never redeclares; the two are listed apart in `tables-state.md`.
+
+## Valuation work (not priced)
+An honest holder who declares once takes about 10.5 to 12 valuations per asset over the holding, entry included; one who redeclares, about 3 to 3.7. For the state, the cost per valuation at which the two change places (simulated, both honest, GBP 10m asset):
+- 4.74%: none; the difference before valuation costs is within two standard errors, so any material cost favours redeclaring.
+- 1.75%: GBP 189k to 321k. Undiscounted: GBP 302k to 521k.
+- At each holder's S1c best ratio the figures are lower, and at 4.74% redeclaring is ahead at any cost (`tables-state.md`, both path sets).
+
+No system-wide total: these are single assets under chosen ratios, with no mix of behaviour.
+
+## The holder's side (S1c; owner pays every fee)
 Central, 1,000 simulated paths, GBP 10m. Ratio is declared over true; gain is against an honest holder of the same kind, present value, per cent of the opening value.
 
 | type (sigma) | declares once: best | gain | share of paths that gain | bad case (5th percentile) | every 5 years: best | gain | share of paths | bad case |
@@ -82,5 +121,5 @@ Wealth entering later (from abroad, or by crossing the threshold) gets the same 
 - The look rate (2% a year of age) is confirmed for study, not measured. Correlation 0.3 is provisional and not measured (no direct estimate exists; 0, 0.6 and 0.8 are in the tables). Sigma is judgement from proxies, not measurement.
 - Simulated paths are returns on wealth as a whole; a single asset varies more, which would mean more honest calls on old figures.
 - One asset, sold at year 30 (a death case is in the tables).
-- **Auction fee:** the owner pays it on every call here. The author's rule of 2026-12-29 (`WDT.md` 4.7: the state pays if the price is within the margin of the declared value) is not modelled; it would lower the cost of a mistaken call.
+- **Auction fee:** the S1c sections charge the owner on every call; S1d applies the rule of `WDT.md` 4.7. S1d was run at the central values only, with the price equal to the true value.
 - **Taxing a correction** (`WDT.md` 4.7, 2026-12-29) has not been checked against the kernel for the end-point case.
