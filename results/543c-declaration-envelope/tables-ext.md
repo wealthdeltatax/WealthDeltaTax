@@ -10,14 +10,14 @@ Gain: mean present value (4.74%) of net tax and fees saved against ratio 1 for t
 | property | declares once | simulated | 3.43% | 99.40% | 99.40% |
 | property | every 5 years | hand | 3.20% | 21.17% | 23.77% |
 | property | every 5 years | simulated | 3.43% | 24.88% | 27.45% |
-| private company | declares once | hand | 3.20% | 45.37% | 47.00% |
-| private company | declares once | simulated | 3.43% | 71.03% | 71.85% |
-| private company | every 5 years | hand | 3.20% | 1.17% | 4.37% |
-| private company | every 5 years | simulated | 3.43% | 0.45% | 3.88% |
-| chattels and art | declares once | hand | 3.20% | 66.43% | 67.43% |
-| chattels and art | declares once | simulated | 3.43% | 87.60% | 88.00% |
-| chattels and art | every 5 years | hand | 3.20% | 4.87% | 7.97% |
-| chattels and art | every 5 years | simulated | 3.43% | 1.52% | 4.83% |
+| private company | declares once | hand | 3.20% | 66.43% | 67.43% |
+| private company | declares once | simulated | 3.43% | 87.60% | 88.00% |
+| private company | every 5 years | hand | 3.20% | 4.87% | 7.97% |
+| private company | every 5 years | simulated | 3.43% | 1.52% | 4.83% |
+| chattels and art | declares once | hand | 3.20% | 52.30% | 53.63% |
+| chattels and art | declares once | simulated | 3.43% | 77.28% | 77.98% |
+| chattels and art | every 5 years | hand | 3.20% | 1.67% | 4.87% |
+| chattels and art | every 5 years | simulated | 3.43% | 0.68% | 4.08% |
 | other | declares once | hand | 3.20% | 59.27% | 60.40% |
 | other | declares once | simulated | 3.43% | 82.95% | 83.53% |
 | other | every 5 years | hand | 3.20% | 2.97% | 6.13% |
@@ -31,10 +31,10 @@ Present value of net tax and call fees, share of the opening value.
 |---|---|---|---|
 | property | hand | 52.37% | 51.12% |
 | property | simulated | 67.84% | 67.55% |
-| private company | hand | 44.50% | 49.89% |
-| private company | simulated | 66.76% | 67.50% |
-| chattels and art | hand | 47.80% | 50.31% |
-| chattels and art | simulated | 67.02% | 67.50% |
+| private company | hand | 47.80% | 50.31% |
+| private company | simulated | 67.02% | 67.50% |
+| chattels and art | hand | 45.69% | 49.96% |
+| chattels and art | simulated | 66.84% | 67.50% |
 | other | hand | 46.85% | 50.11% |
 | other | simulated | 67.00% | 67.49% |
 
@@ -74,34 +74,6 @@ Flag: the first blind estimate differs by more than the margin (1 sigma at entry
 
 | ratio | entry: flagged | entry: auction | later, per look: flagged | later, per look: auction | later looks | later flags | later auctions | valuations at entry | valuations over the holding |
 |---|---|---|---|---|---|---|---|---|---|
-| 0.5 | 71.1% | 43.45% | 35.82% | 17.62% | 5.6 | 2.02 | 0.99 | 2.42 | 9.7 |
-| 0.8 | 37.4% | 7.17% | 34.55% | 15.22% | 6.0 | 2.06 | 0.91 | 1.75 | 10.1 |
-| 0.9 | 33.0% | 4.08% | 31.71% | 13.35% | 6.2 | 1.98 | 0.83 | 1.66 | 10.2 |
-| 1 | 31.7% | 3.43% | 29.04% | 11.60% | 6.5 | 1.89 | 0.76 | 1.63 | 10.3 |
-| 1.1 | 32.8% | 4.00% | 26.92% | 10.16% | 6.8 | 1.83 | 0.69 | 1.66 | 10.4 |
-| 1.25 | 37.4% | 7.17% | 24.17% | 8.69% | 7.1 | 1.71 | 0.61 | 1.75 | 10.5 |
-| 1.5 | 48.9% | 16.62% | 21.75% | 7.31% | 7.3 | 1.59 | 0.54 | 1.98 | 10.5 |
-| 2 | 71.1% | 43.45% | 22.52% | 7.61% | 7.2 | 1.63 | 0.55 | 2.42 | 10.5 |
-| 5 | 99.5% | 98.83% | 29.12% | 11.67% | 6.5 | 1.89 | 0.76 | 2.99 | 10.3 |
-
-### private company, every 5 years
-
-| ratio | entry: flagged | entry: auction | later, per look: flagged | later, per look: auction | later looks | later flags | later auctions | valuations at entry | valuations over the holding |
-|---|---|---|---|---|---|---|---|---|---|
-| 0.5 | 71.1% | 43.45% | 25.56% | 9.26% | 1.2 | 0.30 | 0.11 | 2.42 | 1.8 |
-| 0.8 | 37.4% | 7.17% | 12.64% | 1.55% | 1.2 | 0.15 | 0.02 | 1.75 | 1.5 |
-| 0.9 | 33.0% | 4.08% | 9.12% | 0.69% | 1.2 | 0.11 | 0.01 | 1.66 | 1.4 |
-| 1 | 31.7% | 3.43% | 7.08% | 0.38% | 1.2 | 0.08 | 0.00 | 1.63 | 1.4 |
-| 1.1 | 32.8% | 4.00% | 6.26% | 0.19% | 1.2 | 0.07 | 0.00 | 1.66 | 1.3 |
-| 1.25 | 37.4% | 7.17% | 6.69% | 0.29% | 1.2 | 0.08 | 0.00 | 1.75 | 1.4 |
-| 1.5 | 48.9% | 16.62% | 9.92% | 0.82% | 1.2 | 0.12 | 0.01 | 1.98 | 1.4 |
-| 2 | 71.1% | 43.45% | 16.62% | 3.44% | 1.2 | 0.20 | 0.04 | 2.42 | 1.6 |
-| 5 | 99.5% | 98.83% | 7.71% | 0.96% | 1.2 | 0.09 | 0.01 | 2.99 | 1.4 |
-
-### chattels and art, declares once
-
-| ratio | entry: flagged | entry: auction | later, per look: flagged | later, per look: auction | later looks | later flags | later auctions | valuations at entry | valuations over the holding |
-|---|---|---|---|---|---|---|---|---|---|
 | 0.5 | 90.5% | 78.12% | 39.72% | 22.06% | 5.3 | 2.12 | 1.18 | 2.81 | 9.6 |
 | 0.8 | 44.0% | 11.92% | 42.49% | 24.16% | 5.1 | 2.16 | 1.23 | 1.88 | 9.4 |
 | 0.9 | 34.7% | 5.17% | 39.91% | 21.96% | 5.3 | 2.11 | 1.16 | 1.69 | 9.5 |
@@ -112,7 +84,7 @@ Flag: the first blind estimate differs by more than the margin (1 sigma at entry
 | 2 | 90.5% | 78.12% | 34.90% | 17.49% | 5.8 | 2.03 | 1.02 | 2.81 | 9.9 |
 | 5 | 100.0% | 100.00% | 37.24% | 19.27% | 5.6 | 2.08 | 1.07 | 3.00 | 9.7 |
 
-### chattels and art, every 5 years
+### private company, every 5 years
 
 | ratio | entry: flagged | entry: auction | later, per look: flagged | later, per look: auction | later looks | later flags | later auctions | valuations at entry | valuations over the holding |
 |---|---|---|---|---|---|---|---|---|---|
@@ -125,6 +97,34 @@ Flag: the first blind estimate differs by more than the margin (1 sigma at entry
 | 1.5 | 64.7% | 34.77% | 15.28% | 2.91% | 1.2 | 0.18 | 0.03 | 2.29 | 1.6 |
 | 2 | 90.5% | 78.12% | 17.34% | 5.37% | 1.2 | 0.21 | 0.06 | 2.81 | 1.6 |
 | 5 | 100.0% | 100.00% | 10.33% | 1.28% | 1.2 | 0.12 | 0.02 | 3.00 | 1.4 |
+
+### chattels and art, declares once
+
+| ratio | entry: flagged | entry: auction | later, per look: flagged | later, per look: auction | later looks | later flags | later auctions | valuations at entry | valuations over the holding |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.5 | 77.1% | 52.40% | 36.75% | 19.12% | 5.5 | 2.04 | 1.06 | 2.54 | 9.6 |
+| 0.8 | 38.9% | 8.03% | 36.68% | 17.65% | 5.6 | 2.07 | 1.00 | 1.78 | 9.8 |
+| 0.9 | 33.4% | 4.32% | 34.15% | 15.50% | 5.9 | 2.03 | 0.92 | 1.67 | 10.0 |
+| 1 | 31.7% | 3.43% | 31.30% | 13.59% | 6.2 | 1.95 | 0.85 | 1.63 | 10.2 |
+| 1.1 | 33.1% | 4.12% | 28.82% | 11.95% | 6.5 | 1.87 | 0.77 | 1.66 | 10.2 |
+| 1.25 | 38.9% | 8.03% | 26.15% | 10.13% | 6.8 | 1.78 | 0.69 | 1.78 | 10.4 |
+| 1.5 | 52.7% | 20.45% | 23.94% | 8.82% | 7.0 | 1.69 | 0.62 | 2.05 | 10.4 |
+| 2 | 77.1% | 52.40% | 25.58% | 9.92% | 6.8 | 1.75 | 0.68 | 2.54 | 10.4 |
+| 5 | 99.9% | 99.67% | 31.31% | 13.59% | 6.2 | 1.96 | 0.85 | 3.00 | 10.2 |
+
+### chattels and art, every 5 years
+
+| ratio | entry: flagged | entry: auction | later, per look: flagged | later, per look: auction | later looks | later flags | later auctions | valuations at entry | valuations over the holding |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.5 | 77.1% | 52.40% | 26.01% | 10.48% | 1.2 | 0.31 | 0.12 | 2.54 | 1.8 |
+| 0.8 | 38.9% | 8.03% | 14.73% | 2.31% | 1.2 | 0.18 | 0.03 | 1.78 | 1.5 |
+| 0.9 | 33.4% | 4.32% | 10.35% | 1.03% | 1.2 | 0.12 | 0.01 | 1.67 | 1.4 |
+| 1 | 31.7% | 3.43% | 7.77% | 0.57% | 1.2 | 0.09 | 0.01 | 1.63 | 1.4 |
+| 1.1 | 33.1% | 4.12% | 6.73% | 0.27% | 1.2 | 0.08 | 0.00 | 1.66 | 1.4 |
+| 1.25 | 38.9% | 8.03% | 7.28% | 0.46% | 1.2 | 0.09 | 0.01 | 1.78 | 1.4 |
+| 1.5 | 52.7% | 20.45% | 11.21% | 1.17% | 1.2 | 0.13 | 0.01 | 2.05 | 1.5 |
+| 2 | 77.1% | 52.40% | 17.72% | 4.26% | 1.2 | 0.21 | 0.05 | 2.54 | 1.6 |
+| 5 | 99.9% | 99.67% | 7.92% | 0.71% | 1.2 | 0.09 | 0.01 | 3.00 | 1.4 |
 
 ### other, declares once
 
@@ -160,10 +160,10 @@ Flag: the first blind estimate differs by more than the margin (1 sigma at entry
 |---|---|---|---|---|---|---|---|---|---|
 | property | declares once | 1.15 | 1.93% | 67% | -0.2% | none |  |  |  |
 | property | every 5 years | none |  |  |  | 0.95 | 0.19% | 50% | -2.3% |
-| private company | declares once | 1.75 | 7.60% | 67% | -1.7% | none |  |  |  |
-| private company | every 5 years | none |  |  |  | 0.8 | 1.22% | 67% | -4.0% |
-| chattels and art | declares once | 1.5 | 6.33% | 67% | -3.4% | none |  |  |  |
-| chattels and art | every 5 years | none |  |  |  | 0.85 | 1.15% | 50% | -5.1% |
+| private company | declares once | 1.5 | 6.33% | 67% | -3.4% | none |  |  |  |
+| private company | every 5 years | none |  |  |  | 0.85 | 1.15% | 50% | -5.1% |
+| chattels and art | declares once | 1.5 | 7.52% | 67% | -1.8% | none |  |  |  |
+| chattels and art | every 5 years | none |  |  |  | 0.8 | 1.21% | 50% | -6.7% |
 | other | declares once | 1.5 | 7.56% | 67% | -1.8% | none |  |  |  |
 | other | every 5 years | none |  |  |  | 0.8 | 1.20% | 50% | -7.1% |
 
@@ -173,12 +173,51 @@ Flag: the first blind estimate differs by more than the margin (1 sigma at entry
 |---|---|---|---|---|---|---|---|---|---|
 | property | declares once | 1.15 | 1.46% | 79% | -2.2% | none |  |  |  |
 | property | every 5 years | none |  |  |  | none |  |  |  |
-| private company | declares once | 2 | 9.02% | 85% | -2.8% | none |  |  |  |
-| private company | every 5 years | none |  |  |  | 0.8 | 0.57% | 57% | -5.8% |
-| chattels and art | declares once | 1.5 | 5.37% | 85% | -4.6% | none |  |  |  |
-| chattels and art | every 5 years | none |  |  |  | 0.85 | 0.33% | 56% | -4.6% |
+| private company | declares once | 1.5 | 5.37% | 85% | -4.6% | none |  |  |  |
+| private company | every 5 years | none |  |  |  | 0.85 | 0.33% | 56% | -4.6% |
+| chattels and art | declares once | 1.75 | 7.70% | 85% | -4.6% | none |  |  |  |
+| chattels and art | every 5 years | none |  |  |  | 0.85 | 0.51% | 59% | -3.9% |
 | other | declares once | 1.75 | 6.44% | 82% | -3.3% | none |  |  |  |
 | other | every 5 years | none |  |  |  | 0.85 | 0.44% | 58% | -4.2% |
+
+## S1c against S1b: the central sigma changed (545r's values)
+
+S1b rows use the earlier central sigma with everything else the same.
+
+| type | holder | paths | stage | sigma | best over | gain | best under | gain | honest called later | honest pays |
+|---|---|---|---|---|---|---|---|---|---|---|
+| property | declares once | hand | S1b | 0.10 | 1.15 | 1.93% | none |  | 83.43% | 52.37% |
+| property | declares once | hand | S1c | 0.10 | 1.15 | 1.93% | none |  | 83.43% | 52.37% |
+| property | declares once | simulated | S1b | 0.10 | 1.15 | 1.46% | none |  | 99.40% | 67.84% |
+| property | declares once | simulated | S1c | 0.10 | 1.15 | 1.46% | none |  | 99.40% | 67.84% |
+| property | every 5 years | hand | S1b | 0.10 | none |  | 0.95 | 0.19% | 21.17% | 51.12% |
+| property | every 5 years | hand | S1c | 0.10 | none |  | 0.95 | 0.19% | 21.17% | 51.12% |
+| property | every 5 years | simulated | S1b | 0.10 | none |  | none |  | 24.88% | 67.55% |
+| property | every 5 years | simulated | S1c | 0.10 | none |  | none |  | 24.88% | 67.55% |
+| private company | declares once | hand | S1b | 0.45 | 1.75 | 7.60% | none |  | 45.37% | 44.50% |
+| private company | declares once | hand | S1c | 0.30 | 1.5 | 6.33% | none |  | 66.43% | 47.80% |
+| private company | declares once | simulated | S1b | 0.45 | 2 | 9.02% | none |  | 71.03% | 66.76% |
+| private company | declares once | simulated | S1c | 0.30 | 1.5 | 5.37% | none |  | 87.60% | 67.02% |
+| private company | every 5 years | hand | S1b | 0.45 | none |  | 0.8 | 1.22% | 1.17% | 49.89% |
+| private company | every 5 years | hand | S1c | 0.30 | none |  | 0.85 | 1.15% | 4.87% | 50.31% |
+| private company | every 5 years | simulated | S1b | 0.45 | none |  | 0.8 | 0.57% | 0.45% | 67.50% |
+| private company | every 5 years | simulated | S1c | 0.30 | none |  | 0.85 | 0.33% | 1.52% | 67.50% |
+| chattels and art | declares once | hand | S1b | 0.30 | 1.5 | 6.33% | none |  | 66.43% | 47.80% |
+| chattels and art | declares once | hand | S1c | 0.40 | 1.5 | 7.52% | none |  | 52.30% | 45.69% |
+| chattels and art | declares once | simulated | S1b | 0.30 | 1.5 | 5.37% | none |  | 87.60% | 67.02% |
+| chattels and art | declares once | simulated | S1c | 0.40 | 1.75 | 7.70% | none |  | 77.28% | 66.84% |
+| chattels and art | every 5 years | hand | S1b | 0.30 | none |  | 0.85 | 1.15% | 4.87% | 50.31% |
+| chattels and art | every 5 years | hand | S1c | 0.40 | none |  | 0.8 | 1.21% | 1.67% | 49.96% |
+| chattels and art | every 5 years | simulated | S1b | 0.30 | none |  | 0.85 | 0.33% | 1.52% | 67.50% |
+| chattels and art | every 5 years | simulated | S1c | 0.40 | none |  | 0.85 | 0.51% | 0.68% | 67.50% |
+| other | declares once | hand | S1b | 0.35 | 1.5 | 7.56% | none |  | 59.27% | 46.85% |
+| other | declares once | hand | S1c | 0.35 | 1.5 | 7.56% | none |  | 59.27% | 46.85% |
+| other | declares once | simulated | S1b | 0.35 | 1.75 | 6.44% | none |  | 82.95% | 67.00% |
+| other | declares once | simulated | S1c | 0.35 | 1.75 | 6.44% | none |  | 82.95% | 67.00% |
+| other | every 5 years | hand | S1b | 0.35 | none |  | 0.8 | 1.20% | 2.97% | 50.11% |
+| other | every 5 years | hand | S1c | 0.35 | none |  | 0.8 | 1.20% | 2.97% | 50.11% |
+| other | every 5 years | simulated | S1b | 0.35 | none |  | 0.85 | 0.44% | 0.95% | 67.49% |
+| other | every 5 years | simulated | S1c | 0.35 | none |  | 0.85 | 0.44% | 0.95% | 67.49% |
 
 ## Along the ratio: property, declares once, simulated paths, central
 
@@ -244,66 +283,6 @@ Flag: the first blind estimate differs by more than the margin (1 sigma at entry
 
 | ratio | gain | standard error | beats | bad case | called at entry | called later |
 |---|---|---|---|---|---|---|
-| 0.5 | -8.59% | 0.42% | 22% | -29.9% | 43.5% | 86.2% |
-| 0.6 | -6.93% | 0.33% | 21% | -25.2% | 25.7% | 88.0% |
-| 0.7 | -5.45% | 0.24% | 18% | -22.0% | 13.2% | 87.2% |
-| 0.8 | -3.52% | 0.17% | 18% | -16.5% | 7.2% | 83.0% |
-| 0.85 | -2.60% | 0.14% | 16% | -12.5% | 5.2% | 80.6% |
-| 0.9 | -1.74% | 0.11% | 17% | -7.8% | 4.1% | 77.6% |
-| 0.925 | -1.28% | 0.09% | 15% | -5.1% | 3.8% | 76.0% |
-| 0.95 | -0.83% | 0.07% | 13% | -2.5% | 3.5% | 74.5% |
-| 0.975 | -0.42% | 0.05% | 10% | -0.9% | 3.5% | 72.8% |
-| 1 | 0.00% | 0.00% | 0% | -0.0% | 3.4% | 71.0% |
-| 1.025 | 0.36% | 0.04% | 90% | -0.02% | 3.5% | 69.8% |
-| 1.05 | 0.78% | 0.06% | 87% | -0.6% | 3.5% | 68.2% |
-| 1.075 | 1.16% | 0.09% | 84% | -2.1% | 3.7% | 67.0% |
-| 1.1 | 1.59% | 0.10% | 85% | -3.1% | 4.0% | 65.5% |
-| 1.15 | 2.45% | 0.13% | 84% | -5.0% | 4.7% | 63.3% |
-| 1.2 | 3.11% | 0.16% | 83% | -6.3% | 5.7% | 61.0% |
-| 1.25 | 3.80% | 0.19% | 84% | -7.2% | 7.2% | 58.8% |
-| 1.35 | 5.26% | 0.23% | 85% | -7.5% | 10.2% | 55.3% |
-| 1.5 | 6.97% | 0.27% | 86% | -8.4% | 16.6% | 51.5% |
-| 1.75 | 8.59% | 0.29% | 87% | -5.7% | 30.0% | 49.7% |
-| 2 | 9.02% | 0.30% | 85% | -2.8% | 43.5% | 51.6% |
-| 2.5 | 7.28% | 0.29% | 70% | -0.2% | 66.7% | 59.2% |
-| 3 | 4.33% | 0.24% | 46% | -0.2% | 81.9% | 65.9% |
-| 5 | 0.04% | 0.06% | 4% | -0.2% | 98.8% | 71.2% |
-| 10 | -0.19% | 0.0006% | 0% | -0.2% | 100.0% | 71.0% |
-
-## Along the ratio: private company, every 5 years, simulated paths, central
-
-| ratio | gain | standard error | beats | bad case | called at entry | called later |
-|---|---|---|---|---|---|---|
-| 0.5 | -4.27% | 0.24% | 26% | -22.0% | 43.5% | 11.0% |
-| 0.6 | -1.61% | 0.18% | 36% | -16.7% | 25.7% | 7.2% |
-| 0.7 | 0.08% | 0.14% | 48% | -11.1% | 13.2% | 4.0% |
-| 0.8 | 0.57% | 0.09% | 57% | -5.8% | 7.2% | 1.8% |
-| 0.85 | 0.53% | 0.07% | 60% | -3.8% | 5.2% | 1.2% |
-| 0.9 | 0.39% | 0.04% | 62% | -2.0% | 4.1% | 0.8% |
-| 0.925 | 0.29% | 0.03% | 62% | -1.5% | 3.8% | 0.7% |
-| 0.95 | 0.19% | 0.02% | 61% | -1.0% | 3.5% | 0.6% |
-| 0.975 | 0.10% | 0.01% | 61% | -0.5% | 3.5% | 0.5% |
-| 1 | 0.00% | 0.00% | 0% | -0.0% | 3.4% | 0.4% |
-| 1.025 | -0.13% | 0.01% | 33% | -0.7% | 3.5% | 0.4% |
-| 1.05 | -0.32% | 0.02% | 27% | -1.3% | 3.5% | 0.3% |
-| 1.075 | -0.60% | 0.03% | 23% | -2.1% | 3.7% | 0.2% |
-| 1.1 | -0.90% | 0.04% | 22% | -2.9% | 4.0% | 0.2% |
-| 1.15 | -1.52% | 0.06% | 19% | -4.7% | 4.7% | 0.3% |
-| 1.2 | -2.17% | 0.08% | 17% | -6.5% | 5.7% | 0.3% |
-| 1.25 | -2.82% | 0.10% | 16% | -8.3% | 7.2% | 0.4% |
-| 1.35 | -4.15% | 0.14% | 14% | -11.9% | 10.2% | 0.5% |
-| 1.5 | -5.93% | 0.18% | 12% | -16.8% | 16.6% | 1.0% |
-| 1.75 | -7.96% | 0.24% | 10% | -24.8% | 30.0% | 2.5% |
-| 2 | -8.78% | 0.27% | 8% | -30.5% | 43.5% | 4.1% |
-| 2.5 | -7.09% | 0.26% | 7% | -37.7% | 66.7% | 5.9% |
-| 3 | -4.50% | 0.22% | 6% | -36.0% | 81.9% | 5.6% |
-| 5 | -0.55% | 0.07% | 1% | -0.2% | 98.8% | 1.1% |
-| 10 | -0.19% | 0.0006% | 0% | -0.2% | 100.0% | 0.4% |
-
-## Along the ratio: chattels and art, declares once, simulated paths, central
-
-| ratio | gain | standard error | beats | bad case | called at entry | called later |
-|---|---|---|---|---|---|---|
 | 0.5 | -8.64% | 0.43% | 23% | -28.4% | 78.1% | 90.5% |
 | 0.6 | -7.22% | 0.32% | 21% | -23.7% | 50.9% | 93.4% |
 | 0.7 | -5.39% | 0.24% | 20% | -18.9% | 27.7% | 94.6% |
@@ -330,7 +309,7 @@ Flag: the first blind estimate differs by more than the margin (1 sigma at entry
 | 5 | -0.19% | 0.0006% | 0% | -0.2% | 100.0% | 87.6% |
 | 10 | -0.19% | 0.0006% | 0% | -0.2% | 100.0% | 87.6% |
 
-## Along the ratio: chattels and art, every 5 years, simulated paths, central
+## Along the ratio: private company, every 5 years, simulated paths, central
 
 | ratio | gain | standard error | beats | bad case | called at entry | called later |
 |---|---|---|---|---|---|---|
@@ -359,6 +338,66 @@ Flag: the first blind estimate differs by more than the margin (1 sigma at entry
 | 3 | -0.42% | 0.06% | 1% | -0.2% | 99.0% | 2.1% |
 | 5 | -0.19% | 0.0006% | 0% | -0.2% | 100.0% | 1.5% |
 | 10 | -0.19% | 0.0006% | 0% | -0.2% | 100.0% | 1.5% |
+
+## Along the ratio: chattels and art, declares once, simulated paths, central
+
+| ratio | gain | standard error | beats | bad case | called at entry | called later |
+|---|---|---|---|---|---|---|
+| 0.5 | -8.72% | 0.41% | 23% | -29.3% | 52.4% | 87.7% |
+| 0.6 | -6.86% | 0.32% | 22% | -24.5% | 31.6% | 90.6% |
+| 0.7 | -5.27% | 0.23% | 20% | -20.8% | 16.2% | 90.0% |
+| 0.8 | -3.61% | 0.17% | 20% | -16.0% | 8.0% | 87.4% |
+| 0.85 | -2.78% | 0.13% | 18% | -12.5% | 5.7% | 85.2% |
+| 0.9 | -1.79% | 0.10% | 18% | -8.1% | 4.3% | 82.7% |
+| 0.925 | -1.34% | 0.08% | 17% | -5.4% | 3.9% | 81.7% |
+| 0.95 | -0.87% | 0.06% | 15% | -2.5% | 3.6% | 80.2% |
+| 0.975 | -0.41% | 0.04% | 13% | -0.9% | 3.5% | 78.7% |
+| 1 | 0.00% | 0.00% | 0% | -0.0% | 3.4% | 77.3% |
+| 1.025 | 0.41% | 0.04% | 88% | -0.1% | 3.5% | 76.1% |
+| 1.05 | 0.86% | 0.06% | 86% | -0.5% | 3.6% | 74.7% |
+| 1.075 | 1.32% | 0.08% | 85% | -1.4% | 3.8% | 73.4% |
+| 1.1 | 1.73% | 0.09% | 84% | -2.6% | 4.1% | 71.7% |
+| 1.15 | 2.45% | 0.12% | 84% | -4.8% | 5.1% | 69.0% |
+| 1.2 | 3.21% | 0.15% | 84% | -6.0% | 6.5% | 66.3% |
+| 1.25 | 3.97% | 0.17% | 85% | -6.2% | 8.0% | 64.6% |
+| 1.35 | 5.21% | 0.21% | 85% | -7.2% | 12.1% | 61.7% |
+| 1.5 | 6.75% | 0.26% | 87% | -7.1% | 20.4% | 58.5% |
+| 1.75 | 7.70% | 0.28% | 85% | -4.6% | 36.9% | 58.8% |
+| 2 | 7.40% | 0.28% | 80% | -2.1% | 52.4% | 61.7% |
+| 2.5 | 4.56% | 0.24% | 53% | -0.2% | 77.6% | 70.1% |
+| 3 | 2.20% | 0.19% | 26% | -0.2% | 90.0% | 74.7% |
+| 5 | -0.15% | 0.03% | 1% | -0.2% | 99.7% | 77.2% |
+| 10 | -0.19% | 0.0006% | 0% | -0.2% | 100.0% | 77.3% |
+
+## Along the ratio: chattels and art, every 5 years, simulated paths, central
+
+| ratio | gain | standard error | beats | bad case | called at entry | called later |
+|---|---|---|---|---|---|---|
+| 0.5 | -5.12% | 0.24% | 24% | -22.5% | 52.4% | 12.4% |
+| 0.6 | -2.19% | 0.18% | 33% | -17.0% | 31.6% | 9.4% |
+| 0.7 | -0.24% | 0.13% | 45% | -11.4% | 16.2% | 5.8% |
+| 0.8 | 0.50% | 0.09% | 56% | -6.3% | 8.0% | 2.8% |
+| 0.85 | 0.51% | 0.07% | 59% | -3.9% | 5.7% | 1.9% |
+| 0.9 | 0.39% | 0.04% | 62% | -2.0% | 4.3% | 1.2% |
+| 0.925 | 0.29% | 0.03% | 62% | -1.5% | 3.9% | 1.0% |
+| 0.95 | 0.20% | 0.02% | 61% | -1.0% | 3.6% | 0.9% |
+| 0.975 | 0.10% | 0.01% | 61% | -0.5% | 3.5% | 0.8% |
+| 1 | 0.00% | 0.00% | 0% | -0.0% | 3.4% | 0.7% |
+| 1.025 | -0.13% | 0.01% | 33% | -0.7% | 3.5% | 0.6% |
+| 1.05 | -0.32% | 0.02% | 27% | -1.3% | 3.6% | 0.4% |
+| 1.075 | -0.60% | 0.03% | 24% | -2.1% | 3.8% | 0.3% |
+| 1.1 | -0.89% | 0.04% | 22% | -2.9% | 4.1% | 0.3% |
+| 1.15 | -1.51% | 0.06% | 19% | -4.7% | 5.1% | 0.4% |
+| 1.2 | -2.16% | 0.08% | 17% | -6.5% | 6.5% | 0.4% |
+| 1.25 | -2.80% | 0.10% | 16% | -8.3% | 8.0% | 0.5% |
+| 1.35 | -4.06% | 0.14% | 14% | -11.9% | 12.1% | 0.7% |
+| 1.5 | -5.66% | 0.18% | 12% | -16.7% | 20.4% | 1.4% |
+| 1.75 | -7.23% | 0.22% | 10% | -23.9% | 36.9% | 3.1% |
+| 2 | -7.33% | 0.24% | 8% | -29.7% | 52.4% | 5.1% |
+| 2.5 | -4.68% | 0.21% | 6% | -32.8% | 77.6% | 5.9% |
+| 3 | -2.58% | 0.17% | 3% | -26.0% | 90.0% | 4.3% |
+| 5 | -0.26% | 0.04% | 0.2% | -0.2% | 99.7% | 0.9% |
+| 10 | -0.19% | 0.0006% | 0% | -0.2% | 100.0% | 0.7% |
 
 ## Along the ratio: other, declares once, simulated paths, central
 
@@ -426,12 +465,16 @@ Flag: the first blind estimate differs by more than the margin (1 sigma at entry
 |---|---|---|---|---|---|---|
 | central | 1.15 | 1.46% | none |  | 3.43% | 99.40% |
 | sigma low | 1.1 | 0.96% | none |  | 3.43% | 99.90% |
-| sigma high | 1.25 | 2.34% | none |  | 3.43% | 97.78% |
+| sigma high | 1.25 | 2.67% | none |  | 3.43% | 96.97% |
+| S1b sigma, low | 1.1 | 0.96% | none |  | 3.43% | 99.90% |
+| S1b sigma, central | 1.15 | 1.46% | none |  | 3.43% | 99.40% |
+| S1b sigma, high | 1.25 | 2.34% | none |  | 3.43% | 97.78% |
 | entry margin 2 sigma | 1.2 | 2.77% | none |  | 0.07% | 99.40% |
 | later margin 1 sigma | 1.15 | 1.37% | none |  | 3.43% | 99.95% |
 | later margin 3 sigma | 1.15 | 1.55% | none |  | 3.43% | 98.05% |
 | correlation 0 | 1.15 | 1.68% | none |  | 0.57% | 99.20% |
 | correlation 0.6 | 1.15 | 1.26% | none |  | 8.43% | 99.60% |
+| correlation 0.8 (stress) | 1.15 | 1.13% | none |  | 14.55% | 99.80% |
 | look rate 1% a year of age | 1.15 | 1.48% | none |  | 3.43% | 96.85% |
 | look rate 5% a year of age | 1.15 | 1.30% | none |  | 3.43% | 99.88% |
 | one error draw for life | 1.15 | 1.53% | none |  | 3.05% | 98.95% |
@@ -450,12 +493,16 @@ Flag: the first blind estimate differs by more than the margin (1 sigma at entry
 |---|---|---|---|---|---|---|
 | central | none |  | none |  | 3.43% | 24.88% |
 | sigma low | none |  | none |  | 3.43% | 36.88% |
-| sigma high | none |  | 0.95 | 0.06% | 3.43% | 11.53% |
+| sigma high | none |  | 0.95 | 0.10% | 3.43% | 8.50% |
+| S1b sigma, low | none |  | none |  | 3.43% | 36.88% |
+| S1b sigma, central | none |  | none |  | 3.43% | 24.88% |
+| S1b sigma, high | none |  | 0.95 | 0.06% | 3.43% | 11.53% |
 | entry margin 2 sigma | none |  | none |  | 0.07% | 24.88% |
 | later margin 1 sigma | none |  | none |  | 3.43% | 41.12% |
 | later margin 3 sigma | none |  | 0.975 | 0.04% | 3.43% | 12.10% |
 | correlation 0 | none |  | none |  | 0.57% | 21.95% |
 | correlation 0.6 | none |  | none |  | 8.43% | 27.93% |
+| correlation 0.8 (stress) | none |  | none |  | 14.55% | 31.13% |
 | look rate 1% a year of age | none |  | 0.975 | 0.04% | 3.43% | 13.73% |
 | look rate 5% a year of age | none |  | none |  | 3.43% | 51.68% |
 | one error draw for life | none |  | none |  | 3.05% | 23.90% |
@@ -472,62 +519,18 @@ Flag: the first blind estimate differs by more than the margin (1 sigma at entry
 
 | case | best over | gain | best under | gain | honest called at entry | honest called later |
 |---|---|---|---|---|---|---|
-| central | 2 | 9.02% | none |  | 3.43% | 71.03% |
-| sigma low | 1.5 | 4.33% | none |  | 3.43% | 91.75% |
-| sigma high | 2.5 | 13.78% | none |  | 3.43% | 54.30% |
-| entry margin 2 sigma | 2.5 | 16.97% | none |  | 0.07% | 71.03% |
-| later margin 1 sigma | 1.75 | 7.55% | none |  | 3.43% | 93.83% |
-| later margin 3 sigma | 2 | 10.08% | none |  | 3.43% | 42.43% |
-| correlation 0 | 2 | 10.70% | none |  | 0.57% | 64.10% |
-| correlation 0.6 | 2 | 7.48% | none |  | 8.43% | 78.57% |
-| look rate 1% a year of age | 2 | 9.52% | none |  | 3.43% | 56.97% |
-| look rate 5% a year of age | 2 | 8.59% | none |  | 3.43% | 81.45% |
-| one error draw for life | 2 | 10.37% | none |  | 3.05% | 52.48% |
-| each new declaration also looked at | 2 | 9.02% | none |  | 3.43% | 71.03% |
-| price 0.8 of true | 1.75 | 6.82% | none |  | 3.43% | 71.33% |
-| fee GBP 100k | 2 | 8.77% | none |  | 3.43% | 71.03% |
-| keeps misstating after an auction | 2 | 9.02% | none |  | 3.43% | 71.03% |
-| GBP 0.5m | 1.5 | 1.83% | none |  | 3.43% | 71.03% |
-| GBP 100m | 2 | 10.79% | none |  | 3.43% | 71.03% |
-| ended by death | 2 | 1.96% | none |  | 3.43% | 71.03% |
-| end-point rule | 2 | 9.74% | none |  | 3.43% | 71.03% |
-
-## Cases: private company, every 5 years, simulated paths
-
-| case | best over | gain | best under | gain | honest called at entry | honest called later |
-|---|---|---|---|---|---|---|
-| central | none |  | 0.8 | 0.57% | 3.43% | 0.45% |
-| sigma low | none |  | 0.9 | 0.26% | 3.43% | 2.83% |
-| sigma high | none |  | 0.8 | 0.68% | 3.43% | 0.18% |
-| entry margin 2 sigma | none |  | 0.8 | 0.82% | 0.07% | 0.45% |
-| later margin 1 sigma | none |  | 0.85 | 0.24% | 3.43% | 8.33% |
-| later margin 3 sigma | none |  | 0.8 | 0.62% | 3.43% | 0.00% |
-| correlation 0 | none |  | 0.8 | 0.76% | 0.57% | 0.05% |
-| correlation 0.6 | none |  | 0.85 | 0.31% | 8.43% | 1.45% |
-| look rate 1% a year of age | none |  | 0.8 | 0.60% | 3.43% | 0.12% |
-| look rate 5% a year of age | none |  | 0.85 | 0.48% | 3.43% | 1.12% |
-| one error draw for life | none |  | 0.8 | 0.57% | 3.05% | 0.38% |
-| each new declaration also looked at | none |  | 0.8 | 0.54% | 3.43% | 0.85% |
-| price 0.8 of true | none |  | 0.8 | 0.70% | 3.43% | 0.45% |
-| fee GBP 100k | none |  | 0.8 | 0.53% | 3.43% | 0.45% |
-| keeps misstating after an auction | none |  | 0.8 | 0.79% | 3.43% | 0.45% |
-| GBP 0.5m | none |  | 0.8 | 1.16% | 3.43% | 0.45% |
-| GBP 100m | none |  | none |  | 3.43% | 0.45% |
-| ended by death | none |  | 0.7 | 4.94% | 3.43% | 0.45% |
-| end-point rule | none |  | 0.85 | 0.54% | 3.43% | 0.45% |
-
-## Cases: chattels and art, declares once, simulated paths
-
-| case | best over | gain | best under | gain | honest called at entry | honest called later |
-|---|---|---|---|---|---|---|
 | central | 1.5 | 5.37% | none |  | 3.43% | 87.60% |
-| sigma low | 1.35 | 3.41% | none |  | 3.43% | 95.15% |
-| sigma high | 1.75 | 7.70% | none |  | 3.43% | 77.28% |
+| sigma low | 1.35 | 3.89% | none |  | 3.43% | 93.70% |
+| sigma high | 2 | 10.52% | none |  | 3.43% | 65.55% |
+| S1b sigma, low | 1.5 | 4.33% | none |  | 3.43% | 91.75% |
+| S1b sigma, central | 2 | 9.02% | none |  | 3.43% | 71.03% |
+| S1b sigma, high | 2.5 | 13.78% | none |  | 3.43% | 54.30% |
 | entry margin 2 sigma | 1.75 | 9.98% | none |  | 0.07% | 87.60% |
 | later margin 1 sigma | 1.5 | 4.81% | none |  | 3.43% | 97.72% |
 | later margin 3 sigma | 1.5 | 5.43% | none |  | 3.43% | 69.55% |
 | correlation 0 | 1.5 | 6.19% | none |  | 0.57% | 84.25% |
 | correlation 0.6 | 1.5 | 4.54% | none |  | 8.43% | 90.67% |
+| correlation 0.8 (stress) | 1.5 | 4.02% | none |  | 14.55% | 92.85% |
 | look rate 1% a year of age | 1.5 | 5.54% | none |  | 3.43% | 77.95% |
 | look rate 5% a year of age | 1.5 | 5.08% | none |  | 3.43% | 93.00% |
 | one error draw for life | 1.5 | 5.93% | none |  | 3.05% | 77.28% |
@@ -540,18 +543,22 @@ Flag: the first blind estimate differs by more than the margin (1 sigma at entry
 | ended by death | 1.35 | 1.16% | none |  | 3.43% | 87.60% |
 | end-point rule | 1.5 | 5.81% | none |  | 3.43% | 87.60% |
 
-## Cases: chattels and art, every 5 years, simulated paths
+## Cases: private company, every 5 years, simulated paths
 
 | case | best over | gain | best under | gain | honest called at entry | honest called later |
 |---|---|---|---|---|---|---|
 | central | none |  | 0.85 | 0.33% | 3.43% | 1.52% |
-| sigma low | none |  | 0.925 | 0.14% | 3.43% | 5.90% |
-| sigma high | none |  | 0.85 | 0.51% | 3.43% | 0.68% |
+| sigma low | none |  | 0.925 | 0.18% | 3.43% | 4.45% |
+| sigma high | none |  | 0.8 | 0.62% | 3.43% | 0.35% |
+| S1b sigma, low | none |  | 0.9 | 0.26% | 3.43% | 2.83% |
+| S1b sigma, central | none |  | 0.8 | 0.57% | 3.43% | 0.45% |
+| S1b sigma, high | none |  | 0.8 | 0.68% | 3.43% | 0.18% |
 | entry margin 2 sigma | none |  | 0.8 | 0.59% | 0.07% | 1.52% |
 | later margin 1 sigma | none |  | 0.925 | 0.09% | 3.43% | 13.65% |
 | later margin 3 sigma | none |  | 0.85 | 0.46% | 3.43% | 0.05% |
 | correlation 0 | none |  | 0.85 | 0.54% | 0.57% | 0.45% |
 | correlation 0.6 | none |  | 0.9 | 0.16% | 8.43% | 3.35% |
+| correlation 0.8 (stress) | none |  | none |  | 14.55% | 5.67% |
 | look rate 1% a year of age | none |  | 0.85 | 0.40% | 3.43% | 0.65% |
 | look rate 5% a year of age | none |  | 0.9 | 0.22% | 3.43% | 3.55% |
 | one error draw for life | none |  | 0.85 | 0.39% | 3.05% | 1.18% |
@@ -564,6 +571,62 @@ Flag: the first blind estimate differs by more than the margin (1 sigma at entry
 | ended by death | none |  | 0.8 | 3.17% | 3.43% | 1.52% |
 | end-point rule | none |  | 0.9 | 0.34% | 3.43% | 1.52% |
 
+## Cases: chattels and art, declares once, simulated paths
+
+| case | best over | gain | best under | gain | honest called at entry | honest called later |
+|---|---|---|---|---|---|---|
+| central | 1.75 | 7.70% | none |  | 3.43% | 77.28% |
+| sigma low | 1.35 | 3.41% | none |  | 3.43% | 95.15% |
+| sigma high | 2 | 10.52% | none |  | 3.43% | 65.55% |
+| S1b sigma, low | 1.35 | 3.41% | none |  | 3.43% | 95.15% |
+| S1b sigma, central | 1.5 | 5.37% | none |  | 3.43% | 87.60% |
+| S1b sigma, high | 1.75 | 7.70% | none |  | 3.43% | 77.28% |
+| entry margin 2 sigma | 2.5 | 13.91% | none |  | 0.07% | 77.28% |
+| later margin 1 sigma | 1.75 | 6.64% | none |  | 3.43% | 95.15% |
+| later margin 3 sigma | 2 | 8.25% | none |  | 3.43% | 51.08% |
+| correlation 0 | 1.75 | 8.82% | none |  | 0.57% | 71.08% |
+| correlation 0.6 | 1.75 | 6.37% | none |  | 8.43% | 83.33% |
+| correlation 0.8 (stress) | 1.75 | 5.68% | none |  | 14.55% | 87.15% |
+| look rate 1% a year of age | 1.75 | 8.16% | none |  | 3.43% | 64.53% |
+| look rate 5% a year of age | 1.75 | 7.42% | none |  | 3.43% | 85.60% |
+| one error draw for life | 1.75 | 8.73% | none |  | 3.05% | 60.08% |
+| each new declaration also looked at | 1.75 | 7.70% | none |  | 3.43% | 77.28% |
+| price 0.8 of true | 1.75 | 5.74% | none |  | 3.43% | 77.62% |
+| fee GBP 100k | 1.75 | 7.51% | none |  | 3.43% | 77.28% |
+| keeps misstating after an auction | 1.75 | 7.70% | none |  | 3.43% | 77.28% |
+| GBP 0.5m | 1.5 | 1.69% | none |  | 3.43% | 77.28% |
+| GBP 100m | 1.75 | 9.28% | none |  | 3.43% | 77.28% |
+| ended by death | 1.75 | 1.56% | none |  | 3.43% | 77.28% |
+| end-point rule | 1.75 | 8.32% | none |  | 3.43% | 77.28% |
+
+## Cases: chattels and art, every 5 years, simulated paths
+
+| case | best over | gain | best under | gain | honest called at entry | honest called later |
+|---|---|---|---|---|---|---|
+| central | none |  | 0.85 | 0.51% | 3.43% | 0.68% |
+| sigma low | none |  | 0.925 | 0.14% | 3.43% | 5.90% |
+| sigma high | none |  | 0.8 | 0.62% | 3.43% | 0.35% |
+| S1b sigma, low | none |  | 0.925 | 0.14% | 3.43% | 5.90% |
+| S1b sigma, central | none |  | 0.85 | 0.33% | 3.43% | 1.52% |
+| S1b sigma, high | none |  | 0.85 | 0.51% | 3.43% | 0.68% |
+| entry margin 2 sigma | none |  | 0.8 | 0.78% | 0.07% | 0.68% |
+| later margin 1 sigma | none |  | 0.9 | 0.19% | 3.43% | 9.55% |
+| later margin 3 sigma | none |  | 0.8 | 0.59% | 3.43% | 0.00% |
+| correlation 0 | none |  | 0.8 | 0.73% | 0.57% | 0.05% |
+| correlation 0.6 | none |  | 0.85 | 0.26% | 8.43% | 1.85% |
+| correlation 0.8 (stress) | none |  | none |  | 14.55% | 3.65% |
+| look rate 1% a year of age | none |  | 0.8 | 0.55% | 3.43% | 0.22% |
+| look rate 5% a year of age | none |  | 0.85 | 0.43% | 3.43% | 1.60% |
+| one error draw for life | none |  | 0.8 | 0.53% | 3.05% | 0.45% |
+| each new declaration also looked at | none |  | 0.85 | 0.49% | 3.43% | 1.07% |
+| price 0.8 of true | none |  | 0.8 | 0.64% | 3.43% | 0.68% |
+| fee GBP 100k | none |  | 0.85 | 0.48% | 3.43% | 0.68% |
+| keeps misstating after an auction | none |  | 0.8 | 0.77% | 3.43% | 0.68% |
+| GBP 0.5m | none |  | 0.8 | 1.07% | 3.43% | 0.68% |
+| GBP 100m | none |  | none |  | 3.43% | 0.68% |
+| ended by death | none |  | 0.7 | 4.46% | 3.43% | 0.68% |
+| end-point rule | none |  | 0.85 | 0.51% | 3.43% | 0.68% |
+
 ## Cases: other, declares once, simulated paths
 
 | case | best over | gain | best under | gain | honest called at entry | honest called later |
@@ -571,11 +634,15 @@ Flag: the first blind estimate differs by more than the margin (1 sigma at entry
 | central | 1.75 | 6.44% | none |  | 3.43% | 82.95% |
 | sigma low | 1.35 | 3.41% | none |  | 3.43% | 95.15% |
 | sigma high | 2 | 10.52% | none |  | 3.43% | 65.55% |
+| S1b sigma, low | 1.35 | 3.41% | none |  | 3.43% | 95.15% |
+| S1b sigma, central | 1.75 | 6.44% | none |  | 3.43% | 82.95% |
+| S1b sigma, high | 2 | 10.52% | none |  | 3.43% | 65.55% |
 | entry margin 2 sigma | 2 | 12.30% | none |  | 0.07% | 82.95% |
 | later margin 1 sigma | 1.5 | 5.55% | none |  | 3.43% | 96.62% |
 | later margin 3 sigma | 1.75 | 7.04% | none |  | 3.43% | 60.08% |
 | correlation 0 | 1.75 | 7.39% | none |  | 0.57% | 78.05% |
 | correlation 0.6 | 1.75 | 5.46% | none |  | 8.43% | 87.17% |
+| correlation 0.8 (stress) | 1.5 | 4.60% | none |  | 14.55% | 90.25% |
 | look rate 1% a year of age | 1.75 | 6.84% | none |  | 3.43% | 71.78% |
 | look rate 5% a year of age | 1.5 | 6.11% | none |  | 3.43% | 89.68% |
 | one error draw for life | 1.75 | 7.35% | none |  | 3.05% | 69.23% |
@@ -595,11 +662,15 @@ Flag: the first blind estimate differs by more than the margin (1 sigma at entry
 | central | none |  | 0.85 | 0.44% | 3.43% | 0.95% |
 | sigma low | none |  | 0.925 | 0.14% | 3.43% | 5.90% |
 | sigma high | none |  | 0.8 | 0.62% | 3.43% | 0.35% |
+| S1b sigma, low | none |  | 0.925 | 0.14% | 3.43% | 5.90% |
+| S1b sigma, central | none |  | 0.85 | 0.44% | 3.43% | 0.95% |
+| S1b sigma, high | none |  | 0.8 | 0.62% | 3.43% | 0.35% |
 | entry margin 2 sigma | none |  | 0.8 | 0.71% | 0.07% | 0.95% |
 | later margin 1 sigma | none |  | 0.9 | 0.16% | 3.43% | 11.35% |
 | later margin 3 sigma | none |  | 0.8 | 0.53% | 3.43% | 0.03% |
 | correlation 0 | none |  | 0.8 | 0.67% | 0.57% | 0.12% |
 | correlation 0.6 | none |  | 0.9 | 0.22% | 8.43% | 2.35% |
+| correlation 0.8 (stress) | none |  | 0.925 | 0.06% | 14.55% | 4.52% |
 | look rate 1% a year of age | none |  | 0.85 | 0.49% | 3.43% | 0.30% |
 | look rate 5% a year of age | none |  | 0.85 | 0.33% | 3.43% | 2.30% |
 | one error draw for life | none |  | 0.85 | 0.47% | 3.05% | 0.75% |
