@@ -411,12 +411,28 @@ def move_b_to_d(book):
 
 def sell(book):
     """536c (route-moves.md 3.1): a share of the Route D holding is sold at its true value and joins Route A with its record, so price less basis is in this assessment's change, billed or refunded on A. The same share of Route B is sold.
-    Returns the proceeds of the B sale, per line."""
+    Returns the proceeds that make the Route B lien due, per line: the B sale's, and the D sale's where B moves to D (548c, A4: the lien stays with the person).
+    With refunds as today the state's stake on the sold share goes to A with it, so a loss is not refused for want of a stake there (548c)."""
     if not (book.d_sale and 'A' in book.R):
         return np.zeros(book.n)
-    if 'D' in book.R:
-        _shift(book, 'D', 'A', book.d_sale)
-    return _shift(book, 'B', 'A', book.d_sale)[1] if 'B' in book.R else np.zeros(book.n)
+    proceeds = np.zeros(book.n)
+    for r in ('D', 'B'):
+        if r in book.R:
+            ok, val, _ = _shift(book, r, 'A', book.d_sale)
+            if not book.refund_units:
+                _shift_stake(book, r, 'A', np.where(ok, book.d_sale, 0.0))
+            if r == 'B' or book.b_to_d:
+                proceeds = proceeds + val
+    return proceeds
+
+
+def _shift_stake(book, src, dst, share):
+    """The share `share`, per line, of the state's units on `src` moves to `dst` at its true value."""
+    a, b = book.R[src], book.R[dst]
+    m = np.where(b['V'] > 0.0, share * a['s'], 0.0)
+    u = _div(m * a['V'], b['V'])
+    a['s'], a['tot'] = a['s'] - m, a['tot'] - m
+    b['s'], b['tot'] = b['s'] + u, b['tot'] + u
 
 
 def _lien_at_sale(book, fl, proceeds):
@@ -880,7 +896,8 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
     ops = []
     n = book.n
     _set_floor(book, thr)
-    if book.forced_lien:
+    first = book.lien_refunds_routes                                               # 534c, WDT 5.1: the death's refund reduces the forced lien before it is collected
+    if book.forced_lien and not first:
         ops.append(('death_forced', settle_forced(book)))
     if death_verify and 'Cv' in book.R:
         ops.append(('verify_death', verify_C(book, 1.0)))
@@ -903,6 +920,9 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
         ops.append(('tax_death', assess(book, rate_fn, thr, Wn2, Wp2)))
         book.forcing = False
         rebase(book)
+    if book.forced_lien and first:
+        ops.append(('death_forced', settle_forced(book)))
+    if 'D' in book.R:
         ops.append(('death_D', settle_D(book)))
     ops.append(('death_B', settle_B(book)))
     book.uo = {'C': np.zeros(n), 'Cv': np.zeros(n)}
