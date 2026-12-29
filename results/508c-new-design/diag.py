@@ -86,27 +86,6 @@ def watch(name):
 
 for name in ('_year', '_pay', 'redeem', 'settle', 'reconcile', 'pre', 'post'):
     watch(name)
-HITS = dict(lines=0, calls=0, cash=0.0)
-
-
-def redeem(self, book, val):
-    """TRIAL, not in the model: a family value under 1e-9 of the redeemed cash counts as none (the cash stays as units, what the model already does at 0 or below)."""
-    fam = book.family_true()
-    none = (fam > 0) & (fam <= 1e-9 * np.abs(val))
-    ok = (fam > 0) & ~none
-    if np.any(none & (val != 0)):
-        HITS.update(lines=HITS['lines'] + int((none & (val != 0)).sum()), calls=HITS['calls'] + 1, cash=HITS['cash'] + float(np.sum(np.where(none, val, 0.0))))
-    back = np.where(ok, 0.0, val)
-    book.U, book.u_redeemed = book.U + back / np.where(book.price > 0.0, book.price, 1.0), book.u_redeemed - back
-    val = val - back
-    if np.any(val):
-        self.q = {**self.q, 'net_financial': self.q['net_financial'] + val}
-        self._scale(book, np.where(ok, (fam + val) / np.where(ok, fam, 1.0), 1.0))
-        self._check(book)
-    return val
-
-
-arm.HouseholdHook.redeem = redeem
 c = dict(next(c for c in g['core_cells']() if c['cell'] == cell), seed=int(seed), n=1000)
 _, row, _, err = E.work((0, c))
 def same(row):
@@ -128,7 +107,7 @@ def same(row):
     return [len(diff), diff[:6]]
 
 
-result = dict(cell=cell, seed=seed, completed=row is not None, floor_written_off_bn_p50=row.get('floor_written_off_bn_p50') if row else None, same_as_first=same(row), seen=SEEN[:3], first=FIRST, hits=HITS, error=None if row else err.strip()[-600:])
+result = dict(cell=cell, seed=seed, completed=row is not None, floor_written_off_bn_p50=row.get('floor_written_off_bn_p50') if row else None, same_as_first=same(row), seen=SEEN[:3], first=FIRST, error=None if row else err.strip()[-600:])
 (out / 'diag.json').write_text(json.dumps(result))
 print('DIAG', json.dumps(result), flush=True)
 print('ROW', json.dumps(row, default=float), flush=True)
