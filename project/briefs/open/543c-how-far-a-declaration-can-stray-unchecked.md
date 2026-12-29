@@ -43,3 +43,8 @@ The driver's smallest case; `check_agent_docs.py`; `standard-checks` on the pull
 
 ## Open questions
 Whether 2σ stays the central margin, and which correlation is central (end of S1).
+
+## For S2 (author and guru, 2026-12-29)
+- On Route D, the chance of a look rises with the time since the last declaration or reset (author). Keep it apart from the chance that a look calls the auction. A held figure is judged against today's predicted value (author; replaces "as a variant only" of S1's ruling: it is now central). Rotation among bodies means fresh errors at each look is the central case; keep "one draw for life" as the variant for errors the bodies share. Report how often an honest holder of an old figure is called.
+- Beside the six hand paths, price the holder on the study's simulated paths: expected gain, the share of paths where the ratio beats honesty, and the bad-case loss (guru). Repeat looks at one asset may share errors (the "one draw for life" variant).
+- Two holders (author): (a) declares once: the entry figure checked at m = 1σ, then held, with looks more likely as it ages; (b) redeclares every five years, at ratio 1 or otherwise. The entry margin of 1σ applies to both, as the same event (guru); later looks stay at 2σ (guru). Every entry figure is looked at. Report the share of honest holders called at entry.
