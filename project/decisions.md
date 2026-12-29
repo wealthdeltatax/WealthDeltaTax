@@ -8,6 +8,8 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2026-12-29
 
+- **The corporate levy is not a replacement target (author).** It is a pass-through and attribution device; its size, foreign rate and pace are council settings, shown as sensitivities. Following retirement is the default. Unlisted companies are taxed through their owners (C or D). Replaces the equal-burden assumption; 508c's levy cells stand as sensitivities. Open: foreign-owned unlisted companies (`WDT.md` 11.5).
+- **Inflation (author).** Taxing it or not is the council's decision; show the sensitivity (`WDT.md` 11.6).
 - **A stale figure (author).** A declaration honest when made that no longer matches today's value is a misdeclaration; the normal rules apply (a lower price moves the basis down with no refund). Reports should say "stale figure", not "honest holder called", for a held figure that has drifted. `WDT.md` 4.7.
 - **Unit premiums and the auction lever (author, on 548c).** A unit paying a bill at a premium raises the refund cap only by the unit's worth (`WDT.md` 5.3; 514c). A holder whose declared figure matches today's value loses nothing at a corrective auction; `auction_fall` stays, read as a worst case because it picks at random (534c).
 - **Who pays for a corrective auction (author).** The state, if the price is within the margin that triggered the call (1σ at entry, 2σ later) of the declared value; otherwise the owner. Basis and tax stand either way. Replaces "the owner bears the fee" for corrective auctions. Modelled in 543c S1d, with the state's side of each strategy (author, later the same day). `WDT.md` 4.7.

@@ -83,7 +83,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 9.1 First six: corporation tax, council tax, business rates, capital gains tax, inheritance tax, stamp duties.
 9.2 Then, if the fund allows: income tax, National Insurance, VAT.
 9.3 Refund shortfalls, and any borrowing to cover them, are measured and kept small; an unpaid refund is an outcome, not a single definition of failure. A tax not retired after 300 years is not a breach.
-9.4 **Under development:** a corporate levy on listed companies' gains, credited to UK holders against their WDT, with separate treatment of holdings abroad. It is scaled and phased in as corporation tax and business rates retire, on the assumption, not yet measured, that companies then carry about the same burden as today.
+9.4 **Under development:** a corporate levy on listed companies' gains, credited to UK holders against their WDT, with separate treatment of holdings abroad. It collects and attributes the holders' tax; it is not sized to replace corporation tax. Its rates, the foreign rate included, and its pace are council settings, shown as sensitivities. The default phases it in as corporation tax and business rates retire. Unlisted companies are taxed through their owners, on Route C or D.
 9.5 The pilot and launch are covered in PHASE1.
 
 ## 10. Accepted residuals
@@ -112,6 +112,8 @@ Declaring the high figure afresh every year does worse than this: tax is paid on
 11.2 The design of the liquidity facility (4.10).
 11.3 How heavily each decile is affected against today: a household study follows the full rerun.
 11.4 A holder near the threshold can declare low, stay under it and never meet an entry check. Not priced (543c).
+11.5 An unlisted company owned from outside the WDT has no levy and no taxed owner, so its profits go untaxed once corporation tax retires (9.4). Proposed, not decided: apply the levy to those holdings at the foreign rate.
+11.6 Whether the tax applies to the cash change in wealth or the change after inflation is the council's decision; the sensitivity is to be shown.
 
 ## 12. Where the model differs today
 | Point | Model |
@@ -131,5 +133,6 @@ Declaring the high figure afresh every year does worse than this: tax is paid on
 | Unit market price | not modelled; the rerun tests discounts; no redemption queue beyond deferral |
 | Liquidity facility | not modelled |
 | Start-up loan | a model assumption |
+| Inflation | the model runs in real terms: inflation is not taxed |
 | Corporate levy | flat by default; the policy runs charge it in full from year 1 while corporation tax is still collected |
 | Households | representative groups, not people |
