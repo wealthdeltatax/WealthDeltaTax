@@ -114,7 +114,18 @@ def same(row):
     old = next((r for r in csv.DictReader(open(here / 'rows-core-first.csv')) if (r['cell'], r['seed']) == (cell, seed)), None)
     if row is None or old is None:
         return None
-    return [k for k in old if k not in ('seconds', 'block_seconds', 'peak_rss_gb') and k in row and str(row[k]) != old[k]][:8]
+    diff = []
+    for k in old:
+        if k in ('seconds', 'block_seconds', 'peak_rss_gb') or k not in row:
+            continue
+        try:
+            a, b = float(row[k]), float(old[k])
+            if abs(a - b) > 1e-9 * max(abs(a), abs(b)) and not (a != a and b != b):
+                diff.append([k, a, b])
+        except (TypeError, ValueError):
+            if str(row[k]) != old[k]:
+                diff.append([k, str(row[k]), old[k]])
+    return [len(diff), diff[:6]]
 
 
 result = dict(cell=cell, seed=seed, completed=row is not None, floor_written_off_bn_p50=row.get('floor_written_off_bn_p50') if row else None, same_as_first=same(row), seen=SEEN[:3], first=FIRST, hits=HITS, error=None if row else err.strip()[-600:])
