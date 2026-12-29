@@ -1,5 +1,7 @@
 # 543c S1: how far a declaration can stray, and what that is worth
 
+**Superseded as the central case** by `report-ext.md` (the check as ruled on 2026-12-29). Kept as S1's first answer.
+
 Run 52392506935, brief 543c, commit d58490f, artifact sha256 56a0c0f2402e4d0c0b820e9f5a6d338e33081617b9abdad2b180f99c0a2d8b6f. Full tables: `tables.md`; rows: `envelope.csv`; choices and sources: `design.md`. One holder, hand paths, not weighted by probability. No model change.
 
 ## Answer
