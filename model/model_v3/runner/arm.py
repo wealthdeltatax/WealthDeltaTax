@@ -226,6 +226,7 @@ class HouseholdHook:
         k2 = np.maximum(a - (self.PL - self.PK), 0.0)
         self.PL, self.PK, self.set_c = self.PL - a, self.PK - k2, self.set_c + a
         self.PG = np.minimum(self.PG, self.PK)
+        if book.lien_refunds and book.refund_units: book.lien_room = np.minimum(book.lien_room, np.maximum(self.PL - book.to_lien, 0.0))   # 508c: a lien paid in cash or written off leaves that much less for a later unit refund to pay
         moved = (k2 > 0) | (a > 0) if no_cash else k2 > 0                                       # 507c no_cash: no money reached the classes, so the route units rise with every pound of lien taken off
         if np.any(moved):
             book.pen, book.penp = book.pen + k2, book.penp + k2
