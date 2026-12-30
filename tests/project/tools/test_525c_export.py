@@ -92,4 +92,7 @@ def test_the_committed_export_is_the_final_rows(tmp_path):
     d = Path(__file__).resolve().parents[3] / 'results' / '508c-new-design'
     spec = importlib.util.spec_from_file_location('export525', d / 'export' / 'export.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     m.write(*m.build([d / f'rows-{b}.csv' for b in ('core', 'central', 'tails')]), tmp_path)
-    for f in ('cells.csv.gz', 'manifest.json'): assert (tmp_path / f).read_bytes() == (d / 'export' / f).read_bytes(), f
+    import gzip                                                       # the packed bytes depend on the machine's zlib: compare what they unpack to
+    same = gzip.decompress((tmp_path / 'cells.csv.gz').read_bytes()) == gzip.decompress((d / 'export' / 'cells.csv.gz').read_bytes())
+    assert same, 'cells.csv.gz'
+    assert (tmp_path / 'manifest.json').read_text() == (d / 'export' / 'manifest.json').read_text()
