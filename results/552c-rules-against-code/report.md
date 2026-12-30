@@ -24,11 +24,11 @@ Size: **small** is one lever and a few lines with a test; **medium** a new mecha
 | Refunds reduce it first, not limited by cap or floor: Route B and D liens | K:393-401 takes the fall off `LB` then `LD` before any route (K:548) | `lien_refunds_routes on` | None | - | Matches in the new arms |
 | The same, pension lien | A:206-221 sets only a refund already cut by cap and floor against `PL`; K:311 the same for unit refunds (`_room`, K:273). A line with no units gets no refund routed at all (K:543-547), so its fall never reduces `PL` | `lien_refunds on` | **Differs**, both ways above | Small to medium (apply the fall to `PL` before routing, as `_liens_first`) | **Yes**: see item 1 |
 | Repaid on change of owner and at death | Route B, D: K:662, K:738 at death and horizon. Pension: R:400, R:415 | - | None at death. No sale event exists, so none on sale | Large (sales are not built) | No further effect |
-| Due on leaving; closure bonds | Nobody leaves; the migration lever scales receipts | none | Not modelled | Large | No 508c cell uses it |
+| Due on leaving; closure bonds | Nobody leaves (R:400, R:415: liens settle only at death and horizon); the migration lever scales receipts | none | Not modelled | Large | No 508c cell uses it |
 | Kept auction or reset does not make it due | No settlement of `LB` or `PL` at a reset or corrective auction (K:`step_year`; `settle_D` is annual accrual only) | - | None | - | - |
 | Written off below the threshold | B:61-78 each year; K:738, K:662 and A:298-311 at collection | `settlement_floor on` | None | - | Matches |
 | No term, no margin call, no limit; counts as debt | No term or cap; netted from the base (K:`assess`, A:162) | `lien_netting net` | None. Collection from the pension is limited recourse, the rest written off (P:29-30) where the rule says bankruptcy rules | Small | Little: the floor binds first |
-| Separate ring-fenced lien fund | The lien is a receivable of the one public ledger (R) | none | Not built | Medium | Fund-safety figures do not test it |
+| Separate ring-fenced lien fund | The lien is a receivable of the one public ledger (R:63) | none | Not built | Medium | Fund-safety figures do not test it |
 
 ## Auctions (`WDT-auctions.md`; `WDT.md` 4.7, 4.8)
 An auction in the code is a re-pricing to the true value: no bidder, no bid, no sale.
@@ -38,11 +38,11 @@ An auction in the code is a re-pricing to the true value: no bidder, no bid, no 
 | Retention: owner keeps at the price or sells (3.2) | Units never move at an auction (K:620-627, K:846-850): always kept | none | No sale. The rise is taxed either way (4.6) | Large (sales) | No |
 | Highest bid is the price, above or below (3.1); not a minimum (2.3) | Price is the true value `V`; a share `I-D14b` of holdings is re-priced a year (K:622-627) | `route_d_auctions`, `auction_fall` | No bid spread, so no high rival bid (3.3) | Large | Declaration cells, already labelled worst case |
 | Bids below zero stand; owner pays (3.5) | `V` grows by `1 + g` (K:`grow_and_consume`) and stays positive | none | Not represented: an asset cannot become a liability | Large (signed asset values) | No |
-| No bid: price zero, fall refunded on death and hard reset (3.4) | No such case | none | Not represented | Medium | No |
+| No bid: price zero, fall refunded on death and hard reset (3.4) | No such case: every auction has a price, `V` (K:622-627, K:849) | none | Not represented | Medium | No |
 | Corrective fall unrefunded, basis moves down (1.2, 4.7) | K:624-626 lowers `bp` and `Wp` together; annual timing K:637-638 | `auction_fall on` | None with it on. Off (default) a bid can only raise | - | Declaration cells run it on. Matches |
 | Death auction: fall refunded under cap and floor | K:846-855 sets `V` and assesses | - | None | - | Matches. A reset within 5 years is waived (K:848), so `soft5` leaves few |
 | Hard reset is an auction (1.2) | `hard5` declares `alpha_D x V` like a soft reset (K:621) | `route_d_resets hard5` | No price discovery: a misdeclarer keeps the ratio | Small | No 508c cell uses `hard5` |
-| Ban after failing to complete (4.1); open bidding, notice (2) | Nothing | none | Not modelled | - | No |
+| Ban after failing to complete (4.1); open bidding, notice (2) | No bidder exists (K:`declare`, from K:601) | none | Not modelled | - | No |
 
 ## Outside owners of unlisted companies (`WDT.md` 9.6, 10.3)
 
@@ -51,7 +51,7 @@ An auction in the code is a re-pricing to the true value: no bidder, no bid, no 
 | Identified outside owner pays the flat foreign rate, no refunds | L charges the listed market cap only (`I-D7e` to `I-D7j`); `model-specs/corporate-levy.md:82` leaves unlisted out | `corporate_levy tranche` (listed) | Missing | Large | Yes, receipts: the model retires corporation tax whole but taxes no outside owner of an unlisted company |
 | Every company with UK business has a beneficial owner; nominee taxed as holder | Household classes hold no company entity | none | Missing; how much UK unlisted equity the pack's wealth holds was not checked | Large | Unsized |
 | A share nobody takes: maximum rate on rises, professional value, then sale | Only the listed unattributed share pays `I-D7h x I-D7g` | none | Missing | Medium once the above exists | Unsized |
-| Outside owner who never sells may never be billed (10.3) | No outside owner modelled | - | Nothing to differ | - | - |
+| Outside owner who never sells may never be billed (10.3) | No outside owner modelled (L:1-28) | - | Nothing to differ | - | - |
 
 **What the levy code would need:** register rows for UK-business value of unlisted companies and the outside-owned and unattributed shares of it (no source held); a second base in L with its own gain series (the listed levy uses the path's return), the same `I-D7g` and `I-D7h` rates, no charge in a loss year; phasing with `levy_phase_lines`; and a check that resident holders are not counted again.
 
