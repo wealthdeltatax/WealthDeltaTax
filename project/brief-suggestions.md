@@ -104,13 +104,6 @@ Entry format, newest at the bottom:
 - Problem: since 533r, I-T5d holds only the top-5,000 share; the 52% is HMRC 2024-25 (ST6). Text only; no number changes.
 - 2026-12-28, code (537c), for the guru: the batched walk (`revenue._walk_batched`, default up to 150 paths when the fund does not step the walk) drops every change to the share tranches: `_putv` returns a 2-D array unchanged. So under `refund_cap_shares=lower` it gives other numbers than the phase-by-phase walk (20 paths, the 510c smoke entry, main `db0bd8d`: `WDT_PHASE_BATCH=0` and `1` outputs differ; with `received` they are identical). 537c leaves it as it is. The 508c study cell walks unbatched. A fix: write per-line 2-D arrays back, with a batched-equals-unbatched test. **Dropped (guru, 2026-12-29): already fixed by 540c (546c, 547c).**
 
-### Route D balance left unpaid on market paths
-- Found by: brief 550c, 2026-12-29
-- Where: `model/model_v3/core/kernel.py` (`settle_D`, `settle_forced`), household arm
-- Problem: the representative (default levers, 4%/90%/k 1/0.5) on market paths ends years 31-100 with about GBP 1,991 bn of `unpaid_D`; `unpaid_B` is 0 (`results/550c-spread/tables.md`, endpoint, market, spread zero). Is it a real shortfall or an accounting gap, and do the receipts figures allow for it?
-- Suggested lane: c
-- Status: open
-
 ### 551g: legacy auction text conflicts with the ruled auction rules
 - Found by: guru (551g), 2026-12-30
 - Where: `papers/legacy/11_Position_Closure.md` (1.4, 4.2: declared value as bid floor, third parties only), 5 §11, 7b §G; for the paper rewrite.
