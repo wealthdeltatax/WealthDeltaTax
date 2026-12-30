@@ -1,6 +1,6 @@
 # 546: The batched walk drops changes to the share tranches
 
-- **Status:** ready; agent 3 (author, 2026-12-29)
+- **Status:** hold; done on `code/546-batched-tranches` (the fix was already in from 540c; one test added); merges with the stack after 508c
 - **Agent:** 3
 - **Needs:** ~514c
 - **Length:** 1

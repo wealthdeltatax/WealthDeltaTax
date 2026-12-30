@@ -1,6 +1,6 @@
 # 547: Which merged results the two unit faults reach
 
-- **Status:** ready; agent 6 (author, 2026-12-29)
+- **Status:** done; PR 352 merged and retired 2026-12-29
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1

@@ -1,6 +1,6 @@
 # 548: A second reading of the stacked model builds before they merge
 
-- **Status:** ready; agent 5 (author, 2026-12-29)
+- **Status:** done; PR 353 merged and retired 2026-12-29
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1

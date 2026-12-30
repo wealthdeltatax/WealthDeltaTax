@@ -49,3 +49,6 @@ The starting figures are 507c's, from an older model. 508c changed unit refunds 
 - Build on a branch from `code/508-new-design`, not `main`: 508c's model fixes are not merged. If 508c changes the model again, merge its branch in. Open the pull request only after 508c is merged, after merging `main`. Agent 3 builds 531c, 534c, 536c, 514c in that order, each branch stacked on the one before, and they merge in that order. `runner/runner.py` is at 671 of 675 lines: new lever readers go in the modules 531c makes, not in it.
 - Possible conflict: `core/units.py`, `core/kernel.py`, the waterfall hooks and `levers.json` are shared with 534c, 536c and 543c S2.
 - Check 507c's starting figures against the rerun's rows before the study.
+
+## Fix before merge (guru, from 548c, 2026-12-29)
+Finding 2: `unit_price_rule` is checked and refused without `fund_units`, as the other unit levers are. Finding 1, ruled (author, 2026-12-29): when a unit pays a bill at a premium, the refund cap (`E_cash`, `paid`) rises only by what the units are worth, not by the whole bill. Add a test from the report's case.
