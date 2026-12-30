@@ -13,6 +13,14 @@ import numpy as np
 ROUND = 1024.0                                  # float spacings of the year's largest amount: the eight failed cells of the first 508c core run needed at most 193
 
 
+DUST = 8192.0                                   # float spacings of the lien: a class total this close to 0 is the rounding of PL - PK (brief 508c; the four cells needed 1, 7, 520 and 4,600)
+
+
+def empty(N0, PL, PK):
+    """The dead-line floor (127c, 241c): the class total `N0` is 0 within 1e-7 or within DUST spacings of the lien, whose two parts are differenced in it."""
+    return np.abs(N0) <= np.maximum(1e-7, DUST * np.spacing(np.maximum(np.abs(PL), np.abs(PK))))
+
+
 def moved(h, q, extra=0.0):
     """Keep, line by line, the largest amount held or moved this year: the classes, the lien's two parts and the payment `extra`, on the balances `q`."""
     h.big = np.maximum(getattr(h, 'big', 0.0), sum(np.abs(v) for v in q.values()) + np.abs(h.PL) + np.abs(h.PK) + np.abs(extra))

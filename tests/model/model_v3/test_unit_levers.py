@@ -73,3 +73,13 @@ def test_the_price_rule_is_refused_without_fund_units():
         with pytest.raises(ValueError, match='fund_units'):
             un.setting(dict(fund_units='off', unit_price_rule=rule))
     assert un.setting(dict(fund_units='off', unit_price_rule='fund')) is None
+
+
+def test_out_of_units_keeps_both_signals():
+    """Merge of 508c and 514c: refused refunds count under either price rule; a claim above L counts under `return` only."""
+    spec = dict(loan_gdp=10.0, loan_years=10, loan_rate_pct=2.0)
+    for price, want in ((None, [1, 0]), ('return', [1, 2])):
+        u = un.Units(spec if price is None else dict(spec, price=price), 100.0, np.zeros((2, 2)), np.zeros((2, 2)))
+        u.short[0, 0] = 1.0
+        u.over[1, 1] = True
+        np.testing.assert_array_equal(u.result()['units_out_year'], want)
