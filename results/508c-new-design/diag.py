@@ -1,5 +1,6 @@
 """508c diagnosis (not a study run, nothing here is a result): rerun one cell-seed that failed in core run 52377719972 at 1,000 paths on the model as it is, and print the failing line's figures (diag_cells.txt: cell seed).
   NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/508c-new-design/diag.py --job N --out out"""
+import collections
 import csv
 import json
 import runpy
@@ -11,7 +12,8 @@ job = int(sys.argv[sys.argv.index('--job') + 1])
 out = Path(sys.argv[sys.argv.index('--out') + 1])
 out.mkdir(parents=True, exist_ok=True)
 cell, seed = (here / 'diag_cells.txt').read_text().split('\n')[job].rsplit(' ', 1)
-sys.argv = ['x', '--block', 'core']
+block = 'central' if '|fast-T2-band40-80|' in cell and cell.startswith('waiver-none') else 'core'
+sys.argv = ['x', '--block', block]
 g = runpy.run_path(str(here / 'run.py'), run_name='diag')
 E = g['E']
 E.setup(str(out), 0, 0)
@@ -45,6 +47,21 @@ def step(cell, pos, flows, rets, defl, convention, *a, _o=hh.household_step, **k
         raise
 
 
+HIST = collections.deque(maxlen=60)
+
+
+def snap(tag, h):
+    b = h.book
+    z = np.zeros(b.n)
+    HIST.append((tag, int(b.t), b.n, {k: np.array(z + v) for k, v in dict(fam=b.family_true(), N=h._n(h.q) - (h.PL - h.PK), PL=h.PL, PK=h.PK, pen=b.pen, U=b.U, price=b.price, big=getattr(h, 'big', 0.0), nf=h.q['net_financial'], LB=b.LB).items()}))
+
+
+def history(h, i):
+    for tag, year, n, d in HIST:
+        if n == h.book.n and year >= h.book.t - 2:
+            print('HIST', tag, year, ' '.join(f"{k}={v[i]:.12g}" for k, v in d.items()), flush=True)
+
+
 def check(h, book, _o=booking.check):
     try:
         return _o(h, book)
@@ -52,6 +69,8 @@ def check(h, book, _o=booking.check):
         fg, tol, pg, ptol, N, want = booking.gaps(h, book)
         bad = (fg > tol) | (np.zeros_like(fg) + pg > ptol)
         i = int(np.argmax(np.where(bad, np.maximum(fg / tol, (np.zeros_like(fg) + pg) / np.maximum(ptol, 1e-300)), 0.0)))
+        snap('ERR', h)
+        history(h, i)
         SEEN.append(dict(check='I1', year=int(book.t), line=i, lines_over=int(bad.sum()), fg=at(fg, i), tol=at(tol, i), pg=at(pg, i), ptol=at(ptol, i), N=at(N, i), fam=at(book.family_true(), i), big=at(h.big, i),
                          PL=at(h.PL, i), PK=at(h.PK, i), capped=at(h.capped, i), pen=at(book.pen, i), want=at(want, i), U=at(book.U, i), price=at(book.price, i), q={n: at(v, i) for n, v in h.q.items()},
                          routes={r: dict(f=at(x['f'], i), V=at(x['V'], i)) for r, x in book.R.items()}))
@@ -66,8 +85,13 @@ def watch(name):
     o = getattr(arm.HouseholdHook, name)
 
     def run(self, *a, **k):
+        live = getattr(self, 'book', None) is not None and hasattr(self, 'PL') and hasattr(self, 'q')
+        if live:
+            snap('IN ' + name, self)
         before = None if FIRST or not hasattr(self, 'q') else {n: np.array(v, float) for n, v in self.q.items()}
         out = o(self, *a, **k)
+        if live:
+            snap('OUT ' + name, self)
         if not FIRST:
             q = out if name == '_pay' else out[0] if name == '_year' else self.q
             v = np.asarray(q['net_financial'], float)
@@ -84,9 +108,9 @@ def watch(name):
     setattr(arm.HouseholdHook, name, run)
 
 
-for name in ('_year', '_pay', 'redeem', 'settle', 'reconcile', 'pre', 'post'):
+for name in ('_year', '_pay', 'redeem', 'settle', 'reconcile', 'pre', 'post', '_unit_lien', '_restart'):
     watch(name)
-c = dict(next(c for c in g['core_cells']() if c['cell'] == cell), seed=int(seed), n=1000)
+c = dict(next(c for c in g[block + '_cells']() if c['cell'] == cell), seed=int(seed), n=1000)
 _, row, _, err = E.work((0, c))
 def same(row):
     """The columns that differ from the first core run's row of this cell-seed, if it has one (its cap-free model: the control arm only should be identical)."""

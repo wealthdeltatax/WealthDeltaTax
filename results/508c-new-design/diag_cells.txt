@@ -1,2 +1,2 @@
-endpoint|fast-T2|res10-a-r4.74 20261118
-endpoint|fast-T2|X3-a 20261125
+waiver-none|fast-T2-band40-80|W0-a-r4.74-l1 20261201
+waiver-none|fast-T2-band40-80|W0-b-r4.74-l1 20261118
