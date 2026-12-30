@@ -34,3 +34,6 @@ Model tests; `standard-checks` on the pull request.
 
 ## Out of scope
 Liens on kept auctions and resets; sales; closure bonds.
+
+## Added (guru, 2026-12-30)
+- Include the death reset bill: `forced_reset_lien on` carries it to the next death, but `WDT.md` 4.10 repays a lien at death (552c). Either repay it at that death or show that no kept cell uses the lever, and say which.

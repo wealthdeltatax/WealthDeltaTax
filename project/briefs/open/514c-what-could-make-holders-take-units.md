@@ -52,3 +52,6 @@ The starting figures are 507c's, from an older model. 508c changed unit refunds 
 
 ## Fix before merge (guru, from 548c, 2026-12-29)
 Finding 2: `unit_price_rule` is checked and refused without `fund_units`, as the other unit levers are. Finding 1, ruled (author, 2026-12-29): when a unit pays a bill at a premium, the refund cap (`E_cash`, `paid`) rises only by what the units are worth, not by the whole bill. Add a test from the report's case.
+
+## Added (guru, 2026-12-30)
+Baseline for runs: 508c's new arms plus 554c's two lien levers, once 554c is merged. Refunds do not yet reduce the pension lien in every case (`results/552c-rules-against-code/report.md`), which moves long-run receipts. If the author has not switched the defaults by then, set the levers in the driver.

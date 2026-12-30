@@ -42,3 +42,6 @@ Load the rerun's rows and the 534c reruns, never `rows-core-first.csv`. Label ti
 - Moved to agent 2. S1 may start now against the column layout of 508c's rows. `rows-core-first.csv` is only a layout sample: draw and publish nothing from it.
 - S2 waits for the rerun's rows and the 534c reruns.
 - Possible conflict: 534c and 514c may add columns. The export takes columns by name and names any it cannot fill.
+
+## Added (guru, 2026-12-30)
+Show both assessment rules. Mark figures past year 30 as before 554c's lien fix, which may move them.

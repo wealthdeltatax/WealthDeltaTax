@@ -89,3 +89,6 @@ Lead the report with a short table at the holder's best ratio of S1c.
 
 ## Wording (author, 2026-12-29)
 A held figure that has drifted from today's value is a misdeclaration, however honest when made. From the next stage, report calls on it as stale figures, apart from calls on a figure that was accurate when judged.
+
+## Added (guru, 2026-12-30)
+Baseline for runs: 508c's new arms plus 554c's two lien levers, once 554c is merged. Refunds do not yet reduce the pension lien in every case (`results/552c-rules-against-code/report.md`), which moves long-run receipts. If the author has not switched the defaults by then, set the levers in the driver.

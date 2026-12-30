@@ -44,3 +44,6 @@ Merge `main` with 508c first. The "as now" arm expects merged cells to reproduce
 
 - S2 runs cells at 1,000 paths on three seeds: it waits its turn in the run order (`project/STATUS.md`).
 - No model change. If 534c has merged by then, the "as now" arm runs with its levers off, so it still compares with the rerun.
+
+## Added (guru, 2026-12-30)
+Baseline for runs: 508c's new arms plus 554c's two lien levers, once 554c is merged. Refunds do not yet reduce the pension lien in every case (`results/552c-rules-against-code/report.md`), which moves long-run receipts. If the author has not switched the defaults by then, set the levers in the driver.

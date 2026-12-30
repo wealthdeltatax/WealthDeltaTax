@@ -48,3 +48,6 @@ Show liens written off, by decile. Label defined-benefit pensions, annuities and
 
 ## Ruled for S2 (author, 2026-12-29)
 The two choices in `project/progress/521c.md` are accepted: the low and high incidence cases as S1 set them, and "after retirement" read as after all nine taxes are retired.
+
+## Added (guru, 2026-12-30)
+Baseline for runs: 508c's new arms plus 554c's two lien levers, once 554c is merged. Refunds do not yet reduce the pension lien in every case (`results/552c-rules-against-code/report.md`), which moves long-run receipts. If the author has not switched the defaults by then, set the levers in the driver.

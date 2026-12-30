@@ -39,3 +39,6 @@ Bands fixed in cash terms; variable or historical inflation; choosing a rate.
 
 ## Notes
 Branch from the head of the built stack; merge after 546c. Do not dispatch large runs while another large run is going (`project/STATUS.md`).
+
+## Added (guru, 2026-12-30)
+Baseline for runs: 508c's new arms plus 554c's two lien levers, once 554c is merged. Refunds do not yet reduce the pension lien in every case (`results/552c-rules-against-code/report.md`), which moves long-run receipts. If the author has not switched the defaults by then, set the levers in the driver.
