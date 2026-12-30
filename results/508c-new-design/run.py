@@ -1,5 +1,5 @@
 """508c S2: the new design rerun. ANALYSIS ONLY, no model change. Three arms on current main (control, new-area, new-endpoint) on 488c's cells; 489c's tail size on the union of the worst six scenarios of each new arm; on the two centrals,
-behaviour extremes, one lever at a time, tau_0 5.5%, declaration cells and two levy cells. Cells are 488c's, loaded through 505c's module; only the levers below differ.
+behaviour extremes, one lever at a time, tau_0 5.5%, declaration cells (auction_fall on: a worst case, the auction picks at random; area and end-point) and two levy cells. Cells are 488c's, loaded through 505c's module; only the levers below differ.
   NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/508c-new-design/run.py --block core|central|tails|time --groups N --group K --workers 2 --fresh --out out      (--plan; --paths, --horizon, --only: smoke)"""
 import csv
 import importlib.util
@@ -17,7 +17,8 @@ C, E = S.C, S.E
 LOAN = dict(loan_gdp=5, loan_years=20, loan_rate_pct=1.75)                          # rate: debt_real_rate_pct (checked in setup)
 HOLD = dict(bill_share=0.5, vesting_years=5, redeem_share=0.5, crash_share=0.5, crash_return_pct=-10)
 NEW = dict(route_d_timing='reset', route_d_resets='soft5', death_waiver='any', settlement_floor='on', lien_refunds='on', estate_refund='on',
-           refund_form='units', refund_unit_share=0.5, refund_start='low', refund_cap_shares='lower', fund_units=LOAN, unit_holders=HOLD)
+           refund_form='units', refund_unit_share=0.5, refund_start='low', refund_cap_shares='lower', fund_units=LOAN, unit_holders=HOLD,
+           lien_refunds_routes='on', units_in_base='on')                            # 534c, folded in (author, 2026-12-30)
 TODAY = ('refund_form', 'refund_unit_share', 'refund_start', 'refund_cap_shares', 'fund_units', 'unit_holders')
 ARMS = {'control': ('endpoint', {}), 'area': ('area', NEW), 'endpoint': ('endpoint', NEW)}
 hold = lambda **k: dict(unit_holders=dict(HOLD, **k))
@@ -33,10 +34,11 @@ ONE = {
     'd-annual': (dict(route_d_timing='annual'), (), {}), 'waiver-none': (dict(death_waiver='none'), (), {}), 'floor-off': (dict(settlement_floor='off'), (), {}),
     'refunds-today': ({}, TODAY, {}), 'cap-received': (dict(refund_cap_shares='received'), (), {}), 'units-off': ({}, ('fund_units', 'unit_holders'), {}),
     'tau0-5p5': ({}, (), dict(sched=dict(tau_0=0.055))),
-    **{f'decl{a:g}-h{h}'.replace('.', 'p'): (dict(route_d_auctions='on', declaration=dict(alpha=[a], share=[1.0])), (), dict(lam_d=h / 100)) for a in (0.5, 1.0, 2.0) for h in (5, 20)},
+    **{f'decl{a:g}-h{h}'.replace('.', 'p'): (dict(route_d_auctions='on', auction_fall='on', declaration=dict(alpha=[a], share=[1.0])), (), dict(lam_d=h / 100)) for a in (0.5, 1.0, 2.0) for h in (5, 20)},
     'levy-coupled': ({}, (), dict(couple=True)), 'levy-quarter': ({}, (), dict(quarter=True)),
 }
 assert len(ONE) - 1 == 28, len(ONE)
+DECL = tuple(n for n in ONE if n.startswith('decl'))
 TIME_CELLS = ('decl2-h20', 'decl1-h5', 'central', 'levy-coupled', 'levy-quarter')
 ENGINE_LEVERS, ENGINE_SETUP, ENGINE_WORK = E.design_levers, E.setup, E.work
 
@@ -48,7 +50,8 @@ def one(c, arm, name, seeds):
     for k in drop:
         lv.pop(k)
     s = c['cell'].split('|')[1]
-    out = dict(c, cell=f'{arm if name == "central" else name}|{c["cell"].split("|")[0]}|{s}', seeds=list(seeds), rule=rule, arm508=arm, one=name, new=lv, **{k: v for k, v in other.items() if k != 'sched'})
+    tag = arm if name == 'central' else name + ('@endpoint' if arm == 'endpoint' else '')       # the end-point declaration cells beside the area ones
+    out = dict(c, cell=f'{tag}|{c["cell"].split("|")[0]}|{s}', seeds=list(seeds), rule=rule, arm508=arm, one=name, new=lv, **{k: v for k, v in other.items() if k != 'sched'})
     if 'sched' in other:
         out['sched'] = other['sched']
     if 'declaration' in lv:
@@ -62,7 +65,8 @@ def core_cells():
 
 def central_cells():
     have = {c['cell']: c for c in C.cells()}
-    return [one(have[f'{S.T.POLICY}|{s}'], 'area', n, E.SEEDS) for s in S.CENTRALS for n in ONE if n != 'central']
+    return ([one(have[f'{S.T.POLICY}|{s}'], 'area', n, E.SEEDS) for s in S.CENTRALS for n in ONE if n != 'central']
+            + [one(have[f'{S.T.POLICY}|{s}'], 'endpoint', n, E.SEEDS) for s in S.CENTRALS for n in DECL])
 
 
 def chosen():
@@ -119,6 +123,7 @@ def setup(*a, **k):
         SEEN['extract'] = extract(*x, **y)
         return SEEN['extract']
     R.run_job, R.hl.extract = keep_job, keep_extract
+    watch_kernel()
     import json
     from model_v3.core import declare as dc, levy as lvm, units as un
     from model_v3.runner import runner as rn, switches as sw
@@ -146,6 +151,66 @@ def setup(*a, **k):
         return net(cfg, theta, g, gdp_g)
     R.hl.cs.ct.core, rn.env_of, lvm.net = core, env, levy_net
     return R
+
+
+# 534c's two figures and 550c's unpaid Route D balance: read by wrapping the kernel, nothing walked differently. A line's figure is GBP m an adult, so GBP bn is it times the line's thousands of adults; every death phase walks the whole population, so phases are summed and divided by their number.
+REC = {'now': None}
+FLOWS = ('corr_up', 'corr_tax', 'corr_down', 'unpaid_D')                              # bn: basis an auction raises; the tax assessed on that rise (before the floor write-off and caps); basis it lowers with no refund; Route D bills the units could not cover
+
+
+def watch_kernel():
+    import numpy as np
+    from model_v3.core import kernel as K, revenue as rv
+    if getattr(K, 'c508', False):
+        return
+    K.c508 = True
+    walk, declare, assess = rv.run_lines, K.declare, K.assess
+
+    def add(book, key, x):
+        rec = REC['now']
+        if rec is None:
+            return
+        P, T = rec['P'], rec['T']
+        v = (np.broadcast_to(x, book.n).reshape(-1, P, len(rec['adults_k'])) * rec['adults_k']).sum(axis=(0, 2))
+        if np.any(v):
+            rec.setdefault(key, np.zeros((T, P)))[int(book.t) - 1] += v / rec['phases']
+
+    def run_lines(base, rate_fn, g, *a, **k):
+        REC['now'] = rec = dict(T=np.shape(g)[0], P=np.shape(g)[1], adults_k=np.asarray(base.adults_k, float), phases=k.get('n_phase', 6))
+        out = walk(base, rate_fn, g, *a, **k)
+        (out[0] if isinstance(out, tuple) else out)['c508'] = rec                      # filled as the stepped walk goes
+        return out
+
+    def declared(book, alpha_C, alpha_D, lam_D=0.0, reset_D=False):
+        book.c508_up = None
+        if book.auctions and book.d_timing == 'reset' and 'D' in book.R:
+            x = book.R['D']                                                            # the correction as `declare` makes it, after the year's reset
+            bp = np.where(K._reset_mask(book, x), K._arr(alpha_D, book.n) * x['V'], x['bp'])
+            up = lam_D * np.maximum(x['V'] - bp, 0.0)
+            fall = lam_D * np.maximum(bp + up - x['V'], 0.0) if book.auction_fall else 0.0 * up
+            book.c508_up = x['f'] * up
+            add(book, 'corr_up', book.c508_up)
+            add(book, 'corr_down', x['f'] * fall)
+        return declare(book, alpha_C, alpha_D, lam_D, reset_D)
+
+    def assessed(book, rate_fn, idx, Wn=None, Wp=None):
+        fl = assess(book, rate_fn, idx, Wn, Wp)
+        up = getattr(book, 'c508_up', None)
+        if up is not None:                                                             # the first assessment after the auction carries the rise
+            book.c508_up = None
+            tax = lambda w, d: K.area_tax(rate_fn, idx, w, w - d) if getattr(rate_fn, 'area', None) is not None else np.asarray(rate_fn(w / idx), float) * d
+            add(book, 'corr_tax', tax(fl.W_new, fl.delta) - tax(fl.W_new - up, fl.delta - up))
+        return fl
+
+    def unpaid(fn):
+        def run(book, *a, **k):
+            was = book.unpaid_D
+            fl = fn(book, *a, **k)
+            add(book, 'unpaid_D', book.unpaid_D - was)
+            return fl
+        return run
+    rv.run_lines, K.declare, K.assess = run_lines, declared, assessed
+    K.settle_D, K.settle_forced = unpaid(K.settle_D), unpaid(K.settle_forced)
 
 
 def chart_columns(c, raw):
@@ -238,6 +303,12 @@ def work(item):
             for key, a in (('decl_paid_to_death', run['death_paid']), ('decl_wealth_at_death', run['death_wealth'])):
                 x = np.nanmean(a[0][:, :, pay], axis=(0, 1))
                 row[key] = round(float((x * w).sum() / w.sum()), 6)
+        rec = run['c508']
+        for k in FLOWS:
+            v = rec.get(k, np.zeros((rec['T'], rec['P'])))
+            row.update({f'{k}_bn': round(float(v.sum(axis=0).mean()), 4), f'{k}_bn_y1_30': round(float(v[:30].sum(axis=0).mean()), 4)})
+        row['unpaid_D_bn_y31_100'] = round(float(rec['unpaid_D'][30:100].sum(axis=0).mean()), 4) if 'unpaid_D' in rec else 0.0
+        row['auction_case'] = 'worst case: auction_fall on' if c['new'].get('auction_fall') == 'on' else '-'
         # the author, 2026-12-30: a fund out of units or out of cash is a management failure
         fail = (np.asarray(f['unpaid']) > 1e-9).any(axis=0)
         if ledger:
@@ -261,7 +332,11 @@ E.OWN.update(breach_by_year_100_pct=_own('% of paths', 'paths with a shortfall o
              kept_by_success_filter_pct=_own('% of paths', "442c's filter: nine replaced, combined funding met in every window, no unpaid refund"),
              **{f'combined_funding_met_pct_w{lo}_{hi}': _own('% of paths', 'combined funding (p1) met over the window') for lo, hi in ((1, 20), (21, 50), (51, 100), (101, 200), (201, 300))})
 E.OWN.update(management_failure_paths_pct=_own('% of paths', 'paths where the state runs out of fund units or the fund out of cash (no price, a redemption deferred, a refund unpaid) in any year'))
-E.KEYS.update(arm508=('str', 'key', '-', '508c arm'), variant=('str', 'key', '-', '508c central variant'), reserve_s=('str', 'key', '-', 'short reserve multiple as the run record states it'))
+_text = dict(corr_up='basis raised by corrective auctions', corr_tax='tax assessed on that rise (before the floor write-off and caps)', corr_down='basis lowered by corrective auctions, nothing refunded',
+             unpaid_D='Route D bills the units held could not cover')
+E.OWN.update({f'{k}_bn{w}': _own('bn', f'{_text[k]}; mean over paths, {t}') for k in FLOWS for w, t in (('', 'all years'), ('_y1_30', 'years 1 to 30'))})
+E.OWN.update(unpaid_D_bn_y31_100=_own('bn', 'Route D bills the units held could not cover; mean over paths, years 31 to 100'))
+E.KEYS.update(auction_case=('str', 'key', '-', 'the declaration cells are a worst case: the corrective auction picks at random'), arm508=('str', 'key', '-', '508c arm'), variant=('str', 'key', '-', '508c central variant'), reserve_s=('str', 'key', '-', 'short reserve multiple as the run record states it'))
 
 if __name__ == '__main__':
     C.M.selftest()

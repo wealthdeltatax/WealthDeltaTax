@@ -1,5 +1,6 @@
-"""508c diagnosis (not a study run, nothing here is a result): rerun one cell-seed that failed in core run 52377719972 at 1,000 paths on the model as it is, and print the failing line's figures (diag_cells.txt: cell seed).
-  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/508c-new-design/diag.py --job N --out out"""
+"""508c diagnosis (not a study run, nothing here is a result): rerun one cell-seed at 1,000 paths on the model as it is and, if it fails, print the failing line's figures. diag_cells.txt (cell seed): every cell that has failed I1, one declaration cell a rule,
+and one central cell a rule (with control and d-annual beside them) for unpaid_D, which every run prints.
+  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/508c-new-design/diag.py --job N --out out      (--paths: smoke)"""
 import collections
 import csv
 import json
@@ -12,11 +13,11 @@ job = int(sys.argv[sys.argv.index('--job') + 1])
 out = Path(sys.argv[sys.argv.index('--out') + 1])
 out.mkdir(parents=True, exist_ok=True)
 cell, seed = (here / 'diag_cells.txt').read_text().split('\n')[job].rsplit(' ', 1)
-block = 'central' if '|fast-T2-band40-80|' in cell and cell.startswith('waiver-none') else 'core'
-sys.argv = ['x', '--block', block]
+paths = int(sys.argv[sys.argv.index('--paths') + 1]) if '--paths' in sys.argv else 1000
+sys.argv = ['x']
 g = runpy.run_path(str(here / 'run.py'), run_name='diag')
 E = g['E']
-E.setup(str(out), 0, 0)
+E.setup(str(out), paths if paths != 1000 else 0, 0)
 import numpy as np
 from model_v3.core import household as hh
 from model_v3.runner import arm, booking
@@ -110,7 +111,7 @@ def watch(name):
 
 for name in ('_year', '_pay', 'redeem', 'settle', 'reconcile', 'pre', 'post', '_unit_lien', '_restart'):
     watch(name)
-c = dict(next(c for c in g[block + '_cells']() if c['cell'] == cell), seed=int(seed), n=1000)
+c = dict(next(c for c in g['core_cells']() + g['central_cells']() if c['cell'] == cell), seed=int(seed), n=paths)
 _, row, _, err = E.work((0, c))
 def same(row):
     """The columns that differ from the first core run's row of this cell-seed, if it has one (its cap-free model: the control arm only should be identical)."""
@@ -131,7 +132,7 @@ def same(row):
     return [len(diff), diff[:6]]
 
 
-result = dict(cell=cell, seed=seed, completed=row is not None, floor_written_off_bn_p50=row.get('floor_written_off_bn_p50') if row else None, same_as_first=same(row), seen=SEEN[:3], first=FIRST, error=None if row else err.strip()[-600:])
+result = dict(cell=cell, seed=seed, completed=row is not None, floor_written_off_bn_p50=row.get('floor_written_off_bn_p50') if row else None, same_as_first=same(row), seen=SEEN[:3], first=FIRST, unpaid_D={k: row[k] for k in row if k.startswith('unpaid_D')} if row else None, error=None if row else err.strip()[-600:])
 (out / 'diag.json').write_text(json.dumps(result))
 print('DIAG', json.dumps(result), flush=True)
 print('ROW', json.dumps(row, default=float), flush=True)
