@@ -144,7 +144,7 @@ class Book:
 
     def __init__(self, n, V0, alpha0=None, has_cv=False, b_mode='sale', c_cap='units', verify_down='allow',
                  r_def=0.0, inc_allow=0.0, d_timing='annual', d_resets='death', death_waiver='none', waiver_years=5, forced_lien=False, floor=False,
-                 lien_refunds=False, estate_refund=False, auctions=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None, lien_refunds_routes=False, auction_fall=False, units_in_base=False):
+                 lien_refunds=False, estate_refund=False, auctions=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None, lien_refunds_routes=False, auction_fall=False, units_in_base=False, pg_falls=False, lien_fund=False):
         if refund_units and b_mode == 'income':
             raise ValueError("refund_units is not built for b_mode 'income'")
         if unit_start not in ('entry', 'low') or not 0.0 <= unit_share <= 1.0:
@@ -165,7 +165,7 @@ class Book:
         self.floor_w, self.floor_now = None, None      # 500c: the threshold at the base year (the caller sets it when `floor` is on) and this year's
         self.estate_refund, self.auctions = bool(estate_refund), bool(auctions)   # 518c: levers estate_refund, route_d_auctions
         self.forcing, self.t = False, 0                # 500c: inside the death auction; the current year
-        self.lien_refunds_routes, self.auction_fall, self.units_in_base = bool(lien_refunds_routes), bool(auction_fall), bool(units_in_base)   # 534c
+        self.lien_refunds_routes, self.auction_fall, self.units_in_base, self.pg_falls, self.lien_fund = map(bool, (lien_refunds_routes, auction_fall, units_in_base, pg_falls, lien_fund))   # 534c, 554c
         base = [r for r in ROUTES[:4] if r in V0 and np.any(np.asarray(V0[r]) > 0.0)]
         if not base:
             raise ValueError('no route has a positive value')
@@ -547,6 +547,8 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
         tot = sum(w.values())
     if book.lien_refunds_routes:
         due = _liens_first(book, due)
+    if book.pg_falls:                                                              # 554c, WDT 5.1: before any route, so a line with none is reached; no cash, cap or floor
+        a = np.clip(-due, 0.0, np.maximum(book.lien_room, 0.0)); due, book.lien_room, book.to_lien = due + a, book.lien_room - a, book.to_lien + a
     fl = Flows(n, rate=rate, delta=delta, W_new=W_new, L=L)
     for r in book.routes:                           # ROUTES order: pooled E_cash / EC depend on it
         Lr = due * _div(w[r], tot)
@@ -783,6 +785,7 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
     """
     ops, share = [], None
     market, before = g, book.u_issued                          # 507c: the path's return (the crash test) and the units' value issued so far
+    if book.lien_fund: book.r_def = _arr(market, book.n)       # 554c, WDT 4.10: this year's liens (the hook's pre reads r_def) carry the path's return
     book.asset_p = book.asset_p * (1.0 + _arr(g, book.n))
     if not book.price_given:
         book.price = book.price * (1.0 + _arr(g, book.n))      # 499c: the unit price moves with the path's return
