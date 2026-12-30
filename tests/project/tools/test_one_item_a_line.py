@@ -6,28 +6,26 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 read = lambda p: (ROOT / p).read_text(encoding='utf-8')
-RUNNER, LEVERS = 'model/model_v3/runner/runner.py', 'model/model_v3/levers.json'
+RUNNER, CONTEXT, LEVERS = 'model/model_v3/runner/runner.py', 'model/model_v3/runner/context.py', 'model/model_v3/levers.json'
 
 
 def test_the_runner_imports_one_module_a_line_sorted():
-    lines = re.findall(r'^from (model_v3\.\w+) import (.+)$', read(RUNNER), re.M)
-    assert [n for _, n in lines if ',' in n] == [], 'one module to an import line'
-    keys = [(pkg, n.split()[0]) for pkg, n in lines]
-    assert keys == sorted(keys)
+    for path in (RUNNER, CONTEXT):
+        lines = re.findall(r'^from (model_v3\.core|model_v3\.runner) import (.+)$', read(path), re.M)
+        assert [n for _, n in lines if ',' in n] == [], 'one module to an import line'
+        keys = [(pkg, n.split()[0]) for pkg, n in lines]
+        assert keys == sorted(keys), path
 
 
 def test_the_context_has_one_setting_a_row_sorted():
-    text = read(RUNNER)
-    fields = text.split('class Ctx:')[1].split('\n\n\n@dataclass')[0]
+    fields = read(CONTEXT).split('class Ctx:')[1].split('\n\n\ndef ')[0]                     # 531c: `Ctx` is in context.py; a lever is its one field line
     optional = [l for l in fields.split('\n') if ' = ' in l.split('#')[0]]
     assert [l for l in optional if ';' in l.split('#')[0]] == [], 'one field to a line'
     names = [l.split(':')[0].strip() for l in optional]
     assert names == sorted(names)
-    rows = text.split('gdp_g, {},\n', 1)[1].split('\n               )\n')[0].split('\n')
-    bad = [r for r in rows if not re.fullmatch(r' {15}\w+=[\w.]+\(levers\),', r)]
-    assert bad == [], f'one `field=setting(levers),` to a line: {bad}'
-    keys = [r.strip().split('=')[0] for r in rows]
-    assert keys == sorted(keys)
+    levers = [l for l in optional if 'lever(' in l]
+    bad = [l for l in levers if not re.match(r"    \w+: \w+ = lever\([\w']+, [\w.]+\)", l)]
+    assert levers and bad == [], f'one `field: type = lever(default, module.reader)` to a line: {bad}'
 
 
 def test_each_lever_starts_its_own_line_in_name_order_with_its_note_beside_it():
