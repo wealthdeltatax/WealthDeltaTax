@@ -238,6 +238,11 @@ def work(item):
             for key, a in (('decl_paid_to_death', run['death_paid']), ('decl_wealth_at_death', run['death_wealth'])):
                 x = np.nanmean(a[0][:, :, pay], axis=(0, 1))
                 row[key] = round(float((x * w).sum() / w.sum()), 6)
+        # the author, 2026-12-30: a fund out of units or out of cash is a management failure
+        fail = (np.asarray(f['unpaid']) > 1e-9).any(axis=0)
+        if ledger:
+            fail = fail | (f['units_out_year'] > 0) | f['units_no_price'].any(axis=0) | (f['units_redeem_deferred'] > 1e-9).any(axis=0)
+        row['management_failure_paths_pct'] = round(float(100 * fail.mean()), 3)
         row.update(chart_columns(c, raw))
         return i, row, ser, None
     except Exception as e:
@@ -255,6 +260,7 @@ E.OWN.update(breach_by_year_100_pct=_own('% of paths', 'paths with a shortfall o
              unpaid_refund_paths_pct=_own('% of paths', 'paths with an unpaid refund in any year'), backstop_paths_pct=_own('% of paths', 'paths with a government draw in any year'),
              kept_by_success_filter_pct=_own('% of paths', "442c's filter: nine replaced, combined funding met in every window, no unpaid refund"),
              **{f'combined_funding_met_pct_w{lo}_{hi}': _own('% of paths', 'combined funding (p1) met over the window') for lo, hi in ((1, 20), (21, 50), (51, 100), (101, 200), (201, 300))})
+E.OWN.update(management_failure_paths_pct=_own('% of paths', 'paths where the state runs out of fund units or the fund out of cash (no price, a redemption deferred, a refund unpaid) in any year'))
 E.KEYS.update(arm508=('str', 'key', '-', '508c arm'), variant=('str', 'key', '-', '508c central variant'), reserve_s=('str', 'key', '-', 'short reserve multiple as the run record states it'))
 
 if __name__ == '__main__':

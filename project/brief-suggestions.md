@@ -132,3 +132,11 @@ Entry format, newest at the bottom:
 - Suggested lane: c
 - Status: open (fixed on code/508-new-design, 2026-12-29, approved; effect on earlier studies not checked)
 - 2026-12-28, code (537c), for the guru: the batched walk (`revenue._walk_batched`, default up to 150 paths when the fund does not step the walk) drops every change to the share tranches: `_putv` returns a 2-D array unchanged. So under `refund_cap_shares=lower` it gives other numbers than the phase-by-phase walk (20 paths, the 510c smoke entry, main `db0bd8d`: `WDT_PHASE_BATCH=0` and `1` outputs differ; with `received` they are identical). 537c leaves it as it is. The 508c study cell walks unbatched. A fix: write per-line 2-D arrays back, with a batched-equals-unbatched test. **Dropped (guru, 2026-12-29): already fixed by 540c (546c, 547c).**
+
+### 508c: unit refunds could issue many times the fund's whole supply
+- Found by: code / 508c, 2026-12-30
+- Where: `model/model_v3/core/kernel.py` `_refund_units`; `core/units.py`
+- Problem: with the fund nearly empty the unit price was about 1e-6 of its usual level and refunds in units issued about 12,000 supplies; a recovery then valued them at many times GDP, taxed as gains. 507c's and earlier 508c rows with `fund_units` carry this on the paths that passed the supply.
+- Suggested lane: c
+- Status: open (fixed on code/508-new-design, 2026-12-30, author's ruling: no more than the state holds, the rest cash; WDT 7.2). Author also: a fund out of units or out of cash is a management failure (column `management_failure_paths_pct`); for the guru to record in WDT and the criteria.
+
