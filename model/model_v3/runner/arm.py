@@ -303,10 +303,13 @@ class HouseholdHook:
         q3, due, own, L = {k: self.q[k] for k in CLASSES[:3]}, np.broadcast_to(self.PL, book.n) > 0, np.broadcast_to(self.PL != 0, book.n), len(self.st['income'])      # own: below, by path (279c)
         cut = 0.0
         if book.floor and book.floor_now is not None:                                              # 500c: the lien is collected only down to the threshold; the rest is written off
-            room = np.maximum(sum(q3.values()) + self.q['pension'] - book.LB - book.LD - book.floor_now, 0.0)
+            units = book.U * book.price if book.units_in_base else 0.0                              # 534c, WDT 7.6
+            room = np.maximum(sum(q3.values()) + self.q['pension'] + units - book.LB - book.LD - book.floor_now, 0.0)
             cut = np.maximum(self.PL - room, 0.0)
             book.written_off = book.written_off + cut
         q1, pen1, paid, d, rest = pl.settle(q3, self.PL - cut, self.q['pension'], getattr(self, 'keep', 0.0))
+        if book.units_in_base and book.floor and book.floor_now is not None:                        # 534c (548c): the room counted units, which settlement does not collect from: what stays unpaid is the floor's write-off too
+            book.written_off = book.written_off + np.where(units > 0.0, rest, 0.0)
         rest = rest + cut
         self.set_c, self.set_p = self.set_c + (self.PL - rest - d), self.set_p + d
         self.wo, self.PK, self.PG = self.wo + rest, 0.0 * rest, 0.0 * rest                                              # limited recourse (138c): the state collects up to the pension; what it cannot cover is written off in the ledger (a labelled cost), not left as unpaid_B

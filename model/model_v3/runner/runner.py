@@ -36,15 +36,12 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
-from model_v3.core import architecture as ar_sw
 from model_v3.core import base as bs
 from model_v3.core import burden as bd
 from model_v3.core import declare as dc
 from model_v3.core import effects as ef
-from model_v3.core import flow_rule as fr
 from model_v3.core import kernel as K
 from model_v3.core import levy as lv
-from model_v3.core import pack as pk
 from model_v3.core import returns as rt
 from model_v3.core import revenue as rv
 from model_v3.core import scenarios as scn
@@ -52,82 +49,20 @@ from model_v3.core import schedule as sc
 from model_v3.core import stepping as stp
 from model_v3.core import support as U
 from model_v3.core import threshold as ths
-from model_v3.core import units as un
-from model_v3.core import waterfall as wf
-from model_v3.core import window as wn
 from model_v3.runner import arm as ab
 from model_v3.runner import flow_switches as fsw
 from model_v3.runner import fund_switches as fs
-from model_v3.runner import line_anchor as la
-from model_v3.runner import line_growth as lg
+from model_v3.runner import prereqs as pre
 from model_v3.runner import switches as sw
 from model_v3.runner import transfers as tx
+from model_v3.runner.context import RET, RUN, SHAPE, T, Ctx, RunnerError, _area, _history, context, horizon, incidence_method, incidence_scope, promise  # noqa: F401  (531c: re-exported)
 from model_v3.runner.groups import GROUPS
 from model_v3.runner.pool import pmap, reps
 
-T = 100
 N1, N2, N2P, CHUNK = 10_000, 200, 1_000, 1_000
-HORIZONS = ('transition', 'short', 'long')
-RET = {'mean': 'I-D1a', 'sd': 'I-D1b', 'phi': 'I-D1b2'}
-SHAPE = ('I-D4a', 'I-D5a')
-RUN = ('I-D14a', 'I-D14b', 'I-D14c', 'I-D14d', 'I-D14e', 'I-D14f', 'I-D7a', 'I-D7e', 'I-D7f', 'I-D7g', 'I-D7h', 'I-D7i', 'I-D7j', 'I-D8a', 'I-D11a', 'I-D11b', 'I-D11c')
+HORIZONS = bd.HORIZONS
 Z90 = 1.2815515655446004
 TAIL = 0.0013498980316301     # the normal probability beyond three standard deviations: the quantile map of draw_theta stops at plus and minus three
-
-
-@dataclass(frozen=True)
-class Ctx:
-    pack: object
-    reg: dict
-    mp: dict               # the lever file's pack_mappings
-    tier1: tuple           # ids drawn at level 2 and swung by the tornado
-    ids: frozenset         # the manifest's output ids: what `samples` accepts
-    once: frozenset        # the ids the manifest marks `once_not_per_schedule`: the only ids a group's `static` may return
-    centre: dict           # id -> central value, for every id the run reads or draws
-    rec: dict              # retired taxes' receipts, ascending (revenue.taxes)
-    bill: np.ndarray
-    income: np.ndarray
-    gdp0: float
-    exp: float
-    gdp_g: float
-    cache: dict
-    anchor: object = None               # line_anchor.setting(levers) (341c): None (the arm as before) or the anchor, a fraction a year over the index
-    anchor_up: bool = False             # line_anchor.up(levers) (435c): true under `raise`, the anchor also lifts a year in which the arm is below it
-    arch: object = None                 # architecture.setting(levers) (431c): None (off) | the ring-fence, the gate, the backstop's recovery rule
-    area: bool = False                  # 505c: lever assessment_rule 'area': the tax is the area under the rate between the old and the new wealth
-    arm: object = 'legacy'              # 'legacy' or 'household' (arm.build: a dict names the scenario): read by core_run
-    declare: object = None              # declare.setting(levers) (428c): None (everyone declares true values) or the declaration types
-    eff: object = None                  # effects.setting(levers) (311c): None, every effect lever 0
-    eros: object = None                 # effects.erosion(levers) (496c): None (off) | the rate-dependent base change
-    fcap: object = None                 # waterfall.cap_setting(levers) (336c): None, no fund cap | {'multiple', 'use'}
-    fflow: object = None                # flow_rule.setting(levers) (396c): None, no flow ceiling | {'form', 'level', 'k'}
-    fund: object = None                 # fund_switches.setting (216c): None, every fund switch off
-    funits: object = None               # units.setting(levers) (507c): None (off) | dict(loan_gdp, loan_years, loan_rate_pct)
-    gov: object = None                  # fund_switches.cost (304c): None, the fund pays its own running cost
-    inc: str = 'proportional'           # incidence(levers) (315c): the lever `incidence`, 'proportional' (default) or 'etb'
-    lbound: object = None               # waterfall.bound_setting(levers) (349c): None | 'a3' | the multiple of GDP the l A part of L* is capped at
-    levy: object = None                 # levy.setting (284c): None, M1b is I-D7a every year; else {'tau'}, the credited levy
-    lines: str = 'persons'              # line_growth.setting(levers) (338c): 'persons' (default, as before) or 'cohort'
-    lless: object = None                # waterfall.less_setting(levers) (498c): None (off) | k, the reserve units taken off L*
-    lnet: object = None                 # switches.lien_netting(levers) (433c): None (net, default) | 'gross': the assessment reads the gross pension
-    order: object = None                # fund_switches.order (276c): None, the replacement rule's parallel order
-    paydown: object = None              # waterfall.paydown_setting(levers) (410c): None | dict(q, how, rate, stock)
-    pglien: object = None               # switches.pension_gain_lien(levers) (425c; on by default, 433c): None (off) | True: the gain tax of a unit-free line is a lien
-    promise: object = None              # promise(levers) (313c): None, no coverage floor | {'cover', 'fall'}
-    rate: object = None                 # threshold.rate_setting(levers) (399c): the lever `rate_control`
-    regime: object = None               # waterfall.regime(levers) (339c): None (rule), or the backstop or the capped promise
-    rsize: object = None                # waterfall.return_size_setting(levers) (401c): None | dict(base, floor, q)
-    runit: object = None                # waterfall.unit_setting(levers) (320c): None, A from the receipts | the percent of GDP A is tied to
-    scen: object = None                 # scenarios.setting(levers) (480c): None (off) | dict(block, stress), the resampled history and the named stress
-    scope: str = 'six'                  # incidence_scope(levers) (354c): the lever `incidence_scope`, 'six' (default, as before) or 'nine' (the three phase-two taxes join the non-payer saving, rescaled to the household bill: needs the replacement rule)
-    settle: object = None               # switches.settlement(levers) (500c): None (every lever at its default) | the book keywords
-    shift: object = None                # scenarios.shift_setting(levers) (480c): None (off) | the fraction added to the fund's return path
-    sret: object = None                 # fund_switches.short_return(levers) (495c): None (off) | dict(rate, floor), the short reserve's own return
-    step: object = None                 # stepping.setting(levers) (491c): None (off, the walk-side levels by passes) | True: set year by year in one walk
-    thr: object = None                  # threshold.setting (298c): None, a fixed threshold
-    window: object = None               # window.setting(levers) (446c): None (off) | dict(mix, shares, stagger, base, rd, phi1, select): each line's cash is its window's settlement
-    xfer: object = None                 # 503c: transfers.setting(levers): None (off) | the top lines' spending or gift
-    years: int = 100                    # horizon(levers) (295c): the years level 1 and level 2 draw, 100 to 300
 
 
 @dataclass(frozen=True)
@@ -135,107 +70,6 @@ class Level2:
     inputs: dict           # id -> (N2,) the draws
     samples: dict          # output id -> {key: (N2,)}, the mean over each draw's paths
     specs: tuple           # schedule names in the order run
-
-
-class RunnerError(ValueError):
-    """An input the run needs is missing or a draw left its admissible region."""
-
-
-def _area(levers):
-    """505c: the lever assessment_rule, endpoint (default, also when absent) or area."""
-    v = levers.get('assessment_rule', 'endpoint')
-    if v not in ('endpoint', 'area'):
-        raise RunnerError(f'assessment_rule is endpoint or area, got {v!r}')
-    return v == 'area'
-
-
-def context(pack, reg, levers, tier1, manifest_ids, once=()):
-    levers = scn.expand(levers, float(reg[RET['mean']].central))          # 480c: X4 and X5 set the window, the fund's return and the lag
-    mp = levers['pack_mappings']
-    ids = dict.fromkeys([*tier1, *RET.values(), *SHAPE, *RUN])
-    miss = [i for i in ids if i not in reg or reg[i].central is None]
-    if miss:
-        raise RunnerError(f'register rows missing or without a central value: {miss}')
-    one = lambda ds, **w: pk.lookup(pack, ds, **w)[0]
-    bill, income = bd.pack_deciles(pack)
-    gdp_g = float(np.mean(rv.gdp_growth(pack, rt.real_series(pack)[0])))
-    return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
-               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {},
-               anchor=la.setting(levers),
-               anchor_up=la.up(levers),
-               arch=ar_sw.setting(levers),
-               area=_area(levers),
-               declare=dc.setting(levers),
-               eff=ef.setting(levers),
-               eros=ef.erosion(levers),
-               fcap=wf.cap_setting(levers),
-               fflow=fr.setting(levers),
-               funits=un.setting(levers),
-               gov=fs.cost(levers),
-               inc=incidence_method(levers),
-               lbound=wf.bound_setting(levers),
-               levy=lv.setting(levers),
-               lines=lg.setting(levers),
-               lless=wf.less_setting(levers),
-               lnet=sw.lien_netting(levers),
-               order=fs.order(levers),
-               paydown=wf.paydown_setting(levers),
-               pglien=sw.pension_gain_lien(levers),
-               promise=promise(levers),
-               rate=ths.rate_setting(levers),
-               regime=wf.regime(levers),
-               rsize=wf.return_size_setting(levers),
-               runit=wf.unit_setting(levers),
-               scen=scn.setting(levers),
-               scope=incidence_scope(levers),
-               settle=sw.settlement(levers),
-               shift=scn.shift_setting(levers),
-               sret=fs.short_return(levers),
-               step=stp.setting(levers),
-               thr=ths.setting(levers),
-               window=wn.setting(levers),
-               xfer=tx.setting(levers),
-               years=horizon(levers),
-               )
-
-
-def _history(pack):
-    """480c: (years, real returns, GDP-per-head growth) of the pack's usable years, as fractions."""
-    years, real = rt.real_series(pack)
-    return years, real / 100.0, rv.gdp_growth(pack, years)
-
-
-def incidence_method(levers):
-    """315c: the lever `incidence`: 'proportional' (default, the model as before) or 'etb' (the pack's published decile shares where it has them)."""
-    m = levers.get('incidence', 'proportional')
-    if m not in bd.METHODS:
-        raise RunnerError(f'incidence must be one of {bd.METHODS}, not {m!r}')
-    return m
-
-
-def incidence_scope(levers):
-    """354c: the lever `incidence_scope`: 'six' (default, the model as before: the non-payer saving M4a to M4c and DH1c cover the six retired taxes) or 'nine' (the three phase-two taxes
-    the replacement rule retires join them; each takes the incidence method's decile shares). `nine` without the replacement rule is refused in `core_run`: the three never retire."""
-    s = levers.get('incidence_scope', 'six')
-    if s not in bd.SCOPES:
-        raise RunnerError(f'incidence_scope must be one of {bd.SCOPES}, not {s!r}')
-    return s
-
-
-def horizon(levers):
-    """295c: the lever `horizon_years`, a whole number of years from 100 (today, the default) to 300; core_run runs the years of the paths it is given."""
-    h = levers.get('horizon_years', T)
-    if isinstance(h, bool) or not isinstance(h, int) or not T <= h <= 300:
-        raise RunnerError(f'horizon_years must be a whole number from {T} to 300, not {h!r}')
-    return h
-
-
-def promise(levers):
-    """313c: the lever `promise_cover` (c, a number from 0; 0 off) and `promise_fall` (the reference fall, in (0, 1)); 339c: `promise_k`, the years of falls the reserve covers (whole, from 1, over 1 needs c above 0); None when off, so a run and its record are as before."""
-    c, f, k = levers.get('promise_cover', 0), levers.get('promise_fall', 0.3), levers.get('promise_k', 1)
-    if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in (c, f, k)) or c < 0 or not 0 < f < 1 or k < 1 or k != int(k) or (k > 1 and c == 0):
-        raise RunnerError(f'promise_cover is a number from 0 (0 off), promise_fall lies in (0, 1), promise_k a whole number from 1 (over 1 needs promise_cover above 0): {c!r}, {f!r}, {k!r}')
-    return dict(cover=float(c), fall=float(f), **({'k': int(k)} if k > 1 else {})) if c > 0 else None
 
 
 def reads(ctx):
@@ -430,42 +264,15 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None, ste
     make = scn.hook(ctx.scen, ar.make)
     c, tap = ar.c, (bd.Tap(b, gdp_g, len(b.labels), P, **{**{k: lam[k] for k in ('n_phase', 'index') if k in lam}, **_tap_declare(ctx, b, lam)}) if ar.name != 'legacy' else None)    # 152c: the household arm walks the years once: the ledger's walk (revenue.run_lines) feeds the burden's line flows
     kw = fs.kw(ctx, theta['I-D14f'])                                           # 497c
-    if ctx.promise and 'repl' not in kw:
-        raise RunnerError('promise_cover > 0 gates the replacement rule: it needs --fund waterfall with the replacement')
-    if ctx.promise:
-        kw['repl'] = {**kw['repl'], 'cover': ctx.promise['cover'], 'ahead': ctx.promise.get('k', 1)}
-    if (ctx.order or {}).get('council') is not None and 'repl' not in kw:
-        raise RunnerError('council_control gates the replacement rule: it needs --fund waterfall with the replacement')
-    if ctx.funits and ('waterfall' not in kw or 'repl' not in kw or not step):
-        raise RunnerError('fund_units needs --fund waterfall with the replacement, council_stepping on and a controlled threshold or rate control')
-    if (ctx.runit or ctx.lbound or ctx.lless or ctx.rsize or ctx.paydown) and 'waterfall' not in kw:
-        raise RunnerError('reserve_unit_gdp, l_bound, l_target_less, return_size_effect and debt_paydown_share need --fund waterfall')
-    if ctx.fcap and ('waterfall' not in kw or ctx.fcap['use'] != 'rebate' and 'repl' not in kw):
-        raise RunnerError('fund_cap needs --fund waterfall, and cap_release replace and replace_safe need the replacement too')
-    if ctx.fcap and ctx.fcap.get('gap') and 'repl' not in kw:
-        raise RunnerError('fund_cap_gap reads the council\'s replaced revenue D: it needs --fund waterfall with the replacement')
-    if ctx.fflow and ('waterfall' not in kw or 'repl' not in kw):
-        raise RunnerError('flow_cap needs --fund waterfall with the replacement')
-    if ctx.arch and ('waterfall' not in kw or ('gate' in ctx.arch and 'repl' not in kw)):
-        raise RunnerError('ringfence and repay_* need --fund waterfall, sustain_gate the replacement too')
-    kw = wf.attach(kw, ctx.regime)
-    if ctx.funits:                                                             # 507c
-        kw = {**kw, 'waterfall': {**kw['waterfall'], 'units': ctx.funits}}
+    kw = pre.fund(ctx, kw, step)
     h, ms = int(theta['I-D14e']), theta['I-D8a']
     eta = fsw.tax_eta(ctx)
 
     def money(run, fl, step=None):
         return rv.revenue(run, ctx.gdp0, ef.levy(ctx.eff, lv.net(ctx.levy, theta, g, gdp_g), T), ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=eta, fl=fl, step=step, **ef.fund_kw(ctx.eff, kw))
     fl = None if tap else bd.line_flows(b, rate, gh, gdp_g, c, hook=make(), **lam)
-    if (ctx.settle or {}).get('refund_units') and not tap:
-        raise RunnerError('refund_form units needs the household arm')
-    if ctx.declare and not tap:
-        raise RunnerError('declaration needs the household arm')
-    if ctx.window and tap is None:
-        raise RunnerError('assessment_window needs the household arm: the legacy arm takes its receipts from line_flows')
+    pre.household(ctx, tap, full)
     got = []                                                                          # 491c: the fund's result when the fund drives the walk
-    if ctx.eros and not (tap or full or ctx.promise):
-        raise RunnerError('effect_erosion_pct and effect_migration_pct need the household arm')
     if tap or full or ctx.promise:
         drive = dict(make=make, drive=lambda run, advance: (setattr(step, 'advance', advance), got.append(money(run, None, step)))) if step else {}
         run, fl = rv.run_lines(b, rate, gh, gdp_g, c, hook=make(), tap=tap, declare=ctx.declare, window=ctx.window, erosion={**ctx.eros, 'd': theta['I-D5a'] / 100.0} if ctx.eros else None, **lam, **({'claim_phi': ctx.promise['fall']} if ctx.promise else {}), **drive), (tap.flows() if tap else fl)    # (the right side reads the tap after the walk)
