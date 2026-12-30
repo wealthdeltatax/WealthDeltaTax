@@ -2,7 +2,7 @@
 
 - **Status:** ready; starts when 508c is merged
 - **Agent:** 6
-- **Needs:** ~508c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-30

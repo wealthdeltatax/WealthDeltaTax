@@ -1,6 +1,6 @@
 # 552: The 30 December lien, auction and outside-owner rules against the code
 
-- **Status:** ready
+- **Status:** done; PR 356 merged and retired 2026-12-30
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 1

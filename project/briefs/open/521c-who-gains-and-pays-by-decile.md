@@ -2,7 +2,7 @@
 
 - **Status:** hold; S1 done on `code/521-deciles`; S2 after 508c and 534c are merged
 - **Agent:** 5
-- **Needs:** ~508c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-26

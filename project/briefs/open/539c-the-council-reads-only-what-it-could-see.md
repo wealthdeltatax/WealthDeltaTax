@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 2; S1 now, S2 when 508c is merged
 - **Agent:** 2
-- **Needs:** 508c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-28

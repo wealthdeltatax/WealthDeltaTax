@@ -2,7 +2,7 @@
 
 - **Status:** hold; built on `code/536-route-moves`, checks green; merges after 534c
 - **Agent:** 3
-- **Needs:** ~534c, ~508c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-27

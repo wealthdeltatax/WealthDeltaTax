@@ -1,6 +1,6 @@
 # 553: Evidence on the ruled auction design
 
-- **Status:** ready
+- **Status:** done; PR 357 merged and retired 2026-12-30
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2

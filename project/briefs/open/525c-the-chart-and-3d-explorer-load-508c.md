@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 2 (author, 2026-12-29); S1 export now; views after the rows are final
 - **Agent:** 2
-- **Needs:** ~508c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-27

@@ -2,7 +2,7 @@
 
 - **Status:** hold; agent 6 (author, 2026-12-28); last: after 530c and 531c; to be reworked first
 - **Agent:** 6
-- **Needs:** 508c, ~534c, ~531c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17

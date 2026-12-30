@@ -1,8 +1,8 @@
 # 534: Close four differences between the model and WDT.md
 
-- **Status:** hold; built on `code/534-close-differences`, checks green; merges after 531c
+- **Status:** done; PR 358 merged and retired 2026-12-30
 - **Agent:** 3
-- **Needs:** ~531c, ~508c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-27

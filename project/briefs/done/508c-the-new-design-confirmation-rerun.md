@@ -1,6 +1,6 @@
 # 508: The new design, rerun in full
 
-- **Status:** underway; 534c folded in; core and central rerun running; tails after the new core rows
+- **Status:** done; PR 358 merged and retired 2026-12-30
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 3

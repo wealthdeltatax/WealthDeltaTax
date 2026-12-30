@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 4 (author, 2026-12-29); built; measurement when no study is running
 - **Agent:** 4
-- **Needs:** ~508c
+- **Needs:** none
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-28

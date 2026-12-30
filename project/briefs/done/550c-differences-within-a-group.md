@@ -1,6 +1,6 @@
 # 550: What one outcome per group hides
 
-- **Status:** underway; S2 done (PR 354, not to merge yet); second pass at equal total wealth next
+- **Status:** done; PR 354 merged and retired 2026-12-30
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2

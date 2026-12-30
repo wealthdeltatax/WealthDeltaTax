@@ -154,3 +154,24 @@ Entry format, newest at the bottom:
 - Problem: the values sum 100 x issued / GDP, so they are 100 times GDP-years. `tables.md` labels them as percent; 525c and any reader of the rows should too.
 - Suggested lane: c
 - Status: open
+
+### 552c: the pension lien is not reduced as WDT 5.1 says
+- Found by: code / 552c, 2026-12-30
+- Where: `core/kernel.py`, `runner/arm.py`; `results/552c-rules-against-code/report.md`
+- Problem: lines with no route units have no fall set against the pension lien; other cancellations stop at the cap and floor.
+- Suggested lane: c
+- Status: briefed as 554c
+
+### 552c: `forced_reset_lien on` carries a death bill to the next death
+- Found by: code / 552c, 2026-12-30
+- Where: `core/kernel.py` `_route_tax`
+- Problem: `project/WDT.md` 4.10 repays a lien on a change of owner, death included. Affects 508c's `forced-lien` cell.
+- Suggested lane: c
+- Status: open
+
+### 550c: Route D balance left unpaid on market paths
+- Found by: code / 550c, 2026-12-29
+- Where: `core/kernel.py` (`settle_D`, `settle_forced`), household arm
+- Problem: the representative ends years 31 to 100 with about GBP 2,000bn unpaid; see `results/550c-spread/tables.md`.
+- Suggested lane: c
+- Status: open
