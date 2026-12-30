@@ -9,7 +9,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
+| Agent 1 (guru prime) | 551g (Auction mechanics, the liquidity facility…) |  |
 | Agent 2 | 525c (The chart and the 3D explorer load 508c's…) | 538c, then 539c |
 | Agent 3 | 531c (Split the runner and the waterfall so leve…) | 534c, then 536c, 514c, 546c, 549c |
 | Agent 4 | 543c (How far can a declaration stray before it…) | 544c |
