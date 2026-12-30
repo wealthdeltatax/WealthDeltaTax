@@ -267,8 +267,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "2", name: "Agent 2", note: "525c (The chart and the 3D explorer load 508c's…), then 538c, 539c" },
     { id: "3", name: "Agent 3", note: "552c (The 30 December lien, auction and outside-…), then 531c, 534c, 536c, 514c, 546c, 549c" },
     { id: "4", name: "Agent 4", note: "543c (How far can a declaration stray before it…), then 550c, 544c" },
-    { id: "5", name: "Agent 5", note: "508c (The new design, rerun in full), then 529w, 521c, 530c" },
-    { id: "6", name: "Agent 6", note: "553r (Evidence on the ruled auction design), then 438c" },
+    { id: "5", name: "Agent 5", note: "508c (The new design, rerun in full), then 554c, 529w, 521c, 530c" },
+    { id: "6", name: "Agent 6", note: "553r (Evidence on the ruled auction design), then 555c, 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 457r, 543c" },
     { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 464c" }
@@ -298,7 +298,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "549c", lane: "3", at: 0, len: 3, st: "ready", t: "What taxing inflation would do", needs: [{ id: "546c", soft: true }], why: "A sensitivity the council can read: receipts, refunds, payers, retirement pace and the fund when the tax applies to the change in cash value instead of the change after inflation.", files: "model/model_v3/core/, the lever register, results/549c-infla…" },
     { id: "550c", lane: "4", at: 0, len: 2, st: "under", t: "What one outcome per group hides", needs: [], why: "Measure how far receipts, refunds and bill payment differ when households in one group get different returns, compared with the model's single representative.", files: "results/550c-spread/, a workflow named 550c-* if the local r…" },
     { id: "552c", lane: "3", at: 0, len: 1, st: "ready", t: "The 30 December lien, auction and outside-owner rules against the code", needs: [], why: "A list of where the model differs from the rules ruled after 508c's arms were set, and whether any difference would change a 508c headline.", files: "results/552c-rules-against-code/report.md, project/brief-sug…" },
-    { id: "553r", lane: "6", at: 0, len: 2, st: "ready", t: "Evidence on the ruled auction design", needs: [], why: "What published evidence says about the design's weak points, so the author can correct the draft before the papers are rewritten.", files: "research/notes/, references/." }
+    { id: "553r", lane: "6", at: 0, len: 2, st: "ready", t: "Evidence on the ruled auction design", needs: [], why: "What published evidence says about the design's weak points, so the author can correct the draft before the papers are rewritten.", files: "research/notes/, references/." },
+    { id: "554c", lane: "5", at: 0, len: 2, st: "ready", t: "The pension lien and the lien rate as ruled", needs: [{ id: "508c", soft: true }], why: "Bring the two lien differences that move 508c's long-run figures into line with the rules, and measure the change.", files: "model/model_v3/, lever register, results/554c-lien-as-ruled/…" },
+    { id: "555c", lane: "6", at: 0, len: 2, st: "ready", t: "What a holder gains by timing a declaration, area against end-point", needs: [{ id: "508c", soft: true }], why: "The measure 508c could not give, needed to choose the assessment rule: the gain from bunching a rise into one declaration, or declaring high just before a fall.", files: "results/555c-timing/, a workflow named 555c-* if needed." }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

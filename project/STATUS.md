@@ -13,8 +13,8 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 2 | 525c (The chart and the 3D explorer load 508c's…) | 538c, then 539c |
 | Agent 3 | 552c (The 30 December lien, auction and outside-…) | 531c, then 534c, 536c, 514c, 546c, 549c |
 | Agent 4 | 543c (How far can a declaration stray before it…) | 550c, then 544c |
-| Agent 5 | 508c (The new design, rerun in full) | 529w, then 521c, 530c |
-| Agent 6 | 553r (Evidence on the ruled auction design) | 438c |
+| Agent 5 | 508c (The new design, rerun in full) | 554c, then 529w, 521c, 530c |
+| Agent 6 | 553r (Evidence on the ruled auction design) | 555c, then 438c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 

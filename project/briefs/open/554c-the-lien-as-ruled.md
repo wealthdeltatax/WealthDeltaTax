@@ -1,0 +1,36 @@
+# 554: The pension lien and the lien rate as ruled
+
+- **Status:** ready; starts when 508c is merged
+- **Agent:** 5
+- **Needs:** ~508c
+- **Length:** 2
+- **Asks:** none
+- **Author/date:** K. Ogata with the guru, 2026-12-30
+- **Depends on:** 508c
+- **Read:** `project/WDT.md` 4.10, 5.1; `results/552c-rules-against-code/report.md` items 1 and 2
+
+## Goal
+Bring the two lien differences that move 508c's long-run figures into line with the rules, and measure the change.
+
+## Decisions
+Already ruled: refunds reduce a lien first, not limited by cap or floor (5.1); the lien carries the fund's return (4.10).
+
+## Design
+- A lever, off by default, that sets every fall against the pension lien first, including a line with no route units, without paying extra cash.
+- A lien rate setting that follows the fund's return of the path.
+- Rerun 508c's central cells with both on, one at a time and together, same seeds. Report years 1 to 30, 31 to 100, tier 1, retirement year and fund.
+
+## Touches
+`model/model_v3/`, lever register, `results/554c-lien-as-ruled/`, a workflow named `554c-*`.
+
+## Stages and session budget
+S1: build, tests, the 552c local check reproduced. S2: runs and report.
+
+## Acceptance criteria
+Off is byte-equal. The I1 check passes. The report says which 508c figures move and by how much.
+
+## Checks to run
+Model tests; `standard-checks` on the pull request.
+
+## Out of scope
+Liens on kept auctions and resets; sales; closure bonds.
