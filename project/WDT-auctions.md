@@ -15,7 +15,8 @@ Marks: **[open]** not decided. Nothing here is modelled.
 2.4 Bidding carries no significant cost beyond time and research.
 2.5 A negative bid needs no financial check, so anyone can make one.
 2.6 The notice does not show the three estimates.
-2.7 **[open]** The form of the financial check on a positive bid; whether the notice says which kind of auction it is (corrective, death or hard reset).
+2.7 The notice is the same for corrective, death and hard reset auctions: the asset and the last declared value, not the kind of auction. The owner is told which it is. No flag or corroboration record that would reveal it is published until the auction closes.
+2.8 **[open]** The form of the financial check on a positive bid.
 
 ## 3. Result
 3.1 The highest bid is the price and the new basis, above or below the declared value. One bid is enough.
@@ -23,7 +24,7 @@ Marks: **[open]** not decided. Nothing here is modelled.
 3.3 A high bid from a rival stands if the bidder can complete. This is part of the design.
 3.4 No bid sets the price at zero. There is no fallback valuation, on any of the three auctions: what nobody will take, even for a negative price, is worth nothing. A death or hard reset auction refunds the fall under the usual cap and floor.
 3.5 A negative price stands like any other. An owner who keeps the asset pays the amount to the bidder; one who hands it over pays it too. Anyone, with or without means, can outbid a large negative bid, so one that stands is the price.
-3.6 **[open]** Whether someone paid to take a liability must show they can carry it, or whether ordinary law on passing liabilities is enough.
+3.6 Passing a liability with an asset is left to ordinary law; the WDT adds no check on a negative bidder.
 
 ## 4. Failure to complete
 4.1 A bidder who cannot complete is banned from bidding for one year, and the next highest bid is evaluated instead. There is no other penalty: circumstances change.
