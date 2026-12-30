@@ -110,3 +110,14 @@ def test_508c_cash_redeemed_into_a_line_with_next_to_no_family_value_stays_as_un
     V = book.R['A']['V'].copy()
     assert h.redeem(book, np.array([10000.0]))[0] == 0.0
     assert book.U[0] == 20.0 and book.u_redeemed[0] == 0.0 and np.array_equal(book.R['A']['V'], V)
+
+
+def test_508c_a_lien_written_off_or_paid_leaves_no_more_room_for_a_unit_refund_than_is_still_owed():
+    h, book = lien_on(0.15, 100.0)
+    book.lien_refunds, book.refund_units, book.lien_room = True, True, np.array([100.0])
+    booking.cap_lien(h, book)
+    assert np.isclose(book.lien_room[0], h.PL[0])
+    book.to_lien = np.array([1.0])                                                  # a unit refund's payment, not yet taken off
+    book.lien_room = book.lien_room - book.to_lien
+    h._unit_lien(book)
+    assert np.isclose(book.lien_room[0], h.PL[0]) and book.lien_room[0] <= h.PL[0] + 1e-12

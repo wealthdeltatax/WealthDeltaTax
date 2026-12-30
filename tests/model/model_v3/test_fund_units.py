@@ -75,8 +75,26 @@ def test_route_d_chooses_after_a_hard_reset_or_a_death_auction_only(resets, forc
 def test_a_unit_refund_pays_the_lien_before_it_issues_units():
     book = K.Book(1, {'C': 10.0}, refund_units=True)
     book.EC, book.lien_room = np.array([5.0]), np.array([1.5])
-    K._refund_units(book, np.array([2.0]))
+    K._refund_units(book, K.Flows(1), 'C', np.array([2.0]))
     assert (book.to_lien[0], K.unit_value(book)[0], book.refunded[0]) == pytest.approx((1.5, 0.5, 2.0))
+
+
+def test_508c_no_more_units_are_issued_than_the_state_holds_and_the_rest_of_the_refund_is_cash():
+    out = {k: np.zeros((1, 2)) for k in ('unit_issued', 'unit_paid', 'unit_redeemed')}
+    agg = lambda x: (np.zeros(4) + x).reshape(2, 2).sum(axis=1)                        # two paths of two lines
+    book = K.Book(4, {'C': np.full(4, 10.0)}, refund_units=True)
+    book.EC = np.full(4, 5.0)
+    book.unit_limit = un.limit(out, 0, agg, (0.0, 0.0), np.array([1.0, 100.0]), 2)     # path 0: the state holds 1.0 of units' value; path 1: plenty
+    K._refund_units(book, K.Flows(4), 'C', np.full(4, 2.0))
+    np.testing.assert_allclose(K.unit_value(book), [0.5, 0.5, 2.0, 2.0])
+    np.testing.assert_allclose(book.u_short, [1.5, 1.5, 0.0, 0.0])
+    np.testing.assert_allclose(book.refunded, 2.0)                                     # the rest is paid in cash, within the cap
+    np.testing.assert_allclose(book.EC, 3.0)
+
+
+def test_508c_a_refund_that_the_fund_had_no_units_for_marks_the_path():
+    u = un.Units(LOAN, 100.0, np.zeros((2, 2)), np.zeros((2, 2)), short=np.array([[0.0, 0.0], [0.0, 3.0]]))
+    np.testing.assert_array_equal(u.result()['units_out_year'], [0, 2])
 
 
 @pytest.mark.parametrize('lam', [dict(route_b_payment='lien'), dict(route_d_timing='reset', route_d_resets='hard5')])

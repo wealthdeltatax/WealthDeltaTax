@@ -64,7 +64,7 @@ _REC = ('bal', 'new', 'accr', 'settled', 'wo', 'xnew')                          
 _CLASSES = ('property', 'net_financial', 'physical')                                  # the ledger's household classes (the safe asset is added in revenue()); the pension is not one
 
 
-_UNITS = ('unit_issued', 'unit_paid', 'unit_held', 'unit_redeemed')                                       # 499c: units passed to holders and paid back in the year, and held at its end (value, billions)
+_UNITS = ('unit_issued', 'unit_paid', 'unit_held', 'unit_redeemed', 'unit_short')                                       # 499c: units passed to holders and paid back in the year, and held at its end (value, billions)
 
 
 def _units(out, tt, agg, book, prev):
@@ -73,7 +73,8 @@ def _units(out, tt, agg, book, prev):
     out['unit_paid'][tt] += agg(book.u_paid - prev[1])
     out['unit_held'][tt] += agg(K.unit_value(book))
     out['unit_redeemed'][tt] += agg(book.u_redeemed - (prev[2] if len(prev) > 2 else 0))
-    return book.u_issued, book.u_paid, book.u_redeemed
+    out['unit_short'][tt] += agg(book.u_short - (prev[3] if len(prev) > 3 else 0))
+    return book.u_issued, book.u_paid, book.u_redeemed, book.u_short
 
 
 def _value(fl, n):
@@ -345,7 +346,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         batch = {'1': True, '0': False}.get(os.environ.get('WDT_PHASE_BATCH'), P <= BATCH_PATHS)
     batch = batch and drive is None and not erosion                                    # 496c: the factor is per block, so the blocks walk one at a time
 
-    strike = {}                                                                          # 507c: year (0-based) -> the fund's unit price (P,); empty without fund_units
+    strike, free = {}, {}                                                                # 507c: year (0-based) -> the fund's unit price (P,) and the value of the units the state holds (508c); empty without fund_units
 
     def phase(i, hook, agg=agg, cnt=cnt):                                                 # one death phase, a year a step (491c)
         ph = int(np.ceil((i % n_phase + 1) * G / n_phase))
@@ -366,6 +367,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
             il = np.repeat(idx[t - 1], L)
             if strike:                                                                 # 507c: the fund's price of the year
                 book.price, book.price_given = np.repeat(strike[t - 1], L), True
+                book.unit_limit = un.limit(out, t - 1, agg, units, free[t - 1], L)
             W0, u0 = book.family_true() + book.pen, K.unit_value(book)                 # the assessed base: units plus the pension balance (zero in the legacy arm)
             Wi = W0 + u0 if book.units_in_base else W0                                  # 534c
             th = _threshold(il, Wi, w, 1, P, L, a1, asset) * TH.row(ph_t, t - 1, L)
@@ -464,9 +466,9 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         hooks = [make() for _ in range(V)]
         gens, hook = [phase(i, h) for i, h in enumerate(hooks)], hooks[-1]               # the last phase's hook ends as the phase loop leaves the one hook
 
-        def advance(t, thr_row, mu_row, price_row=None):
+        def advance(t, thr_row, mu_row, price_row=None, room_row=None):
             if price_row is not None:
-                strike[t] = price_row
+                strike[t], free[t] = price_row, room_row
             if thr_row is not None:
                 ph_t[t] = thr_row
             if mu_row is not None:
@@ -625,7 +627,7 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
     if 'units' in wcfg:                                                                  # 507c: the fund's ledger of units
         if not step:
             raise ValueError('fund_units needs the stepped walk: the price of a year is struck before it is walked')
-        units = wcfg['units'] = un.Units(wcfg['units'], gdp0, run['unit_issued'], run['unit_paid'], run['unit_redeemed'])
+        units = wcfg['units'] = un.Units(wcfg['units'], gdp0, run['unit_issued'], run['unit_paid'], run['unit_redeemed'], run['unit_short'])
     if 'regime' in wcfg:
         wcfg['regime'] = dict(wcfg['regime'], levy=lev)                                  # 339c: the capped promise reads the year's levy receipts
     if rpl is not None:

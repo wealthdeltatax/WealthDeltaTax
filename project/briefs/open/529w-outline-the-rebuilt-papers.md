@@ -1,6 +1,6 @@
 # 529: Outline the rebuilt papers and draft what the rerun cannot change
 
-- **Status:** ready; agent 5 (author, 2026-12-27); S1 and S2 on `write/529w-outline-rebuilt-papers`, S3 next
+- **Status:** author; S1 to S3 done on `write/529w-outline-rebuilt-papers`; the author reviews `papers/rebuilt/mech.md` and `corp.md`
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
