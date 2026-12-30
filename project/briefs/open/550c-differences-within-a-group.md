@@ -1,7 +1,7 @@
 # 550: What one outcome per group hides
 
-- **Status:** ready
-- **Agent:** 5
+- **Status:** underway; S2 done (PR 354, not to merge yet); second pass at equal total wealth next
+- **Agent:** 4
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none

@@ -1,6 +1,6 @@
 # 538: Run future studies coarse first, then refine
 
-- **Status:** ready; agent 2 (author, 2026-12-28); S2 when 508c is merged
+- **Status:** ready; agent 2; S1 after 539c S1; S2 when 508c is merged
 - **Agent:** 2
 - **Needs:** 508c
 - **Length:** 2
