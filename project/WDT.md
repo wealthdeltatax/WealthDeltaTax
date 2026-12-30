@@ -44,7 +44,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 4.4 Route B bills: the taxpayer chooses how to find the money, cash for preference. Sell the asset; take a lien until a price is realised; borrow privately; or borrow from a state liquidity facility against it. Separately, at an assessment window any non-fungible asset may move to Route D: the owner declares their own value and settles under Route D when a price is realised (4.6). A lien carries the fund's return as part of the bill, and falls due at any realised price or at death.
 4.5 Route C is paid in shares, which are then gone. It can be auctioned; a part sale values the whole holding.
 4.6 Route D carries a basis. A bill arises when a price is realised: a sale, an auction (even if the owner keeps the asset), a soft or hard reset, or death. A sale, auction or hard reset is assessed at the window's end, and a soft reset is a declaration made on assessment day, so nothing short of death is billed before a window's end. A gift is a reset at the figure giver and recipient agree.
-4.7 A corrective auction that raises a value makes tax due; one that lowers it refunds nothing and moves the basis down. It is run by three Valuation Bodies. An auction that draws no bid means the asset is worth nothing. The council may add a time charge; it is set at zero.
+4.7 A corrective auction that raises a value makes tax due; one that lowers it refunds nothing and moves the basis down. It is government-backed and run by three Valuation Bodies. They name no correct figure and none sees the declared value; only the Administrator compares. One body seals an estimate. If it differs from the declaration by more than the margin, the other two estimate the asset without being told of the declaration, the first estimate or the flag. Only if both also differ by the margin, in the same direction, is the auction called; its price settles the value. A flag is not a finding of dishonesty. The correction is taxed as a new change: the declared figure, once assessed, is the basis, and earlier bases play no part. Under end-point the change from that basis to the price is rated at the new net worth, and the earlier rise keeps the rate it was charged. A declared figure, however old, is judged against the value predicted today: one that was honest when made and has since gone stale is then a misdeclaration, and the normal rules apply. There may be as many Valuation Bodies as is practical. Each is ideally a black box with its own institutional culture; they share results, and an asset's checks rotate among them (a design requirement still to be detailed). The chance of a look rises with the time since the last declaration. The opening declaration, made once and in public, gets closer scrutiny and a lower margin, whether the wealth is there at the start or enters later (from abroad, or by crossing the threshold). If the price falls within the margin that triggered the call (1σ at entry, 2σ later) of the declared value, the auction has disproved the bodies and the state pays its cost; otherwise the owner does. The new basis and any tax stand either way. Third parties bid. A bid below the declared value is a valid value: the owner may keep the asset at the new lower figure or take the sale, with no refund either way. The corrective auction is meant to be rare, ideally unused; the auction facility also serves hard resets and the wider valuation system. Many estimates that are somewhat wrong are accepted. An auction that draws no bid means the asset is worth nothing. The council may add a time charge; it is set at zero.
 4.8 Death forces an auction of unreset Route D assets. A reset within a council grace period avoids it. A reset at an old high value can cost the holder; a hard reset and gifts are other choices, so this is a trade-off, not a fault.
 4.9 Pensions are inside the base; tax they cannot pay is a lien.
 4.10 A state liquidity facility is still being designed. **[council]** its price, likely the time value; default ends in liquidation under bankruptcy rules; its loan counts as debt. The facility, liens and closure bonds sit in one separate ring-fenced fund that can fail alone, to be better defined by experts.
@@ -54,7 +54,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 ## 5. Refunds
 5.1 A fall in net worth is refunded, within the cap, the floor and the route's rules. Liens are reduced first; cancelling a lien is not limited by the cap or floor.
 5.2 A and B choose cash or units. C gets units. D chooses after a sale, hard reset or death auction, and gets units after a soft reset. If units have no price (L empty), the refund is paid in cash under the same cap.
-5.3 Cap: refunds never exceed what the fund received from that person. For Route C, shares not yet sold count at the lower of their value when received and at the refund.
+5.3 Cap: refunds never exceed what the fund received from that person. For Route C, shares not yet sold count at the lower of their value when received and at the refund. A unit that pays a bill at a premium raises that cap only by what the unit is worth.
 5.4 Floor: the fund keeps at least F(current net worth + tax paid and not refunded) - F(start), F being the area under the marginal-rate curve and start the earlier low.
 
 ## 6. The fund
@@ -83,11 +83,11 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 9.1 First six: corporation tax, council tax, business rates, capital gains tax, inheritance tax, stamp duties.
 9.2 Then, if the fund allows: income tax, National Insurance, VAT.
 9.3 Refund shortfalls, and any borrowing to cover them, are measured and kept small; an unpaid refund is an outcome, not a single definition of failure. A tax not retired after 300 years is not a breach.
-9.4 **Under development:** a corporate levy on listed companies' gains, credited to UK holders against their WDT, with separate treatment of holdings abroad. It is scaled and phased in as corporation tax and business rates retire, on the assumption, not yet measured, that companies then carry about the same burden as today.
+9.4 **Under development:** a corporate levy on listed companies' gains, credited to UK holders against their WDT, with separate treatment of holdings abroad. It collects and attributes the holders' tax; it is not sized to replace corporation tax. Its rates, the foreign rate included, and its pace are council settings, shown as sensitivities. The default phases it in as corporation tax and business rates retire. Unlisted companies are taxed through their owners, on Route C or D.
 9.5 The pilot and launch are covered in PHASE1.
 
 ## 10. Accepted residuals
-10.1 Holding an old declared value: the same tax later, with no interest. The state cannot tell hidden growth from none.
+10.1 A Route D holder may declare once and hold the figure. The tax then comes later, with no interest, and the state cannot tell hidden growth from none. The deferral lasts only while the figure stays believable: it is judged against today's value, and the older it is, the likelier a look (4.7).
 10.2 Declaring high at the starting (grandfathered) valuation: a concession to existing wealth. The author counts the tested cases as extreme and as what the independent valuation bodies are there to catch; a check that lowers a figure refunds nothing. It puts the holder higher up the rate curve. The bounds, with V the true opening value, D the declared one, V_T the later true value, F(W) the area under the rate curve and τ_max the ceiling:
 
 - **Most that can be sheltered:** G = F(M) − F(V), where M is V_T held between V and D. So G is never more than F(D) − F(V), never more than the honest bill F(V_T) − F(V), and never more than τ_max × (M − V).
@@ -111,6 +111,9 @@ Declaring the high figure afresh every year does worse than this: tax is paid on
 11.1 Area or end-point (3.4); the start-up source (6.3).
 11.2 The design of the liquidity facility (4.10).
 11.3 How heavily each decile is affected against today: a household study follows the full rerun.
+11.4 A holder near the threshold can declare low, stay under it and never meet an entry check. Not priced (543c).
+11.5 An unlisted company owned from outside the WDT has no levy and no taxed owner, so its profits go untaxed once corporation tax retires (9.4). Proposed, not decided: apply the levy to those holdings at the foreign rate.
+11.6 Whether the tax applies to the cash change in wealth or the change after inflation is the council's decision; the sensitivity is to be shown.
 
 ## 12. Where the model differs today
 | Point | Model |
@@ -118,6 +121,7 @@ Declaring the high figure afresh every year does worse than this: tax is paid on
 | Area rule, new refunds and cap, lien rules, Route D timing | built, off by default until the full rerun (508c); the 5.4 floor exists only with unit refunds |
 | Death (3.10) | the heir is taxed; a fall at the final valuation is refunded first; `estate_refund` (518c, off by default) also passes on a unit refund that paid the pension lien; no early assessment cycle or disputes |
 | Route C and Route D auctions | no effect by default: declared values are true; `declaration` with `route_d_auctions on` makes Route D auctions act, upwards only (518c); Route C: no effect |
+| Declaration checks (4.7) | not built |
 | Route changes (4.2), Route B borrowing or move to D (4.4), Route D sale or auction (4.6) | not built |
 | Lien refunds (5.1) | a Route B or forced Route D lien is not reduced by refunds on other routes |
 | Threshold under end-point (3.6) | with `settlement_floor` on, a bill stops at the threshold and the rest is written off (519c); with it off (the default), a bill can take net worth below it |
@@ -129,5 +133,6 @@ Declaring the high figure afresh every year does worse than this: tax is paid on
 | Unit market price | not modelled; the rerun tests discounts; no redemption queue beyond deferral |
 | Liquidity facility | not modelled |
 | Start-up loan | a model assumption |
+| Inflation | the model runs in real terms: inflation is not taxed |
 | Corporate levy | flat by default; the policy runs charge it in full from year 1 while corporation tax is still collected |
 | Households | representative groups, not people |

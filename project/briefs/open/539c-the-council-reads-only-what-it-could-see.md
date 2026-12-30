@@ -1,8 +1,8 @@
 # 539: What the council's target does by reading the other paths
 
-- **Status:** ready; agent 2 (author, 2026-12-28); runs wait until 508c's full rerun is done
+- **Status:** ready; agent 2 (author, 2026-12-28); S2 when 508c is merged
 - **Agent:** 2
-- **Needs:** none
+- **Needs:** 508c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-28
@@ -35,3 +35,12 @@ Changing the model or a default; 508c.
 
 ## Open questions
 None.
+
+## After 508c's rerun (guru with the author, 2026-12-28)
+
+Merge `main` with 508c first. The "as now" arm expects merged cells to reproduce: if the rerun's control cells differ from the older ones, compare against the rerun.
+
+## Released 2026-12-29: order and conflicts (author, with the guru)
+
+- S2 runs cells at 1,000 paths on three seeds: it waits its turn in the run order (`project/STATUS.md`).
+- No model change. If 534c has merged by then, the "as now" arm runs with its levers off, so it still compares with the rerun.
