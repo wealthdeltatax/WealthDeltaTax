@@ -8,7 +8,7 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2026-12-30
 
-- **Auctions (author, 551g part 1).** The aim is the truest price, not punishment. Anyone bids, openly, from the last declared value, which is no minimum: bids may be zero or negative. The highest sets the basis; the owner keeps or sells. No bid means zero, with no fallback valuation. Corrective, hard reset and death auctions work alike; only a corrective fall goes unrefunded. A bidder who cannot complete is banned a year (evasion is criminal) and the next bid counts. `project/WDT-auctions.md`; open points 2.6, 3.5.
+- **Auctions (author, 551g part 1).** The aim is the truest price, not punishment. Anyone bids, openly, from the last declared value, which is no minimum: bids may be zero or negative. The highest sets the basis; the owner keeps or sells. No bid means zero, with no fallback valuation. Corrective, hard reset and death auctions work alike; only a corrective fall goes unrefunded. A bidder who cannot complete is banned a year (evasion is criminal) and the next bid counts. `project/WDT-auctions.md`; The owner may not bid; the notice omits the estimates; a keeper pays a winning negative price. Open: 2.7, 3.6.
 - **534c is folded into 508c before its rerun (author).** 531c and 534c close with 508c; 536c onward merge `main` afterwards. Both new arms take `lien_refunds_routes` and `units_in_base`; declaration cells on both rules with `auction_fall` as a worst case. A diagnosis run first; core and central; tails only after the new core rows.
 - **The fund running out of units or cash is a management failure (author).**
 
