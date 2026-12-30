@@ -83,8 +83,9 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 9.1 First six: corporation tax, council tax, business rates, capital gains tax, inheritance tax, stamp duties.
 9.2 Then, if the fund allows: income tax, National Insurance, VAT.
 9.3 Refund shortfalls, and any borrowing to cover them, are measured and kept small; an unpaid refund is an outcome, not a single definition of failure. A tax not retired after 300 years is not a breach.
-9.4 **Under development:** a corporate levy on listed companies' gains, credited to UK holders against their WDT, with separate treatment of holdings abroad. It collects and attributes the holders' tax; it is not sized to replace corporation tax. Its rates, the foreign rate included, and its pace are council settings, shown as sensitivities. The default phases it in as corporation tax and business rates retire. Unlisted companies are taxed through their owners, on Route C or D.
+9.4 **Under development:** a corporate levy on listed companies' gains, credited to UK holders against their WDT, with separate treatment of holdings abroad. It collects and attributes the holders' tax; it is not sized to replace corporation tax. Its rates, the foreign rate included, and its pace are council settings, shown as sensitivities. The default phases it in as corporation tax and business rates retire. Unlisted companies are taxed through their owners (9.6).
 9.5 The pilot and launch are covered in PHASE1.
+9.6 Unlisted companies, however owned: every company incorporated or doing business here, on its UK business, is carried by a beneficial owner, who holds it as any asset (4.1); a resident nominee is taxed as the holder. Chains end at the last identified holder. A share nobody takes on pays the maximum rate on rises, as a company liability (3.9), on a professional value; if it is auctioned and nobody decides, it is sold to the highest bidder, which any owner prevents by declaring. A foreign company with no UK link is out of reach.
 
 ## 10. Accepted residuals
 10.1 A Route D holder may declare once and hold the figure. The tax then comes later, with no interest, and the state cannot tell hidden growth from none. The deferral lasts only while the figure stays believable: it is judged against today's value, and the older it is, the likelier a look (4.7).
@@ -107,12 +108,14 @@ These are for a figure declared once and never reassessed, under the area rule, 
 
 Declaring the high figure afresh every year does worse than this: tax is paid on it early and returned late. At double on 10 → 20 the holder ends £5.35m ahead but £1.13m behind discounted at 4.74% (512c, Route C). The largest model result, about 29% more final wealth at death at five times true, is 506c's grandfathered control under the end-point rule.
 
+10.3 The WDT stops at the jurisdiction's edge. Profits paid out to outside owners are not a rise in anything the WDT holds and go untaxed by it; an outside owner who never sells may never be billed, or may hold a lien that never falls due. A government can tax payouts by its ordinary means.
+
 ## 11. Open
 11.1 Area or end-point (3.4); the start-up source (6.3).
 11.2 Closed: a lien on leaving the country (4.10).
 11.3 How heavily each decile is affected against today: a household study follows the full rerun.
 11.4 A holder near the threshold can declare low, stay under it and never meet an entry check. Not priced (543c).
-11.5 An unlisted company owned from outside the WDT has no levy and no taxed owner, so its profits go untaxed once corporation tax retires (9.4). Proposed, not decided: apply the levy to those holdings at the foreign rate.
+11.5 The rate an identified outside owner of an unlisted company pays, having no WDT net worth (9.6).
 11.6 Whether the tax applies to the cash change in wealth or the change after inflation is the council's decision; the sensitivity is to be shown.
 
 ## 12. Where the model differs today
