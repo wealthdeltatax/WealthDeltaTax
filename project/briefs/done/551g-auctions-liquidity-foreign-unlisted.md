@@ -1,6 +1,6 @@
 # 551: Auction mechanics, the liquidity facility and foreign-owned unlisted companies
 
-- **Status:** review; all three parts ruled 2026-12-30, ready to retire
+- **Status:** done; committed to main and retired 2026-12-30
 - **Agent:** 1
 - **Needs:** none
 - **Length:** 2
