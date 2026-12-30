@@ -1,0 +1,26 @@
+name: 543c declaration envelope study
+run-name: ${{ inputs.by || 'code' }} 543c declaration-envelope
+on:
+  push:
+    branches: ['code/543c*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  # the tag is in the group name: an untagged push (the commit that records a run id) falls in another group and cannot replace a queued study run
+  group: study-543c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 543c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/543c-declaration-envelope/state.py --workers {nproc} --out out
+      tables: results/543c-declaration-envelope/state_tables.py out
+      out_dir: out
+      artifact: 543c-declaration-state-results
+      print: tables-state.md state.csv
+      print_max_kb: 900

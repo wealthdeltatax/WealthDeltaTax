@@ -1,6 +1,6 @@
 # 542: Run study cells in path slices
 
-- **Status:** hold; waits for 541c's go
+- **Status:** done; retired unrun (author, 2026-12-28): a full run now takes about 4 to 5 hours, so splitting a cell is not worth it; it depended on 541c
 - **Agent:** none
 - **Needs:** 541c
 - **Length:** 2

@@ -223,7 +223,7 @@ class Book:
         self.asset_p = z() + 1.0                             # 510c: what a share received in tax is worth, moving with the path's return; the fund's unit price (507c) is not an asset's price
         self.price_given = False                             # 507c: the fund strikes the price (revenue.run_lines sets it each year); off, it moves with the path's return
         self.start, self.keep = None, z()                    # 499c: the floor's starting wealth (set at the first assessment) and what the fund keeps
-        self.u_issued, self.u_paid = z(), z()                # 499c: cumulative value of units passed to the holder and paid back as tax
+        self.u_issued, self.u_paid, self.u_short, self.unit_limit = z(), z(), z(), None      # 499c: cumulative value of units passed to the holder and paid back as tax; 508c: refused for want of units, and the walk's (book, value) -> share it has units for
         self.pg_lien = False               # 425c: the household arm's pension_gain_lien switch (set by the hook): assess hands the tax no route can carry to cap_cb
         self.cap_cb = None                 # household arm (133c): a callback (book, excess) that carries the tax a route cannot pay as a lien; None (the default) records it in unpaid_B
 
@@ -326,15 +326,25 @@ def _spend(book, val):
     book.E_cash, book.EC = book.E_cash - a, book.EC - e
 
 
-def _refund_units(book, rest):
-    """499c: refund `rest` (>= 0) in fund units at the price, within the cap and floor. No value moves."""
+def _refund_units(book, fl, r, rest):
+    """499c: refund `rest` (>= 0) in fund units at the price, within the cap and floor. No value moves. 508c (WDT 7.2, fixed supply): no more units than the state holds; the rest of the refund is cash."""
     val = np.minimum(rest, _room(book))
     book.lost_refund = book.lost_refund + (rest - val)
-    _spend(book, val)
     a = np.minimum(val, np.maximum(book.lien_room, 0.0))                           # 507c: a unit refund pays the lien first; no units for that part
-    book.lien_room, book.to_lien = book.lien_room - a, book.to_lien + a
-    book.U = book.U + _div(val - a, book.price)
-    book.u_issued, book.refunded = book.u_issued + (val - a), book.refunded + val
+    over = 0.0 * val if book.unit_limit is None else (val - a) * (1.0 - book.unit_limit(book, val - a))
+    _spend(book, val - over)
+    book.lien_room, book.to_lien, book.U = book.lien_room - a, book.to_lien + a, book.U + _div(val - a - over, book.price)
+    book.u_issued, book.refunded = book.u_issued + (val - a - over), book.refunded + (val - over)
+    if np.any(over > 0.0):
+        book.u_short = book.u_short + over; _pay_cash(book, fl, r, over)
+
+
+def _pay_cash(book, fl, r, want):
+    """The cash part of a refund beside units: within the cap and floor, no stake cap."""
+    cash = np.minimum(want, _room(book)); book.lost_refund = book.lost_refund + (want - cash)
+    _move(book, fl, r, -_div(cash, book.R[r]['V']))
+    _spend(book, cash)
+    _credit(book, fl, r, -cash)
 
 
 def _refund_cash(book, fl, r, rest):
@@ -343,12 +353,8 @@ def _refund_cash(book, fl, r, rest):
     if book.refund_units:                                                          # 499c: A and B split the refund, C and D take units; the cash part has no stake cap
         chooses = r in ('A', 'B') or (r == 'D' and book.d_timing == 'reset' and (book.forcing or book.d_resets == 'hard5'))    # 507c: D chooses after a hard reset or a death auction, units only after a soft reset
         share = np.where(book.price > 0.0, book.unit_share if chooses else 1.0, 0.0)          # 511c: no price (the fund's L is empty), no units: the refund is cash
-        cash, want = np.minimum(rest * (1.0 - share), _room(book)), rest * (1.0 - share)
-        book.lost_refund = book.lost_refund + (want - cash)
-        _move(book, fl, r, -_div(cash, x['V']))
-        _spend(book, cash)
-        _credit(book, fl, r, -cash)
-        _refund_units(book, rest * share)
+        _pay_cash(book, fl, r, rest * (1.0 - share))
+        _refund_units(book, fl, r, rest * share)
         return
     stake = x['s'] * x['V']
     if book.ledger is not None:                                                    # the ledger's value of the route's stake: the route's share of the state's units value (120c)
@@ -521,7 +527,7 @@ def _route_tax(book, fl, r, Lr):
             _share_receipt(book, val)
         if book.refund_units:                                  # 499c: the shares are not returned
             if np.all(book.price > 0.0):
-                _refund_units(book, Ln)
+                _refund_units(book, fl, r, Ln)
             else:
                 _refund_cash(book, fl, r, Ln)                  # 511c: lines with no price take cash, the rest units
             return
