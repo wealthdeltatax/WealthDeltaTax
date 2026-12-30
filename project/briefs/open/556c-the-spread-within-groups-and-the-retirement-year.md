@@ -1,6 +1,6 @@
 # 556: What the spread within groups does to the retirement year
 
-- **Status:** ready; starts when 554c is merged
+- **Status:** ready; S1 (driver and checks) may start now; S2 runs after 554c is merged
 - **Agent:** 4
 - **Needs:** ~554c
 - **Length:** 2
@@ -23,7 +23,7 @@
 `results/556c-spread-retirement/`, a workflow named `556c-*`.
 
 ## Stages and session budget
-S1: driver, zero-spread equality with the model's fund walk, memory and time of one cell, push. S2: run and report.
+S1: driver, zero-spread equality with the model's fund walk, memory and time of one cell, push. S1 does not wait for 554c; once it merges, merge main and repeat the equality check before S2. S2: run and report.
 
 ## Acceptance criteria
 Zero spread reproduces the model's cell. The report says whether retirement comes earlier or later, by how many years, and whether to build the spread into the model.
