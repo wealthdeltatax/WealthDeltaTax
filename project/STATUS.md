@@ -11,10 +11,10 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 525c (The chart and the 3D explorer load 508c's…) | 538c, then 539c |
-| Agent 3 | 531c (Split the runner and the waterfall so leve…) | 534c, then 536c, 514c, 546c, 549c |
-| Agent 4 | 543c (How far can a declaration stray before it…) | 544c |
-| Agent 5 | 550c (What one outcome per group hides) | 529w, then 521c, 530c |
-| Agent 6 | 508c (The new design, rerun in full) | 438c |
+| Agent 3 | 552c (The 30 December lien, auction and outside-…) | 531c, then 534c, 536c, 514c, 546c, 549c |
+| Agent 4 | 543c (How far can a declaration stray before it…) | 550c, then 544c |
+| Agent 5 | 508c (The new design, rerun in full) | 529w, then 521c, 530c |
+| Agent 6 | 553r (Evidence on the ruled auction design) | 438c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -23,8 +23,8 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 ## Runs started (not waited for; author reads them)
 
 ## Order of merges and runs (2026-12-29)
-- **Model code merges in this order:** 508c, 531c, 534c, 536c, 514c, 546c, 549c, then 530c's later items and 543c S2. Each builds on the one before; 438c last, after its rework.
-- **Large runs, one at a time:** 508c (core, central, tails), the 508c cells 534c affects, 539c S2, 514c S2, 521c S2, 543c S2. 544c's measurement when nothing is running.
+- **Model code merges in this order:** 508c (with 531c and 534c folded in), 536c, 514c, 546c, 549c, then 530c's later items and 543c S2. Each builds on the one before; 438c last, after its rework.
+- **Large runs, one at a time:** 508c (core, central, tails), the 539c S2, 514c S2, 521c S2, 543c S2. 544c's measurement when nothing is running.
 - **Meanwhile, with few runners:** 543c S1b, 545r, 525c S1, 530c items 4 to 6, 521c S1, and the builds (checks only).
 
 ## Recently done

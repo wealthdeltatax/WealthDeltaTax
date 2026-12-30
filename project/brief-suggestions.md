@@ -110,3 +110,10 @@ Entry format, newest at the bottom:
 - Problem: the representative (default levers, 4%/90%/k 1/0.5) on market paths ends years 31-100 with about GBP 1,991 bn of `unpaid_D`; `unpaid_B` is 0 (`results/550c-spread/tables.md`, endpoint, market, spread zero). Is it a real shortfall or an accounting gap, and do the receipts figures allow for it?
 - Suggested lane: c
 - Status: open
+
+### 551g: legacy auction text conflicts with the ruled auction rules
+- Found by: guru (551g), 2026-12-30
+- Where: `papers/legacy/11_Position_Closure.md` (1.4, 4.2: declared value as bid floor, third parties only), 5 §11, 7b §G; for the paper rewrite.
+- Problem: `project/WDT-auctions.md` has no floor (bids may be negative), one notice for all auctions and one lien for the liquidity facility (`WDT.md` 4.10). Author: rewrite (2026-12-30).
+- Suggested lane: w
+- Status: open

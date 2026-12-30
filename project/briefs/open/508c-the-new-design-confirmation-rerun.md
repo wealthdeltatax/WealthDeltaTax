@@ -1,7 +1,7 @@
 # 508: The new design, rerun in full
 
-- **Status:** underway; agent 6 (author, 2026-12-28); first core run done (991 of 999); the diagnosis run passed all eight failed cells; next: fix into the model, merge `main`, full rerun
-- **Agent:** 6
+- **Status:** underway; 534c folded in; core and central rerun running; tails after the new core rows
+- **Agent:** 5
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none
