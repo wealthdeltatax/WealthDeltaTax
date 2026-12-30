@@ -6,6 +6,12 @@ Entries to 2026-12-23: `archive/project/2026-12-26/decisions-to-2026-12-23.md`.
 
 Standing model conventions (author, on 036r; checked by `tests/model/model_v3/accept.sh --r6`): returns are arithmetic means in the generator and the identity check, geometric when quoted as the holder's return; a fall is refunded at tau x loss; the refund envelope resets at death.
 
+## 2026-12-30
+
+- **Auctions (author, 551g part 1).** The aim is the truest price, not punishment. Anyone bids, openly, from the last declared value, which is no minimum: bids may be zero or negative. The highest sets the basis; the owner keeps or sells. No bid means zero, with no fallback valuation. Corrective, hard reset and death auctions work alike; only a corrective fall goes unrefunded. A bidder who cannot complete is banned a year (evasion is criminal) and the next bid counts. `project/WDT-auctions.md`; open points 2.6, 3.5.
+- **534c is folded into 508c before its rerun (author).** 531c and 534c close with 508c; 536c onward merge `main` afterwards. Both new arms take `lien_refunds_routes` and `units_in_base`; declaration cells on both rules with `auction_fall` as a worst case. A diagnosis run first; core and central; tails only after the new core rows.
+- **The fund running out of units or cash is a management failure (author).**
+
 ## 2026-12-29
 
 - **The corporate levy is not a replacement target (author).** It is a pass-through and attribution device; its size, foreign rate and pace are council settings, shown as sensitivities. Following retirement is the default. Unlisted companies are taxed through their owners (C or D). Replaces the equal-burden assumption; 508c's levy cells stand as sensitivities. Open: foreign-owned unlisted companies (`WDT.md` 11.5).
