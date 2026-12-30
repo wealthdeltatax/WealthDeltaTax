@@ -110,3 +110,17 @@ Entry format, newest at the bottom:
 - Problem: `project/WDT-auctions.md` has no floor (bids may be negative), one notice for all auctions and one lien for the liquidity facility (`WDT.md` 4.10). Author: rewrite (2026-12-30).
 - Suggested lane: w
 - Status: open
+
+### 552c: the pension lien is not reduced as WDT 5.1 says
+- Found by: code / 552c, 2026-12-30
+- Where: `code/508-new-design` `core/kernel.py` `assess`, `_refund_units`; `runner/arm.py` `_pay`
+- Problem: a line with no route units has no fall set against its pension lien, and other cancellations stop at the refund cap and floor. A small local check lowered receipts in years 91 to 100 by 0.8 to 1.0 points of GDP (`results/552c-rules-against-code/report.md`).
+- Suggested lane: c
+- Status: open
+
+### 552c: `forced_reset_lien on` carries a death bill to the next death
+- Found by: code / 552c, 2026-12-30
+- Where: `core/kernel.py` `_route_tax`, the `d_timing == 'reset'` branch
+- Problem: WDT 4.10 has a lien repaid when the asset changes owner, death included. This affects 508c's `forced-lien` cell.
+- Suggested lane: c
+- Status: open
