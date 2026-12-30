@@ -140,3 +140,17 @@ Entry format, newest at the bottom:
 - Suggested lane: c
 - Status: open (fixed on code/508-new-design, 2026-12-30, author's ruling: no more than the state holds, the rest cash; WDT 7.2). Author also: a fund out of units or out of cash is a management failure (column `management_failure_paths_pct`); for the guru to record in WDT and the criteria.
 
+
+### 551g: legacy auction text conflicts with the ruled auction rules
+- Found by: guru (551g), 2026-12-30
+- Where: `papers/legacy/11_Position_Closure.md` (1.4, 4.2: declared value as bid floor, third parties only), 5 §11, 7b §G; for the paper rewrite.
+- Problem: `project/WDT-auctions.md` has no floor (bids may be negative), one notice for all auctions and one lien for the liquidity facility (`WDT.md` 4.10). Author: rewrite (2026-12-30).
+- Suggested lane: w
+- Status: open
+
+### 508c: the unit-issued columns are named GDP-years but hold percent of GDP summed
+- Found by: code / 508c, 2026-12-30
+- Where: `results/508c-new-design/run.py` `unit_issued_gdpyears_p50`, `_y1_30_p50` (from 505c's pattern of `pct` sums)
+- Problem: the values sum 100 x issued / GDP, so they are 100 times GDP-years. `tables.md` labels them as percent; 525c and any reader of the rows should too.
+- Suggested lane: c
+- Status: open

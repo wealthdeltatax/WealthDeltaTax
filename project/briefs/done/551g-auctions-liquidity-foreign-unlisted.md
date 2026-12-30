@@ -1,10 +1,9 @@
 # 551: Auction mechanics, the liquidity facility and foreign-owned unlisted companies
 
-- **Status:** author; a design session with the guru, when the author is ready
+- **Status:** done; committed to main and retired 2026-12-30
 - **Agent:** 1
 - **Needs:** none
 - **Length:** 2
-- **Asks:** the author's rulings on the questions below
 - **Author/date:** K. Ogata with the guru, 2026-12-30
 - **Depends on:** none
 - **Read:** `project/WDT.md` 3.8, 4.4 to 4.10, 9.4, 10.1, 10.2, 11; `research/notes/OA-20261229-05-corrective-auction-retention-and-bidding.md`; `papers/legacy/5_Valuing_Wealth.md` 13 and `7b_Constitutional_Governance_Operational_Appendix.md` E.3 (read only)

@@ -265,12 +265,12 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "525c (The chart and the 3D explorer load 508c's…), then 538c, 539c" },
-    { id: "3", name: "Agent 3", note: "531c (Split the runner and the waterfall so leve…), then 534c, 536c, 514c, 546c, 549c" },
-    { id: "4", name: "Agent 4", note: "543c (How far can a declaration stray before it…), then 544c" },
-    { id: "5", name: "Agent 5", note: "550c (What one outcome per group hides), then 529w, 521c, 530c" },
-    { id: "6", name: "Agent 6", note: "508c (The new design, rerun in full), then 438c" },
+    { id: "3", name: "Agent 3", note: "552c (The 30 December lien, auction and outside-…), then 531c, 534c, 536c, 514c, 546c, 549c" },
+    { id: "4", name: "Agent 4", note: "543c (How far can a declaration stray before it…), then 550c, 544c" },
+    { id: "5", name: "Agent 5", note: "508c (The new design, rerun in full), then 529w, 521c, 530c" },
+    { id: "6", name: "Agent 6", note: "553r (Evidence on the ruled auction design), then 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 457r, 543c, 551g" },
+    { id: "E", name: "You · decisions", note: "decisions for 457r, 543c" },
     { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 464c" }
   ];
   // lanes:end
@@ -281,7 +281,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [{ id: "508c" }, { id: "534c", soft: true }, { id: "531c", soft: true }], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
     { id: "457r", lane: "E", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },
     { id: "464c", lane: "G", at: 0, len: 3, st: "hold", t: "The 3D explorer: the extent of the WDT", needs: [], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
-    { id: "508c", lane: "6", at: 0, len: 4, st: "under", t: "The new design, rerun in full", needs: [], why: "See whether the chosen policy and its safety results still hold under the design as now ruled.", files: "results/508c-new-design/, a workflow named 508c-*. No model…" },
+    { id: "508c", lane: "5", at: 0, len: 4, st: "under", t: "The new design, rerun in full", needs: [], why: "See whether the chosen policy and its safety results still hold under the design as now ruled.", files: "results/508c-new-design/, a workflow named 508c-*. No model…" },
     { id: "514c", lane: "3", at: 0, len: 2, st: "hold", t: "What could make holders take units", needs: [{ id: "534c", soft: true }, { id: "536c", soft: true }, { id: "508c", soft: true }], why: "How many A and B holders take refunds in units moves the fund's safety a lot (507c, central a: 27.6% of paths reach tier 1 with none, 11.6% with half, none with all).", files: "results/514c-unit-takeup/; core/units.py, core/kernel.py, co…" },
     { id: "521c", lane: "5", at: 0, len: 3, st: "hold", t: "Who gains and who pays, by decile, on the new design", needs: [{ id: "508c", soft: true }], why: "One table per decile of what households pay and are relieved of against today, year by year, before any paper says who gains.", files: "results/521c-deciles/, a workflow named 521c-*. No model cha…" },
     { id: "525c", lane: "2", at: 0, len: 2, st: "ready", t: "The chart and the 3D explorer load 508c's results", needs: [{ id: "508c", soft: true }], why: "Both views show 508c's computed cells, and still show the studies they show now.", files: "results/508c-new-design/export/ (new), results/230c-dashboar…" },
@@ -296,8 +296,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "544c", lane: "4", at: 0, len: 1, st: "ready", t: "Long studies leave a runner free for checks", needs: [{ id: "508c", soft: true }], why: "A long study uses at most 19 of the 20 hosted runners (GitHub Free's limit on concurrent jobs), so a check can start at once, and gives up more as checks ask for them.", files: "project/github/study-caller.yml.template; callers of studies…" },
     { id: "546c", lane: "3", at: 0, len: 1, st: "hold", t: "The batched walk drops changes to the share tranches", needs: [{ id: "514c", soft: true }], why: "A run gives the same numbers whether it walks batched or phase by phase.", files: "model/model_v3/core/revenue.py, tests/model/model_v3/." },
     { id: "549c", lane: "3", at: 0, len: 3, st: "ready", t: "What taxing inflation would do", needs: [{ id: "546c", soft: true }], why: "A sensitivity the council can read: receipts, refunds, payers, retirement pace and the fund when the tax applies to the change in cash value instead of the change after inflation.", files: "model/model_v3/core/, the lever register, results/549c-infla…" },
-    { id: "550c", lane: "5", at: 0, len: 2, st: "ready", t: "What one outcome per group hides", needs: [], why: "Measure how far receipts, refunds and bill payment differ when households in one group get different returns, compared with the model's single representative.", files: "results/550c-spread/, a workflow named 550c-* if the local r…" },
-    { id: "551g", lane: "1", at: 0, len: 2, st: "author", t: "Auction mechanics, the liquidity facility and foreign-owned unlisted companies", needs: [], why: "Settle three open designs by discussion and record them: edits to `project/WDT.md` where a rule is short, a sister document beside it (as `WDT-attribution.md`) where it needs working detail.", files: "" }
+    { id: "550c", lane: "4", at: 0, len: 2, st: "under", t: "What one outcome per group hides", needs: [], why: "Measure how far receipts, refunds and bill payment differ when households in one group get different returns, compared with the model's single representative.", files: "results/550c-spread/, a workflow named 550c-* if the local r…" },
+    { id: "552c", lane: "3", at: 0, len: 1, st: "ready", t: "The 30 December lien, auction and outside-owner rules against the code", needs: [], why: "A list of where the model differs from the rules ruled after 508c's arms were set, and whether any difference would change a 508c headline.", files: "results/552c-rules-against-code/report.md, project/brief-sug…" },
+    { id: "553r", lane: "6", at: 0, len: 2, st: "ready", t: "Evidence on the ruled auction design", needs: [], why: "What published evidence says about the design's weak points, so the author can correct the draft before the papers are rewritten.", files: "research/notes/, references/." }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -428,8 +429,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
     {"id": "457r", "t": "457r: Source confirmation, the remainder", "tag": "decision", "when": "Needed for 457r", "why": "", "steps": [], "qs": ["the files in research/drop (list: WANTED.csv)"], "bar": "457r"},
-    {"id": "543c", "t": "543c: How far can a declaration stray before it…", "tag": "decision", "when": "Needed for 543c", "why": "Find the envelope: how far a holder can declare from the true value without tripping a check that targets statistical outliers, and how much they gain inside it.", "steps": [], "qs": ["rule on the boundary and the model change at the end of S1"], "bar": "543c"},
-    {"id": "551g", "t": "551g: Auction mechanics, the liquidity facility…", "tag": "decision", "when": "Needed for 551g", "why": "Settle three open designs by discussion and record them: edits to `project/WDT.md` where a rule is short, a sister document beside it (as `WDT-attribution.md`) where it needs working detail.", "steps": [], "qs": ["the author's rulings on the questions below"], "bar": "551g"}
+    {"id": "543c", "t": "543c: How far can a declaration stray before it…", "tag": "decision", "when": "Needed for 543c", "why": "Find the envelope: how far a holder can declare from the true value without tripping a check that targets statistical outliers, and how much they gain inside it.", "steps": [], "qs": ["rule on the boundary and the model change at the end of S1"], "bar": "543c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};
