@@ -37,3 +37,4 @@ Liens on kept auctions and resets; sales; closure bonds.
 
 ## Added (guru, 2026-12-30)
 - Include the death reset bill: `forced_reset_lien on` carries it to the next death, but `WDT.md` 4.10 repays a lien at death (552c). Either repay it at that death or show that no kept cell uses the lever, and say which.
+- Then, in its own pull request (author, 2026-12-30): switch the defaults listed under 'For the author to rule' in `results/508c-new-design/report.md`, with 554c's two levers on. `assessment_rule` stays as it is. Pension shortfall at collection stays written off.
