@@ -22,4 +22,4 @@ jobs:
       out_dir: out
       artifact: 550c-results
       print: cells.csv meta.json
-      print_max_kb: 600
+      print_max_kb: 1500

@@ -4,9 +4,9 @@ import sys
 from pathlib import Path
 
 GROUPS = (('D1-D5', ('D1', 'D2', 'D3', 'D4', 'D5')), ('D6-D9', ('D6', 'D7', 'D8', 'D9')), ('D10', ('D10a', 'D10b')), ('rich list', ('RL1', 'RL2', 'RL3')), ('all', None))
-MONEY = ('receipts', 'refunds', 'net', 'lost_refunds', 'lien_balance', 'unpaid')
+MONEY = ('receipts', 'refunds', 'net', 'wealth', 'wealth_free', 'lost_refunds', 'lien_balance', 'unpaid')
 SHARE = ('payer_share', 'lien_share', 'bill_over_nf', 'bill_years')
-HEAD = ('receipts', 'refunds', 'net', 'lost_refunds', 'payer_share', 'bill_years', 'bill_over_nf', 'lien_share', 'lien_balance', 'unpaid')
+HEAD = ('receipts', 'refunds', 'net', 'wealth', 'wealth_free', 'lost_refunds', 'payer_share', 'bill_years', 'bill_over_nf', 'lien_share', 'lien_balance', 'unpaid')
 
 
 def agg(rows, lines):
@@ -26,7 +26,7 @@ def main():
     out = Path(sys.argv[1])
     rows = list(csv.DictReader(open(out / 'cells.csv')))
     lines = ['# 550c: differences within a group', '',
-             'Money: GBP bn a year (mean of the window\'s years); lost_refunds: GBP bn over the window; unpaid and lien_balance: GBP bn outstanding (end of window; mean). Shares: percent of adults and line-years.', '']
+             'Money: GBP bn a year (mean of the window\'s years); lost_refunds: GBP bn over the window; unpaid and lien_balance: GBP bn outstanding (end of window; mean). wealth (taxed) and wealth_free (untaxed): total GBP bn at the window\'s end. "equal wealth": returns lowered until untaxed wealth matches the representative\'s every year. Shares: percent of adults and line-years.', '']
     base = {}
     for r in rows:
         base.setdefault((r['rule'], r['backdrop'], r['spread'], r['sd']), int(r['households']))

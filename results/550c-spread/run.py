@@ -32,7 +32,7 @@ ARMS = (('zero', 0.0, 'the representative'),
 CHILD = 0.13                                                                       # I-W2b: slope of a child's return fixed effect on the parent's; `persistent` draws the heir's from it
 GENS, PHASES, LIFE = 5, 10, 30                                                     # the walk's death phases and generation length (revenue.run_lines G, switches.N_PHASE)
 WINDOWS = ((1, 30), (31, 100))                                                     # 19 §4.3's horizon, and the rest
-MEASURES = ('receipts', 'refunds', 'net', 'lost_refunds', 'payer_share', 'lien_share', 'lien_balance', 'unpaid', 'bill_over_nf', 'bill_years')
+MEASURES = ('receipts', 'refunds', 'net', 'lost_refunds', 'payer_share', 'lien_share', 'lien_balance', 'unpaid', 'bill_over_nf', 'bill_years', 'wealth')
 
 
 def deviations(kind, sd, N):
@@ -78,9 +78,15 @@ def market_paths(ctx, theta, M):
     return R.paths(eps, theta['I-D1a'], theta['I-D1b'], theta['I-D1b2']), theta['I-D1a'] / 100.0
 
 
-def walk(env, dev, market=None):
-    """One cell: (run_lines' result, per window a dict of per-line measures). `dev` as `deviations` gives it; `market` None (fixed gains) or ((T, M) returns, mean). P = M x N columns, every line with the same N draws."""
+def untaxed(x, *a, **k):
+    return np.zeros(np.shape(x))
+
+
+def walk(env, dev, market=None, free=False, offsets=None, target=None, record=None):
+    """One cell: (run_lines' result, per window a dict of per-line measures). `dev` as `deviations` gives it; `market` None (fixed gains) or ((T, M) returns, mean). P = M x N columns, every line with the same N draws.
+    Second pass (equal wealth): `free` walks untaxed; `record` collects the households' mean wealth by (phase, year), (M, 1, L); given `target` (the representative's record), the return of each line is lowered (`offsets`, filled here, by phase, year and market path) until that mean equals it; a taxed walk given `offsets` applies the same."""
     ctx, theta, b, rate, lam = env
+    rate = untaxed if free else rate
     N = dev.shape[1]
     M = 1 if market is None else market[0].shape[1]
     P, L = M * N, len(b.labels)
@@ -98,7 +104,7 @@ def walk(env, dev, market=None):
 
     def make():
         h = ar.make()
-        orig = dict(pre=h.pre, post=h.post, receipts=h.receipts, gn=h._gn)
+        orig = dict(pre=h.pre, post=h.post, receipts=h.receipts, gn=h._gn, year=h._year)
         cur = {}
 
         def pre(book, t, gg):
@@ -108,12 +114,36 @@ def walk(env, dev, market=None):
             d = np.repeat(by_year(D, st['phase'], t), L)
             market_part = 0.0 if market is None else np.repeat(g[t - 1], L) - mu
             cur.update(d=d, m=market_part)
+            c = 0.0 if offsets is None or target is not None else np.broadcast_to(offsets[st['phase'], t], (M, N, L)).reshape(-1)
+            d = d - c                                                               # in a solving walk the offset is not known yet; untaxed, no share is priced
             book.asset_p = book.asset_p * ((1.0 + mu + market_part + d) / (1.0 + mu + market_part))      # the price of a share paid in tax moves with the household's own return
             return orig['pre'](book, t, gg)
 
         def gn(gg):
             base = orig['gn'](gg)                                                   # the scenario gains (the hook has no `mu`)
             return {k: base[k] + (cur['d'] if k in SPREAD else 0.0) + (cur['m'] if k in ('net_financial', 'pension') else 0.0) for k in base}
+
+        def year(q, inc, sav, acc, gains):
+            key = (st['phase'], st['t'])
+
+            def lowered(c):                                                         # the spread classes' gains less c (M, 1, L); a debt earns 0% either way (arm.returns)
+                c = np.broadcast_to(c, (M, N, L)).reshape(-1)
+                return {k: v - np.where((q[k] < 0) & (k != 'physical'), 0.0, c) if k in SPREAD else v for k, v in gains.items()}
+
+            def mean_wealth(out):
+                return sum(out[0][k] for k in ab.CLASSES).reshape(M, N, L).mean(axis=1, keepdims=True)
+
+            if target is not None:                                                  # the step is linear in the gains, so one difference gives the offset exactly
+                w0 = mean_wealth(orig['year'](q, inc, sav, acc, gains))
+                slope = (w0 - mean_wealth(orig['year'](q, inc, sav, acc, lowered(0.01)))) / 0.01
+                offsets[key] = np.divide(w0 - target[key], slope, out=np.zeros_like(w0), where=np.abs(slope) > 1e-12)
+            res = orig['year'](q, inc, sav, acc, gains if offsets is None else lowered(offsets[key]))
+            if target is not None:
+                gap = np.abs(mean_wealth(res) - target[key])
+                assert np.all(gap <= 1e-6 * np.maximum(np.abs(target[key]), 1.0)), f'equal wealth not reached, year {key[1]}: {gap.max()}'
+            if record is not None:
+                record[key] = mean_wealth(res)
+            return res
 
         def post(book, fl):
             orig['post'](book, fl)
@@ -137,9 +167,10 @@ def walk(env, dev, market=None):
                 a['lost_refunds'] += lost - st['lost']
                 st['lost'] = lost.copy()
                 a['unpaid'] += sh(book.unpaid_B + book.unpaid_D)
+                a['wealth'] += sh(sum(h.q[k] for k in ab.CLASSES) - h.PL)           # closing wealth net of the lien
             return out
 
-        h.pre, h._gn, h.post, h.receipts = pre, gn, post, receipts
+        h.pre, h._gn, h._year, h.post, h.receipts = pre, gn, year, post, receipts
         return h
 
     run = rv.run_lines(b, rate, g, np.full((T, P), ctx.gdp_g), ar.c, hook=make(), batch=False, **lam)
@@ -147,8 +178,25 @@ def walk(env, dev, market=None):
     out = {}
     for w, a in acc.items():
         n = w[1] - w[0] + 1
-        out[w] = {k: v.mean(axis=0) / V / (1 if k in ('lost_refunds', 'unpaid') else n) for k, v in a.items()}   # per line: a year's mean over households and phases; lost refunds the window's total, unpaid the balance at its end
+        out[w] = {k: v.mean(axis=0) / V / (1 if k in ('lost_refunds', 'unpaid', 'wealth') else n) for k, v in a.items()}   # per line: a year's mean over households and phases; lost refunds the window's total, unpaid the balance at its end
     return run, out
+
+
+def representative(env, market):
+    """The untaxed representative's wealth by (phase, year): the target of the equal-wealth arms."""
+    rec = {}
+    walk(env, deviations('zero', 0, 1), market, free=True, record=rec)
+    return rec
+
+
+def pair(env, dev, market, target=None):
+    """(taxed per-window measures, untaxed closing wealth) of one arm; with `target`, at equal untaxed total wealth."""
+    offsets = None if target is None else {}
+    _, free = walk(env, dev, market, free=True, offsets=offsets, target=target)
+    _, got = walk(env, dev, market, offsets=offsets)
+    for w in got:
+        got[w]['wealth_free'] = free[w]['wealth']
+    return got
 
 
 def check_zero():
@@ -190,7 +238,12 @@ def main():
     if a.smoke:
         t = time.time()
         env = setup('area')
-        walk(env, deviations('persistent', 5.5, 10), market_paths(env[0], env[1], 2))
+        mk = market_paths(env[0], env[1], 2)
+        got = pair(env, deviations('persistent', 5.5, 10), mk, representative(env, mk))
+        rep = pair(env, deviations('zero', 0, 1), mk)
+        for w in WINDOWS:
+            assert np.allclose(got[w]['wealth_free'], rep[w]['wealth_free'], rtol=1e-6), 'equal-wealth arm: untaxed wealth differs from the representative'
+            print(f"years {w}: total wealth, GBP bn: representative {(env[2].adults_k * rep[w]['wealth']).sum():,.0f}, households {(env[2].adults_k * got[w]['wealth']).sum():,.0f}")
         print(f'smoke: one market cell of 2 paths x 10 households, {time.time() - t:.0f} s')
         return
     out = Path(a.out)
@@ -202,14 +255,17 @@ def main():
         M, K = a.market
         for back, mk, N in (('fixed', None, a.households), ('market', market_paths(ctx, theta, M), K)):
             cells = [(kind, sd, N) for kind, sd, _ in ARMS] + [(kind, sd, 2 * N) for kind, sd in (('persistent', 5.5), ('yearly', 8.0))]     # the last two: does doubling the households move the figures?
+            target = representative(env, mk)
             for kind, sd, n in cells:
-                t = time.time()
-                _, got = walk(env, deviations(kind, sd, n), mk)
-                for w, per in got.items():
-                    for i, label in enumerate(b.labels):
-                        rows.append(dict(rule=rule, backdrop=back, spread=kind, sd=sd, households=n, years=f'{w[0]}-{w[1]}', line=label, adults_k=float(b.adults_k[i]), wealth_m=float(b.wealth[i]),
-                                         **{k: float(per[k][i]) for k in MEASURES}))
-                print(f'{rule} {back} {kind} {sd} x{n}: {time.time() - t:.0f} s', flush=True)
+                for match, tg in (('', None), (', equal wealth', target)):
+                    if match and kind == 'zero':
+                        continue
+                    t = time.time()
+                    for w, per in pair(env, deviations(kind, sd, n), mk, tg).items():
+                        for i, label in enumerate(b.labels):
+                            rows.append(dict(rule=rule, backdrop=back, spread=kind + match, sd=sd, households=n, years=f'{w[0]}-{w[1]}', line=label, adults_k=float(b.adults_k[i]), wealth_m=float(b.wealth[i]),
+                                             **{k: float(per[k][i]) for k in (*MEASURES, 'wealth_free')}))
+                    print(f'{rule} {back} {kind}{match} {sd} x{n}: {time.time() - t:.0f} s', flush=True)
     with open(out / 'cells.csv', 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()

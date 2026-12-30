@@ -23,3 +23,9 @@
 
 ## Cost
 Measured in the session: 100 households (market: 10 paths x 10) take 2 s a cell, 28 cells 60 s. The full run (1,000 households; market 40 paths x 100; a doubling check) is past the local limit and goes to Actions (`550c-spread.yml`), estimated 15 to 30 minutes.
+
+## Second pass: equal total wealth (guru, 2026-12-30)
+- Lasting differences compound, so equal mean yearly returns give the group more wealth than its representative. Each arm with a spread is run twice: as in S2, and with "equal wealth".
+- Equal wealth: an untaxed walk lowers each line's return (property, net financial, physical; debts still earn 0%) by one amount a year, per death phase and market path, until the households' mean wealth equals the untaxed representative's. The taxed walk uses the same amounts. The step is linear in the return, so one difference solves it; the driver checks the match to 1e-6 in every year.
+- Total wealth is reported for every arm, untaxed and taxed, at years 30 and 100.
+- One study run, one job (about four times S2's 13 minutes, an estimate).
