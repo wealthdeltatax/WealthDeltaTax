@@ -23,8 +23,8 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 ## Runs started (not waited for; author reads them)
 
 ## Order of merges and runs (2026-12-29)
-- **Model code merges in this order:** 508c, 531c, 534c, 536c, 514c, 546c, 549c, then 530c's later items and 543c S2. Each builds on the one before; 438c last, after its rework.
-- **Large runs, one at a time:** 508c (core, central, tails), the 508c cells 534c affects, 539c S2, 514c S2, 521c S2, 543c S2. 544c's measurement when nothing is running.
+- **Model code merges in this order:** 508c (with 531c and 534c folded in), 536c, 514c, 546c, 549c, then 530c's later items and 543c S2. Each builds on the one before; 438c last, after its rework.
+- **Large runs, one at a time:** 508c (core, central, tails), the 539c S2, 514c S2, 521c S2, 543c S2. 544c's measurement when nothing is running.
 - **Meanwhile, with few runners:** 543c S1b, 545r, 525c S1, 530c items 4 to 6, 521c S1, and the builds (checks only).
 
 ## Recently done
