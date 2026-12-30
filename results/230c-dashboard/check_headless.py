@@ -2,8 +2,8 @@
 Opens the page in Chromium (Playwright), at desktop and phone width, in light and dark, visits every view (and both situations) and fails on a console or page error, a term without a glossary entry,
 a number on the page (an element with data-v) that is not the cell of its source file, a view without content, or a page wider than the phone screen. Runs on Actions only (AGENTS.md).
 With --shots it saves a screenshot of each view. Prints one line per check and exits 1 on a failure.
-The explorer (brief 374c S2 and S3, explorer.html, or --explorer PAGE; --only-explorer skips the index page) is checked the same way, once for each study behind its switch (the grid of 385c and the schedule study of 397c), at desktop and phone width in light and dark: no console error, every cell drawn, the opening on "any breach" with no colour, every lever button enabled exactly when some remaining computed cell carries its value (computed here from cells.csv) and a disabled one does nothing, the colour switch and its legend of four stated bins, the reference cell drawn strong, each number of the readout equal to its cell of cells.csv, and no sideways scroll of the page."""
-import csv, importlib.util, json, os, re, sys
+The explorer (brief 374c S2 and S3, explorer.html, or --explorer PAGE; --only-explorer skips the index page) is checked the same way, once for each study behind its switch (the grid of 385c, the schedule study of 397c and the new design of 508c), at desktop and phone width in light and dark: no console error, every cell drawn, the opening on "any breach" with no colour, every lever button enabled exactly when some remaining computed cell carries its value (computed here from cells.csv) and a disabled one does nothing, the colour switch and its legend of four stated bins, the reference cell drawn strong, each number of the readout equal to its cell of cells.csv, and no sideways scroll of the page."""
+import csv, gzip, importlib.util, json, os, re, sys
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -93,7 +93,16 @@ STUDIES = {
                  chain=(('x', '5'), ('levy', 'N2'), ('situation', 'b'), ('end_gbp', '150000'), ('start_gbp', '10000000'))),
     'schedule': dict(name='Schedule authority', file='results/397c-schedule-authority/cells.csv', key='sch', lev=('situation', 'kind', 'target_M2', 'family', 'tau_0', 'tau_m', 'k_ln', 'end_gbp'), n=182, refs=2, where=('status', 'ok'),
                      chain=(('kind', 'matched'), ('situation', 'a'), ('family', 'logistic_ln'), ('end_gbp', '150000'), ('k_ln', '1'))),
+    'new': dict(name='New design', file='results/508c-new-design/export/cells.csv.gz', key='new', lev=('arm', 'sit', 'policy', 'fund_return', 'levy', 'variant', 'scenario', 'window', 'stress', 'lag', 'res_block', 'seed'), n=1301, refs=6, where=None,
+                axes=11, chain=(('arm', 'endpoint'), ('sit', 'a'), ('policy', 'fast-T2-band40-80'), ('variant', 'central'), ('stress', 'off'))),
 }
+
+
+def study_rows(path):
+    if not path.endswith('.gz'):
+        return db.read_csv(path)
+    with gzip.open(os.path.join(db.ROOT, path), 'rt', newline='', encoding='utf-8') as fh:
+        return list(csv.DictReader(fh))
 
 
 def explorer():
@@ -107,9 +116,9 @@ def explorer():
                 pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
                 pg.on('pageerror', lambda e: errs.append(str(e)))
                 pg.goto('file://' + os.path.abspath(EXPLORER))
-                check(pg.eval_on_selector_all('#studies button', 'bs=>bs.map(b=>[b.dataset.s,b.disabled])') == [['grid', False], ['schedule', False]], f'explorer {dev} {scheme}: the study switch offers both studies, none disabled')
+                check(pg.eval_on_selector_all('#studies button', 'bs=>bs.map(b=>[b.dataset.s,b.disabled])') == [['grid', False], ['schedule', False], ['new', False]], f'explorer {dev} {scheme}: the study switch offers the three studies, none disabled')
                 for sid, st in STUDIES.items():
-                    all_rows = db.read_csv(st['file'])
+                    all_rows = study_rows(st['file'])
                     rows = [r for r in all_rows if not st['where'] or r[st['where'][0]] == st['where'][1]]
                     LEV = st['lev']
                     vals = {k: sorted({r[k] for r in rows}) for k in LEV}
@@ -123,9 +132,13 @@ def explorer():
                     check(pg.eval_on_selector_all('#tiers select', 'ss=>ss.map(s=>s.value)') == ['breach_pct'] * 3, f'{tag}: every outcome axis opens on any breach')
                     check(pg.eval_on_selector_all('#colorbtns button[aria-pressed=true]', 'bs=>bs.map(b=>b.textContent)') == ['no colour'], f'{tag}: no colour at the start')
                     check(pg.evaluate('document.querySelectorAll("#refs path").length') == st['refs'], f'{tag}: the reference cell is drawn strong ({st["refs"]} lines)')
-                    check(pg.eval_on_selector_all('#pc line.ax', 'ls=>ls.length') == len(st['lev']) - (1 if sid == 'grid' else 0) + 3, f'{tag}: one axis per lever and three outcome axes')
+                    check(pg.eval_on_selector_all('#pc line.ax', 'ls=>ls.length') == st.get('axes', len(st['lev']) - (1 if sid == 'grid' else 0) + 3), f'{tag}: one axis per lever and three outcome axes')
                     if sid == 'schedule':
                         check(len(all_rows) - len(rows) == 1 and 'did not converge' in pg.inner_text('#count'), f'{tag}: the one unconverged cell is named, not drawn')
+                    if sid == 'new':
+                        text = pg.inner_text('#note') + pg.text_content('#pc').lower()
+                        check('lower is better' in text and 'before lien fix' in text and pg.evaluate('document.querySelectorAll("#pc [data-prefix]").length') == 5, f'{tag}: the tiers read lower is better and every outcome axis is marked before the lien fix')
+                        check({'area', 'end-point'} <= set(pg.eval_on_selector_all('#levers button', 'bs=>bs.map(b=>b.textContent)')), f'{tag}: both assessment rules are offered')
                     # reachability: after each choice, a lever button is enabled exactly when some remaining computed cell carries its value
                     f = {}
                     for k, v in st['chain']:

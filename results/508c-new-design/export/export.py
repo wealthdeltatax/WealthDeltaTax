@@ -19,6 +19,9 @@ REFUSED = ('rows-core-first.csv',)
 KEY = ('arm508', 'cell', 'seed', 'paths')                      # a variant's cell name does not carry the arm
 NEEDED = KEY + ('variant', 'sit', 'x', 'R', 'nph')             # without these a row cannot be placed: the export stops
 ARMS = dict(control="508c control: the end-point rule without the new design's levers", area='508c new design, area assessment rule', endpoint='508c new design, end-point assessment rule')
+RULES = dict(area='area rule', endpoint='end-point rule', control='control')
+WITHIN_30 = ('combined_funding_met_pct_w1_20',)                # every other outcome reads years past 30
+LIEN_NOTE = "Figures past year 30 are from before 554c's lien fix, which may move them."
 LEVY = {'levy-coupled': 'coupled', 'levy-quarter': 'quarter'}  # every other variant runs the full levy
 
 
@@ -125,7 +128,8 @@ def build(rows_files, over_files=()):
     empty = [o['name'] for o in OUTCOMES if all(r[o['name']] == '' for r in rows)]
     partial = {o['name']: sum(r[o['name']] == '' for r in rows) for o in OUTCOMES if o['name'] not in empty and any(r[o['name']] == '' for r in rows)}
     man = dict(brief='508c', made_by='525c', rows=len(rows), columns=COLUMNS, axes=AXES, outcome_columns=[o['name'] for o in OUTCOMES if o['name'] not in empty],
-               flags={}, outcomes={o['name']: {k: o[k] for k in ('source', 'label', 'unit', 'better')} for o in OUTCOMES},
+               flags={}, outcomes={o['name']: dict({k: o[k] for k in ('source', 'label', 'unit', 'better')}, past_year_30=o['name'] not in WITHIN_30) for o in OUTCOMES},
+               merge_arms=dict(name='508c', lever='rule', label='assessment rule', values=RULES), lien_note=LIEN_NOTE, arms_note="The control is the end-point rule without the new design's levers.",
                not_filled=empty, partly_filled=partial, inputs_lacking=lacking, inputs=inputs, arms=ARMS,
                statement='Regions outside the grid are unknown, not failed. The grid is the cells listed here; a cell absent from the export was not run.')
     return rows, man

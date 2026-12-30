@@ -84,3 +84,12 @@ def test_same_input_same_bytes(tmp_path):
         assert (tmp_path / 'a' / f).read_bytes() == (tmp_path / 'b' / f).read_bytes(), f
     with gzip.open(tmp_path / 'a' / 'cells.csv.gz', 'rt', newline='') as fh:
         assert [r['seed'] for r in csv.DictReader(fh)] == ['1', '2']
+
+
+def test_the_committed_export_is_the_final_rows(tmp_path):
+    import importlib.util
+    from pathlib import Path
+    d = Path(__file__).resolve().parents[3] / 'results' / '508c-new-design'
+    spec = importlib.util.spec_from_file_location('export525', d / 'export' / 'export.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    m.write(*m.build([d / f'rows-{b}.csv' for b in ('core', 'central', 'tails')]), tmp_path)
+    for f in ('cells.csv.gz', 'manifest.json'): assert (tmp_path / f).read_bytes() == (d / 'export' / f).read_bytes(), f
