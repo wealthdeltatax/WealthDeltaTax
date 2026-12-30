@@ -1,0 +1,59 @@
+{
+ "spec": {
+  "tau_0": 0.04,
+  "tau_m": 0.9,
+  "k_ln": 1.0,
+  "ratio": 0.5
+ },
+ "T": 100,
+ "households": 1000,
+ "market": [
+  40,
+  100
+ ],
+ "seed": 550,
+ "arms": [
+  [
+   "zero",
+   0.0,
+   "the representative"
+  ],
+  [
+   "persistent",
+   3.0,
+   "I-W2a: P10 to P90 of the fixed effect 7.7 points, as a normal SD"
+  ],
+  [
+   "persistent",
+   5.5,
+   "I-W1d: SD of the persistent component"
+  ],
+  [
+   "persistent",
+   7.0,
+   "I-W1a high: P10 to P90 gap of average return 18 points, as a normal SD"
+  ],
+  [
+   "dynasty",
+   5.5,
+   "I-W1d, the heir keeping the whole draw: an upper bound, not a source"
+  ],
+  [
+   "yearly",
+   4.0,
+   "no source: sweep"
+  ],
+  [
+   "yearly",
+   8.0,
+   "no source: sweep"
+  ],
+  [
+   "yearly",
+   12.0,
+   "no source: sweep"
+  ]
+ ],
+ "child": 0.13,
+ "w_min_m": 0.15
+}
