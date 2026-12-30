@@ -1,8 +1,8 @@
 # 531: Split the runner and the waterfall so lever briefs stop colliding
 
-- **Status:** hold; built on `code/531-split-runner`, checks green; merges after 508c
+- **Status:** done; PR 358 merged and retired 2026-12-30
 - **Agent:** 3
-- **Needs:** ~508c
+- **Needs:** none
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-27

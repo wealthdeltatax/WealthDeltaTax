@@ -30,7 +30,7 @@ from model_v3.core import base as bs, burden as bd, returns as rt, revenue as rv
 NAME = 'burden'
 IDS = ('O2d', 'O2b', 'O2c', 'O4b', 'OL1', 'OH1b2', 'DH1c', 'O5', 'O6', 'O8', 'OH1b', 'OH1c')
 COMPARATORS, REFORMS, STATIC_PATHS, STATIC_RATIO = ('zucman', 'uk_minimum', 'union', 'green', 'once'), ('property', 'gains'), 1000, 0.5
-HORIZONS = ('transition', 'short', 'long')
+HORIZONS = bd.HORIZONS
 BANDS = ('overall', 'D4_5', 'D6_7', 'D8_9', 'D10')
 
 

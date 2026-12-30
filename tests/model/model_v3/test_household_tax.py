@@ -260,6 +260,21 @@ def test_a_restart_with_the_verified_tranche_keeps_i1_over_the_following_years()
     assert (book.R['Cv']['f'] > 0).any() and book.check()['units'] < 1e-12
 
 
+def test_a_restart_does_not_turn_worthless_verified_units_into_value():
+    """508c: a wiped line can hold many Cv units (1e28 in the run; 1024 here, so the identity stays exact) at a price of about 0. Restoring the price must keep their value (about nothing), not revalue them and offset the sum on A to D."""
+    st = {**ST, 'pos': {**ST['pos'], 'pension': ST['pos']['pension'] * 1e-3}}
+    tot, h = sum(st['pos'].values()), arm.HouseholdHook(st, GAIN, 0.0157)
+    book = K.Book(14, {'A': 0.5 * tot, 'B': 0.25 * tot, 'C': 0.08 * tot, 'D': 0.17 * tot}, has_cv=True)
+    K.step_year(book, RATE, 1.0, np.zeros(14), 0.0, lam_C=0.3, hook=h, t=1)
+    for x in book.R.values():
+        x.update({k: x[k] * 0.0 for k in ('V', 'dd', 'Wp', 'ppu')})
+    cv = book.R['Cv']
+    cv['V'], cv['sold'], cv['f'] = cv['V'] + 1e-50, cv['sold'] + cv['f'] - 1024.0, cv['f'] * 0.0 + 1024.0
+    h._restart(book, np.ones(14, bool))
+    values = [x['f'] * x['V'] for x in book.R.values()]
+    assert max(np.abs(v).max() for v in values) < 10.0 and np.abs(sum(values) - 1.0).max() < 1e-9 and book.check()['units'] < 1e-12
+
+
 def test_the_i1_check_accepts_the_kernel_caps_residual_and_rejects_a_larger_one():
     """138c: a gap of up to 1e-7 (the cap's own tolerance, the lien's unit part on a line the floor holds at 0) passes; 1e-6 raises."""
     import pytest

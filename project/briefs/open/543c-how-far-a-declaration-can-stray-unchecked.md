@@ -1,6 +1,6 @@
 # 543: How far can a declaration stray before it is checked, and what is that worth?
 
-- **Status:** underway; agent 4 (author, 2026-12-28); S1c now; S2 after 508c and 534c are merged
+- **Status:** underway; agent 4 (author, 2026-12-28); S1d now; S2 after 508c and 534c are merged
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2
@@ -74,3 +74,21 @@ On `code/543c-declaration-envelope`. No change under `model/`. Rerun `ext.py` wi
 | other | 0.20, 0.35, 0.50 | unchanged |
 
 Correlation 0.3 central, with 0, 0.6 and a stress case of 0.8. The values are judgement from proxies, not measurements (`results/545r-valuer-error/report.md`): say so. The margin scales with sigma, so the honest entry call rate does not move with it.
+
+## S1d (author, 2026-12-29; ready now): the state's side
+On `code/543c-declaration-envelope`, central values of S1c. No change under `model/`. The published `gain` is the holder's and mixes tax with fees; report the state's result apart.
+1. **Fee rule** (`WDT.md` 4.7): the state pays a call's fee when the price is within the triggering margin of the declared value (|ln(price / declared)| at most m x sigma; m = 1 at entry, 2 later), else the owner. The holder's gains move with it: give them before and after.
+2. Per asset type, holder, ratio and path set, at present value: tax collected, refunds paid, **net tax** (the two apart, not only their difference), fees borne by the state, and the state's net position (net tax less those fees; an owner-paid fee is cost recovery and nets to nothing).
+3. Each against ratio 1 for the same holder, path by path and draw by draw: mean, 5th and 95th percentile, share of paths where the state gains. Positive means the state is better off.
+4. **Ratio 1 as well, in levels:** what the state gets from an honest holder who declares once against one who redeclares.
+5. At three discount rates: 4.74% (the fund's central return), 1.75% (the state's borrowing) and none. Ratios and draws stay the same.
+6. **Valuation work** is not priced. Report the number of valuations per asset for each case and the cost per valuation at which declaring once and redeclaring change places for the state.
+7. No system-wide total: these are single assets under chosen ratios, with no mix of behaviour.
+
+Lead the report with a short table at the holder's best ratio of S1c.
+
+## Wording (author, 2026-12-29)
+A held figure that has drifted from today's value is a misdeclaration, however honest when made. From the next stage, report calls on it as stale figures, apart from calls on a figure that was accurate when judged.
+
+## Added (guru, 2026-12-30)
+Baseline for runs: 508c's new arms plus 554c's two lien levers, once 554c is merged. Refunds do not yet reduce the pension lien in every case (`results/552c-rules-against-code/report.md`), which moves long-run receipts. If the author has not switched the defaults by then, set the levers in the driver.

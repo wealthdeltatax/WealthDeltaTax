@@ -144,7 +144,7 @@ class Book:
 
     def __init__(self, n, V0, alpha0=None, has_cv=False, b_mode='sale', c_cap='units', verify_down='allow',
                  r_def=0.0, inc_allow=0.0, d_timing='annual', d_resets='death', death_waiver='none', waiver_years=5, forced_lien=False, floor=False,
-                 lien_refunds=False, estate_refund=False, auctions=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None):
+                 lien_refunds=False, estate_refund=False, auctions=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None, lien_refunds_routes=False, auction_fall=False, units_in_base=False):
         if refund_units and b_mode == 'income':
             raise ValueError("refund_units is not built for b_mode 'income'")
         if unit_start not in ('entry', 'low') or not 0.0 <= unit_share <= 1.0:
@@ -165,6 +165,7 @@ class Book:
         self.floor_w, self.floor_now = None, None      # 500c: the threshold at the base year (the caller sets it when `floor` is on) and this year's
         self.estate_refund, self.auctions = bool(estate_refund), bool(auctions)   # 518c: levers estate_refund, route_d_auctions
         self.forcing, self.t = False, 0                # 500c: inside the death auction; the current year
+        self.lien_refunds_routes, self.auction_fall, self.units_in_base = bool(lien_refunds_routes), bool(auction_fall), bool(units_in_base)   # 534c
         base = [r for r in ROUTES[:4] if r in V0 and np.any(np.asarray(V0[r]) > 0.0)]
         if not base:
             raise ValueError('no route has a positive value')
@@ -215,7 +216,7 @@ class Book:
         self.asset_p = z() + 1.0                             # 510c: what a share received in tax is worth, moving with the path's return; the fund's unit price (507c) is not an asset's price
         self.price_given = False                             # 507c: the fund strikes the price (revenue.run_lines sets it each year); off, it moves with the path's return
         self.start, self.keep = None, z()                    # 499c: the floor's starting wealth (set at the first assessment) and what the fund keeps
-        self.u_issued, self.u_paid = z(), z()                # 499c: cumulative value of units passed to the holder and paid back as tax
+        self.u_issued, self.u_paid, self.u_short, self.unit_limit = z(), z(), z(), None      # 499c: cumulative value of units passed to the holder and paid back as tax; 508c: refused for want of units, and the walk's (book, value) -> share it has units for
         self.pg_lien = False               # 425c: the household arm's pension_gain_lien switch (set by the hook): assess hands the tax no route can carry to cap_cb
         self.cap_cb = None                 # household arm (133c): a callback (book, excess) that carries the tax a route cannot pay as a lien; None (the default) records it in unpaid_B
 
@@ -303,15 +304,25 @@ def _spend(book, val):
     book.E_cash, book.EC = book.E_cash - a, book.EC - e
 
 
-def _refund_units(book, rest):
-    """499c: refund `rest` (>= 0) in fund units at the price, within the cap and floor. No value moves."""
+def _refund_units(book, fl, r, rest):
+    """499c: refund `rest` (>= 0) in fund units at the price, within the cap and floor. No value moves. 508c (WDT 7.2, fixed supply): no more units than the state holds; the rest of the refund is cash."""
     val = np.minimum(rest, _room(book))
     book.lost_refund = book.lost_refund + (rest - val)
-    _spend(book, val)
     a = np.minimum(val, np.maximum(book.lien_room, 0.0))                           # 507c: a unit refund pays the lien first; no units for that part
-    book.lien_room, book.to_lien = book.lien_room - a, book.to_lien + a
-    book.U = book.U + _div(val - a, book.price)
-    book.u_issued, book.refunded = book.u_issued + (val - a), book.refunded + val
+    over = 0.0 * val if book.unit_limit is None else (val - a) * (1.0 - book.unit_limit(book, val - a))
+    _spend(book, val - over)
+    book.lien_room, book.to_lien, book.U = book.lien_room - a, book.to_lien + a, book.U + _div(val - a - over, book.price)
+    book.u_issued, book.refunded = book.u_issued + (val - a - over), book.refunded + (val - over)
+    if np.any(over > 0.0):
+        book.u_short = book.u_short + over; _pay_cash(book, fl, r, over)
+
+
+def _pay_cash(book, fl, r, want):
+    """The cash part of a refund beside units: within the cap and floor, no stake cap."""
+    cash = np.minimum(want, _room(book)); book.lost_refund = book.lost_refund + (want - cash)
+    _move(book, fl, r, -_div(cash, book.R[r]['V']))
+    _spend(book, cash)
+    _credit(book, fl, r, -cash)
 
 
 def _refund_cash(book, fl, r, rest):
@@ -320,12 +331,8 @@ def _refund_cash(book, fl, r, rest):
     if book.refund_units:                                                          # 499c: A and B split the refund, C and D take units; the cash part has no stake cap
         chooses = r in ('A', 'B') or (r == 'D' and book.d_timing == 'reset' and (book.forcing or book.d_resets == 'hard5'))    # 507c: D chooses after a hard reset or a death auction, units only after a soft reset
         share = np.where(book.price > 0.0, book.unit_share if chooses else 1.0, 0.0)          # 511c: no price (the fund's L is empty), no units: the refund is cash
-        cash, want = np.minimum(rest * (1.0 - share), _room(book)), rest * (1.0 - share)
-        book.lost_refund = book.lost_refund + (want - cash)
-        _move(book, fl, r, -_div(cash, x['V']))
-        _spend(book, cash)
-        _credit(book, fl, r, -cash)
-        _refund_units(book, rest * share)
+        _pay_cash(book, fl, r, rest * (1.0 - share))
+        _refund_units(book, fl, r, rest * share)
         return
     stake = x['s'] * x['V']
     if book.ledger is not None:                                                    # the ledger's value of the route's stake: the route's share of the state's units value (120c)
@@ -383,6 +390,15 @@ def shortfall_lines(book):
     return int(np.count_nonzero(book.unpaid_B > 0.0))
 
 
+def _liens_first(book, due):
+    """534c, WDT 5.1: a refund (`due` below 0) on any route reduces the Route B lien, then the forced Route D lien, before any route pays it. Not limited by the cap or floor: no money moves and nothing is added to the cap."""
+    back = np.maximum(-due, 0.0)
+    a = np.minimum(back, book.LB)
+    b = np.minimum(back - a, book.LD)
+    book.LB, book.LD = book.LB - a, book.LD - b
+    return due + a + b
+
+
 def _route_tax(book, fl, r, Lr):
     """Settle route r's share Lr of the year's tax (+) or refund (-)."""
     x = book.R[r]
@@ -426,7 +442,7 @@ def _route_tax(book, fl, r, Lr):
             _share_receipt(book, val)
         if book.refund_units:                                  # 499c: the shares are not returned
             if np.all(book.price > 0.0):
-                _refund_units(book, Ln)
+                _refund_units(book, fl, r, Ln)
             else:
                 _refund_cash(book, fl, r, Ln)                  # 511c: lines with no price take cash, the rest units
             return
@@ -529,6 +545,8 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
     if np.any(fb):
         w = {r: np.where(fb, np.maximum(Wn[r], 0.0), w[r]) for r in book.routes}
         tot = sum(w.values())
+    if book.lien_refunds_routes:
+        due = _liens_first(book, due)
     fl = Flows(n, rate=rate, delta=delta, W_new=W_new, L=L)
     for r in book.routes:                           # ROUTES order: pooled E_cash / EC depend on it
         Lr = due * _div(w[r], tot)
@@ -603,6 +621,9 @@ def declare(book, alpha_C, alpha_D, lam_D=0.0, reset_D=False):
             x['bp'] = np.where(m, _arr(alpha_D, n) * x['V'], x['bp'])
             if book.auctions:                              # 518c: the auctioned share of the holding is re-priced, up only
                 x['bp'] = x['bp'] + lam_D * np.maximum(x['V'] - x['bp'], 0.0)
+            if book.auction_fall:                          # 534c, WDT 4.7: a lower bid moves the basis down; the fall leaves the last record too, so it is not refunded
+                fall = lam_D * np.maximum(x['bp'] - x['V'], 0.0)
+                x['bp'], x['Wp'] = x['bp'] - fall, x['Wp'] - x['f'] * fall
             book.t_reset = np.where(m, book.t, book.t_reset)
             x['dd'] = x['bp'].copy()
             return D_excl
@@ -613,7 +634,10 @@ def declare(book, alpha_C, alpha_D, lam_D=0.0, reset_D=False):
         dd_act = x['V'].copy() if reset_D else x['V'] * (1.0 + (aD - 1.0) * (1.0 - v_new))
         if book.auctions and not reset_D:                  # 518c: an auction never lowers a value
             high = aD > 1.0
-            dd_nr, dd_act = np.where(high, aD * x['V'], dd_nr), np.where(high, aD * x['V'], dd_act)
+            if book.auction_fall:                          # 534c: the bid is taken, and the fall leaves the last record
+                x['Wp'] = x['Wp'] + np.where(high, x['f'] * (dd_act - dd_nr), 0.0)
+            else:
+                dd_nr, dd_act = np.where(high, aD * x['V'], dd_nr), np.where(high, aD * x['V'], dd_act)
         x['dd'] = dd_act
         D_excl = x['f'] * (dd_act - dd_nr)
         book.vD = v_new
@@ -775,7 +799,7 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
         ops.append(('verify', verify_C(book, lam_C)))
     Wn = book.declared()
     Wp = {r: book.R[r]['Wp'].copy() for r in book.routes}
-    if book.verify_down == 'reset' and 'D' in book.R:
+    if book.verify_down == 'reset' and 'D' in book.R and not book.auction_fall:
         m = (D_excl < 0.0) & (Wn['D'] < Wp['D'])
         Wp['D'] = np.where(m, Wp['D'] + np.maximum(D_excl, Wn['D'] - Wp['D']), Wp['D'])
     fl = assess(book, rate_fn, idx if thr is None else thr, Wn, Wp)
@@ -809,7 +833,8 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
     ops = []
     n = book.n
     _set_floor(book, thr)
-    if book.forced_lien:
+    first = book.lien_refunds_routes                                               # 534c, WDT 5.1: the death's refund reduces the forced lien before it is collected
+    if book.forced_lien and not first:
         ops.append(('death_forced', settle_forced(book)))
     if death_verify and 'Cv' in book.R:
         ops.append(('verify_death', verify_C(book, 1.0)))
@@ -832,6 +857,9 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
         ops.append(('tax_death', assess(book, rate_fn, thr, Wn2, Wp2)))
         book.forcing = False
         rebase(book)
+    if book.forced_lien and first:
+        ops.append(('death_forced', settle_forced(book)))
+    if 'D' in book.R:
         ops.append(('death_D', settle_D(book)))
     ops.append(('death_B', settle_B(book)))
     book.uo = {'C': np.zeros(n), 'Cv': np.zeros(n)}

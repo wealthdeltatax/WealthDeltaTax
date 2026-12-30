@@ -47,6 +47,7 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: `read-reusable.yml` runs `sha256sum art/*`, which fails when the artifact holds a folder (run 52291550969; artifacts of 540c-speedups hold an after folder).
 - Cost: three failed reads and a one-off compare workflow. Suggest: hash files with `find art -type f`, and let `decode_read.py` take a relative path.
 
+- 2026-12-29, code, 543c: the study template does not say that `study-reusable.yml` runs the driver with `python -I`, so a driver written to `PYTHONPATH=model` fails on its first run (run 52388834660). The driver must add `model/` to `sys.path` itself.
 ### 2026-12-29 · 545r · research
 - Instruction: agent-research.md, "Present the scope template and wait for confirmation before a coverage scan".
 - Happened: brief 545r in Automated mode fixes the scope and has one stage; no template was put to the author.

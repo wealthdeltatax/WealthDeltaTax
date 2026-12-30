@@ -1,8 +1,8 @@
 # 539: What the council's target does by reading the other paths
 
-- **Status:** ready; agent 2 (author, 2026-12-28); S2 when 508c is merged
+- **Status:** ready; agent 2; S1 now, S2 when 508c is merged
 - **Agent:** 2
-- **Needs:** 508c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-28
@@ -44,3 +44,6 @@ Merge `main` with 508c first. The "as now" arm expects merged cells to reproduce
 
 - S2 runs cells at 1,000 paths on three seeds: it waits its turn in the run order (`project/STATUS.md`).
 - No model change. If 534c has merged by then, the "as now" arm runs with its levers off, so it still compares with the rerun.
+
+## Added (guru, 2026-12-30)
+Baseline for runs: 508c's new arms plus 554c's two lien levers, once 554c is merged. Refunds do not yet reduce the pension lien in every case (`results/552c-rules-against-code/report.md`), which moves long-run receipts. If the author has not switched the defaults by then, set the levers in the driver.

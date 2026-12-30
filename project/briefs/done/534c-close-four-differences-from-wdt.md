@@ -1,8 +1,8 @@
 # 534: Close four differences between the model and WDT.md
 
-- **Status:** hold; built on `code/534-close-differences`, checks green; merges after 531c
+- **Status:** done; PR 358 merged and retired 2026-12-30
 - **Agent:** 3
-- **Needs:** ~531c, ~508c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-27
@@ -55,3 +55,9 @@ None.
 - Run 508c's declaration cells (ratios 0.5, 1, 2; hazards 5% and 20%) on new-endpoint as well as new-area, on the same seeds and paths, so only the assessment rule differs.
 - Report, under each rule: the tax an upward correction adds, the basis moved down with no refund (item 3), and receipts, for honest and misdeclaring holders.
 - A correction is taxed as the change from the declared basis (`WDT.md` 4.7), not re-rated. Say what a low declaration followed by a correction saves under end-point by splitting the rise.
+
+## Fix before merge (guru, from 548c, 2026-12-29)
+`results/548c-build-review/report.md`, 534c:
+2. With `units_in_base on`, a lien left unpaid must not leave the floor's write-off record while the holder still has units.
+3. At death, liens are reduced by the refund before they are collected (`WDT.md` 5.1), the forced Route D lien included.
+A test for each. Finding 1 (author, 2026-12-29): no change to `auction_fall`. Its random hazard calls any fall, however small, so report its cost as a worst case; 543c S2 brings the three-body check.

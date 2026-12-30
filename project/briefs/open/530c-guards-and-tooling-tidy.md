@@ -2,7 +2,7 @@
 
 - **Status:** hold; part 1 merged (PR 351); the rest after 534c is merged
 - **Agent:** 5
-- **Needs:** ~531c, ~534c
+- **Needs:** none
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-27

@@ -2,7 +2,7 @@
 import numpy as np
 
 from model_v3.core import kernel as K
-from model_v3.runner import arm
+from model_v3.runner import arm, booking
 
 POS = dict(property=np.array([0.04]), net_financial=np.array([0.01]), physical=np.array([0.0]), pension=np.array([5.0]))
 ST = dict(pos=POS, income=np.array([0.0]), sav=np.array([0.0]), acc=np.array([0.0]))
@@ -43,3 +43,81 @@ def test_the_lien_accrues_at_r_def_and_the_ledger_ties():
     assert np.isclose(h.PL[0], ex * 1.1, atol=1e-9) and np.isclose(h.lien()['accr'][0], 0.1 * ex, atol=1e-9)
     h.settle(book)
     assert np.isclose(h.set_p[0], ex * 1.1, atol=1e-9) and h.PL[0] == 0
+
+
+def test_a_dead_lines_written_off_lien_leaves_no_room_for_a_unit_refund():
+    """508c: `pre` writes off the lien of a line with no units; a unit refund later in the year must not pay it again."""
+    h, book = arm.HouseholdHook(ST, GAIN, 0.0), K.Book(1, {'A': np.array([0.05])}, refund_units=True)
+    book.lien_refunds = True
+    h._start(book)
+    h.q = {k: (v if k == 'pension' else 0.0 * v) for k, v in h.q.items()}
+    h.q['net_financial'] = np.array([0.01])                                       # classes of 0.01 against a lien of 0.01 netted from the units: no units left
+    h.reconcile = lambda b: None                                                  # the lien is planted below, with nothing to pay it from
+    h.PL = np.array([0.01])
+    h.pre(book, 1, np.zeros(1))
+    assert h.PL[0] == 0.0 and h.wo[0] == 0.01 and book.lien_room[0] == 0.0
+
+
+def lien_on(floor, owed, pension=5.0, cash=0.01):
+    """A line with `cash` in units and classes and a pension, carrying a lien `owed` netted from the kernel's pension, under a threshold of `floor` (None: no floor)."""
+    h, book = arm.HouseholdHook(ST, GAIN, 0.0), K.Book(1, {'A': np.array([0.05])}, floor=floor is not None)
+    h._start(book)
+    book.floor_now = None if floor is None else np.array([floor])
+    h.q = {**h.q, 'property': np.array([0.0]), 'net_financial': np.array([cash]), 'pension': np.array([pension])}
+    h._scale(book, cash / book.family_true())
+    h.PL, h.PK, book.pen, book.penp = np.array([owed]), np.array([owed]), np.array([pension - owed]), np.array([pension - owed])
+    h.set_c, h.wo, h.capped = 0.0, 0.0, 0.0
+    return h, book
+
+
+def test_508c_the_lien_is_capped_at_what_leaves_net_worth_at_the_threshold_and_the_rest_is_written_off():
+    h, book = lien_on(0.15, 100.0)
+    booking.cap_lien(h, book)
+    h._check(book)
+    assert np.isclose(h.PL[0], 5.01 - 0.15) and np.isclose(book.family_true()[0] + book.pen[0], 0.15) and np.isclose(h.wo[0], 100.0 - 4.86)
+    assert np.isclose(book.written_off[0], h.wo[0]) and h.set_c[0] == 0.0 and np.isclose(book.penp[0], book.pen[0])      # the write-off is no gain
+
+
+def test_508c_a_line_already_below_the_threshold_has_its_whole_lien_written_off():
+    h, book = lien_on(10.0, 3.0)
+    booking.cap_lien(h, book)
+    h._check(book)
+    assert h.PL[0] == 0.0 and np.isclose(book.pen[0], 5.0) and h.wo[0] == 3.0
+
+
+def test_508c_a_lien_within_the_cap_and_a_book_without_the_floor_are_left_as_they_were():
+    for floor in (0.15, None):
+        h, book = lien_on(floor, 2.0 if floor else 100.0)
+        before = (h.PL.copy(), book.pen.copy(), book.family_true().copy())
+        booking.cap_lien(h, book)
+        assert all(np.array_equal(a, b) for a, b in zip(before, (h.PL, book.pen, book.family_true())))
+
+
+def test_508c_route_b_and_forced_route_d_liens_are_capped_after_the_pension_lien_and_the_write_off_is_no_gain():
+    h, book = lien_on(0.15, 2.0)                                                 # 5.01 of net assets: 4.86 above the threshold
+    book.LB, book.LBp, book.LD, book.LDp = (np.array([x]) for x in (3.0, 3.0, 4.0, 4.0))
+    booking.cap_lien(h, book)
+    h._check(book)
+    assert h.PL[0] == 0.0 and book.LB[0] == 3.0 and np.isclose(book.LD[0], 1.86) and np.isclose(book.LDp[0], 1.86)
+    assert np.isclose(book.written_off[0], 2.0 + 2.14) and np.isclose(K.net_worth(book)[0], 0.15)
+
+
+def test_508c_cash_redeemed_into_a_line_with_next_to_no_family_value_stays_as_units():
+    h, book = lien_on(None, 0.0)
+    h._scale(book, 4e-6 / book.family_true())
+    h.q = {**h.q, 'net_financial': np.array([4e-6]), 'pension': np.array([0.0])}
+    book.U, book.price, book.u_redeemed = np.array([10.0]), np.array([1000.0]), np.array([10000.0])
+    V = book.R['A']['V'].copy()
+    assert h.redeem(book, np.array([10000.0]))[0] == 0.0
+    assert book.U[0] == 20.0 and book.u_redeemed[0] == 0.0 and np.array_equal(book.R['A']['V'], V)
+
+
+def test_508c_a_lien_written_off_or_paid_leaves_no_more_room_for_a_unit_refund_than_is_still_owed():
+    h, book = lien_on(0.15, 100.0)
+    book.lien_refunds, book.refund_units, book.lien_room = True, True, np.array([100.0])
+    booking.cap_lien(h, book)
+    assert np.isclose(book.lien_room[0], h.PL[0])
+    book.to_lien = np.array([1.0])                                                  # a unit refund's payment, not yet taken off
+    book.lien_room = book.lien_room - book.to_lien
+    h._unit_lien(book)
+    assert np.isclose(book.lien_room[0], h.PL[0]) and book.lien_room[0] <= h.PL[0] + 1e-12
