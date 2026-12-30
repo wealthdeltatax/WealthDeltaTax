@@ -32,3 +32,10 @@ The hand cases; `standard-checks` on the pull request.
 
 ## Out of scope
 Recommending the rule; checks and auctions (543c).
+
+## Added (guru, 2026-12-30): checks, and entry against later declarations
+The author chooses the assessment rule by the pressure on declarations, so the timing gain is wanted with the checks a holder would face.
+
+- **Checks, both rules.** Run each strategy with and without the ruled checks (`project/WDT.md` 4.7), as 543c's driver (`report-ext.md`): 1 sigma on the opening or entry figure, 2 sigma later, the chance of a look rising with age, a held figure judged against today's value, the cost as ruled. Without checks is the bound; with checks is the central answer. This replaces "checks and auctions" under Out of scope.
+- **Where the low figure sits.** 508c's cells declare one ratio at entry and for life, heirs included, so they cannot say which part gains (OpenAI note OA-20261230-02, on `origin/inbox/openai`). Run apart: low or high at entry only, then honest; honest at entry, then low or high; both. Report the first 30 years and the whole horizon, tax and refunds, discounted and not.
+- Say how a paper fall from an honest entry figure to a low one is treated (basis, refund cap, floor), from the code, and flag any difference from `WDT.md` 5.
