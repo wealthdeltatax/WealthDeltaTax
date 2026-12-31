@@ -2,7 +2,7 @@
 
 - **Status:** hold; starts once 554c's default switch, 557c and 559c are merged
 - **Agent:** 5
-- **Needs:** ~554c, ~557c, ~559c
+- **Needs:** ~554c, ~559c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-31
