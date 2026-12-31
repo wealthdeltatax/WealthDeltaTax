@@ -68,3 +68,23 @@ jobs:
           sudo apt-get install -y --no-install-recommends poppler-utils
           pip install -r requirements.txt
       - run: python -m pytest tests/model/model_v3 -q -n 4 -m "not converge and not split" --ignore=tests/model/model_v3/test_smoke.py -p no:cacheprovider
+      - name: Lever smoke, every entry, on the new defaults
+        if: always()
+        run: |
+          python -I - <<'PY'
+          import subprocess, sys
+          from concurrent.futures import ThreadPoolExecutor
+          sys.path.insert(0, 'model/tools')
+          import lever_smoke as ls
+          call = "import sys; sys.path.insert(0, 'model'); from model_v3 import run; run.main(sys.argv[1:])"
+          def one(x):
+              i, e = x
+              return e, subprocess.run([sys.executable, '-I', '-c', call, '--size', 'rough', '--paths', '2', '--out', f'smoke-out/{i}', *e['args']], capture_output=True, text=True)
+          with ThreadPoolExecutor(4) as pool:
+              done = list(pool.map(one, enumerate(ls.load())))
+          bad = [(e, r) for e, r in done if r.returncode]
+          for e, r in bad:
+              print('FAILED', e['brief'], e['name'], '|', (r.stderr.strip().splitlines() or ['no output'])[-1])
+          print(f'{len(done)} entries, {len(bad)} failed')
+          sys.exit(bool(bad))
+          PY
