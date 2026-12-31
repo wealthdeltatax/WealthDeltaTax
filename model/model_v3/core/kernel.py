@@ -836,17 +836,12 @@ def settle_D(book, in_kind_declared=False):
     x = book.R['D']
     price = x['dd'] if in_kind_declared else x['V']
     due = _floored(book, book.A_D)
-    units = np.minimum(_div(due, price), x['f'])
-    units = np.where(book.A_D > 0.0, units, 0.0)
-    val = _move(book, fl, 'D', units)
+    units = np.where(book.A_D > 0.0, np.minimum(_div(due, price), x['f']), 0.0)
     cred = units * price
-    book.E_cash = book.E_cash + val
-    short = np.where(book.A_D > 0.0, due - cred, 0.0)
-    if book.cap_cb is not None:                                 # 559c, WDT 3.10, 4.9: what the units cannot cover is carried as a lien, as any route's excess is (_cap); it was left uncollected beside a full pension
-        over = np.where(short > 1e-9, short, 0.0)
-        book.cap_cb(book, over)
-        short = short - over
-    book.unpaid_D = book.unpaid_D + short
+    book.E_cash = book.E_cash + _move(book, fl, 'D', units)
+    over = np.where((book.cap_cb is not None) & (due - cred > 1e-9), due - cred, 0.0)     # 559c, WDT 3.10, 4.9: what the units cannot cover is a lien, as a route's excess is (_cap)
+    if np.any(over): book.cap_cb(book, over)
+    book.unpaid_D = book.unpaid_D + np.where(book.A_D > 0.0, due - cred - over, 0.0)
     book.A_D = np.zeros(book.n)
     _credit(book, fl, 'D', cred)
     return fl
