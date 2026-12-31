@@ -32,5 +32,5 @@ Only read 1 is in the recommended cells. Held constant, it leaves no other depen
 
 ## For S2
 - 13 runner-hours (*est.*: 333 cell-seeds at 488c's 141 s), 48 jobs, after 508c's runs.
-- The brief's criterion that `now` reproduces the merged cells is not yet tested: 488c ran on an earlier commit. S2 compares every shared column with 488c's rows first.
+- **`now` reproduces the stored cells: met** (run 52943605513, commit 5e9c95da; `reproduce.py`; 2 scenarios x 3 seeds of 1,000 paths). Against 508c's control rows all 358 shared columns are equal, cost columns left out. Against 488c's rows 37 differ: 36 funding columns (M1, M1c and their `_own` forms; 497c's change to the short reserve, as 508c's report found) and one payment percentile by 0.000003. So S2 compares with 508c.
 - Which way to recommend waits for the figures. Both `own` and `fixed` are things a council could see; `now` is not. `own` rests on three years of one path, so expect p to reach its 1% floor often: S2 should report how often.
