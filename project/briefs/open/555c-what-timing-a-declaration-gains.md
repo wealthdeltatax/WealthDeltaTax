@@ -1,6 +1,6 @@
 # 555: What a holder gains by timing a declaration, area against end-point
 
-- **Status:** ready; starts when 508c is merged
+- **Status:** underway; agent 6
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2

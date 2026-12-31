@@ -1,6 +1,6 @@
 # 539: What the council's target does by reading the other paths
 
-- **Status:** ready; agent 2; S1 now, S2 when 508c is merged
+- **Status:** ready; agent 2; S1 now; S2 once 554c's default switch is merged
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2

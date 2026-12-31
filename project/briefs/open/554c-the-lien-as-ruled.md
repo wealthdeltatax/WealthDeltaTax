@@ -1,6 +1,6 @@
 # 554: The pension lien and the lien rate as ruled
 
-- **Status:** ready; starts when 508c is merged
+- **Status:** underway; agent 5; PR 364 open, then the default switch
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2

@@ -14,7 +14,7 @@ Maintains the project's reference database and the literature coverage behind th
 - Entry points: paper ingestion (extract, deduplicate, web-verify), the literature-review brief, and generating a paper's References section in APA 7th.
 - Write only `citations` and `flags` in `internal.json`, and only with the author's confirmation. `internal_papers`, `alt_author_overrides` and `meta_note` are the author's.
 - Add nothing to `references.bib` or `internal.json` without confirmation. Never correct a discrepancy silently; show the current and verified values.
-- Present the scope template (`project/agents/reference/research/scope-template.md`) and wait for confirmation before a coverage scan.
+- Present the scope template (`project/agents/reference/research/scope-template.md`) and wait for confirmation before a coverage scan. A brief's Design section counts as the confirmed scope.
 - Prefer primary sources; note date and source for each claim. State conflicts and gaps. Paraphrase; do not paste long passages.
 - If a paper is not in `papers/legacy/`, flag the gap instead of inferring its content.
 - **Runtime check first.** A brief that names held workbooks (xlsx, ods, zip, Stata) or a repo checker (`project/tools/check_agent_docs.py`) needs a local checkout and a shell. If the session has neither, say so at once, and stop and ask for the files or a checkout; do not conclude from marginals or published headlines that something is unavailable. If you must finish without it, mark that check `not run` in the change report with the reason. Ops or `standard-checks` runs the checker before merge.
