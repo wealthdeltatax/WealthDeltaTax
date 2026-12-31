@@ -198,7 +198,7 @@
   "route_b_payment": "sale",
   "route_b_payment_note": "Brief 500c, runner/switches.py (`settlement`), core/kernel.py. Household arm only. sale (default): Route B pays by selling units. lien: the Route B bill is deferred as a lien at the lien rate.",
   "route_b_to_d_share": 0,
-  "route_b_to_d_share_note": "Brief 536c, runner/switches.py (`settlement`), core/kernel.py (`move_b_to_d`). Household arm only; needs route_d_timing reset. 0 (default, off): no move. A share of the Route B holding that moves to Route D each year, declaring the previous record (model-specs/route-moves.md 1.3). An input, not a prediction. The death grace period is not restarted by the move.",
+  "route_b_to_d_share_note": "Brief 536c, runner/switches.py (`settlement`), core/kernel.py (`move_b_to_d`). Household arm only; needs route_d_timing reset. 0 (default, off): no move. A share of the Route B holding that moves to Route D each year, declaring the previous record (model-specs/route-moves.md 1.3). An input, not a prediction. Brief 557c: the move is a soft reset, so the part moved (not the line's older holding) starts the death grace period: under death_waiver any it keeps its record at death for waiver_years. Under hard it does not (the move is not a hard reset).",
   "route_d_auctions": "off",
   "route_d_auctions_note": "Brief 518c, runner/switches.py (`settlement`), core/kernel.py (`declare`). Household arm only. off (default): no auction acts under route_d_timing reset, and under annual the hazard I-D14b moves a value either way. on: it re-prices that share of each holding upwards only, under either timing (WDT.md 4.7).",
   "route_d_resets": "death",
