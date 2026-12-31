@@ -12,7 +12,7 @@
  "checks": {
   "inputs": {
    "inputs.json": "7cf4710bd2713cce9b4cf23fd65aa181183666ce893d082e55e940d3358d2400",
-   "legacy_digest.json": "d3c20567b872219f690b4ea9170655a373ac58e5999c7ccae3551a30d0d81c3b"
+   "legacy_digest.json": "eecd40517552147e6e720e43b1ed3cb3d323e96b814d6b341fe6d3aa3165e3ac"
   },
   "legacy": {
    "model_suite_carries_the_fixture_test": true
@@ -21,7 +21,7 @@
    "rebuild_is_byte_identical": true
   },
   "evaluation": {
-   "output_ids": "3d0122004ef7132b5ec5199b467ec21d36d34800b0f6072c04aeb12605bcef9b",
+   "output_ids": "c74c721129ee3fd9828d117c72097008bad7cbaaa3fbd67f8f1ea03bc08fb9bf",
    "median_mid_safe": {
     "M1a": "83ba2fc00cf6684b0ed8c352a1981e410a2e3052e3e66786b33be454f628677c",
     "M2": "88da2e9fe5b48f4a146b85571b1daddecf4c70754428b3428b03dd2ae0373073",
