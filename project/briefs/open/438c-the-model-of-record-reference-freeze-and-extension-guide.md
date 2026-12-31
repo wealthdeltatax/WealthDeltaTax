@@ -2,7 +2,7 @@
 
 - **Status:** hold; agent 6 (author, 2026-12-28); last: after 530c and 531c; to be reworked first
 - **Agent:** 6
-- **Needs:** 508c, ~534c, ~531c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17
@@ -75,3 +75,6 @@ The freeze waits for the council-design confirmation run (488c; run 12, 461c, wa
 ## After 508c's rerun (guru with the author, 2026-12-28)
 
 Rework before release: reference cells are pinned on the code with 508c's fixes and 534c's; fold in the yearly lien cap and the two-worker sizing (540c).
+
+## Added (guru, 2026-12-31): what the finished briefs change
+- At the rework: `model-specs/limitations.md` is out of date (it predates the behaviour levers and the new design). Add 550c's and 552c's limits and the pins re-set by 554c's default switch.

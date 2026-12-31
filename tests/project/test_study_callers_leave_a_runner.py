@@ -40,6 +40,7 @@ OLD = set("""
 511c-units-fixes.yml
 537c-walk-cost.yml
 540c-speedups.yml
+549c-inflation.yml
 cost-of-stopping.yml
 council-search.yml
 coupled-retirement.yml

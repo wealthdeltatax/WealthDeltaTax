@@ -33,4 +33,4 @@ def needs_all(path, results_read):
     """True for a changed path that can alter any run: the model and data outside levers.json and the smoke folder, the output manifest, the workflow, a loaded results file."""
     if path == LEVERS or path.startswith(SMOKE):
         return False
-    return path.startswith(('model/', 'data/')) or path in ('model-specs/outputs.yml', '.github/workflows/model-checks.yml') or results_read(path)
+    return path.startswith(('model/', 'data/')) or path in ('model-specs/outputs.yml', '.github/workflows/model-checks.yml', 'requirements.txt') or results_read(path)

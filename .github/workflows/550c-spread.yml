@@ -1,0 +1,25 @@
+# 550c: differences within a group. One study run per brief; a push starts it only with [run] in the head commit message.
+name: 550c spread study
+run-name: ${{ inputs.by || 'code' }} 550c spread study
+on:
+  push:
+    branches: ['code/550*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-550c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') }}
+  cancel-in-progress: false
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 550c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/550c-spread/run.py --workers {nproc} --out out
+      tables: results/550c-spread/tables.py out
+      out_dir: out
+      artifact: 550c-results
+      print: cells.csv meta.json
+      print_max_kb: 1500

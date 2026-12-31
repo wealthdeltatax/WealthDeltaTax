@@ -1,7 +1,7 @@
 # 508: The new design, rerun in full
 
-- **Status:** underway; agent 6 (author, 2026-12-28); first core run done (991 of 999); the diagnosis run passed all eight failed cells; next: fix into the model, merge `main`, full rerun
-- **Agent:** 6
+- **Status:** done; PR 358 merged and retired 2026-12-30
+- **Agent:** 5
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none

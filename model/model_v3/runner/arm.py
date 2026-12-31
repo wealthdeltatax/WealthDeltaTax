@@ -13,7 +13,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from model_v3.core import household as hh, pension_lien as pl
-from model_v3.runner import flow_switches as fsw, line_anchor as la, line_growth as lg, switches as sw
+from model_v3.runner import booking, flow_switches as fsw, line_anchor as la, line_growth as lg, switches as sw
 
 CLASSES = ('property', 'net_financial', 'physical', 'pension')
 WITHHELD = {}                                                                                       # outputs that read the legacy c and have no base on the account: none since 126c (M3, M12, M13, M15 and M9 are on it)
@@ -108,6 +108,8 @@ class HouseholdHook:
         self.rs = [0.0] * 5                                                                       # 362c (ledger N12), counted only: rescales that fired (|f - 1| > 1e-9) after a settlement, line-years run, sum of |f - 1| over those, then the same two at a phase's opening
         self.household = c is None                                                                # revenue.run_lines settles the horizon, reconciles it in the last year and keeps the ledger (120c)
 
+    _check, big = booking.check, 0.0                                                                  # I1 (booking.py); `big`: the year's largest amount by line (508c)
+
     def _gn(self, g):
         """The year's class gains: the scenario rates; with `mu` (128c) net financial and pension add the path's deviation g - mu (loading 1), so the mean return is the scenario rate. Property and physical stay fixed."""
         if self.mu is None:
@@ -143,7 +145,7 @@ class HouseholdHook:
         self.rs[i], self.rs[j] = self.rs[i] + (d > 1e-9).sum(), self.rs[j] + d[d > 1e-9].sum()
 
     def pre(self, book, t, g):
-        self.rs[1] += book.n
+        self.rs[1], self.big, self.capped = self.rs[1] + book.n, 0.0, 0.0
         self._start(book) if book is not self.book else self.reconcile(book)                       # value a reset moved after the last post is paid from the classes first (a death's, in the year)
         inc, N0, defl = self.inc * (1.0 + self.gr) ** (t - 1), self._n(self.q), dict(cpi=0.0, hfce=0.0)
         if self.c is not None:
@@ -159,13 +161,12 @@ class HouseholdHook:
         self.q1, self.acct = self._year(self.q, inc, self.sav, self.acc, gn)
         PL0, PK0, self.PL, self.PK = self.PL, self.PK, pl.accrue(self.PL, book.r_def), pl.accrue(self.PK, book.r_def)    # the lien accrues at the kernel's deferral rate (132c); U = PL - PK is the part netted from the units
         self.PG = pl.accrue(self.PG, book.r_def)                                                   # 433c: the gross-arm part accrues with PK (zero under net)
-        if book.lien_refunds and book.refund_units:                                                # 507c: what a unit refund may pay off this year
-            book.lien_room = np.maximum(self.PL, 0.0) + 0.0 * book.lien_room
         self.nw0, self.T, self.unpaid, self.new, self.accr, self.set_c, self.set_p = sum(self.q[k] for k in CLASSES) - PL0, 0.0, 0 * PL0, 0.0, self.PL - PL0, 0.0, 0.0
         N1, N0, self.ex = self._n(self.q1), N0 - (PL0 - PK0), 0 * PL0
-        dead = np.abs(N0) <= 1e-7                                                                  # the class floor (127c): a line whose units are all 0 cannot carry any flow (units grow multiplicatively), so it stays at 0; a line with negative wealth keeps its units. 241c: 'all 0' is within the cap's own tolerance (1e-7, as _check): a cap leaves dust of 1e-12 to 1e-7, whose noise the year's saving reinflates (1e8 fold) or whose sign it cannot cross
+        dead = booking.empty(N0, PL0, PK0)                                                                   # the class floor (127c): a line whose units are all 0 cannot carry any flow (units grow multiplicatively), so it stays at 0; a line with negative wealth keeps its units. 241c: 'all 0' is within the cap's own tolerance (1e-7, as _check): a cap leaves dust of 1e-12 to 1e-7, whose noise the year's saving reinflates (1e8 fold) or whose sign it cannot cross
         self.wo = np.where(dead, self.PL - self.PK, 0.0)                                                      # a lien on a line with no units left is written off: the ledger reports it (132c)
         N1, self.PL = N1 - (self.PL - self.PK), self.PL - self.wo
+        if book.lien_refunds and book.refund_units: book.lien_room = np.maximum(self.PL, 0.0) + 0.0 * book.lien_room  # 507c: what a unit refund may pay off this year, after the dead lines' write-off (508c: set before it, a later refund paid a lien that was gone)
         back = self._restart(book, dead & (N1 > 1e-12))                                              # 137c: a dead line whose year's saving is positive restarts from it (units = saving / price), so the floor does not fire
         self.fl = np.where(dead & ~back, -N1, 0.0)                                                  # what the floor added (+) or removed (-) in the year; an alarm, never tuned away
         for k in CLASSES[:3]:
@@ -183,8 +184,10 @@ class HouseholdHook:
         bad = want & (sum(x['V'] for x in rt.values()) <= 0.0)
         for r, x in rt.items():
             x['V'] = np.where(bad, self.mix[r], x['V'])
-        p, kept = sum(x['V'] for x in rt.values()), 0.0 if cv is None else cv['f'] * np.where(bad, rt['C']['V'], cv['V'])      # Cv's units (the verified tranche of C) keep their value
-        cv is None or cv.update(V=np.where(bad, rt['C']['V'], cv['V']))
+        if cv is not None:                                                                           # 508c: where the prices are restored, Cv's units are restated at the new price to what they were worth; repriced as they stood, up to 1e28 units at a price of about 0 became value, offset by negative units on A to D
+            f = np.where(bad, cv['f'] * cv['V'] / np.where(bad, rt['C']['V'], 1.0), cv['f'])
+            cv.update(V=np.where(bad, rt['C']['V'], cv['V']), f=f, sold=cv['sold'] + (cv['f'] - f))
+        p, kept = sum(x['V'] for x in rt.values()), 0.0 if cv is None else cv['f'] * cv['V']         # Cv's units (the verified tranche of C) keep their value
         for x in rt.values():
             u = np.where(want, (1.0 - kept) / np.where(want, p, 1.0) - x['f'], 0.0)
             tg = (1.0 - kept) / np.where(want, p, 1.0)
@@ -208,6 +211,7 @@ class HouseholdHook:
         if np.any(a):                                                                              # 500c lien_refunds: a refund reduces the pension lien before it reaches the classes
             T = T + a
         q1, _, un = hh.apply_payment(q, T, w)
+        booking.moved(self, q, T)
         self.T, self.new = self.T + T - un, self.new + un
         self.PL = pl.add(self.PL, un)                                                              # the kernel took the whole tax from the line's units (net of the lien): what the classes cannot pay is carried as a lien on the pension (132c)
         for k in CLASSES[:3]:
@@ -222,6 +226,7 @@ class HouseholdHook:
         k2 = np.maximum(a - (self.PL - self.PK), 0.0)
         self.PL, self.PK, self.set_c = self.PL - a, self.PK - k2, self.set_c + a
         self.PG = np.minimum(self.PG, self.PK)
+        if book.lien_refunds and book.refund_units: book.lien_room = np.minimum(book.lien_room, np.maximum(self.PL - book.to_lien, 0.0))   # 508c: a lien paid in cash or written off leaves that much less for a later unit refund to pay
         moved = (k2 > 0) | (a > 0) if no_cash else k2 > 0                                       # 507c no_cash: no money reached the classes, so the route units rise with every pound of lien taken off
         if np.any(moved):
             book.pen, book.penp = book.pen + k2, book.penp + k2
@@ -258,12 +263,6 @@ class HouseholdHook:
             return
         self.PL, self.PK, self.new, self.ex, book.pen = self.PL + ex, self.PK + ex, self.new + ex, self.ex + ex, book.pen - ex
 
-    def _check(self, book):
-        N = self._n(self.q) - (0.0 if self.c is not None else self.PL - self.PK)                  # the family value is net of the lien's unit part
-        mag = sum((np.abs(x['f']) * np.abs(x['V']) for x in getattr(book, 'R', {}).values()), 0.0)                         # 449c: the book's value is a sum of units times prices; a line wiped near zero can hold units of 1e8 to 1e13 that cancel to its pounds, and the sum then carries their rounding (about 1e-14 of the units' value: 29 pounds on a line of 500 at a flat rate of 0.38 with the lien). The check allows that, nothing more; a line with units of the size of its value (every line at the base) keeps 1e-7
-        if np.any(np.abs(book.family_true() - N) > np.maximum(np.maximum(1e-7, 1e-12 * mag), 1e-9 * np.maximum(np.abs(N), sum(np.abs(v) for v in self.q.values())))) or (self.c is None and np.any(np.abs(book.pen - (self.q['pension'] - (self.PK - self.PG))) > np.maximum(np.maximum(1e-12, 1e-12 * np.abs(self.PK)), 1e-9 * np.abs(self.q['pension'])))):   # 295c: relative at a large balance (a rounding of 1.8e-12 on 7,814 stopped year 199)
-            raise ValueError("I1 fails: the book's family value is not the class total, or its pension is not the pension balance")
-
     def reconcile(self, book):
         """Value the kernel moved outside `post` (a death's tax, settlements, the heir's tax; the horizon's: call it after settle_terminal) is paid from the classes, in the year's account. Pension passes to the heir unchanged."""
         if self.c is not None:
@@ -284,9 +283,9 @@ class HouseholdHook:
         self._check(book)
 
     def redeem(self, book, val):
-        """507c: redeemed units' cash `val` joins the household's net financial balance; the route units are rescaled to it, so it is no gain. A line with no family value keeps its units' cash out of the walk (put back as units)."""
+        """507c: redeemed units' cash `val` joins the household's net financial balance; the route units are rescaled to it, so it is no gain. A line with no family value, or one under 1e-9 of the cash (508c: it cannot be told from 0, and rescaling to it multiplies its prices without limit), keeps its units' cash out of the walk (put back as units)."""
         fam = book.family_true()
-        ok = fam > 0
+        ok = fam > 1e-9 * np.abs(val)
         back = np.where(ok, 0.0, val)
         book.U, book.u_redeemed = book.U + back / np.where(book.price > 0.0, book.price, 1.0), book.u_redeemed - back
         val = val - back
@@ -304,10 +303,13 @@ class HouseholdHook:
         q3, due, own, L = {k: self.q[k] for k in CLASSES[:3]}, np.broadcast_to(self.PL, book.n) > 0, np.broadcast_to(self.PL != 0, book.n), len(self.st['income'])      # own: below, by path (279c)
         cut = 0.0
         if book.floor and book.floor_now is not None:                                              # 500c: the lien is collected only down to the threshold; the rest is written off
-            room = np.maximum(sum(q3.values()) + self.q['pension'] - book.LB - book.LD - book.floor_now, 0.0)
+            units = book.U * book.price if book.units_in_base else 0.0                              # 534c, WDT 7.6
+            room = np.maximum(sum(q3.values()) + self.q['pension'] + units - book.LB - book.LD - book.floor_now, 0.0)
             cut = np.maximum(self.PL - room, 0.0)
             book.written_off = book.written_off + cut
         q1, pen1, paid, d, rest = pl.settle(q3, self.PL - cut, self.q['pension'], getattr(self, 'keep', 0.0))
+        if book.units_in_base and book.floor and book.floor_now is not None:                        # 534c (548c): the room counted units, which settlement does not collect from: what stays unpaid is the floor's write-off too
+            book.written_off = book.written_off + np.where(units > 0.0, rest, 0.0)
         rest = rest + cut
         self.set_c, self.set_p = self.set_c + (self.PL - rest - d), self.set_p + d
         self.wo, self.PK, self.PG = self.wo + rest, 0.0 * rest, 0.0 * rest                                              # limited recourse (138c): the state collects up to the pension; what it cannot cover is written off in the ledger (a labelled cost), not left as unpaid_B
@@ -327,6 +329,7 @@ class HouseholdHook:
             raise ValueError('the legacy rule on classes moves no value to the state: the rate must be zero')
         self.q = self.q1 if self.c is not None else self._pay(self.q1, T)
         self._unit_lien(book)
+        booking.cap_lien(self, book)
         self._check(book)
 
     def account(self):
@@ -334,7 +337,7 @@ class HouseholdHook:
         q0, dnw = self.q1, sum(self.q[k] for k in CLASSES) - self.PL - self.nw0
         fin, nonpen = q0['net_financial'], sum(q0[k] for k in CLASSES[:3])
         return dict(dNW=dnw, S=self.acct['S'], CG=self.acct['CG'], T_WDT=self.T, unpaid=self.unpaid, pay_over_fin=np.where(self.T == 0, 0.0, hh._ratio(self.T, fin)), pay_over_nonpension=np.where(self.T == 0, 0.0, hh._ratio(self.T, nonpen)),
-                    residual=dnw - (self.acct['S'] + self.acct['CG'] - self.T + self.fl - self.new - self.accr), floor=self.fl, PL=self.PL, lien_new=self.new, settled_classes=self.set_c, settled_pension=self.set_p)
+                    residual=dnw - (self.acct['S'] + self.acct['CG'] - self.T + self.fl - self.new - self.accr + self.capped), floor=self.fl, PL=self.PL, lien_new=self.new, settled_classes=self.set_c, settled_pension=self.set_p)
 
     def system(self, kind, rate, G, payer):
         """A comparator tax on the account (126c, M13): terminal wealth (pension included) and the lifetime tax, both (L,), of the lines over G years under `kind` ('none'; 'stock_wealth_tax' on the opening net worth, pension included;

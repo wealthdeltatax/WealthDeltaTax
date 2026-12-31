@@ -1,5 +1,15 @@
 parameter,tier,move_pp,measure,read,cheapest_run
+levers.auction_fall,unranked,,"534c: a model completion (WDT.md 4.7, 5.1, 7.6), off by default; not evidenced",,"534c: the rerun of the affected 508c cells runs it on; that would rank it (the author decides)"
 levers.estate_refund,unranked,,"518c: a model completion, off by default for byte-neutrality; 508c runs it on; not evidenced",,"518c: the 508c runs would rank it (the author decides)"
+levers.inflation_tax,unranked,,"549c: a sensitivity, 0 (off) by default, a council decision; not evidenced",,"549c: the runs at 2% and 4% would rank it"
+levers.lien_refunds_routes,unranked,,"534c: a model completion (WDT.md 4.7, 5.1, 7.6), off by default; not evidenced",,"534c: the rerun of the affected 508c cells runs it on; that would rank it (the author decides)"
+levers.route_b_to_d_share,unranked,,"536c: a behaviour input, 0 (off) by default; not evidenced",,"536c: a study of the route moves would rank it (the author decides)"
+levers.route_d_sale_share,unranked,,"536c: a behaviour input, 0 (off) by default; not evidenced",,"536c: a study of the route moves would rank it (the author decides)"
+levers.unit_bill_premium,unranked,,"514c: a candidate rule or study arm, off by default; not evidenced",,"514c: the take-up study (S2) would rank it (the author decides)"
+levers.unit_dividend,unranked,,"514c: a candidate rule or study arm, off by default; not evidenced",,"514c: the take-up study (S2) would rank it (the author decides)"
+levers.unit_price_rule,unranked,,"514c: a candidate rule or study arm, off by default; not evidenced",,"514c: the take-up study (S2) would rank it (the author decides)"
+levers.unit_redemption_cap,unranked,,"514c: a candidate rule or study arm, off by default; not evidenced",,"514c: the take-up study (S2) would rank it (the author decides)"
+levers.units_in_base,unranked,,"534c: a model completion (WDT.md 4.7, 5.1, 7.6), off by default; not evidenced",,"534c: the rerun of the affected 508c cells runs it on; that would rank it (the author decides)"
 levers.fund_cap_gdp,ranked,large,"political failure, a: 100% with the cap on (any multiple from 1) against 16.5% at the reference with it off; the six done in 2 years (349c, 361c; different bases, so no single pp is quoted)","results/207c-fund-cap/report.md; run 8 levers.csv ""Fund cap""",
 levers.effect_spend_elast,ranked,-39.1,"S1 0.5 (spending response): political failure a 50.3 to 11.2%, nine never 19.5 to 1.2%, six median unchanged; b 25.7 to 0.0%. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran",results/311c-effects-stage-one/report.md (per-lever table),
 levers.effect_base_pts,ranked,-24.0,"B1 2.0: political failure a 50.3 to 26.3%, six median 40 to 34, nine never 19.5 to 0.0%. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran",results/311c-effects-stage-one/report.md,
