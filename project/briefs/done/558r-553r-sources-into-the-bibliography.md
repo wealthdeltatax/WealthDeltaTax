@@ -1,6 +1,6 @@
 # 558: 553r's auction sources into the bibliography
 
-- **Status:** ready; agent 6, after 555c
+- **Status:** done; PR 368 merged and retired 2026-12-31
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1
