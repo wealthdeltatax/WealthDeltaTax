@@ -1,0 +1,68 @@
+# 554c, the default switch (brief 554, author 2026-12-31): re-capture the tripwire baseline and the legacy digest, the headline figures before and after, and the model suite. A push starts it only with [r554d] in the head commit message. Retire with the brief.
+name: 554c default switch
+run-name: ${{ inputs.by || 'code' }} 554c default switch
+on:
+  push:
+    branches: ['code/554*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+permissions:
+  contents: read
+env:
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'
+jobs:
+  capture:
+    name: capture pins and before/after
+    if: contains(github.event.head_commit.message, '[r554d]') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with: {python-version: '${{ env.PYTHON_VERSION }}'}
+      - run: |
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          pip install -r requirements.txt
+      - name: Before and after at quick size (before = main's levers.json)
+        run: |
+          run() { python -I -c "import sys; sys.path.insert(0, 'model'); from model_v3 import run; run.main(sys.argv[1:])" --size quick --workers 4 --out "$1"; }
+          cp model/model_v3/levers.json /tmp/new.json
+          git show "$(git merge-base HEAD origin/main):model/model_v3/levers.json" > model/model_v3/levers.json
+          run before
+          cp /tmp/new.json model/model_v3/levers.json
+          run after
+          python -I results/554c-lien-as-ruled/headlines.py before/outputs.json after/outputs.json > headlines.md
+      - name: Re-capture the pins
+        run: |
+          git status --short
+          python -I project/tools/move_tripwire.py --baseline
+          python tests/model/model_v3/test_legacy_digest.py --capture
+          python -I project/tools/move_tripwire.py --baseline    # the baseline holds the new fixture's hash
+      - name: Print the files (project/tools/decode_read.py reads them)
+        if: always()
+        run: |
+          for f in headlines.md project/tools/move-tripwire-baseline.json tests/model/model_v3/fixtures/legacy_digest.json; do
+            [ -f "$f" ] || continue
+            echo "=====FILE-BEGIN $(basename $f) ====="
+            gzip -9 -n -c "$f" | base64 -w 200
+            echo "=====FILE-END $(basename $f) ====="
+            sha256sum "$f"
+          done
+  suite:
+    name: model suite on the new defaults
+    if: contains(github.event.head_commit.message, '[r554d]') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with: {python-version: '${{ env.PYTHON_VERSION }}'}
+      - run: |
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          pip install -r requirements.txt
+      - run: python -m pytest tests/model/model_v3 -q -n 4 -m "not converge and not split" --ignore=tests/model/model_v3/test_smoke.py -p no:cacheprovider
