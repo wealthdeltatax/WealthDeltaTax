@@ -201,7 +201,7 @@ core/fund_design.py            250    200
 core/fund_levers.py            110      0
 core/fund_size.py               90     90
 core/household.py             120    150
-core/kernel.py                 1074   450
+core/kernel.py                 1077   450
 core/levy.py                    190    160
 core/pack.py                   360    300
 core/pension_lien.py            80     95
@@ -270,7 +270,7 @@ The block holds one row a file, sorted by file, and states no totals (407c): a s
 - Output layer (`out/`; `final_run.py` 260 and its tests 160 by 334c: the writer of the final run's files, arrays in and files out; `split.py` by 183c: the partial files of a split run and the checks before a merge)
 - `interface.py`, `run.py` and `overrides.py` (`run.py` by 183c: the unsplit run is plan, units and merge, one code path with the split run; `overrides.py` 25 and `test_overrides.py` 45 added by 302c for `--lever`)
 
-557c (a B to D move starts the grace period): `core/kernel.py` 1074; raised by the agent, the guru confirms.
+557c (a B to D move starts the grace period): `core/kernel.py` 1074; confirmed by the guru, and 1077 so that 554c fits beside it.
 
 549c (the lever `inflation_tax`): `core/kernel.py` 1045 (`deflate`) and `runner/switches.py` 280 (the reader); raised by the agent, the guru confirms.
 
