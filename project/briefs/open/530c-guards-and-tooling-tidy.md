@@ -1,8 +1,8 @@
 # 530: Guards and tooling tidy
 
-- **Status:** hold; agent 6 (author, 2026-12-27); after 508c is merged
-- **Agent:** 6
-- **Needs:** 508c
+- **Status:** ready; part 1 merged (PR 351); the rest may start (534c is merged)
+- **Agent:** 5
+- **Needs:** none
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-27
@@ -38,3 +38,18 @@ Anything not listed.
 
 ## Open questions
 None.
+
+## After 508c's rerun (guru with the author, 2026-12-28)
+
+Item 3 may be partly done: 508c added the yearly lien write-off to the account residual. Check what is left.
+
+## Released 2026-12-29: order and conflicts (author, with the guru)
+
+- Moved to agent 5. Two pull requests.
+- Now, from `main`: items 4, 5 and 6 (version pins, `results/INDEX.md`, the dashboard test). Do not edit 508c's workflow or a workflow of a run in progress; 508c's takes the shared pin file when it is merged.
+- After 534c is merged: items 1, 2, 3 and 7. They sit where 531c, 534c and 508c work (`runner/`, `core/kernel.py`), so building them sooner would collide.
+- No longer waits for 521c.
+
+## Added (guru, 2026-12-31): what the finished briefs change
+- 534c is merged, so items 1, 2, 3 and 7 may start. 554c (agent 5) and 557c (agent 3) also edit `core/kernel.py`: merge `main` first.
+- Item 8 (friction, 540c): `.github/workflows/read-reusable.yml` runs `sha256sum art/*`, which fails when the artifact holds a folder. Hash files with `find art -type f` and let `project/tools/decode_read.py` take a relative path.

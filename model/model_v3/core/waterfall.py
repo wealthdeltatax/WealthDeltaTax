@@ -25,12 +25,12 @@ from types import SimpleNamespace
 
 from model_v3.core.asset_base import return_size_setting   # 420c: the settings moved with their hooks; re-exported for the callers
 from model_v3.core.effects import paydown_setting
-from model_v3.core import architecture as ar, asset_base as ab, effects as eff, flow_rule as fr, fund_design as fd, fund_gap as fg, fund_size as fz, levy as lv, replacement as rp
+from model_v3.core.fund_levers import HANDLED, USES, attach, bound_setting, cap_setting, less_setting, regime, unit_setting  # noqa: F401  (531c: re-exported)
+from model_v3.core.year_hooks import ORDER, run_hooks, year_hooks  # noqa: F401  (531c)
+from model_v3.core import architecture as ar, flow_rule as fr, fund_design as fd
 
 EXTRA = dict(n=0.0, o=0.0, cap=True)      # n: years of (D + Delta) in L*; n = 0 is the plain 3 A comparator. o: running cost, basis points of fund assets a year (219c). cap: the cap binds.
 TOL = 1e-9
-USES = ('replace', 'rebate', 'replace_safe')   # 336c: the lever `cap_release`; 361c: replace_safe
-ORDER = ('couple', 'return_size', 'paydown', 'fund_size', 'fund_gap', 'fund_cap')   # 420c: the hooks' order, the model's: the first three open the year (levy, return, paydown), the last two release L above the cap (426c, 450c: the size rule or the gap rule sets the cap, then the cap releases); a new lever adds its line in `year_hooks` and here
 EVENTS = ('s_zero_after_refunds', 'l_backstop', 'l_tops_s', 's_below', 'l_below', 'refund_unpaid', 'cost_unpaid', 'political', 'gov_claim')
 
 
@@ -59,102 +59,15 @@ class NoHook:
         return np.full_like(self.z, np.inf)
 
 
-def cap_setting(levers):
-    """336c: the levers `fund_cap` ('off' or a multiple of L*, from 1) and `cap_release`; None when off, so a run and its record are as before.
-    391c: the lever `fund_cap_gdp` ('off' or a multiple g > 0 of GDP): L above g x GDP at the end of the year is released the same way (`gdp` True in the dict). Only one of the two forms may be on."""
-    c, u, g = levers.get('fund_cap', 'off'), levers.get('cap_release', 'replace'), levers.get('fund_cap_gdp', 'off')
-    if u not in USES or (c != 'off' and (isinstance(c, bool) or not isinstance(c, (int, float)) or not c >= 1)):
-        raise ValueError(f'fund_cap is off or a number from 1, cap_release one of {USES}: {c!r}, {u!r}')
-    if g != 'off' and (isinstance(g, bool) or not isinstance(g, (int, float)) or not g > 0):
-        raise ValueError(f'fund_cap_gdp is off or a multiple of GDP above 0: {g!r}')
-    if g != 'off' and c != 'off':
-        raise ValueError('fund_cap and fund_cap_gdp are two forms of one cap: set one of them')
-    z = fz.setting(levers)                                                            # 426c: fund_size_rule, a third form of the cap: the ceiling is the target T less S (core/fund_size.py)
-    q = fg.setting(levers)                                                            # 450c: fund_cap_gap, a fourth form: the ceiling is (1 + margin) F* less S (core/fund_gap.py)
-    if (z or q) and (g != 'off' or c != 'off' or (z and q)):
-        raise ValueError('fund_cap_gap, fund_size_rule, fund_cap and fund_cap_gdp are forms of one cap: set one of them')
-    return dict(multiple=1.0, use=u, gap=q) if q else dict(multiple=1.0, use=u, size=z) if z else dict(multiple=float(g), use=u, gdp=True) if g != 'off' else None if c == 'off' else dict(multiple=float(c), use=u)
-
-
-def unit_setting(levers):
-    """320c: the lever `reserve_unit_gdp` ('off' or a share g > 0 of GDP, percent): A = g / 100 x GDP, not the receipts' A. None when off, so a run and its record are as before."""
-    g = levers.get('reserve_unit_gdp', 'off')
-    if g != 'off' and (isinstance(g, bool) or not isinstance(g, (int, float)) or not g > 0):
-        raise ValueError(f'reserve_unit_gdp is off or a percent of GDP above 0: {g!r}')
-    return None if g == 'off' else float(g)
-
-
-def bound_setting(levers):
-    """349c: the lever `l_bound` ('off', 'a3' or a multiple g > 0 of GDP): the l A part of L* taken from A3 (the mean refund), or capped at g x GDP. None when off, so a run and its record are as before."""
-    b = levers.get('l_bound', 'off')
-    if b == 'a3':
-        return b
-    if b != 'off' and (isinstance(b, bool) or not isinstance(b, (int, float)) or not b > 0):
-        raise ValueError(f"l_bound is off, a3 or a multiple of GDP above 0: {b!r}")
-    return None if b == 'off' else float(b)
-
-
-def less_setting(levers):
-    """498c: the lever `l_target_less` ('off' or k > 0, in reserve units A): L* = max(L* - k A, 0). None when off, so a run and its record are as before."""
-    k = levers.get('l_target_less', 'off')
-    if k != 'off' and (isinstance(k, bool) or not isinstance(k, (int, float)) or not k > 0):
-        raise ValueError(f'l_target_less is off or a number of reserve units above 0: {k!r}')
-    return None if k == 'off' else float(k)
-
-
 def check(cfg):
     """(design, n, o, cap) with the defaults filled in; ValueError outside the options."""
     cfg = dict(cfg or {})
-    cfg.pop('feed', None)                                                             # 491c: a stepped walk's year, read by waterfall_fund
-    cfg.pop('gov', None)                                                              # 304c: the government's part of the running cost is read by waterfall_fund
-    cfg.pop('fund_cap', None)                                                         # 336c: cap_setting's dict (391c: and its GDP form), read by waterfall_fund
-    cfg.pop('flow_cap', None)                                                         # 396c: flow_rule.setting's dict, read by waterfall_fund
-    cfg.pop('l_bound', None)                                                          # 349c: bound_setting's value, read by waterfall_fund
-    cfg.pop('l_less', None)                                                           # 498c: less_setting's k, read by waterfall_fund
-    cfg.pop('return_size', None)                                                      # 401c: return_size_setting's dict, read by waterfall_fund
-    cfg.pop('units', None)                                                            # 507c: the units ledger (core/units.py), read by waterfall_fund
-    cfg.pop('s_return', None)                                                        # 495c: fund_switches.short_return's dict, read by waterfall_fund
-    cfg.pop('return_shift', None)                                                    # 480c: scenarios.shift_setting's fraction, read by waterfall_fund
-    cfg.pop('reserve_gdp', None)                                                      # 320c: unit_setting's share, read by waterfall_fund
-    cfg.pop('couple', None)                                                          # 411c: the coupled levy's arrays, read by waterfall_fund
-    cfg.pop('regime', None)                                                           # 339c: the promise regime (`regime`) is read by waterfall_fund
-    cfg.pop('paydown', None)                                                          # 410c: paydown_setting's dict, read by waterfall_fund
-    cfg.pop('arch', None)                                                             # 431c: architecture.setting's dict, read by waterfall_fund
+    for k in HANDLED:
+        cfg.pop(k, None)
     x = {k: cfg.pop(k, v) for k, v in EXTRA.items()}
     if x['n'] < 0 or x['o'] < 0:
         raise ValueError(f'waterfall n and o must not be negative: {x}')
     return fd.check(cfg), float(x['n']), float(x['o']), bool(x['cap'])
-
-
-def regime(levers):
-    """339c: the lever `promise_regime`. None for `rule` (default: today's rule, nothing changes). `backstop`: the government pays a refund the fund cannot (after S, then L) up to `promise_ceiling` (b, % of GDP a year, a number above 0 or "unlimited"), a claim on the fund repaid from the
-    surplus above S* + L*. `capped`: the year's refund claim is paid up to q (`promise_q`) times the year's levy receipts (`promise_cap_form` levy) or the share q of it (share, q at most 1); the rest is deferred (`promise_defer` true) or lost (false)."""
-    m = levers.get('promise_regime', 'rule')
-    b, q, form, defer = levers.get('promise_ceiling', 'unlimited'), levers.get('promise_q', 1.0), levers.get('promise_cap_form', 'levy'), levers.get('promise_defer', True)
-    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
-    if m not in ('rule', 'backstop', 'capped') or (m == 'backstop' and not (b == 'unlimited' or (num(b) and b > 0))) or (m == 'capped' and not (num(q) and q > 0 and form in ('levy', 'share') and isinstance(defer, bool) and not (form == 'share' and q > 1))):
-        raise ValueError(f'promise_regime is rule, backstop or capped; promise_ceiling a number above 0 or "unlimited"; promise_q above 0 (at most 1 for the share form); promise_cap_form levy or share; promise_defer true or false: {m!r} {b!r} {q!r} {form!r} {defer!r}')
-    return None if m == 'rule' else dict(mode=m, ceil=None if b == 'unlimited' else float(b)) if m == 'backstop' else dict(mode=m, q=float(q), form=form, defer=defer)
-
-
-def attach(kw, rg):
-    """339c: the `fund_switches.kw` arguments with the regime handed to the waterfall; `kw` itself when the regime is off."""
-    if rg is None:
-        return kw
-    if 'waterfall' not in kw:
-        raise ValueError('promise_regime backstop or capped needs the waterfall fund (--fund waterfall)')
-    return {**kw, 'waterfall': {**kw['waterfall'], 'regime': rg}}
-
-
-def year_hooks(cpl, own_A, d, lb, rsz, pdn, fcap, r, ref, gdp, T, P):
-    """420c: the lever hooks in ORDER, each `(t, y) -> dict` of what it changes in the year's state `y` (none for a lever that is off); `.at` is 'open' or 'release'."""
-    return [h for h in (lv.couple_hook(cpl, own_A, d, lb, fd.reserve_unit, P), ab.hook(rsz, r, gdp, T, P), eff.paydown_hook(pdn, gdp, T, P), fz.hook(fcap, r, ref, gdp, T, P), fg.hook(fcap, r, gdp, T, P), rp.cap_hook(fcap, T, P)) if h]
-
-
-def run_hooks(hooks, at, t, y):
-    for h in hooks:
-        if h.at == at:
-            vars(y).update(h(t, y))
 
 
 def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_share=0.0, unfilled_after=90, led=None, swap56=False, A=None, S0=0.0, L0=0.0):
@@ -239,7 +152,12 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     hooks = year_hooks(cpl, own_A, d, lb, rsz, pdn, fcap, r, ref, gdp, T, P)
     pol = getattr(hook, 'policy', None)                                                  # 481c: the council's priority rule (None: off)
     hooks = hooks + [pol.release_hook()] if pol and pol.share else hooks
+    infl = 1.0 + (cfg or {}).get('inflation', 0.0)                                       # 549c: refunds and redemptions still owed are fixed in cash
     for t in range(T):
+        if infl != 1.0:
+            U, Dq = U / infl, Dq / infl
+            if uc is not None:
+                uc.deferred = uc.deferred / infl
         if uc is not None:
             uc.strike(t, L, r[t])                                                        # assessment day: before the walk's year
         if feed:

@@ -46,3 +46,4 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: AGENTS.md Names (run name is brief number first) against `project/github/study-caller.yml.template` (`run-name` role first).
 - Happened: a workflow copied from the template gets the older order; 488c's has it too.
 - Cost: one edit; no run affected. Suggest: the template's `run-name` puts the brief first.
+(Triaged 2026-12-31: every earlier entry is in the archive; new entries go below.)

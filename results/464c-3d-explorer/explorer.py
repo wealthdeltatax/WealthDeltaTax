@@ -1,6 +1,6 @@
 """464c S2: the 3D explorer page, built from the 442c export (typed axes in manifest.json, cells.csv.gz).
 
-    python3 -I results/464c-3d-explorer/explorer.py [--export results/442c-run11/export] [--out results/464c-3d-explorer/explorer.html]
+    python3 -I results/464c-3d-explorer/explorer.py [--export DIR ...] [--out results/464c-3d-explorer/explorer.html]
 
 One self-contained page (vanilla JS and SVG, no library, no network, light and dark by the page's own tokens). The lever and outcome lists come from the
 manifest and the table's columns, so run 12's export loads with no code change. A point is a computed cell, its value on an outcome the mean of its seeds
@@ -32,6 +32,11 @@ def build_data(export):
     export = Path(export)
     manifest = json.loads((export / 'manifest.json').read_text())
     with gzip.open(export / 'cells.csv.gz', 'rt', newline='') as fh: rows = list(csv.DictReader(fh))
+    merge = manifest.get('merge_arms')
+    if merge:                                                                   # 525c: the arms are one view, told apart by a lever (both assessment rules on one plot)
+        manifest = dict(manifest, axes=manifest['axes'] + [{'name': merge['lever'], 'label': merge['label'], 'unit': '', 'kind': 'category'}], columns=manifest['columns'] + [merge['lever']])
+        context = '; '.join(merge['values'][k] for k in sorted(merge['values']))
+        rows = [dict(r, **{merge['lever']: merge['values'][r['arm']], 'arm': merge['name'], 'context': context}) for r in rows]
     levers = lever_defs(manifest); lnames = [l['name'] for l in levers]
     kinds = {l['name']: l['kind'] for l in levers}
     # group the rows by arm (the windows arms form one arm whose window_arm is a category lever) and by cell key
@@ -53,6 +58,13 @@ def build_data(export):
     head = set(manifest['outcome_columns']) | set(manifest.get('flags', {}))
     outcomes = [{'name': c, 'label': c.replace('_', ' '), 'unit': '%' if c.endswith('_pct') or '_pct_' in c else '', 'headline': c in head} for c in out_cols]
     outcomes.sort(key=lambda o: (not o['headline'], o['name']))
+    meta = manifest.get('outcomes', {}) if merge else {}
+    for o in outcomes:
+        m = meta.get(o['name'])
+        if m:
+            o.update(label=m['label'] + (' [lower is better]' if o['name'].startswith('tier') else ''), unit=m['unit'], mark='before lien fix' if m['past_year_30'] else '')
+    if merge and any(r[c] != '' and float(r[c]) >= 9999 for r in rows for c in ('six_p50', 'nine_p50') if c in r):
+        raise SystemExit('a median year is 9999 (never): it must not be drawn as a year')
     cells = []
     for a, by in drawn.items():
         for k, v in sorted(by.items()):
@@ -63,7 +75,11 @@ def build_data(export):
     ctx = {}
     for r in rows: ctx.setdefault(WINDOWS if r['window_arm'] else r['arm'], r['context'])
     arm_list = [{'name': a, 'label': ('arm ' + a if a != WINDOWS else 'windows arm') + ': ' + ctx[a], 'note': ''} for a in sorted(drawn, key=lambda a: (a == WINDOWS, a))]
-    return {'brief': manifest['brief'], 'levers': levers, 'outcomes': outcomes, 'arms': arm_list, 'cells': cells, 'notDrawn': not_drawn}
+    if merge:
+        arm_list = [{'name': a, 'label': 'area rule, end-point rule and control', 'note': ''} for a in sorted(drawn)]
+    extra = {'note': 'Both assessment rules are shown. ' + manifest['arms_note'] + ' ' + manifest['lien_note'],
+             'opening': {'axes': {'x': 'fund_return', 'y': 'sit', 'z': 'breach_any_year_pct', 'c': merge['lever']}, 'filters': {'variant': 'central', 'policy': 'fast-T2-band40-80'}}} if merge else {}
+    return {**extra, 'brief': manifest['brief'], 'levers': levers, 'outcomes': outcomes, 'arms': arm_list, 'cells': cells, 'notDrawn': not_drawn}
 
 
 PAGE = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The 3D explorer: the extent of the WDT</title><style>
@@ -80,7 +96,9 @@ select,button{font:inherit;font-size:13px;color:var(--fg);background:var(--bg);b
 table{border-collapse:collapse;font-size:12px;width:100%}th,td{border:1px solid var(--grid);padding:2px 5px;text-align:left}tr.pick{background:var(--hi)}.tw{overflow-x:auto;max-height:300px}
 </style></head><body>
 <h1>The 3D explorer: the extent of the WDT</h1>
-<p class="mut">Provisional data (run %RUN%). Every point is a computed cell; nothing is estimated between cells and no surface is drawn. Any three levers or outcomes go on x, y and z, and a fourth in colour; swap them with the buttons or the keys below. No outcome or level is marked as the one that counts: the page opens on pace, fund return and breach in any year as a starting view, and every axis, filter and scale is yours to change.</p>
+<p class="mut">Provisional data. Every point is a computed cell; nothing is estimated between cells and no surface is drawn. Any three levers or outcomes go on x, y and z, and a fourth in colour; swap them with the buttons or the keys below. No outcome or level is marked as the one that counts: each study opens on a starting view, and every axis, filter and scale is yours to change.</p>
+<div class="ctl" id="studyctl"><label>study <select id="study"></select></label></div>
+<p id="note"></p>
 <div class="ctl"><label>arm <select id="arm"></select></label> <span id="arminfo" class="mut"></span></div>
 <div class="ctl" id="axes"></div>
 <div class="ctl"><b>Swap</b> <button id="sw-xy">x with y</button><button id="sw-xz">x with z</button><button id="sw-yz">y with z</button><button id="reset">reset view</button></div>
@@ -99,22 +117,24 @@ table{border-collapse:collapse;font-size:12px;width:100%}th,td{border:1px solid 
 %PAGE%</script></body></html>'''
 
 
-def render(export):
-    d = build_data(export)
+def render(exports):
+    exports = [exports] if isinstance(exports, (str, Path)) else list(exports)
+    d = {'studies': [dict(build_data(e), label=Path(e).parent.name) for e in exports]}
     core = (HERE / 'explorer_core.js').read_text().replace("if (typeof module !== 'undefined')", "if (false)")
-    return (PAGE.replace('%RUN%', export.parent.name if False else Path(export).parent.name)
-            .replace('%DATA%', json.dumps(d, sort_keys=True, separators=(',', ':'), allow_nan=False).replace('</', '<\\/'))
+    return (PAGE.replace('%DATA%', json.dumps(d, sort_keys=True, separators=(',', ':'), allow_nan=False).replace('</', '<\\/'))
             .replace('%CORE%', core).replace('%PAGE%', (HERE / 'explorer_page.js').read_text()))
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--export', default=str(ROOT / 'results' / '442c-run11' / 'export'))
+    ap.add_argument('--export', action='append', help='repeatable; the first opens. Default: 442c and 508c')
     ap.add_argument('--out', default=str(HERE / 'explorer.html'))
     a = ap.parse_args()
-    Path(a.out).write_text(render(Path(a.export)))
-    d = build_data(a.export)
-    print(f'{len(d["cells"])} cells, {len(d["levers"])} levers, {len(d["outcomes"])} outcome columns, arms drawn: {[x["name"] for x in d["arms"]]}, not drawn: {[x["arm"] for x in d["notDrawn"]]} -> {a.out}')
+    exports = [Path(e) for e in a.export or (ROOT / 'results' / '442c-run11' / 'export', ROOT / 'results' / '508c-new-design' / 'export')]
+    Path(a.out).write_text(render(exports))
+    for e in exports:
+        d = build_data(e)
+        print(f'{len(d["cells"])} cells, {len(d["levers"])} levers, {len(d["outcomes"])} outcome columns, arms drawn: {[x["name"] for x in d["arms"]]}, not drawn: {[x["arm"] for x in d["notDrawn"]]} -> {a.out}')
 
 
 if __name__ == '__main__':

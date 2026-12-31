@@ -64,7 +64,7 @@ _REC = ('bal', 'new', 'accr', 'settled', 'wo', 'xnew')                          
 _CLASSES = ('property', 'net_financial', 'physical')                                  # the ledger's household classes (the safe asset is added in revenue()); the pension is not one
 
 
-_UNITS = ('unit_issued', 'unit_paid', 'unit_held', 'unit_redeemed')                                       # 499c: units passed to holders and paid back in the year, and held at its end (value, billions)
+_UNITS = ('unit_issued', 'unit_paid', 'unit_held', 'unit_redeemed', 'unit_dividend', 'unit_short')                       # 499c: units passed to holders and paid back in the year, and held at its end (value, billions)
 
 
 def _units(out, tt, agg, book, prev):
@@ -73,7 +73,9 @@ def _units(out, tt, agg, book, prev):
     out['unit_paid'][tt] += agg(book.u_paid - prev[1])
     out['unit_held'][tt] += agg(K.unit_value(book))
     out['unit_redeemed'][tt] += agg(book.u_redeemed - (prev[2] if len(prev) > 2 else 0))
-    return book.u_issued, book.u_paid, book.u_redeemed
+    out['unit_dividend'][tt] += agg(book.u_dividend - (prev[3] if len(prev) > 3 else 0))     # 514c
+    out['unit_short'][tt] += agg(book.u_short - (prev[4] if len(prev) > 4 else 0))
+    return book.u_issued, book.u_paid, book.u_redeemed, book.u_dividend, book.u_short
 
 
 def _value(fl, n):
@@ -107,6 +109,9 @@ def _put(full, sub, s, N, skip=()):
 def _putv(f, v, s, N, k):
     if isinstance(v, dict):
         return {j: _putv(f.get(j), x, s, N, j) for j, x in v.items()}
+    if isinstance(v, np.ndarray) and v.ndim == 2 and v.shape[0] == s.stop - s.start and np.shape(f) == (N,) + v.shape[1:]:
+        f[s] = v                                                                      # 540c: the share tranches, lines by years
+        return f
     if isinstance(v, np.ndarray) and v.shape != (s.stop - s.start,):
         return f                                                                      # not per line (never cut): unchanged
     if isinstance(v, np.ndarray):
@@ -196,14 +201,15 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
     wo = np.zeros(N)                                   # 500c: the floor's write-offs up to last year
     for t in range(1, T + 1):
         il = np.tile(np.repeat(idx[t - 1], L), V)
-        W0 = book.family_true() + book.pen
-        th = _threshold(il, W0, w, V, P, L, a1, asset) * TH.row(ph, t - 1, L, V)   # the threshold's factor: the index x the path's phase (298c; ones when fixed)
+        W0, u0 = book.family_true() + book.pen, K.unit_value(book)
+        Wi = W0 + u0 if book.units_in_base else W0          # 534c, WDT 7.6: units in the threshold's index and the refund claim
+        th = _threshold(il, Wi, w, V, P, L, a1, asset) * TH.row(ph, t - 1, L, V)   # the threshold's factor: the index x the path's phase (298c; ones when fixed)
         mu = None if mm is None else TH.row(mm, t - 1, L, V)                # 399c: the rate multiplier of the year (None: off)
         rf = _scaled(rate_fn, mu)
-        u0 = K.unit_value(book)                             # 519c: the payer and base records count the units held; the walk's own W0 does not
-        pay = W0 + u0 >= wmin * th
+        if win and book.inflation: win.dsum = win.dsum / (1.0 + book.inflation)    # 549c: the window's changes so far, in this year's money
+        pay = W0 + u0 >= wmin * th                          # 519c: the payer and base records count the units held; the walk's own W0 does not
         gr = np.tile(np.repeat(g[t - 1], L), V)
-        if claim_phi > 0: out['claim'][t - 1] += agg(K.refund_claim(book, rf, th, W0, claim_phi))
+        if claim_phi > 0: out['claim'][t - 1] += agg(K.refund_claim(book, rf, th, Wi, claim_phi))
         pt, xv, hv, lv, dv, ass = (np.zeros(N) for _ in range(6))
         for kind, fl in K.step_year(book, rf, il, gr, c, al, al, lam_C, lam_D, False, hook, t, th):
             if tap: tap.add(kind, fl)
@@ -342,7 +348,8 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         batch = {'1': True, '0': False}.get(os.environ.get('WDT_PHASE_BATCH'), P <= BATCH_PATHS)
     batch = batch and drive is None and not erosion                                    # 496c: the factor is per block, so the blocks walk one at a time
 
-    strike = {}                                                                          # 507c: year (0-based) -> the fund's unit price (P,); empty without fund_units
+    nominal = {'inflation': book_kw['inflation']} if book_kw.get('inflation') else {}    # 549c: the fund's cash-fixed claims erode too (revenue)
+    strike, free = {}, {}                                                                # 507c: year (0-based) -> the fund's unit price (P,) and the value of the units the state holds (508c); empty without fund_units
 
     def phase(i, hook, agg=agg, cnt=cnt):                                                 # one death phase, a year a step (491c)
         ph = int(np.ceil((i % n_phase + 1) * G / n_phase))
@@ -363,13 +370,15 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
             il = np.repeat(idx[t - 1], L)
             if strike:                                                                 # 507c: the fund's price of the year
                 book.price, book.price_given = np.repeat(strike[t - 1], L), True
-            W0 = book.family_true() + book.pen                                          # the assessed base: units plus the pension balance (zero in the legacy arm)
-            th = _threshold(il, W0, w, 1, P, L, a1, asset) * TH.row(ph_t, t - 1, L)
+                book.unit_limit = un.limit(out, t - 1, agg, units, free[t - 1], L)
+            W0, u0 = book.family_true() + book.pen, K.unit_value(book)                 # the assessed base: units plus the pension balance (zero in the legacy arm)
+            Wi = W0 + u0 if book.units_in_base else W0                                  # 534c
+            th = _threshold(il, Wi, w, 1, P, L, a1, asset) * TH.row(ph_t, t - 1, L)
             rf = _scaled(rate_fn, None if mm is None else TH.row(mm, t - 1, L))
-            u0 = K.unit_value(book)                                                     # 519c: the payer and base records count the units held; the walk's own W0 does not
-            pay = W0 + u0 >= wmin * th
+            pay = W0 + u0 >= wmin * th                                                  # 519c: the payer and base records count the units held; the walk's own W0 does not
             gr = np.repeat(g[t - 1], L)
-            if claim_phi > 0: out['claim'][t - 1] += agg((1.0 if f is None else f) * K.refund_claim(book, rf, th, W0, claim_phi))
+            if win and book.inflation: win.dsum = win.dsum / (1.0 + book.inflation)     # 549c
+            if claim_phi > 0: out['claim'][t - 1] += agg((1.0 if f is None else f) * K.refund_claim(book, rf, th, Wi, claim_phi))
             pt, xv, hv, lv, dv, ass = (np.zeros(n) for _ in range(6))
             for kind, fl in K.step_year(book, rf, il, gr, c, al, al, lam_C, lam_D, False, hook, t, th):
                 if tap: tap.add(kind, fl)
@@ -461,9 +470,9 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         hooks = [make() for _ in range(V)]
         gens, hook = [phase(i, h) for i, h in enumerate(hooks)], hooks[-1]               # the last phase's hook ends as the phase loop leaves the one hook
 
-        def advance(t, thr_row, mu_row, price_row=None):
+        def advance(t, thr_row, mu_row, price_row=None, room_row=None):
             if price_row is not None:
-                strike[t] = price_row
+                strike[t], free[t] = price_row, room_row
             if thr_row is not None:
                 ph_t[t] = thr_row
             if mu_row is not None:
@@ -471,11 +480,11 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
             for q in gens:
                 next(q)
         ledger = {'ledger': dict(rc={k: out['rc_' + k] for k in _CLASSES}, rec={k: out['pl_' + k] for k in _REC}, rk={})} if hh else {}      # the arrays the walk fills
-        drive({**out, 'gdp_index': yy, 'adults_k': A, **ledger}, advance)
+        drive({**out, 'gdp_index': yy, 'adults_k': A, **ledger, **nominal}, advance)
     if batch:
         _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, tap, has_cv, death_verify, book_kw, out, A, w, ph_t, claim_phi, mm, asset, bl, snap, once, window)
     led = dict(rc={k: out.pop('rc_' + k) for k in _CLASSES}, rec={k: out.pop('pl_' + k) for k in _REC}, rk=hook.class_paths(T, P)) if hh else None
-    return {**out, 'gdp_index': yy, 'adults_k': A, **({'ledger': led} if hh else {})}
+    return {**out, 'gdp_index': yy, 'adults_k': A, **({'ledger': led} if hh else {}), **nominal}
 
 
 def fund(net, E, r, ms=3.0, ml=3.0, a_window=5, safe=None, safe_share=0.0, unfilled_after=90, led=None):
@@ -622,7 +631,9 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
     if 'units' in wcfg:                                                                  # 507c: the fund's ledger of units
         if not step:
             raise ValueError('fund_units needs the stepped walk: the price of a year is struck before it is walked')
-        units = wcfg['units'] = un.Units(wcfg['units'], gdp0, run['unit_issued'], run['unit_paid'], run['unit_redeemed'])
+        units = wcfg['units'] = un.Units(wcfg['units'], gdp0, run['unit_issued'], run['unit_paid'], run['unit_redeemed'], run['unit_dividend'], run['unit_short'])
+    if run.get('inflation'):
+        wcfg['inflation'] = run['inflation']                                             # 549c
     if 'regime' in wcfg:
         wcfg['regime'] = dict(wcfg['regime'], levy=lev)                                  # 339c: the capped promise reads the year's levy receipts
     if rpl is not None:

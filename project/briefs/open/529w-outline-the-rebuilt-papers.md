@@ -1,6 +1,6 @@
 # 529: Outline the rebuilt papers and draft what the rerun cannot change
 
-- **Status:** ready; agent 5 (author, 2026-12-27); S1 and S2 on `write/529w-outline-rebuilt-papers`, S3 next
+- **Status:** author; S1 to S3 done on `write/529w-outline-rebuilt-papers`; the author reviews `papers/rebuilt/mech.md` and `corp.md`
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
@@ -40,3 +40,7 @@ Publishing, the site, the crosslink registry, results.
 
 ## Open questions
 The split between papers (S1).
+
+## Added (guru, 2026-12-31): what the finished briefs change
+- Ruled since S3: declaring high at entry accepted, with 543c's sizes (`WDT.md` 10.2); a keeper pays a negative price; a move to Route D starts the grace period.
+- State as limits: one household per group understates receipts in years 1 to 30 by 3 to 18% (550c); 508c's long-run figures predate 554c's lien fix, which barely moved the two central cases (tier 1 in situation a rose about 3 points).

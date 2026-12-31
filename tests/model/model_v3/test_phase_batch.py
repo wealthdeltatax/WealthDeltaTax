@@ -26,12 +26,12 @@ def same(a, b, path=''):
         assert a.shape == b.shape and a.tobytes() == b.tobytes(), path
 
 
-def walk(batch, years, G, n_phase, P, mu):
+def walk(batch, years, G, n_phase, P, mu, **book):
     g = np.random.default_rng(7).normal(0.0474, 0.03, (years, P))
     gg = np.full((years, P), 0.0157)
     h = arm.HouseholdHook(ST, GAIN, 0.0157, mu=mu)
     tap = bd.Tap(BASE, gg, 14, P, n_phase=n_phase)
-    out = rv.run_lines(BASE, RATE, g, gg, 0.0, G=G, n_phase=n_phase, hook=h, tap=tap, batch=batch)
+    out = rv.run_lines(BASE, RATE, g, gg, 0.0, G=G, n_phase=n_phase, hook=h, tap=tap, batch=batch, **book)
     return out, tap.flows(), h
 
 
@@ -46,6 +46,23 @@ def test_the_batched_walk_is_bit_identical_to_the_phase_loop(years, G, n_phase, 
     n = 14 * P
     same({k: np.zeros(n) + v for k, v in ha.lien().items()}, {k: np.zeros(n) + v for k, v in hb.lien().items()})     # (a scalar where no phase needed a lien, an array where one did: the same numbers)
     assert a['death_D'].sum() > 0 or years < G
+
+
+@pytest.mark.parametrize('sale', [None, 3])
+def test_batched_equals_the_phase_loop_under_the_lower_cap(sale):
+    """540c: the share tranches (lines by years) are written back after a death or the horizon."""
+    book = dict(refund_units=True, unit_share=1.0, cap_shares='lower', share_sale=sale)
+    (a, fa, _), (b, fb, _) = (walk(batch, 40, 12, 5, 3, 0.0474, **book) for batch in (False, True))
+    same(a, b)
+    same(fa, fb)
+
+
+def test_batched_equals_the_phase_loop_with_route_moves_under_the_lower_cap():
+    """546c: 536c's moves and sales also change the share tranches."""
+    book = dict(refund_units=True, unit_share=1.0, cap_shares='lower', share_sale=3, d_timing='reset', b_to_d=0.1, d_sale=0.1)
+    (a, fa, _), (b, fb, _) = (walk(batch, 40, 12, 5, 3, 0.0474, **book) for batch in (False, True))
+    same(a, b)
+    same(fa, fb)
 
 
 def test_the_switch_default_follows_the_path_count(monkeypatch):

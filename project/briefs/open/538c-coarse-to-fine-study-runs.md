@@ -1,6 +1,6 @@
 # 538: Run future studies coarse first, then refine
 
-- **Status:** ready; agent 2 (author, 2026-12-28); S1 on `code/538-coarse-to-fine`, thresholds ruled, S2 after 508c
+- **Status:** ready; agent 2; S1 after 539c S1; S2 may start (508c is merged)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
@@ -13,7 +13,7 @@
 508c's data will be produced again whenever assumptions or sources change. The next run should cost much less for the same conclusions: a coarse pass, finer runs only where needed, data built up from there.
 
 ## Decisions (author, 2026-12-28)
-508c runs unchanged, as the baseline. Nothing here edits or stops it.
+508c is the baseline. Nothing here edits or stops it. Later the same day the author ruled that 508c applies the speedups and reruns in full (508c S3): S2 uses the rerun rows.
 
 Ruled on S1's report section 5, before 508c's rows were read: **option B** for the core cells; its thresholds for when a lever moves the result; tails from the worst six of every arm, ten seeds each. **No automated driver yet:** S2 is the backtest on 508c, and a driver only if the author asks after it.
 
@@ -42,3 +42,12 @@ Editing 508c or its runs; a full study run; speeding up the model (537c).
 
 ## Open questions
 The thresholds (end of S1).
+
+## After 508c's rerun (guru with the author, 2026-12-28)
+
+Test against the rerun's rows. A full run now takes hours, not days: state the saving against the new cost.
+
+## Released 2026-12-29: order and conflicts (author, with the guru)
+
+- S2 reads rows only and needs few runners. It may be read on the rerun's core rows once they are complete, but reports only with the tails in.
+- No code conflict: no model change.

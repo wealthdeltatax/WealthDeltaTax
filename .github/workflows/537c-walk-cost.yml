@@ -1,0 +1,28 @@
+# 537c: seconds a cell before and after the kernel change, on one runner each arm (results/537c-walk-cost/measure.py). A study run: a push starts it only with [r537] in the head commit message.
+name: 537c walk cost
+run-name: ${{ inputs.by || 'code' }} 537c walk cost
+on:
+  push:
+    branches: ['code/537*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-537c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r537]') }}
+  cancel-in-progress: false
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r537]')
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [control, area]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 537c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/537c-walk-cost/measure.py --arm ${{ matrix.arm }} --out out
+      out_dir: out
+      artifact: ${{ format('537c-{0}-{1}', matrix.arm, github.run_id) }}
+      timeout: 120
+      print: result.json

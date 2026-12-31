@@ -99,6 +99,84 @@ Entry format, newest at the bottom:
 - Suggested lane: g (hand cases; c if a study is wanted)
 - Status: open
 
+
+### 508c: I1 check trips on rounding, and lien and units grow without bound on an extreme path
+- Found by: code / 508c, 2026-12-27
+- Where: `model/model_v3/runner/arm.py` `_check`; unit ledger under the 508c new-design arms
+- Problem: "I1 fails: the book's family value is not the class total, or its pension is not the pension balance" at 1,000 paths; the family tolerance ignores rounding in PL - PK. On the failing path PL is 1e10 to 1e13, unit price 1e11 to 2e12 and route values up to 1e31, which is worth a ruling apart from the check.
+- Suggested lane: c
+- Status: open (fixed on code/508-new-design, 2026-12-28: rounding repair and the lien cap of WDT 3.6; effect on earlier studies not checked)
+
+### 508c: the class floor's restart revalues a wiped line's stale verified-tranche units
+- Found by: code / 508c, 2026-12-27
+- Where: `model/model_v3/runner/arm.py` `_restart` (137c), the `Cv` route
+- Problem: a dead line can hold up to 1e28 `Cv` units at a price of about 0. The restart restores the price, so they are revalued and offset by equal negative units on routes A to D; lien and positions reach 1e22. Trips I1 in some 508c cells and changes cells that pass. In one 250-path chunk (X3-a area, seed 20261125, paths 500 to 749), dropping the stale units (diagnosis only) removes the trip and moves paths with a shortfall from 3.6% to 2.8%. A res3-b chunk also stops tripping. Whether control arms or earlier studies are affected is not checked.
+- Suggested lane: c
+- Status: open (fixed on code/508-new-design, 2026-12-27; effect on earlier studies not checked)
 ### 533r: `source_check_453.py` recipe text still says the share is I-T5d
 - Where: `project/tools/source_check_453.py`, the I-T5f recipe string ("share to income over 125,140, I-T5d; not held").
 - Problem: since 533r, I-T5d holds only the top-5,000 share; the 52% is HMRC 2024-25 (ST6). Text only; no number changes.
+- 2026-12-28, code (537c), for the guru: the batched walk (`revenue._walk_batched`, default up to 150 paths when the fund does not step the walk) drops every change to the share tranches: `_putv` returns a 2-D array unchanged. So under `refund_cap_shares=lower` it gives other numbers than the phase-by-phase walk (20 paths, the 510c smoke entry, main `db0bd8d`: `WDT_PHASE_BATCH=0` and `1` outputs differ; with `received` they are identical). 537c leaves it as it is. The 508c study cell walks unbatched. A fix: write per-line 2-D arrays back, with a batched-equals-unbatched test.
+
+### 508c: Route B and D liens are capped at the threshold only when collected
+- Found by: code / 508c, 2026-12-28
+- Where: `core/kernel.py` `LB`, `LD`; `runner/arm.py` `settle`
+- Problem: 508c caps the pension lien at the threshold each year (WDT 3.6). Route B and forced Route D liens still grow until a death or the horizon, where collection stops at the threshold. `settle`'s room also leaves out fund units, which the yearly cap counts.
+- Suggested lane: c
+- Status: open (cap fixed on code/508-new-design, 2026-12-29, the author's ruling; `settle`'s room still leaves out fund units)
+
+### 508c: a unit redemption can scale a line's prices without limit
+- Found by: code / 508c, 2026-12-29
+- Where: `model/model_v3/runner/arm.py` `redeem` (507c)
+- Problem: when redeemed cash joins a line whose family value is next to nothing (4e-6 against 1.7e6), the route prices are multiplied by about 4e11; 60 years later the line is assessed 5e28 and the run stops. Studies with unit refunds before 508c are not checked.
+- Suggested lane: c
+- Status: open (fixed on code/508-new-design, 2026-12-29, approved; effect on earlier studies not checked)
+
+### 546c: unit refunds with lien refunds and Route D reset timing stop on identity I1
+- Found by: code / 546c, 2026-12-29
+- Where: the household walk, seen on `main` 69a73d5f and `code/508-new-design`; cause not traced
+- Problem: `--lever refund_form=units --lever route_d_timing=reset --lever lien_refunds=on` (rough, 20 paths) stops with "I1 fails: the book's family value is not the class total, or its pension is not", batched and phase by phase. It runs with `lien_refunds` off, with the 508c arm levers added (`estate_refund`, `death_waiver`, `refund_start`, `refund_cap_shares`, `route_d_resets`) and under `--fund waterfall`.
+- 2026-12-28, code (537c), for the guru: the batched walk (`revenue._walk_batched`, default up to 150 paths when the fund does not step the walk) drops every change to the share tranches: `_putv` returns a 2-D array unchanged. So under `refund_cap_shares=lower` it gives other numbers than the phase-by-phase walk (20 paths, the 510c smoke entry, main `db0bd8d`: `WDT_PHASE_BATCH=0` and `1` outputs differ; with `received` they are identical). 537c leaves it as it is. The 508c study cell walks unbatched. A fix: write per-line 2-D arrays back, with a batched-equals-unbatched test. **Dropped (guru, 2026-12-29): already fixed by 540c (546c, 547c).**
+
+### 508c: unit refunds could issue many times the fund's whole supply
+- Found by: code / 508c, 2026-12-30
+- Where: `model/model_v3/core/kernel.py` `_refund_units`; `core/units.py`
+- Problem: with the fund nearly empty the unit price was about 1e-6 of its usual level and refunds in units issued about 12,000 supplies; a recovery then valued them at many times GDP, taxed as gains. 507c's and earlier 508c rows with `fund_units` carry this on the paths that passed the supply.
+- Suggested lane: c
+- Status: open (fixed on code/508-new-design, 2026-12-30, author's ruling: no more than the state holds, the rest cash; WDT 7.2). Author also: a fund out of units or out of cash is a management failure (column `management_failure_paths_pct`); for the guru to record in WDT and the criteria.
+
+
+### 551g: legacy auction text conflicts with the ruled auction rules
+- Found by: guru (551g), 2026-12-30
+- Where: `papers/legacy/11_Position_Closure.md` (1.4, 4.2: declared value as bid floor, third parties only), 5 §11, 7b §G; for the paper rewrite.
+- Problem: `project/WDT-auctions.md` has no floor (bids may be negative), one notice for all auctions and one lien for the liquidity facility (`WDT.md` 4.10). Author: rewrite (2026-12-30).
+- Suggested lane: w
+- Status: open
+
+### 508c: the unit-issued columns are named GDP-years but hold percent of GDP summed
+- Found by: code / 508c, 2026-12-30
+- Where: `results/508c-new-design/run.py` `unit_issued_gdpyears_p50`, `_y1_30_p50` (from 505c's pattern of `pct` sums)
+- Problem: the values sum 100 x issued / GDP, so they are 100 times GDP-years. `tables.md` labels them as percent; 525c and any reader of the rows should too.
+- Suggested lane: c
+- Status: open
+
+### 552c: the pension lien is not reduced as WDT 5.1 says
+- Found by: code / 552c, 2026-12-30
+- Where: `core/kernel.py`, `runner/arm.py`; `results/552c-rules-against-code/report.md`
+- Problem: lines with no route units have no fall set against the pension lien; other cancellations stop at the cap and floor.
+- Suggested lane: c
+- Status: briefed as 554c
+
+### 552c: `forced_reset_lien on` carries a death bill to the next death
+- Found by: code / 552c, 2026-12-30
+- Where: `core/kernel.py` `_route_tax`
+- Problem: `project/WDT.md` 4.10 repays a lien on a change of owner, death included. Affects 508c's `forced-lien` cell.
+- Suggested lane: c
+- Status: open
+
+### 550c: Route D balance left unpaid on market paths
+- Found by: code / 550c, 2026-12-29
+- Where: `core/kernel.py` (`settle_D`, `settle_forced`), household arm
+- Problem: the representative ends years 31 to 100 with about GBP 2,000bn unpaid; see `results/550c-spread/tables.md`.
+- Suggested lane: c
+- Status: briefed as 559c

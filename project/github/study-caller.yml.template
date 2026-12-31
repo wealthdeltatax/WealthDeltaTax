@@ -20,6 +20,8 @@ jobs:
     with:
       brief: NNNc
       role: ${{ inputs.by || 'code' }}
+      # Sizing for cells on 488c/508c's walk at 1,000 paths and 300 years (540c, results/540c-speedups/report.md). New-design cells: 7.1 GB and about 300 s a cell-seed; control: about 160 s.
+      # A 16 GB runner holds two: pass --workers 2, not {nproc}. About 24 cell-seeds a job with timeout: 150. A full 508c rerun: 53 to 56 jobs, about 50 runner-hours, 4 to 5 hours of clock at 20 jobs at once.
       driver: results/SLUG/run.py --workers {nproc} --out out
       tables: results/SLUG/tables.py out
       out_dir: out
