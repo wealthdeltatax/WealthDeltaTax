@@ -264,11 +264,11 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "538c (Run future studies coarse first, then refi…), then 539c" },
-    { id: "3", name: "Agent 3", note: "557c (A move to Route D starts the death grace p…), then 514c, 549c" },
+    { id: "2", name: "Agent 2", note: "539c (What the council's target does by reading…)" },
+    { id: "3", name: "Agent 3", note: "514c (What could make holders take units), then 549c" },
     { id: "4", name: "Agent 4", note: "544c (Long studies leave a runner free for check…), then 559c, 556c, 543c" },
     { id: "5", name: "Agent 5", note: "554c (The pension lien and the lien rate as rule…), then 530c, 529w, 521c, 560c" },
-    { id: "6", name: "Agent 6", note: "555c (What a holder gains by timing a declaratio…), then 558r, 438c" },
+    { id: "6", name: "Agent 6", note: "558r (553r's auction sources into the bibliograp…), then 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 457r, 543c" },
     { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 464c" }
@@ -285,18 +285,15 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "521c", lane: "5", at: 0, len: 3, st: "hold", t: "Who gains and who pays, by decile, on the new design", needs: [], why: "One table per decile of what households pay and are relieved of against today, year by year, before any paper says who gains.", files: "results/521c-deciles/, a workflow named 521c-*. No model cha…" },
     { id: "529w", lane: "5", at: 0, len: 3, st: "author", t: "Outline the rebuilt papers and draft what the rerun cannot change", needs: [], why: "A plan for the new set of papers, with draft text for the parts that rest on rulings, so that after 508c only the results need writing.", files: "papers/rebuilt/, project/progress/529w.md, project/brief-sug…" },
     { id: "530c", lane: "5", at: 0, len: 1, st: "ready", t: "Guards and tooling tidy", needs: [], why: "Silent settings are refused or recorded, and small tooling faults are gone.", files: "model/model_v3/, tests/, .github/workflows/, results/INDEX.m…" },
-    { id: "538c", lane: "2", at: 0, len: 2, st: "ready", t: "Run future studies coarse first, then refine", needs: [], why: "508c's data will be produced again whenever assumptions or sources change.", files: "results/538c-coarse-to-fine/, project/progress/538c.md, proj…" },
     { id: "539c", lane: "2", at: 0, len: 2, st: "ready", t: "What the council's target does by reading the other paths", needs: [], why: "Know how far published figures rest on the council seeing what no council could.", files: "results/539c-council-reads/, a workflow named 539c-*, projec…" },
     { id: "543c", lane: "4", at: 0, len: 2, st: "hold", t: "How far can a declaration stray before it is checked, and what is that worth?", needs: [], why: "Find the envelope: how far a holder can declare from the true value without tripping a check that targets statistical outliers, and how much they gain inside it.", files: "results/543c-declaration-envelope/, a workflow named 543c-*,…" },
     { id: "544c", lane: "4", at: 0, len: 1, st: "ready", t: "Long studies leave a runner free for checks", needs: [], why: "A long study uses at most 19 of the 20 hosted runners (GitHub Free's limit on concurrent jobs), so a check can start at once, and gives up more as checks ask for them.", files: "project/github/study-caller.yml.template; callers of studies…" },
     { id: "549c", lane: "3", at: 0, len: 3, st: "hold", t: "What taxing inflation would do", needs: [], why: "A sensitivity the council can read: receipts, refunds, payers, retirement pace and the fund when the tax applies to the change in cash value instead of the change after inflation.", files: "model/model_v3/core/, the lever register, results/549c-infla…" },
     { id: "554c", lane: "5", at: 0, len: 2, st: "under", t: "The pension lien and the lien rate as ruled", needs: [], why: "Bring the two lien differences that move 508c's long-run figures into line with the rules, and measure the change.", files: "model/model_v3/, lever register, results/554c-lien-as-ruled/…" },
-    { id: "555c", lane: "6", at: 0, len: 2, st: "under", t: "What a holder gains by timing a declaration, area against end-point", needs: [], why: "The measure 508c could not give, needed to choose the assessment rule: the gain from bunching a rise into one declaration, or declaring high just before a fall.", files: "results/555c-timing/, a workflow named 555c-* if needed." },
     { id: "556c", lane: "4", at: 0, len: 2, st: "ready", t: "What the spread within groups does to the retirement year", needs: [{ id: "554c", soft: true }, { id: "559c", soft: true }], why: "550c found one household per group collects 3 to 18% too little in years 1 to 30, and did not run the fund.", files: "results/556c-spread-retirement/, a workflow named 556c-*." },
-    { id: "557c", lane: "3", at: 0, len: 1, st: "ready", t: "A move to Route D starts the death grace period", needs: [], why: "`move_b_to_d` leaves `t_reset` alone, so a moved holding is auctioned at death as if never reset.", files: "model/model_v3/core/kernel.py, levers.json note, tests; the…" },
     { id: "558r", lane: "6", at: 0, len: 1, st: "ready", t: "553r's auction sources into the bibliography", needs: [], why: "Add the 16 proposed entries to the reference files.", files: "literature/references.bib and the files the research rules t…" },
     { id: "559c", lane: "4", at: 0, len: 2, st: "ready", t: "What the unpaid Route D balance is", needs: [], why: "550c's representative household ends years 31 to 100 with about GBP 2,000bn of Route D tax unpaid on market paths.", files: "results/559c-unpaid-route-d/; core/kernel.py only for a prov…" },
-    { id: "560c", lane: "5", at: 0, len: 3, st: "hold", t: "508c's full run again, on the new defaults", needs: [{ id: "554c", soft: true }, { id: "557c", soft: true }, { id: "559c", soft: true }], why: "554c reran the two central cases only.", files: "results/560c-baseline/, a workflow named 560c-*; results/508…" }
+    { id: "560c", lane: "5", at: 0, len: 3, st: "hold", t: "508c's full run again, on the new defaults", needs: [{ id: "554c", soft: true }, { id: "559c", soft: true }], why: "554c reran the two central cases only.", files: "results/560c-baseline/, a workflow named 560c-*; results/508…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
