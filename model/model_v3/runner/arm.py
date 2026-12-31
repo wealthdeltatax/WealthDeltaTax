@@ -313,7 +313,7 @@ class HouseholdHook:
             book.written_off = book.written_off + np.where(units > 0.0, rest, 0.0)
         rest = rest + cut
         self.set_c, self.set_p = self.set_c + (self.PL - rest - d), self.set_p + d
-        self.wo, self.PK, self.PG, self.capped = self.wo + rest, 0.0 * rest, 0.0 * rest, self.capped + rest                                              # limited recourse (138c): the state collects up to the pension; what it cannot cover is written off in the ledger (a labelled cost), not left as unpaid_B
+        self.wo, self.PK, self.PG, self.capped = self.wo + rest, 0.0 * rest, 0.0 * rest, getattr(self, 'capped', 0.0) + rest                                              # limited recourse (138c): the state collects up to the pension; what it cannot cover is written off in the ledger (a labelled cost), not left as unpaid_B
         self.q, self.PL = {**self.q, **q1, 'pension': pen1}, 0.0 * rest
         for k in CLASSES[:3]:
             self.rcv[k] = self.rcv[k] + paid[k]                                                    # the state's receipt by class, the draw in the classes' mix
