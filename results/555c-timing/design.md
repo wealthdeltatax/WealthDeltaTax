@@ -1,6 +1,6 @@
 # 555c S1: strategies and choices
 
-No model change. `run.py` holds the strategies and the simulation (kernel of `model/model_v3/core`, 543c's check); `hand.py` checks it by hand (`hand.md`). The grid and the report are S2.
+No model change. `run.py` holds the strategies and the simulation (kernel of `model/model_v3/core`, 543c's check); `hand.py` checks it by hand (`hand.md`). S2: `run.py --out`, `tables.py`, `report.md`.
 
 ## Holder and rules
 - One Route D asset, sold at the true price in year 60; years 1 to 30 reported beside the whole horizon. **Assumed:** 60 as "the whole horizon"; no death or heir (see Open).
