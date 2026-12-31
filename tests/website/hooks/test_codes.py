@@ -15,7 +15,7 @@ def test_h02_unknown_output_id(run):
 
 
 def test_h03_stat_illegal_for_the_summary_form(run):
-    for body in ["{{o:O2.point}}", "{{o:O2.series}}", "{{o:DH1b.range}}", "{{o:O7.mean}}"]:
+    for body in ["{{o:O2.point}}", "{{o:O2.series}}", "{{o:DH1b.range}}", "{{o:OS1.mean}}"]:
         assert "H03" in codes(run(body, spoke="HUB")), body
 
 

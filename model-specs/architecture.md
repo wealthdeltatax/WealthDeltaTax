@@ -91,7 +91,7 @@ Each entry: purpose, inputs, outputs (and the manifest ids it produces), the C1 
 
 ### 2.7 `core/support.py`: supporting metrics (520 lines)
 - **Does.** M7 and the declaration curve M7c and M7d (C.1 over TW(1), refund protection lost), M13 (certainty-equivalent welfare of the four tax systems at equal revenue; risk aversion drawn at level 2), M14 (CGT lock-in, a post-processing pass over the same payer paths), M15a and M15b (the contribution envelope, from the cumulative payer state), M9 (net fiscal effect after migration), S1 (capitalisation of retired property taxes). S1 is a **switch**: off in every headline cell; one extra variant run with it on (C1 item 7b). It is not averaged into any range.
-- **Ids.** `O7, OD1, OW1, OW2, OW3, OM1, OS1`.
+- **Ids.** `OW1, OW2, OW3, OM1, OS1`.
 - **Imports.** `pack`, `base`, `schedule`, `kernel`, `revenue`. It does not import `burden` (R4: no import across cores at the same layer).
 
 ### 2.8 `runner/`: range runner (runner.py 382, sweeps.py 300 lines; pool.py 70 only if section 6.5 triggers)
@@ -114,7 +114,7 @@ Each entry: purpose, inputs, outputs (and the manifest ids it produces), the C1 
 | `core/pack.py` | DH1a, DH1b |
 | `core/revenue.py` | O1, O1a, O1b, O1c, O1d, OP1, OP3, OP4, OP5, OP6, OR1, OB1, OP8, OP9, OP10, OP11, OP12, OP13 |
 | `core/burden.py` | O2, O2d, O3, O2b, O2c, O4a, O4b, O5, O6, O8, OL1, OH1b, OH1b2, OH1c, DH1c |
-| `core/support.py` | O7, OD1, OW1, OW2, OW3, OM1, OS1 |
+| `core/support.py` | OW1, OW2, OW3, OM1, OS1 |
 | `runner/sweeps.py` | O1e, O1f, OF1, OT1, CK1 |
 
 46 outputs and one check; a test in stage V3-11 asserts that this table covers `outputs.yml` exactly.

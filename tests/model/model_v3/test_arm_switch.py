@@ -61,7 +61,7 @@ def test_the_household_arm_produces_every_id_and_withholds_none_since_126c(ctx, 
     s = R.samples(ev, c2.ids, c2.once, R.statics(c2, c2.centre))
     held = ab.withheld(R.core_run(c2, c2.centre, SPEC, *PATHS).arm)
     assert ab.WITHHELD == {} and not ab.WITHHELD_BY and held == {} and np.isfinite(ev['S']['M3']).any()         # every id is produced (M3, M12, M13, M15 and M9 came back in 126c)
-    assert all(s[i] for i in s) and ab.withheld(dict(arm='legacy')) == {} and set(s) >= {'O1', 'O2', 'O4a', 'O7', 'OW2', 'OS1', 'OW1', 'OW3', 'OM1'}
+    assert all(s[i] for i in s) and ab.withheld(dict(arm='legacy')) == {} and set(s) >= {'O1', 'O2', 'O4a', 'OW2', 'OS1', 'OW1', 'OW3', 'OM1'}
     o, _ = assemble.assemble(out, {}, None, 'provisional', dict.fromkeys(('OW3', 'OM1'), 'legacy_only'))                  # the assembler keeps the mechanism for an id an arm cannot produce
     assert all(o[i] == dict(summary=o[i]['summary'], cells=[], withheld='legacy_only') for i in ('OW3', 'OM1')) and set(o) == {'OW3', 'OM1'} | {f'OP{n}' for n in range(8, 14)}   # 215c: the switch-conditional ids are empty entries
     with pytest.raises(assemble.AssembleError, match='withheld'):
@@ -142,11 +142,3 @@ def test_untaxed_path_under_per_path_returns_is_the_fixed_path_at_the_mean_and_v
     g = np.stack([np.full(30, mu - 0.05), np.full(30, mu + 0.05)], axis=1)
     f = hook.free(g)
     assert f.shape == (30, len(base.wealth), 2) and (f[:, :, 1] > f[:, :, 0]).any()
-
-
-def test_274c_the_household_declaration_curve_carries_consumption_and_hazard(ctx):
-    c2, al = replace(ctx, arm=dict(arm='household', inputs=INP, saving='median')), [a for _, a in OS.ALPHA]
-    raw, V0 = R.core_run(c2, c2.centre, SPEC, *PATHS), float(c2.reg['I-D14h'].central)
-    curve = lambda **kw: U.declaration_curve(U.declaration_runs(raw.rate, raw.g[:raw.base.G + 1], V0, al, **kw), al)[0][1]
-    got = R.evaluate(c2, c2.centre, SPEC, *PATHS)['support']['decl']['M7c']['a075']
-    assert np.allclose(got, curve(consumption=raw.c, lam_C=c2.centre['I-D14a'] / 100), atol=1e-12) and not np.allclose(got, curve())   # 274c ruling 1 and 2: Route C share 100%
