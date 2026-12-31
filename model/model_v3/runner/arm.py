@@ -168,6 +168,7 @@ class HouseholdHook:
         N1, self.PL = N1 - (self.PL - self.PK), self.PL - self.wo
         if (book.lien_refunds and book.refund_units) or book.pg_falls: book.lien_room = np.maximum(self.PL, 0.0) + 0.0 * book.lien_room  # 507c: what a unit refund may pay off this year, after the dead lines' write-off (508c: set before it, a later refund paid a lien that was gone)
         back = self._restart(book, dead & (N1 > 1e-12))                                              # 137c: a dead line whose year's saving is positive restarts from it (units = saving / price), so the floor does not fire
+        self.capped = self.capped + np.where(back, self.wo, 0.0)                                     # 530c: its written-off lien is in the year's account (a line that stays dead has it inside `fl`)
         self.fl = np.where(dead & ~back, -N1, 0.0)                                                  # what the floor added (+) or removed (-) in the year; an alarm, never tuned away
         for k in CLASSES[:3]:
             self.q1[k] = np.where(dead & ~back, 0.0, self.q1[k])
@@ -312,7 +313,7 @@ class HouseholdHook:
             book.written_off = book.written_off + np.where(units > 0.0, rest, 0.0)
         rest = rest + cut
         self.set_c, self.set_p = self.set_c + (self.PL - rest - d), self.set_p + d
-        self.wo, self.PK, self.PG = self.wo + rest, 0.0 * rest, 0.0 * rest                                              # limited recourse (138c): the state collects up to the pension; what it cannot cover is written off in the ledger (a labelled cost), not left as unpaid_B
+        self.wo, self.PK, self.PG, self.capped = self.wo + rest, 0.0 * rest, 0.0 * rest, self.capped + rest                                              # limited recourse (138c): the state collects up to the pension; what it cannot cover is written off in the ledger (a labelled cost), not left as unpaid_B
         self.q, self.PL = {**self.q, **q1, 'pension': pen1}, 0.0 * rest
         for k in CLASSES[:3]:
             self.rcv[k] = self.rcv[k] + paid[k]                                                    # the state's receipt by class, the draw in the classes' mix
