@@ -101,6 +101,15 @@ def carry_counts(cell: dict, cells: list) -> None:
         cell.update(n_left_out=max(x.get("n_left_out", 0) for x in cells), n_kept=min(x["n_kept"] for x in cells if "n_kept" in x))
 
 
+def mark_missing(outs: dict, failed: list) -> None:
+    """554c: a range that left a grid point out names it (`points_missing`), cell by cell. No point failed: nothing is written."""
+    gone = [f.split(":")[0] for f in failed]
+    for o in outs.values():
+        if gone and o["summary"] in ("p10_mean_p90", "point_and_range", "point"):
+            for c in o["cells"]:
+                c["points_missing"] = list(gone)
+
+
 def left_out(outs: dict) -> str:
     """For the report line: per output, the cells that left a path with no value out (empty when none did)."""
     n = {oid: sum("n_left_out" in c for c in o.get("cells", [])) for oid, o in outs.items()}
