@@ -14,7 +14,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 3 | 514c (What could make holders take units) | 549c |
 | Agent 4 | 544c (Long studies leave a runner free for check…) | 559c, then 556c, 543c |
 | Agent 5 | 554c (The pension lien and the lien rate as rule…) | 529w, then 521c, 560c |
-| Agent 6 | 558r (553r's auction sources into the bibliograp…) | 438c |
+| Agent 6 | 438c (The model of record) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
