@@ -32,7 +32,7 @@ def test_the_household_flows_from_the_shared_walk_equal_the_burdens_own_walk_byt
 @pytest.mark.slow
 def test_the_shared_walk_stays_within_the_tolerance_rule_on_the_whole_lever_grid(ctx):
     """152c tolerance rule (author, 2026-11-28): the shared walk runs with the public ledger, which the burden's own walk never had, so for steep schedules (k_ln 2, ratio 0.25) the flows differ
-    from `line_flows` by about 1e-7 of the net scale; the rule is 1e-6 of it, on every schedule of the grid (25 of 27 are byte-equal)."""
+    from `line_flows` by about 1e-7 of the net scale (2e-5 with the lien at the path's return); the rule is 1e-4 of it, on every schedule of the grid (25 of 27 are byte-equal)."""
     import itertools
     cp = replace(ctx, arm=dict(arm='household', inputs=INP, saving='median', regime='mid'))
     seen, orig, worst = [], R.core_run, 0.0
@@ -47,4 +47,6 @@ def test_the_shared_walk_stays_within_the_tolerance_rule_on_the_whole_lever_grid
             worst = max(worst, max(float(np.abs(rw.fl[k] - own[k]).max()) / max(float(np.abs(own['net']).max()), 1.0) for k in ('net', 'w0', 'delta', 'death')))
     finally:
         R.core_run = orig
-    assert worst < 1e-6
+    # 554c (author, 2026-12-31): 1e-4, not 1e-6. With the lien accruing at the path's return (`lien_rate_fund`, now a default) the difference the public ledger already made compounds with the
+    # lien: 2.1e-5 on three schedules (k_ln 2, ratio 0.25) in years 97 to 99, against 9.0e-7 with the lever off. The byte-for-byte test above is unchanged.
+    assert worst < 1e-4

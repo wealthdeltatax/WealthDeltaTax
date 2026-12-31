@@ -1,6 +1,6 @@
 # 559: What the unpaid Route D balance is
 
-- **Status:** ready; agent 4; after 556c S1's measurement
+- **Status:** underway; S1 reported (PR 370); the fix, PR 371, merges after 554c's default switch
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1

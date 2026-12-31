@@ -56,3 +56,6 @@ Item 3 may be partly done: 508c added the yearly lien write-off to the account r
 
 ## Added (guru, 2026-12-31): from the results in since
 - Item 9 (friction, 558r): `tests/project/test_source_check_458.py` lists brief tags by hand, so every brief adding an open row edits it. Accept any row dated after 458r, and say in `bib-conventions.md` that a new entry needs a ledger row.
+
+## Added (guru, 2026-12-31): the digest pin (author)
+The author approves re-pinning the legacy digest for the retired O7 and OD1 (pull request 373). Capture it after pull request 369 has merged and `main` is merged into the branch, since 369 re-pins the same file. Show that only the two retired ids differ.
