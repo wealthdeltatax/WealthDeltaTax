@@ -117,6 +117,7 @@ def install():
             w0 = mean(run(cur['d']))
             slope = (w0 - mean(run(cur['d'] - 0.01))) / 0.01
             want = np.divide(w0 - target[key], slope, out=np.zeros_like(w0), where=np.abs(slope) > 1e-12)
+            want = np.where(np.abs(w0 - target[key]) <= 1e-12 * np.abs(target[key]), 0.0, want)      # already equal up to rounding: move nothing (at zero spread, every line)
             offsets[key] = np.clip(want, -MAX_OFFSET, MAX_OFFSET)
             cur['d'] = cur['d'] - np.repeat(offsets[key], N, axis=1).reshape(-1)
         res = run(cur['d'])
