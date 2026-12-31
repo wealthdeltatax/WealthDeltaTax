@@ -12,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (376).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (141); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (148); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/292c-headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -32,15 +32,15 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 376 | 133 | 75 | 156 | 12 |
-| levers | 141 | 0 | 0 | 53 | 88 |
+| levers | 148 | 0 | 0 | 53 | 95 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 528 | 143 | 75 | 209 | 101 |
+| all | 535 | 143 | 75 | 209 | 108 |
 
 Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 19 register rows have no single central value (text or list rows); their value cell is empty.
 
 ## The rows with no source (394c)
 
-154 rows cite no source. Each has a tag from the register's own text: **J** (judgement, with the register's stated reason), **refers to** (the row cites another row's sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.
+161 rows cite no source. Each has a tag from the register's own text: **J** (judgement, with the register's stated reason), **refers to** (the row cites another row's sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.
 
 | Row | Kind | Status | Tag | Research question |
 |---|---|---|---|---|
@@ -170,6 +170,7 @@ Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 | levers.gate_return_pct | lever | not evidenced | lever with no register row |  |
 | levers.gate_tolerance | lever | not evidenced | lever with no register row |  |
 | levers.gate_years | lever | not evidenced | lever with no register row |  |
+| levers.inflation_tax | lever | not evidenced | lever with no register row |  |
 | levers.levy_phase_lines | lever | not evidenced | lever with no register row |  |
 | levers.levy_top_up | lever | not evidenced | lever with no register row |  |
 | levers.lien_netting | lever | not evidenced | lever with no register row |  |
@@ -188,13 +189,19 @@ Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 | levers.ringfence_confidence | lever | not evidenced | lever with no register row |  |
 | levers.ringfence_horizon | lever | not evidenced | lever with no register row |  |
 | levers.route_b_payment | lever | not evidenced | lever with no register row |  |
+| levers.route_b_to_d_share | lever | not evidenced | lever with no register row |  |
 | levers.route_d_auctions | lever | not evidenced | lever with no register row |  |
 | levers.route_d_resets | lever | not evidenced | lever with no register row |  |
+| levers.route_d_sale_share | lever | not evidenced | lever with no register row |  |
 | levers.route_d_timing | lever | not evidenced | lever with no register row |  |
 | levers.settlement_floor | lever | not evidenced | lever with no register row |  |
 | levers.sustain_gate | lever | not evidenced | lever with no register row |  |
 | levers.threshold_path.index | lever | not evidenced | lever with no register row |  |
+| levers.unit_bill_premium | lever | not evidenced | lever with no register row |  |
+| levers.unit_dividend | lever | not evidenced | lever with no register row |  |
 | levers.unit_holders | lever | not evidenced | lever with no register row |  |
+| levers.unit_price_rule | lever | not evidenced | lever with no register row |  |
+| levers.unit_redemption_cap | lever | not evidenced | lever with no register row |  |
 | levers.units_in_base | lever | not evidenced | lever with no register row |  |
 | levers.waiver_years | lever | not evidenced | lever with no register row |  |
 | pack.GBR.source/jst_r6.json | pack | not evidenced | pack file the manifest does not name |  |
@@ -203,7 +210,7 @@ Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 
 Ranked by how far the failure axes move across the row's own range, **from the reads that already exist**; no run was made for this section. A ranking within one read is an order, not a value: the reads sit on different bases (311c on the pre-389c pack at the old pace, run 8 on the 31.46% pack, 385c on 3,000 paths), and the rerun of run 8 on the rebased pack (389c) moves its numbers by about a point. Effect levers have no range of their own (assumed, default 0), so their move is read at the largest size 311c ran. The summary counts above are regenerated with the table; OA-20261212-14 found the old hand-kept counts stale.
 
-101 not-evidenced rows: 26 ranked from an existing read, 8 read as not moving the axes, 67 unranked with the cheapest run that would rank them.
+108 not-evidenced rows: 26 ranked from an existing read, 8 read as not moving the axes, 74 unranked with the cheapest run that would rank them.
 
 ### Ranked (largest move of political failure first; moves not in percentage points come after the ones that are)
 
@@ -293,6 +300,7 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.gate_return_pct | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.gate_tolerance | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.gate_years | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
+| levers.inflation_tax | 549c: a sensitivity, 0 (off) by default, a council decision; not evidenced | 549c: the runs at 2% and 4% would rank it |
 | levers.levy_phase_lines | 411c held it at corporation tax and business rates; no read varies it | 411c cells with the lines set to corporation tax alone and to business rates alone, a and b: 4 cells of 1000 paths, about 4 weight |
 | levers.lien_netting | 433c: a labelled arm, net by default (a council decision, author 2026-12-16); gross collects the lien but the assessment reads the gross pension (an upper bound on receipts); reported for both settings in results/433c-pension-lien-default/; not evidenced | 433c: results/433c-pension-lien-default/ |
 | levers.lien_refunds | 500c: a council option or labelled behaviour case, off by default; not evidenced | 500c: results/500c-deferred-bills/; a run of the council design with the lever would rank it (the author decides) |
@@ -310,13 +318,19 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.ringfence_confidence | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.ringfence_horizon | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.route_b_payment | 500c: a council option or labelled behaviour case, off by default; not evidenced | 500c: results/500c-deferred-bills/; a run of the council design with the lever would rank it (the author decides) |
+| levers.route_b_to_d_share | 536c: a behaviour input, 0 (off) by default; not evidenced | 536c: a study of the route moves would rank it (the author decides) |
 | levers.route_d_auctions | 518c: a model completion, off by default for byte-neutrality; 508c runs it on; not evidenced | 518c: the 508c runs would rank it (the author decides) |
 | levers.route_d_resets | 500c: a council option or labelled behaviour case, off by default; not evidenced | 500c: results/500c-deferred-bills/; a run of the council design with the lever would rank it (the author decides) |
+| levers.route_d_sale_share | 536c: a behaviour input, 0 (off) by default; not evidenced | 536c: a study of the route moves would rank it (the author decides) |
 | levers.route_d_timing | 500c: a council option or labelled behaviour case, off by default; not evidenced | 500c: results/500c-deferred-bills/; a run of the council design with the lever would rank it (the author decides) |
 | levers.settlement_floor | 500c: a council option or labelled behaviour case, off by default; not evidenced | 500c: results/500c-deferred-bills/; a run of the council design with the lever would rank it (the author decides) |
 | levers.sustain_gate | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.threshold_path.index | 424c: the labelled switch gdp_pc/asset/none; no read varies it outside results/424c-threshold-index | 424c comparison cells of results/424c-threshold-index: a and the 419c cells, none and p10, three indexes: 6 cells of 1000 paths, about 6 weight |
+| levers.unit_bill_premium | 514c: a candidate rule or study arm, off by default; not evidenced | 514c: the take-up study (S2) would rank it (the author decides) |
+| levers.unit_dividend | 514c: a candidate rule or study arm, off by default; not evidenced | 514c: the take-up study (S2) would rank it (the author decides) |
 | levers.unit_holders | 507c: holder behaviour with fund units, off by default; swept in 507c S3 | results/507c-fund-units/report.md |
+| levers.unit_price_rule | 514c: a candidate rule or study arm, off by default; not evidenced | 514c: the take-up study (S2) would rank it (the author decides) |
+| levers.unit_redemption_cap | 514c: a candidate rule or study arm, off by default; not evidenced | 514c: the take-up study (S2) would rank it (the author decides) |
 | levers.units_in_base | 534c: a model completion (WDT.md 4.7, 5.1, 7.6), off by default; not evidenced | 534c: the rerun of the affected 508c cells runs it on; that would rank it (the author decides) |
 | levers.waiver_years | 500c: a council option or labelled behaviour case, off by default; not evidenced | 500c: results/500c-deferred-bills/; a run of the council design with the lever would rank it (the author decides) |
 | pack.GBR.source/jst_r6.json | a file in the pack the manifest does not name; whether the model reads it is not known here | no run: search the loader code and the pack tests for the file name |
@@ -897,6 +911,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.gate_return_pct |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.gate_tolerance |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.gate_years |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.inflation_tax |  | 0 |  |  |  |  |  | not evidenced |  |  |
 | levers.levy_phase_lines |  | ["corporation_tax", "business_rates"] |  |  |  |  |  | not evidenced |  |  |
 | levers.levy_top_up |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.lien_netting |  | net |  |  |  |  |  | not evidenced |  |  |
@@ -915,13 +930,19 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.ringfence_confidence |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.ringfence_horizon |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.route_b_payment |  | sale |  |  |  |  |  | not evidenced |  |  |
+| levers.route_b_to_d_share |  | 0 |  |  |  |  |  | not evidenced |  |  |
 | levers.route_d_auctions |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.route_d_resets |  | death |  |  |  |  |  | not evidenced |  |  |
+| levers.route_d_sale_share |  | 0 |  |  |  |  |  | not evidenced |  |  |
 | levers.route_d_timing |  | annual |  |  |  |  |  | not evidenced |  |  |
 | levers.settlement_floor |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.sustain_gate |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.threshold_path.index |  | gdp_pc |  |  |  |  |  | not evidenced |  |  |
+| levers.unit_bill_premium |  | 0 |  |  |  |  |  | not evidenced |  |  |
+| levers.unit_dividend |  | 0 |  |  |  |  |  | not evidenced |  |  |
 | levers.unit_holders |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.unit_price_rule |  | fund |  |  |  |  |  | not evidenced |  |  |
+| levers.unit_redemption_cap |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.units_in_base |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.waiver_years |  | 5 |  |  |  |  |  | not evidenced |  |  |
 | pack.GBR.band_composition.csv | dataset `band_composition`, 20 rows, licence cite-only, vintage WAS Round 8 | 20 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-21 | data |  |  |

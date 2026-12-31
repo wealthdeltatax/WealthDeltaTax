@@ -118,6 +118,7 @@ class Ctx:
     funits: object = lever(None, un.setting)   # units.setting(levers) (507c): None (off) | dict(loan_gdp, loan_years, loan_rate_pct)
     gov: object = lever(None, fs.cost)   # fund_switches.cost (304c): None, the fund pays its own running cost
     inc: str = lever('proportional', incidence_method)   # incidence(levers) (315c): the lever `incidence`, 'proportional' (default) or 'etb'
+    infl: object = lever(None, sw.inflation)   # switches.inflation(levers) (549c): None (p = 0) | the rate p of the lever `inflation_tax`
     lbound: object = lever(None, wf.bound_setting)   # waterfall.bound_setting(levers) (349c): None | 'a3' | the multiple of GDP the l A part of L* is capped at
     levy: object = lever(None, lv.setting)   # levy.setting (284c): None, M1b is I-D7a every year; else {'tau'}, the credited levy
     lines: str = lever('persons', lg.setting)   # line_growth.setting(levers) (338c): 'persons' (default, as before) or 'cohort'

@@ -1,6 +1,6 @@
 # 555: What a holder gains by timing a declaration, area against end-point
 
-- **Status:** ready; starts when 508c is merged
+- **Status:** underway; agent 6
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2
@@ -39,3 +39,6 @@ The author chooses the assessment rule by the pressure on declarations, so the t
 - **Checks, both rules.** Run each strategy with and without the ruled checks (`project/WDT.md` 4.7), as 543c's driver (`report-ext.md`): 1 sigma on the opening or entry figure, 2 sigma later, the chance of a look rising with age, a held figure judged against today's value, the cost as ruled. Without checks is the bound; with checks is the central answer. This replaces "checks and auctions" under Out of scope.
 - **Where the low figure sits.** 508c's cells declare one ratio at entry and for life, heirs included, so they cannot say which part gains (OpenAI note OA-20261230-02, on `origin/inbox/openai`). Run apart: low or high at entry only, then honest; honest at entry, then low or high; both. Report the first 30 years and the whole horizon, tax and refunds, discounted and not.
 - Say how a paper fall from an honest entry figure to a low one is treated (basis, refund cap, floor), from the code, and flag any difference from `WDT.md` 5.
+
+## Added (guru, 2026-12-31): S1 choices
+The 60-year horizon ending in a sale, no heir, and the annual window are accepted. State them in the report, and that 543c ran the refund floor from the entry figure without the threshold floor.

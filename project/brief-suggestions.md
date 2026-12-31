@@ -131,6 +131,11 @@ Entry format, newest at the bottom:
 - Problem: when redeemed cash joins a line whose family value is next to nothing (4e-6 against 1.7e6), the route prices are multiplied by about 4e11; 60 years later the line is assessed 5e28 and the run stops. Studies with unit refunds before 508c are not checked.
 - Suggested lane: c
 - Status: open (fixed on code/508-new-design, 2026-12-29, approved; effect on earlier studies not checked)
+
+### 546c: unit refunds with lien refunds and Route D reset timing stop on identity I1
+- Found by: code / 546c, 2026-12-29
+- Where: the household walk, seen on `main` 69a73d5f and `code/508-new-design`; cause not traced
+- Problem: `--lever refund_form=units --lever route_d_timing=reset --lever lien_refunds=on` (rough, 20 paths) stops with "I1 fails: the book's family value is not the class total, or its pension is not", batched and phase by phase. It runs with `lien_refunds` off, with the 508c arm levers added (`estate_refund`, `death_waiver`, `refund_start`, `refund_cap_shares`, `route_d_resets`) and under `--fund waterfall`.
 - 2026-12-28, code (537c), for the guru: the batched walk (`revenue._walk_batched`, default up to 150 paths when the fund does not step the walk) drops every change to the share tranches: `_putv` returns a 2-D array unchanged. So under `refund_cap_shares=lower` it gives other numbers than the phase-by-phase walk (20 paths, the 510c smoke entry, main `db0bd8d`: `WDT_PHASE_BATCH=0` and `1` outputs differ; with `received` they are identical). 537c leaves it as it is. The 508c study cell walks unbatched. A fix: write per-line 2-D arrays back, with a batched-equals-unbatched test. **Dropped (guru, 2026-12-29): already fixed by 540c (546c, 547c).**
 
 ### 508c: unit refunds could issue many times the fund's whole supply
@@ -174,4 +179,4 @@ Entry format, newest at the bottom:
 - Where: `core/kernel.py` (`settle_D`, `settle_forced`), household arm
 - Problem: the representative ends years 31 to 100 with about GBP 2,000bn unpaid; see `results/550c-spread/tables.md`.
 - Suggested lane: c
-- Status: open
+- Status: briefed as 559c

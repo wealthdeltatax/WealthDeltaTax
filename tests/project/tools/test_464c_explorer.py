@@ -86,3 +86,33 @@ def test_axes_fill_the_unit_cube_and_filters_only_offer_present_values(core):
     for arm, c in core.items():
         assert all(0 <= v <= 1 for v in list(c['axisLo'].values()) + list(c['axisHi'].values()))
         assert 0 < c['filtered'] < c['filterAll'] and c['remaining'] >= 1
+
+
+E508 = ROOT / 'results' / '508c-new-design' / 'export'
+
+
+def test_508c_cells_equal_export_rows_under_both_rules():
+    d = ex.build_data(E508); m = json.loads((E508 / 'manifest.json').read_text())
+    with gzip.open(E508 / 'cells.csv.gz', 'rt', newline='') as fh: rows = list(csv.DictReader(fh))
+    values = m['merge_arms']['values']; names = [l['name'] for l in d['levers']]
+    num = {l['name'] for l in d['levers'] if l['kind'] == 'ordered'}
+    by = {}
+    for r in rows:
+        r['rule'] = values[r['arm']]
+        by.setdefault(tuple(float(r[n]) if n in num else r[n] for n in names if n != 'window_arm'), []).append(r)
+    assert len(d['cells']) == len(by) and sum(len(c['seeds']) for c in d['cells']) == len(rows) and not d['notDrawn']
+    for c in d['cells']:
+        rs = sorted(by[tuple(c['lv'][n] for n in names if n != 'window_arm')], key=lambda r: r['seed'])
+        assert [r['seed'] for r in rs] == c['seeds']
+        for col, vals in c['o'].items(): assert vals == [float(r[col]) for r in rs], (c['id'], col)
+    assert {c['lv']['rule'] for c in d['cells']} == set(values.values())
+
+
+def test_508c_marks_and_labels():
+    o = {x['name']: x for x in ex.build_data(E508)['outcomes']}
+    assert o['tier1_paths_pct']['label'].endswith('[lower is better]') and o['tier1_paths_pct']['mark'] == 'before lien fix'
+    assert o['combined_funding_met_pct_w1_20']['mark'] == '' and o['fund_pct_gdp_p50_y100']['mark'] == 'before lien fix'
+
+
+def test_the_committed_page_is_the_one_the_builder_makes():
+    assert ex.render([EXPORT, E508]) == (D464 / 'explorer.html').read_text()

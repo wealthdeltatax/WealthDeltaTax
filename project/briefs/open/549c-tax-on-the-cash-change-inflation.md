@@ -1,8 +1,8 @@
 # 549: What taxing inflation would do
 
-- **Status:** ready
+- **Status:** hold; S1 and S2 merged (PR 363); S3 starts once 554c's default switch is merged
 - **Agent:** 3
-- **Needs:** ~546c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-29
@@ -42,3 +42,7 @@ Branch from the head of the built stack; merge after 546c. Do not dispatch large
 
 ## Added (guru, 2026-12-30)
 Baseline for runs: 508c's new arms plus 554c's two lien levers, once 554c is merged. Refunds do not yet reduce the pension lien in every case (`results/552c-rules-against-code/report.md`), which moves long-run receipts. If the author has not switched the defaults by then, set the levers in the driver.
+
+## Added (guru, 2026-12-31): what the finished briefs change
+- The stack is on `main`. The line budgets it raised are accepted.
+- S3 runs on the defaults after the switch; no lien levers need setting in the driver then.

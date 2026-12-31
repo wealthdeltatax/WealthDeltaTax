@@ -15,6 +15,7 @@ HANDLED = (   # the `cfg` keys waterfall_fund reads itself, sorted, one a line
     'flow_cap',      # 396c: flow_rule.setting's dict, read by waterfall_fund
     'fund_cap',      # 336c: cap_setting's dict (391c: and its GDP form), read by waterfall_fund
     'gov',           # 304c: the government's part of the running cost is read by waterfall_fund
+    'inflation',     # 549c: the lever inflation_tax's rate (revenue.py passes it), read by waterfall_fund
     'l_bound',       # 349c: bound_setting's value, read by waterfall_fund
     'l_less',        # 498c: less_setting's k, read by waterfall_fund
     'paydown',       # 410c: paydown_setting's dict, read by waterfall_fund
