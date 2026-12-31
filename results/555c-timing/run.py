@@ -1,10 +1,12 @@
 """555c S1: what a holder gains by timing a declaration, area against end-point. One Route D holder at a time on the kernel of model/model_v3/core, with 543c's check (WDT.md 4.7). design.md has the strategies and choices.
-A strategy is a plan: (T + 1, paths) declared over true value on each assessment day, NaN where nothing is declared. S1 holds the strategies, the simulation and its self check; the grid is S2.
-Run from the repo root: python -I results/555c-timing/run.py --check"""
+A strategy is a plan: (T + 1, paths) declared over true value on each assessment day, NaN where nothing is declared.
+Run from the repo root: python -I results/555c-timing/run.py --check (self check) or --out DIR [--workers N] [--smoke] (the grid: writes gains.csv; tables.py reads it)."""
 import argparse
+import csv
 import importlib.util
 import math
 import sys
+from multiprocessing import get_context
 from pathlib import Path
 
 import numpy as np
@@ -135,6 +137,7 @@ def simulate(plans, V, reps, rule, size, p, kw=RULED):
     calls = np.zeros(n)
     fee_owner, fee_state = np.zeros((T + 1, n)), np.zeros((T + 1, n))
     cum = []
+    wealth_first = None
 
     def assess():
         x['dd'] = x['bp'].copy()
@@ -170,11 +173,13 @@ def simulate(plans, V, reps, rule, size, p, kw=RULED):
         if t < T and p['hazard'] > 0:
             look(t, p['m'], tile(look_u[t][None]) < np.minimum(1.0, p['hazard'] * (t - declared_at)))
         cum.append((book.paid.copy(), book.refunded.copy()))
+        if t == min(FIRST, T):
+            wealth_first = book.family_true() + K.unit_value(book)          # year 30: before the sale, so tax still to come is not taken off
     paid, refunded = (np.diff(np.array(s), axis=0, prepend=0.0) for s in zip(*cum))
     wide = lambda a: a.reshape(a.shape[:-1] + shape)
     wealth = book.family_true() + K.unit_value(book)
     return dict(paid=wide(paid), refunded=wide(refunded), fee_owner=wide(fee_owner), fee_state=wide(fee_state),
-                wealth=wide(wealth), lost=wide(book.lost_refund), calls=wide(calls))
+                wealth=wide(wealth), wealth_first=wide(wealth_first), lost=wide(book.lost_refund), calls=wide(calls))
 
 
 def cost(res, rate, first=None, side='holder'):
@@ -201,13 +206,94 @@ def self_check():
     print('self check passed: equals 543c ext.simulate')
 
 
+
+# ── the grid (S2) ────────────────────────────────────────────
+MARKET_PATHS, MARKET_REPS, FIXED_REPS = 1000, 2, 500
+# check -> the settings; sigma 0.10 property, 0.30 private company, 0.40 chattels and art (543c's central values; "other" is 0.35)
+CHECK_SETS = {'none': NO_CHECKS, 'sigma 0.10': dict(CHECKS, sigma=0.10), 'sigma 0.30': CHECKS, 'sigma 0.40': dict(CHECKS, sigma=0.40)}
+RATE_KEYS = ('r474', 'r175', 'r0')
+NAMES = dict(hand=list(HAND), fixed=[f'{g:.2%} a year' for g in FIXED], market=['market'])
+
+
+def measure(res, strategies_, size):
+    """name -> (paths x draws) arrays, per strategy, against its benchmark line by line. Positive is better for the holder, except state_* (better for the state)."""
+    names = list(strategies_)
+    base = np.array([names.index(strategies_[n][0]) for n in names])
+    out = {}
+    for window, first in (('30', FIRST), ('all', None)):
+        for key, rate in zip(RATE_KEYS, DISCOUNTS):
+            hold, state = cost(res, rate, first), cost(res, rate, first, 'state')
+            out[f'gain_{window}_{key}'] = -(hold - hold[base]) / size
+            out[f'state_{window}_{key}'] = (state - state[base]) / size
+        last = None if first is None else first + 1
+        for side in ('paid', 'refunded'):
+            for key, rate in (('r474', DISCOUNTS[0]), ('r0', 0.0)):
+                flows = res[side][:last]
+                v = np.tensordot((1 + rate) ** -np.arange(len(flows)), flows, 1)
+                out[f'{side}_{window}_{key}'] = (v - v[base]) / size                # more tax paid, more refunded than the benchmark
+        fees = res['fee_owner'][:last].sum(axis=0)
+        w = (res['wealth_first'] if window == '30' else res['wealth']) - fees        # owner-paid fees taken off, without interest
+        out[f'wealth_{window}'] = w / np.where(w[base] > 1e-9, w[base], np.nan) - 1.0
+    out['calls'] = res['calls']
+    return out
+
+
+def cell(job):
+    """One path set x size x rule x check: every strategy. Rows: one a hand or fixed path (mean over draws), one for the market paths (mean over paths and draws)."""
+    pathset, size, rule, check, npaths, reps = job
+    V = paths(pathset, n=npaths)
+    S = strategies(V)
+    p = CHECK_SETS[check]
+    res = simulate([s[1] for s in S.values()], V, 1 if check == 'none' else reps, RULES[rule], size, p)
+    m = measure(res, S, size)
+    rows = []
+    for j, label in enumerate(NAMES[pathset]):
+        pick = slice(None) if pathset == 'market' else slice(j, j + 1)
+        for i, (name, (bench, _, know)) in enumerate(S.items()):
+            row = dict(pathset=pathset, path=label, size=size, rule=rule, check=check, strategy=name, benchmark=bench, knows=know)
+            for key, v in m.items():
+                row[key] = f'{np.nanmean(v[i, pick]):.5g}'
+            g = m['gain_all_r474'][i, pick].mean(axis=1)                               # per path
+            row['se'] = f'{(g.std() / math.sqrt(len(g)) if pathset == "market" else m["gain_all_r474"][i, pick].std() / math.sqrt(m["calls"].shape[2])):.3g}'
+            row['share_gain'] = f'{(m["gain_all_r474"][i, pick] > 1e-9).mean():.3f}'
+            row['bad'] = f'{np.quantile(m["gain_all_r474"][i, pick], 0.05):.5g}'
+            row['wealth_all_median'] = f'{np.nanmedian(m["wealth_all"][i, pick]):.5g}'
+            rows.append(row)
+    return job, rows
+
+
+def grid(out, workers, smoke):
+    sizes, checks, npaths, mreps, freps = SIZES, list(CHECK_SETS), MARKET_PATHS, MARKET_REPS, FIXED_REPS
+    if smoke:
+        sizes, checks, npaths, mreps, freps = (10.0,), ['none', 'sigma 0.30'], 20, 1, 5
+    jobs = [(ps, s, r, c, npaths, mreps if ps == 'market' else freps) for ps in NAMES for s in sizes for r in RULES for c in checks]
+    rows = []
+    with get_context('spawn').Pool(workers) as pool:
+        for i, (job, got) in enumerate(pool.imap(cell, jobs), 1):
+            rows += got
+            print(f'{i}/{len(jobs)} {job[:4]}', flush=True)
+    Path(out).mkdir(parents=True, exist_ok=True)
+    with open(Path(out) / 'gains.csv', 'w', newline='') as f:
+        w = csv.DictWriter(f, list(rows[0]), lineterminator='\n')
+        w.writeheader()
+        w.writerows(rows)
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
-    ap.parse_args()
+    ap.add_argument('--out')
+    ap.add_argument('--workers', type=int, default=1)
+    ap.add_argument('--smoke', action='store_true')
+    a = ap.parse_args()
+    if not (a.check or a.out):
+        ap.error('give --check, or --out DIR for the grid')                      # an empty call must not start the full grid
     self_check()
-    V = paths('hand')
-    S = strategies(V)
-    res = simulate([s[1] for s in S.values()], V, 2, RULES['end-point'], 10.0, CHECKS)
-    assert np.isfinite(cost(res, DISCOUNTS[0])).all()
-    print(f'{len(S)} strategies on {V.shape[1]} hand paths ran')
+    if a.out:
+        grid(a.out, a.workers, a.smoke)
+    else:
+        V = paths('hand')
+        S = strategies(V)
+        res = simulate([s[1] for s in S.values()], V, 2, RULES['end-point'], 10.0, CHECKS)
+        assert np.isfinite(cost(res, DISCOUNTS[0])).all()
+        print(f'{len(S)} strategies on {V.shape[1]} hand paths ran')
