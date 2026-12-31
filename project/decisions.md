@@ -8,6 +8,7 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2026-12-31
 
+- **The legacy digest is re-pinned for the retired outputs (author).** O7 and OD1, pull request 373, captured after 369 merges. 530c.
 - **The basis falls by the whole fall (author, on 555c).** Also where the cap or floor limits the refund. `WDT.md` 5.1.
 - **The shared-walk tolerance is 1e-4 (author, on 554c).** Was 1e-6 (152c): lien interest at the fund return compounds an existing difference in years 97 to 99.
 - **The default switch waits for its causes (author).** The settings behind the headline moves are found before pull request 369 merges. 554c.

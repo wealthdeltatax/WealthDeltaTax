@@ -175,6 +175,8 @@ def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
     """317c: ctx.thr 'triggered' is a fixed point: pass 0 walks the staircase calendar, each next pass sets every path's levels from the last pass's share of the six replaced and fund over liabilities (ths.levels) and walks again, until no
     level moves or `max_passes` (raw.thr: k, wait, passes, unsettled). Anything else is one pass, exactly as before."""
     s = ctx.thr
+    if ctx.rate and s and s.get('path') != 'controlled':                        # 530c: the council's walk sets the threshold itself and would drop any other setting
+        raise ValueError(f"rate_control walks the threshold as fixed or controlled: a threshold_path {s.get('path')!r} (index {s.get('index', 'gdp_pc')!r}) would be dropped")
     if ctx.rate or (s and s.get('path') == 'controlled'):
         return _controlled(ctx, theta, spec, g, gdp_g, full, tweak, s)
     if not s or s.get('path') != 'triggered':

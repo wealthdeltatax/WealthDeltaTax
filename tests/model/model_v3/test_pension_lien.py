@@ -91,3 +91,16 @@ def test_the_public_ledger_carries_the_lien_as_a_receivable_in_all_six_phases_an
     for k, L in f['L'].items():
         assert np.abs(np.diff(np.vstack([np.zeros((1, P)), L]), axis=0) - (f['rc'][k] + f['ret'][k] - f['pay'][k])).max() < 1e-9      # dL = receipts + return - payout with the receivable apart
     assert np.abs(sum(f['rc'].values()) - (wdt - (rec['new'] - rec['xnew']) + rec['settled'] + 0.003 * run['gdp_index'] * 2000.0)).max() < 1e-9 and f['rec'] is rec
+
+
+def test_530c_the_lien_a_settlement_writes_off_is_in_the_account_residual():
+    """The pension cannot cover the lien: the unpaid 0.2 leaves the liabilities with no payment, so net worth rises by it and the account must say why."""
+    pos = dict(property=np.array([0.0]), net_financial=np.array([0.1]), physical=np.array([0.0]), pension=np.array([0.2]))
+    h = arm.HouseholdHook(dict(pos=pos, income=np.array([0.0]), sav=np.array([0.0]), acc=np.array([0.0])), dict.fromkeys(pos, 0.0), 0.0)
+    b = K.Book(1, {'A': np.array([0.1])})
+    b.pen = b.penp = np.array([0.2])
+    h.pre(b, 1, 0.0)
+    h.PL, h.nw0 = np.array([0.5]), h.nw0 - 0.5                           # a lien of 0.5 open at the year's start, against 0.3 of classes and pension
+    h.settle(b)
+    a = h.account()
+    assert np.isclose(h.wo[0], 0.2) and abs(a['residual'][0]) < 1e-9

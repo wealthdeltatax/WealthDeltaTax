@@ -35,8 +35,6 @@ def fund(ctx, kw, step):
 
 def household(ctx, tap, full):
     """The levers that need the household arm: `tap` is None under the legacy arm; `full` takes the receipts from revenue.run_lines."""
-    if (ctx.settle or {}).get('refund_units') and not tap:
-        raise RunnerError('refund_form units needs the household arm')
     if ctx.declare and not tap:
         raise RunnerError('declaration needs the household arm')
     if ctx.window and tap is None:

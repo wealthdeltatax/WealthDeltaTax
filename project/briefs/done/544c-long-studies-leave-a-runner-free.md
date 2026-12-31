@@ -1,6 +1,6 @@
 # 544: Long studies leave a runner free for checks
 
-- **Status:** ready; agent 4 (author, 2026-12-29); built; measurement when no study is running
+- **Status:** done; PR 374 merged and retired 2026-12-31
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1
