@@ -1,6 +1,6 @@
 # 521: Who gains and who pays, by decile, on the new design
 
-- **Status:** hold; S1 done on `code/521-deciles`; S2 after 508c and 534c are merged
+- **Status:** hold; S1 done on `code/521-deciles`; S2 starts once 554c's default switch is merged
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
@@ -51,3 +51,7 @@ The two choices in `project/progress/521c.md` are accepted: the low and high inc
 
 ## Added (guru, 2026-12-30)
 Baseline for runs: 508c's new arms plus 554c's two lien levers, once 554c is merged. Refunds do not yet reduce the pension lien in every case (`results/552c-rules-against-code/report.md`), which moves long-run receipts. If the author has not switched the defaults by then, set the levers in the driver.
+
+## Added (guru, 2026-12-31): what the finished briefs change
+- 508c and 534c are merged.
+- 550c: a line is one representative household, so the model holds no spread inside a decile. Report the spread between lines only and say so; do not present it as the spread between households. 550c found receipts in years 1 to 30 low by 3 to 18% for this reason (`results/550c-spread/report.md`).

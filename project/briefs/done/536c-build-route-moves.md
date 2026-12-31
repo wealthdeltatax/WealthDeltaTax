@@ -1,6 +1,6 @@
 # 536: Build the route moves: B to D and Route D sales
 
-- **Status:** hold; built on `code/536-route-moves`, checks green; merges after 534c
+- **Status:** done; PR 359 merged and retired 2026-12-31
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2

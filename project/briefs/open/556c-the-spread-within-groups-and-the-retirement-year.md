@@ -2,7 +2,7 @@
 
 - **Status:** ready; S1 (driver and checks) may start now; S2 runs after 554c is merged
 - **Agent:** 4
-- **Needs:** ~554c
+- **Needs:** ~554c, ~559c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-30
@@ -33,3 +33,6 @@ The equality check; `standard-checks` on the pull request.
 
 ## Out of scope
 Behaviour; spread of pension returns; building the lever into the model.
+
+## Added (guru, 2026-12-31)
+S2 also waits for 559c: unpaid Route D balances move the fund figures this brief reports.

@@ -1,6 +1,6 @@
 # 543: How far can a declaration stray before it is checked, and what is that worth?
 
-- **Status:** underway; agent 4 (author, 2026-12-28); S1d now; S2 after 508c and 534c are merged
+- **Status:** hold; S1 to S1d done and reported; S2 starts once 554c and 557c are merged
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2
@@ -92,3 +92,9 @@ A held figure that has drifted from today's value is a misdeclaration, however h
 
 ## Added (guru, 2026-12-30)
 Baseline for runs: 508c's new arms plus 554c's two lien levers, once 554c is merged. Refunds do not yet reduce the pension lien in every case (`results/552c-rules-against-code/report.md`), which moves long-run receipts. If the author has not switched the defaults by then, set the levers in the driver.
+
+## Added (guru, 2026-12-31): what the finished briefs change
+- 534c, 536c and 514c are merged. S2 shares `core/kernel.py` with 554c and 557c: merge `main` after both.
+- The author accepts declaring high at entry at S1d's sizes (`WDT.md` 10.2): S2 measures it and proposes no remedy.
+- 508c's declaration cells hold one ratio at entry and for life, heirs included (OA-20261230-02). In S2 run entry only, later only and both, using `declaration` `open` and `persist`, so the gain can be placed.
+- 555c covers single holders' timing with the checks: do not repeat it.

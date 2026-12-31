@@ -152,7 +152,12 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     hooks = year_hooks(cpl, own_A, d, lb, rsz, pdn, fcap, r, ref, gdp, T, P)
     pol = getattr(hook, 'policy', None)                                                  # 481c: the council's priority rule (None: off)
     hooks = hooks + [pol.release_hook()] if pol and pol.share else hooks
+    infl = 1.0 + (cfg or {}).get('inflation', 0.0)                                       # 549c: refunds and redemptions still owed are fixed in cash
     for t in range(T):
+        if infl != 1.0:
+            U, Dq = U / infl, Dq / infl
+            if uc is not None:
+                uc.deferred = uc.deferred / infl
         if uc is not None:
             uc.strike(t, L, r[t])                                                        # assessment day: before the walk's year
         if feed:

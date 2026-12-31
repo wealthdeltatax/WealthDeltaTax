@@ -6,6 +6,14 @@ Entries to 2026-12-23: `archive/project/2026-12-26/decisions-to-2026-12-23.md`.
 
 Standing model conventions (author, on 036r; checked by `tests/model/model_v3/accept.sh --r6`): returns are arithmetic means in the generator and the identity check, geometric when quoted as the holder's return; a fall is refunded at tau x loss; the refund envelope resets at death.
 
+## 2026-12-31
+
+- **Entry declared high stays accepted (author, on 543c S1d).** At about 1.5% to 8% of opening value by asset type, with the state losing about as much. `WDT.md` 10.2.
+- **A negative price binds a keeper (author, on 553r).** The owner who keeps pays the bidder. `WDT-auctions.md` 3.5.
+- **A move from Route B to D starts the grace period (author, on 536c).** A soft reset with the self-declaration at the window, or a hard reset by an owner-directed auction. `WDT.md` 4.8; the model is fixed by 557c.
+- **553r's sources go into the bibliography, marked unchecked (author).** 558r.
+- **Which defaults switch (author).** Every 508c-recommended setting and both 554c lien levers become defaults, except `fund_units`, `unit_holders` and `units_in_base`, which stay study settings. The default figures will move, as the model is in progress: the author approves re-pinning the tripwire baseline and fixtures in that pull request (554c).
+
 ## 2026-12-30
 
 - **Questions from the finished briefs (author).** Defaults switch after 554c's lien fix. Owners keep the right to retain at the winning bid; 553r's doubt is an accepted limit. A failed bidder's ban follows the beneficial owners; no deposit. A pension lien's shortfall is written off (`WDT.md` 4.10).

@@ -1,8 +1,8 @@
 # 514: What could make holders take units
 
-- **Status:** hold; levers built on `code/514-unit-levers`; merge after 536c, study after 508c and 534c
+- **Status:** hold; levers merged (PR 361); S2 study starts once 554c's default switch is merged
 - **Agent:** 3
-- **Needs:** ~536c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-26
@@ -55,3 +55,8 @@ Finding 2: `unit_price_rule` is checked and refused without `fund_units`, as the
 
 ## Added (guru, 2026-12-30)
 Baseline for runs: 508c's new arms plus 554c's two lien levers, once 554c is merged. Refunds do not yet reduce the pension lien in every case (`results/552c-rules-against-code/report.md`), which moves long-run receipts. If the author has not switched the defaults by then, set the levers in the driver.
+
+## Added (guru, 2026-12-31): what the finished briefs change
+- The levers and 536c are on `main`; the branch and merge notes above are done.
+- Baseline: the defaults after 554c's switch. `unit_holders` and `units_in_base` stay study settings, so the driver sets them.
+- `refund_form units` with `lien_refunds` and reset timing stopped on identity I1 without the other 508c settings (546c, `project/brief-suggestions.md`). Run one small cell of each arm before the study; stop and report if it fails.

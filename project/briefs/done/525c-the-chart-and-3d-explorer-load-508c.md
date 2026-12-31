@@ -1,6 +1,6 @@
 # 525: The chart and the 3D explorer load 508c's results
 
-- **Status:** ready; agent 2 (author, 2026-12-29); S1 export now; views after the rows are final
+- **Status:** done; PR 360 merged and retired 2026-12-31
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
