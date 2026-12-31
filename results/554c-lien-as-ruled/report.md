@@ -50,3 +50,43 @@ No kept cell uses `forced_reset_lien`. It is off in the default register and in 
 ## Not run
 
 - Only the two central scenarios. 508c's 37-scenario figures (worst tier 1, latest retirement, smallest fund), its tails and its one-lever cells were not rerun. The all-`lien` Route B cell carries far more lien than these and would move more with the rate.
+
+## Default switch: headline figures before and after
+
+Run 52940326198 (commit 805b1b43), quick size (1,000 paths, 5 scenario-grid points). Before is main's `levers.json` on the same code; after is the new defaults. A headline is a range over the points, lowest p10 to highest p90, with no central value where the points differ. Every moved value is in `headlines.md`; this table takes revenue (line M1) and the all-payer rows. Rows where nothing moved are left out.
+
+| output | schedule, horizon | low (p10) before → after | high (p90) before → after |
+|---|---|---|---|
+| O1 (net revenue, % GDP) | S_low, short | -1.31 → -1.28 | 1.42 → 1.59 |
+| O1 (net revenue, % GDP) | S_low, long | -3.90 → -4.19 | 11.02 → 11.12 |
+| O1 (net revenue, % GDP) | S_central, short | -1.65 → -1.08 | 1.55 → 1.47 |
+| O1 (net revenue, % GDP) | S_central, long | -4.62 → -4.02 | 9.40 → 10.98 |
+| O1 (net revenue, % GDP) | S_high, short | -1.04 → 0.03 | 12.62 → 16.47 |
+| O1 (net revenue, % GDP) | S_high, long | -4.61 → -4.75 | 14.52 → 29.57 |
+| O2 (burden in life, %/yr of wealth) | S_low, transition | 0.24 → 0.23 | 0.86 → 1.00 |
+| O2 (burden in life, %/yr of wealth) | S_low, short | 0.22 → 0.23 | 0.89 → 1.09 |
+| O2 (burden in life, %/yr of wealth) | S_low, long | 0.17 → 0.23 | 1.08 → 1.49 |
+| O2 (burden in life, %/yr of wealth) | S_central, transition | 0.46 → 0.44 | 1.58 → 1.68 |
+| O2 (burden in life, %/yr of wealth) | S_central, short | 0.41 → 0.37 | 1.48 → 1.51 |
+| O2 (burden in life, %/yr of wealth) | S_central, long | 0.20 → 0.21 | 1.42 → 1.30 |
+| O2 (burden in life, %/yr of wealth) | S_high, transition | 1.00 → 1.09 | 4.37 → 5.12 |
+| O2 (burden in life, %/yr of wealth) | S_high, short | 0.87 → 0.75 | 4.32 → 6.08 |
+| O2 (burden in life, %/yr of wealth) | S_high, long | 0.51 → 0.38 | 3.36 → 5.44 |
+| O2d (burden with settlement at death, %/yr) | S_low, transition | 7.01 → 8.23 | 13.87 → 17.62 |
+| O2d (burden with settlement at death, %/yr) | S_low, short | 5.94 → 6.71 | 14.63 → 19.70 |
+| O2d (burden with settlement at death, %/yr) | S_low, long | 2.82 → 2.13 | 9.26 → 9.48 |
+| O2d (burden with settlement at death, %/yr) | S_central, transition | 13.84 → 17.85 | 27.12 → 38.46 |
+| O2d (burden with settlement at death, %/yr) | S_central, short | 11.62 → 13.75 | 29.08 → 42.28 |
+| O2d (burden with settlement at death, %/yr) | S_central, long | 3.39 → 1.75 | 19.71 → 11.17 |
+| O2d (burden with settlement at death, %/yr) | S_high, transition | 17.35 → 19.93 | 36.13 → 45.78 |
+| O2d (burden with settlement at death, %/yr) | S_high, short | 16.37 → 16.62 | 40.46 → 53.27 |
+| O2d (burden with settlement at death, %/yr) | S_high, long | 4.96 → 1.24 | 48.62 → 76.35 |
+| O3 (gain-weighted lifetime rate, %) | S_low, single | 10.82 → 13.24 | 21.15 → 25.96 |
+| O3 (gain-weighted lifetime rate, %) | S_central, single | 16.60 → 13.79 | 34.68 → 31.77 |
+| O3 (gain-weighted lifetime rate, %) | S_high, single | 43.79 → 53.15 | 100.48 → 124.82 |
+| O4a (non-payer saving, % of tax bill) | S_central, long | 12.16 → 6.34 | unchanged |
+| O4a (non-payer saving, % of tax bill) | S_high, long | unchanged | unchanged |
+| O4b (non-payer saving, % of income) | S_central, long | 4.08 → 2.13 | unchanged |
+| O4b (non-payer saving, % of income) | S_high, long | unchanged | unchanged |
+
+The largest moves are at the upper end under `S_high`: long-run net revenue (14.5 to 29.6% of GDP) and burden with settlement at death (48.6 to 76.4% a year). These are the edges of a range, on every switched setting together; the run does not say which setting causes each.
