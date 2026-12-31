@@ -263,6 +263,15 @@ def same(a, b, name):
             assert np.allclose(x, y, rtol=1e-8, atol=2e-6, equal_nan=True), f'{name} {k}: {x} != {y}'
 
 
+def close(was, now):
+    """Equal up to rounding: within 1e-8 of the largest size the series reaches on its path (by year 300 the fund is billions of billions, and its sums over ten times the lines round differently), and 1e-6."""
+    was, now = np.asarray(was, float), np.asarray(now, float)
+    if not np.array_equal(np.isfinite(was), np.isfinite(now)) or not np.array_equal(was[~np.isfinite(was)], now[~np.isfinite(now)], equal_nan=True):
+        return False
+    x, y = (np.where(np.isfinite(v), v, 0.0) for v in (was, now))
+    return bool(np.all(np.abs(x - y) <= 1e-6 + 1e-8 * np.abs(x).max(axis=0, keepdims=True))) if x.ndim else bool(abs(x - y) <= 1e-6 + 1e-8 * abs(x))
+
+
 def check(a):
     setup(a.out, a.paths, a.horizon)
     for c in cells():
@@ -273,7 +282,7 @@ def check(a):
         assert len(raw1.base.labels) == len(raw.base.labels) * a.types, 'the walk did not take the types'
         for name, was, now in (('walk', run, raw1.run), ('fund', fund, raw1.r['fund'])):
             for k, v in was.items():
-                assert np.allclose(v, now[k], rtol=1e-8, atol=1e-6, equal_nan=True), f'{c["cell"]}: {name} {k} differs by {np.nanmax(np.abs(v - now[k]))}'
+                assert close(v, now[k]), f'{c["cell"]}: {name} {k} differs'
         same(row, row1, c['cell'])
         for x, y in zip(ser, ser1):
             same(x, y, f'{c["cell"]} year {x["year"]}')
