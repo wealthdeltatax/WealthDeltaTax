@@ -179,4 +179,4 @@ Entry format, newest at the bottom:
 - Where: `core/kernel.py` (`settle_D`, `settle_forced`), household arm
 - Problem: the representative ends years 31 to 100 with about GBP 2,000bn unpaid; see `results/550c-spread/tables.md`.
 - Suggested lane: c
-- Status: open
+- Status: briefed as 559c

@@ -12,8 +12,8 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 538c (Run future studies coarse first, then refi…) | 539c |
 | Agent 3 | 557c (A move to Route D starts the death grace p…) | 514c, then 549c |
-| Agent 4 | 544c (Long studies leave a runner free for check…) | 556c, then 543c |
-| Agent 5 | 554c (The pension lien and the lien rate as rule…) | 530c, then 529w, 521c |
+| Agent 4 | 544c (Long studies leave a runner free for check…) | 559c, then 556c, 543c |
+| Agent 5 | 554c (The pension lien and the lien rate as rule…) | 530c, then 529w, 521c, 560c |
 | Agent 6 | 555c (What a holder gains by timing a declaratio…) | 558r, then 438c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
