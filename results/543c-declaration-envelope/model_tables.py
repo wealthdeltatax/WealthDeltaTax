@@ -13,7 +13,7 @@ def main(dirs):
     rows = [r for d in dirs for r in csv.DictReader(open(Path(d) / 'rows.csv'))]
     cells = {}
     for r in rows:
-        cells.setdefault((r['rule'], r['cell'].split('|')[-1], r['variant']), {})[r['seed']] = r
+        cells.setdefault((r['arm508'], r['cell'].split('|')[-1], r['variant']), {})[r['seed']] = r
     assert len(rows) == 144 and len(cells) == 48 and all(len(v) == 3 for v in cells.values()), (len(rows), len(cells))
     mean = {k: {c: sum(float(r[c] or 'nan') for r in v.values()) / len(v) for _, c, _ in COLS} for k, v in cells.items()}
     order = list(dict.fromkeys(k[2] for k in sorted(cells, key=lambda k: (k[2] != 'off', k[2].split('-')[0], 'honest' not in k[2], k[2]))))
