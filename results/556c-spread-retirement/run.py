@@ -250,18 +250,18 @@ def run_cell(c, seed, sd, types):
 SKIP = ('seconds', 'block_seconds', 'peak_rss_gb')                               # costs, not results
 
 
-BY_LINE = ('burden_', 'refund_over_')                                            # percentiles over lines, interpolated between their mid-points (488c measures.wpct): splitting a line moves them at zero spread too, so they are not compared, nor reported
+BY_LINE = ('burden_', 'refund_over_', 'paying_', 'paths_any_payment_')            # read line by line, not summed: percentiles interpolated between lines' mid-points move when a line is split, and counts of lines paying more than nothing or than income flip on rounding. Not compared, nor reported
 
 
-def same(a, b, name):
+def differ(a, b, name):
+    """The result columns of two cells that differ."""
+    out = []
     for k in a:
-        if k in SKIP or k.startswith(BY_LINE):
-            continue
-        x, y = a[k], b[k]
-        if isinstance(x, (str, bool)):
-            assert x == y, f'{name} {k}: {x!r} != {y!r}'
-        else:
-            assert np.allclose(x, y, rtol=1e-8, atol=2e-6, equal_nan=True), f'{name} {k}: {x} != {y}'
+        if k not in SKIP and not k.startswith(BY_LINE):
+            x, y = a[k], b[k]
+            if not (x == y if isinstance(x, (str, bool)) else np.allclose(x, y, rtol=1e-8, atol=2e-6, equal_nan=True)):
+                out.append(f'{name} {k}: {x} != {y}')
+    return out
 
 
 def close(was, now):
@@ -275,21 +275,22 @@ def close(was, now):
 
 def check(a):
     setup(a.out, a.paths, a.horizon)
+    bad = []
     for c in cells():
         row, ser, raw, s0 = run_cell(c, E.SEEDS[0], 0.0, 1)
         run = {k: np.array(v) for k, v in raw.run.items() if isinstance(v, np.ndarray)}
         fund = {k: np.array(v) for k, v in raw.r['fund'].items() if isinstance(v, np.ndarray)}
         row1, ser1, raw1, s1 = run_cell(c, E.SEEDS[0], 0.0, a.types)
         assert len(raw1.base.labels) == len(raw.base.labels) * a.types, 'the walk did not take the types'
-        for name, was, now in (('walk', run, raw1.run), ('fund', fund, raw1.r['fund'])):
-            for k, v in was.items():
-                assert close(v, now[k]), f'{c["cell"]}: {name} {k} differs'
-        same(row, row1, c['cell'])
+        found = [f'{c["cell"]}: {name} {k} differs' for name, was, now in (('walk', run, raw1.run), ('fund', fund, raw1.r['fund'])) for k, v in was.items() if not close(v, now[k])]
+        found += differ(row, row1, c['cell'])
         for x, y in zip(ser, ser1):
-            same(x, y, f'{c["cell"]} year {x["year"]}')
-        print(f'zero spread equals the model: {c["cell"]}: {len(run)} walk and {len(fund)} fund arrays, {len(row)} row columns, {len(ser)} series years ({s0:.0f} s model, {s1:.0f} s with {a.types} types)', flush=True)
+            found += differ(x, y, f'{c["cell"]} year {x["year"]}')
+        bad += found
+        print('\n'.join(found) if found else f'zero spread equals the model: {c["cell"]}: {len(run)} walk and {len(fund)} fund arrays, {len(row)} row columns, {len(ser)} series years ({s0:.0f} s model, {s1:.0f} s with {a.types} types)', flush=True)
         if a.one:
             break
+    assert not bad, f'{len(bad)} differences at zero spread, listed above'
 
 
 def cost(a):
