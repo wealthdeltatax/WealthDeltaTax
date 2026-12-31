@@ -192,10 +192,10 @@ core/asset_base.py              55     60
 core/base.py                   380    220
 core/burden.py                 470    250
 core/cells.py                  80     60
+core/check.py                     70     80
 core/council.py                145    230
 core/council_policy.py         185     150
 core/declare.py                 60     80
-core/check.py                     70     80
 core/effects.py                195    150
 core/flow_rule.py              45    110
 core/fund_design.py            250    200
