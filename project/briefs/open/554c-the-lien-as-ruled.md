@@ -38,3 +38,9 @@ Liens on kept auctions and resets; sales; closure bonds.
 ## Added (guru, 2026-12-30)
 - Include the death reset bill: `forced_reset_lien on` carries it to the next death, but `WDT.md` 4.10 repays a lien at death (552c). Either repay it at that death or show that no kept cell uses the lever, and say which.
 - Then, in its own pull request (author, 2026-12-30): switch the defaults listed under 'For the author to rule' in `results/508c-new-design/report.md`, with 554c's two levers on. `assessment_rule` stays as it is. Pension shortfall at collection stays written off.
+
+## Added (guru, 2026-12-31): the default switch (author)
+- First merge main into pull request 364 and resolve `core/kernel.py` and `model-specs/parameter-provenance-ranking.csv` (536c, 514c, 546c, 549c merged ahead of it).
+- Then, in its own pull request: option 1 of the progress file. Every listed setting and both lien levers become defaults, except `fund_units`, `unit_holders`, `units_in_base`.
+- The author approves re-pinning the tripwire baseline and fixtures in that pull request (2026-12-31). Report each headline figure before and after.
+- `refund_form units` with `lien_refunds` and reset timing stopped on I1 without the other 508c settings (546c, `project/brief-suggestions.md`): check the default run does not, and trace it if it does.
