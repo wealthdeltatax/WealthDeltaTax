@@ -9,7 +9,11 @@ MANIFEST = Path(__file__).parents[2] / 'model-specs' / 'outputs.yml'
 
 
 def name(v, i):
-    got = [f'{k} {v[k]}' for k in ('id', 'name', 'by', 'line', 'schedule', 'horizon') if isinstance(v, dict) and k in v and not isinstance(v[k], (dict, list))]
+    """A cell is named by what picks it out; two cells may not share a name."""
+    if not isinstance(v, dict):
+        return str(i)
+    got = [f'{k} {v[k]}' for k in ('id', 'name', 'line', 'schedule', 'horizon') if k in v]
+    got += [f'{k} {x}' for k, x in sorted(v.get('by', {}).items())]
     return ', '.join(got) or str(i)
 
 
@@ -30,7 +34,9 @@ def main(before, after):
     print('| output | cell | before | after |\n|---|---|---|---|')
     same = 0
     for i in ids:
-        x, y = dict(leaves(a.get(i, {}))), dict(leaves(b.get(i, {})))
+        p, q = list(leaves(a.get(i, {}))), list(leaves(b.get(i, {})))
+        x, y = dict(p), dict(q)
+        assert len(x) == len(p) and len(y) == len(q), f'{i}: two values share a name'
         for k in sorted(set(x) | set(y)):
             if x.get(k) == y.get(k) or (k in x and k in y and abs(x[k] - y[k]) < 1e-9):   # rounding noise about zero
                 same += 1
