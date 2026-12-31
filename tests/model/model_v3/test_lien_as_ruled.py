@@ -56,3 +56,4 @@ def test_the_hook_takes_the_cancelled_part_off_the_pension_lien_and_the_ledger_s
     b.to_lien = np.array([0.2])
     h._unit_lien(b)
     assert np.isclose(h.PL[0], 0.1) and np.isclose(h.wo[0], 0.2) and np.isclose(b.pen[0], 0.9) and np.isclose(b.lien_room[0], 0.0)
+    assert np.isclose(h.capped[0], 0.2)                                  # in the year's account too, or its residual opens
