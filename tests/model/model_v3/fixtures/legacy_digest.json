@@ -1,5 +1,5 @@
 {
- "commit": "cecf42d24d5a91c2735a79f3fc82cb42f85e42cf",
+ "commit": "d24398ab3bf3adb978c3ea5b7f21c9d36d15fece",
  "call": "python tests/model/model_v3/test_legacy_digest.py --print (compute(): R.level1(ctx, SPECS, rt.streams(seed)['level1_paths'], n=20, chunk=10) for seed in (7, 11))",
  "seeds": [
   7,

@@ -865,10 +865,10 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.promise_k | Refund promise floor `promise_cover` (with `promise_fall`, `promise_k`) | 1 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund promise floor `promise_cover` (with `promise_fall`,… |
 | levers.promise_q | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | 1 |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
 | levers.promise_regime | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | rule |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
-| levers.refund_cap_shares | Refund cap on shares `refund_cap_shares` | received |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund cap on shares `refund_cap_shares` |
-| levers.refund_form | Refund form `refund_form` | today |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund form `refund_form` |
+| levers.refund_cap_shares | Refund cap on shares `refund_cap_shares` | lower |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund cap on shares `refund_cap_shares` |
+| levers.refund_form | Refund form `refund_form` | units |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund form `refund_form` |
 | levers.refund_share_sale | Refund cap on shares `refund_share_sale` | never |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund cap on shares `refund_share_sale` |
-| levers.refund_start | Refund form `refund_form` | entry |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund form `refund_form` |
+| levers.refund_start | Refund form `refund_form` | low |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund form `refund_form` |
 | levers.refund_unit_share | Refund form `refund_form` | 0.5 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund form `refund_form` |
 | levers.reserve_unit_gdp | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
 | levers.retirement_order | Retirement order `retirement_order` (and `retirement_pace`), scope, horizon | parallel |  |  |  | model-specs/lever-register.md |  | assumption |  | Retirement order `retirement_order` (and `retirement_pace`)… |
@@ -887,14 +887,14 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.auction_fall |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.commit_basis |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.commit_share |  | off |  |  |  |  |  | not evidenced |  |  |
-| levers.death_waiver |  | none |  |  |  |  |  | not evidenced |  |  |
+| levers.death_waiver |  | any |  |  |  |  |  | not evidenced |  |  |
 | levers.debt_paydown_fund |  | moved |  |  |  |  |  | not evidenced |  |  |
 | levers.debt_paydown_share |  | 0 |  |  |  |  |  | not evidenced |  |  |
 | levers.debt_real_rate_pct |  | 1.75 |  |  |  |  |  | not evidenced |  |  |
 | levers.debt_stock_gdp_pct |  | 85.2 |  |  |  |  |  | not evidenced |  |  |
 | levers.declaration |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.declaration_check |  | off |  |  |  |  |  | not evidenced |  |  |
-| levers.estate_refund |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.estate_refund |  | on |  |  |  |  |  | not evidenced |  |  |
 | levers.forced_reset_lien |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.fund_base_elasticity |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.fund_base_gdp |  | off |  |  |  |  |  | not evidenced |  |  |
@@ -921,11 +921,11 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.inflation_tax |  | 0 |  |  |  |  |  | not evidenced |  |  |
 | levers.levy_phase_lines |  | ["corporation_tax", "business_rates"] |  |  |  |  |  | not evidenced |  |  |
 | levers.levy_top_up |  | off |  |  |  |  |  | not evidenced |  |  |
-| levers.lien_falls_pension |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.lien_falls_pension |  | on |  |  |  |  |  | not evidenced |  |  |
 | levers.lien_netting |  | net |  |  |  |  |  | not evidenced |  |  |
-| levers.lien_rate_fund |  | off |  |  |  |  |  | not evidenced |  |  |
-| levers.lien_refunds |  | off |  |  |  |  |  | not evidenced |  |  |
-| levers.lien_refunds_routes |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.lien_rate_fund |  | on |  |  |  |  |  | not evidenced |  |  |
+| levers.lien_refunds |  | on |  |  |  |  |  | not evidenced |  |  |
+| levers.lien_refunds_routes |  | on |  |  |  |  |  | not evidenced |  |  |
 | levers.pension_gain_lien |  | on |  |  |  |  |  | not evidenced |  |  |
 | levers.rate_control |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.repay_rate_pct |  | off |  |  |  |  |  | not evidenced |  |  |
@@ -941,10 +941,10 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.route_b_payment |  | sale |  |  |  |  |  | not evidenced |  |  |
 | levers.route_b_to_d_share |  | 0 |  |  |  |  |  | not evidenced |  |  |
 | levers.route_d_auctions |  | off |  |  |  |  |  | not evidenced |  |  |
-| levers.route_d_resets |  | death |  |  |  |  |  | not evidenced |  |  |
+| levers.route_d_resets |  | soft5 |  |  |  |  |  | not evidenced |  |  |
 | levers.route_d_sale_share |  | 0 |  |  |  |  |  | not evidenced |  |  |
-| levers.route_d_timing |  | annual |  |  |  |  |  | not evidenced |  |  |
-| levers.settlement_floor |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.route_d_timing |  | reset |  |  |  |  |  | not evidenced |  |  |
+| levers.settlement_floor |  | on |  |  |  |  |  | not evidenced |  |  |
 | levers.sustain_gate |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.threshold_path.index |  | gdp_pc |  |  |  |  |  | not evidenced |  |  |
 | levers.unit_bill_premium |  | 0 |  |  |  |  |  | not evidenced |  |  |
