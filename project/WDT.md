@@ -125,7 +125,7 @@ Declaring the high figure afresh every year does worse than this: tax is paid on
 | Death (3.10) | the heir is taxed; a fall at the final valuation is refunded first; `estate_refund` (518c, off by default) also passes on a unit refund that paid the pension lien; no early assessment cycle or disputes |
 | Route C and Route D auctions | no effect by default: declared values are true; `declaration` with `route_d_auctions on` makes Route D auctions act, upwards only (518c), and with `auction_fall` also down, with no refund (4.7; 534c, off by default); a no-bid is not modelled; Route C: no effect |
 | Declaration checks (4.7) | not built |
-| Route B move to D (4.4), Route D sale (4.6) | built, off by default (536c); a move does not yet start the death grace period (4.8; 557c) |
+| Route B move to D (4.4), Route D sale (4.6) | built, off by default (536c); a move starts the death grace period for the part moved (557c) |
 | Other route changes (4.2), private borrowing (4.4), an owner-directed auction (4.6) | not built |
 | Lien refunds (5.1) | a Route B or forced Route D lien is reduced only by its own route; `lien_refunds_routes` (534c, off by default) lets any refund reduce it first |
 | Threshold under end-point (3.6) | with `settlement_floor` on, a bill stops at the threshold and the rest is written off (519c); with it off (the default), a bill can take net worth below it |

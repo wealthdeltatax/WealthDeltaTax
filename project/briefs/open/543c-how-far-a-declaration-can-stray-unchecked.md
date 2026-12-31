@@ -98,3 +98,6 @@ Baseline for runs: 508c's new arms plus 554c's two lien levers, once 554c is mer
 - The author accepts declaring high at entry at S1d's sizes (`WDT.md` 10.2): S2 measures it and proposes no remedy.
 - 508c's declaration cells hold one ratio at entry and for life, heirs included (OA-20261230-02). In S2 run entry only, later only and both, using `declaration` `open` and `persist`, so the gain can be placed.
 - 555c covers single holders' timing with the checks: do not repeat it.
+
+## Added (guru, 2026-12-31): from the results in since
+- 555c (single holders, with checks): the gain from a low figure comes after entry, not at entry; strategies needing no foresight gain little in present value. S2 measures the fund-level effect and does not repeat the timing grid (`results/555c-timing/report.md`).

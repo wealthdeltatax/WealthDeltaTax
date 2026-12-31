@@ -53,3 +53,6 @@ Item 3 may be partly done: 508c added the yearly lien write-off to the account r
 ## Added (guru, 2026-12-31): what the finished briefs change
 - 534c is merged, so items 1, 2, 3 and 7 may start. 554c (agent 5) and 557c (agent 3) also edit `core/kernel.py`: merge `main` first.
 - Item 8 (friction, 540c): `.github/workflows/read-reusable.yml` runs `sha256sum art/*`, which fails when the artifact holds a folder. Hash files with `find art -type f` and let `project/tools/decode_read.py` take a relative path.
+
+## Added (guru, 2026-12-31): from the results in since
+- Item 9 (friction, 558r): `tests/project/test_source_check_458.py` lists brief tags by hand, so every brief adding an open row edits it. Accept any row dated after 458r, and say in `bib-conventions.md` that a new entry needs a ledger row.
