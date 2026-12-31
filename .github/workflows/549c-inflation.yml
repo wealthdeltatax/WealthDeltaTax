@@ -1,0 +1,30 @@
+# 549c: what taxing inflation would do (results/549c-inflation/). Written from project/github/study-caller.yml.template; sized as 508c's cells (36 cell-seeds, three jobs of two workers). A study run, not a check: a push starts it only with [r549] in the head commit message.
+name: 549c inflation study
+run-name: ${{ inputs.by || 'code' }} 549c inflation study
+on:
+  push:
+    branches: ['code/549*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-549c-${{ github.ref }}-${{ contains(github.event.head_commit.message, '[r549]') && github.event.head_commit.message || github.sha }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r549]')
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 549c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/549c-inflation/run.py --groups 3 --group ${{ matrix.group }} --workers 2 --fresh --out out
+      tables: results/549c-inflation/tables.py out
+      out_dir: out
+      artifact: ${{ format('549c-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 150
+      print: meta.json rows.csv series.csv
+      print_max_kb: 3000

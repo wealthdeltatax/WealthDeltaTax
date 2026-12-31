@@ -90,11 +90,9 @@ permissions:
   contents: read
 
 env:
-  PYTHON_VERSION: '3.13'
   # The one numerics path (169c, 170c): numpy's AVX512 exp, log and pow differ from the AVX2 ones, so every job forces the AVX2 path.
   NPY_DISABLE_CPU_FEATURES: 'X86_V4'
   # Pinned to the versions the suites and the tripwire were measured with.
-  PIP_PINS: 'numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3 matplotlib==3.11.2 pytest-xdist==3.9.0'
 
 jobs:
   standard-checks:
@@ -117,6 +115,9 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
 
+      - name: Python version (requirements.txt)
+        run: |
+          echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -145,7 +146,7 @@ jobs:
           echo "START=$(date +%s)" >> "$GITHUB_ENV"
           sudo apt-get install -y --no-install-recommends poppler-utils   # pdftotext, read by the pack builder
           pdftotext -v 2>&1 | head -n 1
-          pip install $PIP_PINS
+          pip install -r requirements.txt
           python --version
           pip list --format=freeze | grep -iE '^(numpy|pyyaml|pytest|openpyxl|bibtexparser)=='
           git rev-parse HEAD
@@ -284,6 +285,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Python version (requirements.txt)
+        run: |
+          echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -293,7 +297,7 @@ jobs:
         run: |
           echo "START=$(date +%s)" >> "$GITHUB_ENV"
           sudo apt-get install -y --no-install-recommends poppler-utils   # pdftotext, read by the pack builder
-          pip install $PIP_PINS
+          pip install -r requirements.txt
           python --version
           pip list --format=freeze | grep -iE '^(numpy|pyyaml|pytest|openpyxl|bibtexparser)=='
           git rev-parse HEAD
@@ -331,6 +335,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Python version (requirements.txt)
+        run: |
+          echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -340,7 +347,7 @@ jobs:
         run: |
           echo "START=$(date +%s)" >> "$GITHUB_ENV"
           sudo apt-get install -y --no-install-recommends poppler-utils   # pdftotext, read by the pack builder
-          pip install $PIP_PINS
+          pip install -r requirements.txt
           python --version
           pip list --format=freeze | grep -iE '^(numpy|pyyaml|pytest|openpyxl|bibtexparser)=='
           git rev-parse HEAD
@@ -384,6 +391,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Python version (requirements.txt)
+        run: |
+          echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -393,7 +403,7 @@ jobs:
         run: |
           echo "START=$(date +%s)" >> "$GITHUB_ENV"
           sudo apt-get install -y --no-install-recommends poppler-utils
-          pip install $PIP_PINS
+          pip install -r requirements.txt
           git rev-parse HEAD
           echo "nproc $(nproc)"; free -g | sed -n 2p; lscpu | grep -E 'Model name|^CPU\(s\)'
           echo "CPU_LINE=$(lscpu | sed -n 's/^Model name: *//p')" >> "$GITHUB_ENV"
@@ -445,6 +455,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Python version (requirements.txt)
+        run: |
+          echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -454,7 +467,7 @@ jobs:
         run: |
           echo "START=$(date +%s)" >> "$GITHUB_ENV"
           sudo apt-get install -y --no-install-recommends poppler-utils   # pdftotext, read by the pack builder
-          pip install $PIP_PINS
+          pip install -r requirements.txt
           lscpu | grep -E 'Model name|^CPU\(s\)'
 
       - name: Rough run (refinement only, not acceptance)
@@ -484,6 +497,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Python version (requirements.txt)
+        run: |
+          echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -493,7 +509,7 @@ jobs:
         run: |
           echo "START=$(date +%s)" >> "$GITHUB_ENV"
           sudo apt-get install -y --no-install-recommends poppler-utils   # pdftotext, read by the pack builder
-          pip install $PIP_PINS
+          pip install -r requirements.txt
           python --version
           pip list --format=freeze | grep -iE '^(numpy|pyyaml|pytest|openpyxl|bibtexparser)=='
           git rev-parse HEAD
@@ -535,6 +551,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Python version (requirements.txt)
+        run: |
+          echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -544,7 +563,7 @@ jobs:
         run: |
           echo "START=$(date +%s)" >> "$GITHUB_ENV"
           sudo apt-get install -y --no-install-recommends poppler-utils   # pdftotext, read by the pack builder
-          pip install $PIP_PINS
+          pip install -r requirements.txt
           python --version
           pip list --format=freeze | grep -iE '^(numpy|pyyaml|pytest|openpyxl|bibtexparser)=='
           git rev-parse HEAD
@@ -591,6 +610,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Python version (requirements.txt)
+        run: |
+          echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -599,7 +621,7 @@ jobs:
       - name: Install pinned requirements, log the environment
         run: |
           echo "START=$(date +%s)" >> "$GITHUB_ENV"
-          pip install $PIP_PINS
+          pip install -r requirements.txt
           git rev-parse HEAD
           lscpu | grep -E 'Model name|^CPU\(s\)'
 
@@ -648,6 +670,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Python version (requirements.txt)
+        run: |
+          echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -656,7 +681,7 @@ jobs:
       - name: Install pinned requirements, log the environment
         run: |
           echo "START=$(date +%s)" >> "$GITHUB_ENV"
-          pip install $PIP_PINS
+          pip install -r requirements.txt
           git rev-parse HEAD
           lscpu | grep -E 'Model name|^CPU\(s\)'
 
@@ -708,6 +733,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Python version (requirements.txt)
+        run: |
+          echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -716,7 +744,7 @@ jobs:
       - name: Install pinned requirements, log the environment
         run: |
           echo "START=$(date +%s)" >> "$GITHUB_ENV"
-          pip install $PIP_PINS
+          pip install -r requirements.txt
           git rev-parse HEAD
           lscpu | grep -E 'Model name|^CPU\(s\)'
 
@@ -763,6 +791,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Python version (requirements.txt)
+        run: |
+          echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -771,7 +802,7 @@ jobs:
       - name: Install pinned requirements, log the environment
         run: |
           echo "START=$(date +%s)" >> "$GITHUB_ENV"
-          pip install $PIP_PINS
+          pip install -r requirements.txt
           git rev-parse HEAD
           lscpu | grep -E 'Model name|^CPU\(s\)'
 
@@ -813,6 +844,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Python version (requirements.txt)
+        run: |
+          echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -821,7 +855,7 @@ jobs:
       - name: Install pinned requirements, log the environment
         run: |
           echo "START=$(date +%s)" >> "$GITHUB_ENV"
-          pip install $PIP_PINS
+          pip install -r requirements.txt
           git rev-parse HEAD
           lscpu | grep -E 'Model name|^CPU\(s\)'
 
@@ -875,6 +909,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Python version (requirements.txt)
+        run: |
+          echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -884,7 +921,7 @@ jobs:
         run: |
           echo "START=$(date +%s)" >> "$GITHUB_ENV"
           sudo apt-get install -y --no-install-recommends poppler-utils
-          pip install $PIP_PINS
+          pip install -r requirements.txt
           git rev-parse HEAD
           lscpu | grep -E 'Model name|^CPU\(s\)'
 
@@ -920,13 +957,16 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Python version (requirements.txt)
+        run: |
+          echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
       - name: Install pinned requirements
-        run: pip install $PIP_PINS
+        run: pip install -r requirements.txt
 
       - name: Get the merged file of that run
         uses: actions/download-artifact@v4

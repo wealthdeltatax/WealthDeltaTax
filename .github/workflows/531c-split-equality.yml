@@ -1,0 +1,25 @@
+# 531c: levers off, byte for byte as the parent branch (also run by the branches of 534c, 536c and 514c stacked on it). A push starts it only with [equal] in the head commit message.
+name: 531c equality with the parent branch
+run-name: ${{ inputs.by || 'code' }} 531c equality with parent
+on:
+  push:
+    branches: ['code/531*', 'code/534*', 'code/536*', 'code/514*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+jobs:
+  compare:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[equal]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install numpy==2.5.3 pyyaml==6.0.3
+      - name: Compare
+        run: |
+          b=${GITHUB_REF_NAME#code/}; b=${b%%-*}
+          parent=$(python -I -c "import sys; sys.path.insert(0, 'results/531c-split-equality'); from compare import PARENT; print(PARENT[sys.argv[1]])" "$b")
+          python -I results/531c-split-equality/compare.py "origin/$parent"

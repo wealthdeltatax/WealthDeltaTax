@@ -38,6 +38,7 @@ from model_v3.core import pack as pk
 G = 30
 BANDS = {'D4-5': 'D4_5', 'D6-7': 'D6_7', 'D8-9': 'D8_9', 'D10': 'D10'}   # pack band -> output band
 DECILES = tuple(f'D{i}' for i in range(1, 11))
+HORIZONS = ('transition', 'short', 'long')   # 531c: the one copy; runner.py and out_burden.py read it
 METHODS = ('proportional', 'etb')      # 315c: the lever `incidence`
 SCOPES = ('six', 'nine')               # 354c: the lever `incidence_scope`
 CUT_INCOME, CUT_LIQUID = (5, 10, 20), (25, 50, 100)
@@ -133,12 +134,22 @@ def _flows(base, ix, n_phase, net, w0, dl, dth, dhe=None, das=None):
             'income': np.tile(base.income, n_phase), 'liq_share': np.tile(base.liquid / base.wealth, n_phase)}
 
 
+def _sparse(shape):
+    """540c: zeros for a record that is written in few years: without huge pages an untouched part takes no memory."""
+    held = np._core.multiarray._set_madvise_hugepage(False)
+    try:
+        return np.zeros(shape)
+    finally:
+        np._core.multiarray._set_madvise_hugepage(held)
+
+
 class Tap:
     """152c: what `line_flows` keeps, recorded from the walk of `revenue.run_lines` (the household arm walks the years once). `add(kind, fl)` for each flow, `year(i, t, W0, tax)` at the year's end, `flows()` is `line_flows`' dict."""
     def __init__(self, base, gdp_g, L, P, n_phase=6, index='gdp_pc', weights=None):
         yy = np.cumprod(1.0 + np.asarray(gdp_g, float), axis=0)
         self.base, self.ix, self.L, self.P, self.k, self.n = base, yy if index == 'gdp_pc' else np.ones_like(yy), L, P, n_phase, P * L
-        self.net, self.w0, self.dl, self.dth, self.dhe, self.das = (np.zeros((len(yy), L * n_phase, P)) for _ in range(6))
+        self.net, self.w0, self.dl = (np.zeros((len(yy), L * n_phase, P)) for _ in range(3))
+        self.dth, self.dhe, self.das = (_sparse((len(yy), L * n_phase, P)) for _ in range(3))     # 540c: what a death triggers: zero in most years
         self.wt = weights                                                                   # 428c: (blocks, L) when declaration types are blocks too (n_phase then counts blocks)
         self.dd, self.dx, self.hx, self.ax = np.zeros(self.n), np.zeros(self.n), np.zeros(self.n), np.zeros(self.n)
 
@@ -158,8 +169,10 @@ class Tap:
 
     def year(self, i, t, w0, tax):
         sl, tl = (slice(None), (lambda x: x.reshape(self.k, self.P, self.L).transpose(0, 2, 1).reshape(self.k * self.L, self.P))) if i is None else (slice(i * self.L, (i + 1) * self.L), (lambda x: x.reshape(self.P, self.L).T))
-        self.w0[t - 1, sl], self.net[t - 1, sl], self.dl[t - 1, sl], self.dth[t - 1, sl] = tl(w0), tl(tax + self.dx), tl(self.dd), tl(self.dx)
-        self.dhe[t - 1, sl], self.das[t - 1, sl] = tl(self.hx), tl(self.ax)
+        self.w0[t - 1, sl], self.net[t - 1, sl], self.dl[t - 1, sl] = tl(w0), tl(tax + self.dx), tl(self.dd)
+        for held, x in ((self.dth, self.dx), (self.dhe, self.hx), (self.das, self.ax)):
+            if x.any():                                                                      # 540c: a zero is there already, and writing it would take the memory
+                held[t - 1, sl] = tl(x)
         self.dd, self.dx, self.hx, self.ax = np.zeros(self.n), np.zeros(self.n), np.zeros(self.n), np.zeros(self.n)
 
     def flows(self):
