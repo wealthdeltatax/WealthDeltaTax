@@ -1,4 +1,8 @@
 # Copy to .github/workflows/<slug>.yml. Replace NNNc, SLUG, the paths and the artifact name. One study run per brief (AGENTS.md, Runs).
+# A long study leaves a runner free for checks (544c). GitHub Free runs 20 jobs at once; a study uses at most 19 (max-parallel below, fixed when the run starts).
+# Cut the work into more groups than runners, about 60 minutes a job or less, one artifact each: a slot is then freed often.
+# One long study at a time. A second is started with `parallel` set so the two sum to 19, and the first was started low enough to leave it room.
+# A study of one job: delete `strategy:` and the group arguments.
 # Reading the finished run needs no workflow of yours: dispatch .github/workflows/read.yml (291c), see its header.
 name: SLUG study (NNNc)
 run-name: ${{ inputs.by || 'code' }} NNNc SLUG study
@@ -8,6 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
+      parallel: {description: 'Most study jobs at once (a push start: 19)', default: '19'}
 concurrency:
   # the tag is in the group name: an untagged push (the commit that records a run id) falls in another group and cannot replace a queued study run
   group: study-NNNc-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') }}
@@ -16,14 +21,19 @@ jobs:
   study:
     # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.parallel || '19') }}   # a push has no inputs
+      matrix:
+        group: [0, 1, 2]             # one entry per group, 0 to GROUPS-1
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: NNNc
       role: ${{ inputs.by || 'code' }}
       # Sizing for cells on 488c/508c's walk at 1,000 paths and 300 years (540c, results/540c-speedups/report.md). New-design cells: 7.1 GB and about 300 s a cell-seed; control: about 160 s.
       # A 16 GB runner holds two: pass --workers 2, not {nproc}. About 24 cell-seeds a job with timeout: 150. A full 508c rerun: 53 to 56 jobs, about 50 runner-hours, 4 to 5 hours of clock at 20 jobs at once.
-      driver: results/SLUG/run.py --workers {nproc} --out out
+      driver: results/SLUG/run.py --groups GROUPS --group ${{ matrix.group }} --workers {nproc} --out out
       tables: results/SLUG/tables.py out
       out_dir: out
-      artifact: SLUG-results
+      artifact: SLUG-results-${{ matrix.group }}
       # print: stage2.csv summary.json   # optional (291c): small files printed in the run log as gzip + base64 (tables.md is always printed); a file over print_max_kb (default 200) is skipped. Decode: python -I project/tools/decode_read.py LOG OUTDIR

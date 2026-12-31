@@ -44,3 +44,7 @@ The split between papers (S1).
 ## Added (guru, 2026-12-31): what the finished briefs change
 - Ruled since S3: declaring high at entry accepted, with 543c's sizes (`WDT.md` 10.2); a keeper pays a negative price; a move to Route D starts the grace period.
 - State as limits: one household per group understates receipts in years 1 to 30 by 3 to 18% (550c); 508c's long-run figures predate 554c's lien fix, which barely moved the two central cases (tier 1 in situation a rose about 3 points).
+
+## Added (guru, 2026-12-31): from the results in since
+- 555c: area against end-point on timing depends on the measure (present value end-point by 0.5 points, end wealth area by 1.4, GBP 10m, with checks); write no claim that either resists timing better.
+- State that the model's new defaults include the lien, refund and Route D rules once `code/554-defaults` merges; figures from before it are on the old defaults.

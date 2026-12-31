@@ -8,6 +8,11 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2026-12-31
 
+- **The legacy digest is re-pinned for the retired outputs (author).** O7 and OD1, pull request 373, captured after 369 merges. 530c.
+- **The basis falls by the whole fall (author, on 555c).** Also where the cap or floor limits the refund. `WDT.md` 5.1.
+- **The shared-walk tolerance is 1e-4 (author, on 554c).** Was 1e-6 (152c): lien interest at the fund return compounds an existing difference in years 97 to 99.
+- **The default switch waits for its causes (author).** The settings behind the headline moves are found before pull request 369 merges. 554c.
+- **Studies keep full runs (author, on 538c).** No coarse-to-fine driver.
 - **Entry declared high stays accepted (author, on 543c S1d).** At about 1.5% to 8% of opening value by asset type, with the state losing about as much. `WDT.md` 10.2.
 - **A negative price binds a keeper (author, on 553r).** The owner who keeps pays the bidder. `WDT-auctions.md` 3.5.
 - **A move from Route B to D starts the grace period (author, on 536c).** A soft reset with the self-declaration at the window, or a hard reset by an owner-directed auction. `WDT.md` 4.8; the model is fixed by 557c.

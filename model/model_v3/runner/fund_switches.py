@@ -38,6 +38,7 @@ def design(ctx):
 
 
 def order(levers):   # 276c: the lever file's retirement order; None for 'parallel', the rule's default, so such a run and its record are as before
+    if levers['retirement_order'] == 'parallel' and (levers.get('retirement_pace', 'pounds') != 'pounds' or levers.get('pace_carry', 'off') != 'off'): raise ValueError('retirement_pace and pace_carry act only under retirement_order ascending: under parallel they would be ignored')
     d = {} if levers['retirement_order'] == 'parallel' else dict(order=levers['retirement_order'], pace=levers['retirement_pace'], **({'carry': levers['pace_carry']} if levers.get('pace_carry', 'off') != 'off' else {}))   # 312c: the key only when not off, so an off run and its record are as before
     if levers.get('council_control', 'off') != 'off':   # 364c: the proactive council's settings (the key only when on); replacement.council_check validates them
         d['council'] = dict(levers['council_control'])

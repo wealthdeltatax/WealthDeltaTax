@@ -10,11 +10,11 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 539c (What the council's target does by reading…) |  |
+| Agent 2 | 530c (Guards and tooling tidy) | 539c |
 | Agent 3 | 514c (What could make holders take units) | 549c |
-| Agent 4 | 544c (Long studies leave a runner free for check…) | 559c, then 556c, 543c |
-| Agent 5 | 554c (The pension lien and the lien rate as rule…) | 530c, then 529w, 521c, 560c |
-| Agent 6 | 558r (553r's auction sources into the bibliograp…) | 438c |
+| Agent 4 | 559c (What the unpaid Route D balance is) | 556c, then 543c |
+| Agent 5 | 554c (The pension lien and the lien rate as rule…) | 529w, then 521c, 560c |
+| Agent 6 | 438c (The model of record) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 

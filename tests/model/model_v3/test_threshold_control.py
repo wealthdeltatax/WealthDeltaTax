@@ -1,11 +1,13 @@
 """Brief 386c: the council's threshold control (core/threshold.py `control_levels`, `stable_years`; results/386c-proactive-council-threshold/design.md): the hand cases of the design note (two-way, one-way, dwell, smoothing, the start gate), that a level reads only the runway of
 earlier years and never the situation, that a control that never moves is the fixed path, and that a watching control leaves the replacement as it is. Numpy only."""
 import inspect
+import types
 
 import numpy as np
 import pytest
 
 from model_v3.core import replacement as rp
+from model_v3.runner import runner as rn
 from model_v3.core import threshold as ths
 
 C = dict(w_start=4.0, w_low=0.5, steps=6, start=1.0, r_low=20.0, r_high=40.0)
@@ -87,3 +89,10 @@ def test_a_watching_control_leaves_the_replacement_as_it_is():
 def test_ladder_reads_the_controlled_multiples_for_the_output_code():
     s = dict(C, path='controlled')
     assert np.array_equal(ths.ladder(s), ths.ladder_c(ths.control(s)))
+
+
+@pytest.mark.parametrize('thr', (dict(path='descending'), dict(path='triggered'), dict(path='fixed', index='asset')))
+def test_530c_rate_control_refuses_a_threshold_path_the_walk_would_drop(thr):
+    ctx = types.SimpleNamespace(rate=dict(dwell=2), thr=thr)
+    with pytest.raises(ValueError, match='would be dropped'):
+        rn.core_run(ctx, None, None, None, None)

@@ -1,6 +1,6 @@
 # 559: What the unpaid Route D balance is
 
-- **Status:** ready; agent 4; after 556c S1's measurement
+- **Status:** underway; S1 reported (PR 370); the fix, PR 371, merges after 554c's default switch
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1
@@ -35,3 +35,6 @@ Changing a ruling; large runs.
 
 ## Conflicts
 `core/kernel.py` is shared with 554c, 557c and 530c: merge `main` before a fix.
+
+## Added (guru, 2026-12-31): from the results in since
+Trace on the new defaults too (`code/554-defaults`): the top of the `S_high` headline ranges moved a long way there, and unpaid or written-off balances may be part of it. Say whether they are.
