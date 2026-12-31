@@ -1,11 +1,11 @@
 # 539c S1: where a path's decision reads across paths
 
-Found by searching `model/model_v3/core/` and `runner/` for means, medians, quantiles and sorts, then reading each hit; study use by the drivers that name the lever and by the `target` column of the stored rows. Line numbers at main 6532073.
+Found by searching `model/model_v3/core/` and `runner/` for means, medians, quantiles and sorts, then reading each hit; study use by the drivers that name the lever and by the `target` column of the stored rows. Line numbers at main 6532073. Checked again 2026-12-31 at main 329f3dd: the four files are unchanged, and the newer model code adds no read across paths that a search of its added lines finds.
 
 ## In the model: four
 | # | where | what is read across paths | later years too | on when | studies |
 |---|---|---|---|---|---|
-| 1 | `core/council_policy.py:86-87` (`see`) | median of the year's return and of GDP growth; the last k = 3 such gaps give p in the T2 goal | no | `council_target` form T2 (default off) | 478c, 484c, 486c, 487c, 488c, 489c, 495c, 496c, 498c, 499c, 500c, 503c, 505c, 506c (through 478c), 507c, 510c, 511c; 508c (running, rows not read) |
+| 1 | `core/council_policy.py:86-87` (`see`) | median of the year's return and of GDP growth; the last k = 3 such gaps give p in the T2 goal | no | `council_target` form T2 (default off) | 478c, 484c, 486c, 487c, 488c, 489c, 495c, 496c, 498c, 499c, 500c, 503c, 505c, 506c (through 478c), 507c, 510c, 511c; 508c, 537c and 540c (timing runs on 508c cells), 549c, 554c |
 | 2 | `core/fund_gap.py:36,41` (`rates`), read by the `fund_cap_gap` hook and `BreakEven` | the same two medians, for p | no | `fund_cap_gap` or `gate_basis break_even` (default off) | 450c, 456c, 487c |
 | 3 | `core/fund_size.py:45-48` (`stress`), read by the `fund_size_rule` hook and the ring-fence (`core/architecture.py:63`) | a quantile over paths of the fund's loss and of refund claims over the next h years, and the two medians | **yes** | `fund_size_rule` or `ringfence` (default off) | 426c, 431c, 436c, 450c, 456c |
 | 4 | `core/architecture.py:66` | one median of GDP growth over all paths **and all years**, for the gate's spread | **yes** | `sustain_gate` (default off) | 431c, 436c, 450c, 456c, 487c |
