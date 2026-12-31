@@ -1,0 +1,35 @@
+# 556c: the spread within groups and the retirement year (results/556c-spread-retirement/). S1: the zero-spread check at the full horizon and the time and memory of one cell, unsplit and with ten types. A study run: a push starts it only with [run] in the head commit message.
+name: 556c spread and retirement study
+run-name: ${{ inputs.by || 'code' }} 556c spread study S1
+on:
+  push:
+    branches: ['code/556*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      parallel: {description: 'Most jobs at once (544c)', default: '19'}
+concurrency:
+  group: study-556c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') }}
+  cancel-in-progress: false
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.parallel || '19') }}
+      matrix:
+        include:
+          - {job: check, args: '--check --paths 20'}
+          - {job: t1-p100, args: '--cost --types 1 --paths 100'}
+          - {job: t1-p200, args: '--cost --types 1 --paths 200'}
+          - {job: t10-p50, args: '--cost --types 10 --paths 50'}
+          - {job: t10-p100, args: '--cost --types 10 --paths 100'}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 556c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/556c-spread-retirement/run.py ${{ matrix.args }} --out out
+      out_dir: out
+      artifact: 556c-s1-${{ matrix.job }}
+      timeout: 90
+      print: run.log
