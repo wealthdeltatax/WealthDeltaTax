@@ -64,7 +64,7 @@ _REC = ('bal', 'new', 'accr', 'settled', 'wo', 'xnew')                          
 _CLASSES = ('property', 'net_financial', 'physical')                                  # the ledger's household classes (the safe asset is added in revenue()); the pension is not one
 
 
-_UNITS = ('unit_issued', 'unit_paid', 'unit_held', 'unit_redeemed', 'unit_short')                                       # 499c: units passed to holders and paid back in the year, and held at its end (value, billions)
+_UNITS = ('unit_issued', 'unit_paid', 'unit_held', 'unit_redeemed', 'unit_dividend', 'unit_short')                       # 499c: units passed to holders and paid back in the year, and held at its end (value, billions)
 
 
 def _units(out, tt, agg, book, prev):
@@ -73,8 +73,9 @@ def _units(out, tt, agg, book, prev):
     out['unit_paid'][tt] += agg(book.u_paid - prev[1])
     out['unit_held'][tt] += agg(K.unit_value(book))
     out['unit_redeemed'][tt] += agg(book.u_redeemed - (prev[2] if len(prev) > 2 else 0))
-    out['unit_short'][tt] += agg(book.u_short - (prev[3] if len(prev) > 3 else 0))
-    return book.u_issued, book.u_paid, book.u_redeemed, book.u_short
+    out['unit_dividend'][tt] += agg(book.u_dividend - (prev[3] if len(prev) > 3 else 0))     # 514c
+    out['unit_short'][tt] += agg(book.u_short - (prev[4] if len(prev) > 4 else 0))
+    return book.u_issued, book.u_paid, book.u_redeemed, book.u_dividend, book.u_short
 
 
 def _value(fl, n):
@@ -627,7 +628,7 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
     if 'units' in wcfg:                                                                  # 507c: the fund's ledger of units
         if not step:
             raise ValueError('fund_units needs the stepped walk: the price of a year is struck before it is walked')
-        units = wcfg['units'] = un.Units(wcfg['units'], gdp0, run['unit_issued'], run['unit_paid'], run['unit_redeemed'], run['unit_short'])
+        units = wcfg['units'] = un.Units(wcfg['units'], gdp0, run['unit_issued'], run['unit_paid'], run['unit_redeemed'], run['unit_dividend'], run['unit_short'])
     if 'regime' in wcfg:
         wcfg['regime'] = dict(wcfg['regime'], levy=lev)                                  # 339c: the capped promise reads the year's levy receipts
     if rpl is not None:

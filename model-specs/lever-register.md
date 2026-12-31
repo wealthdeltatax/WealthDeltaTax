@@ -86,6 +86,10 @@ Written by the guru 2026-12-08 at the author's request: every lever the model ha
 | Threshold ratio | 0.5 of median house price per adult (about £150,000) | 0.25, 0.5, 1.0; 75k to 600k | built | I-D4b: the share of adults above it |
 | Top gift `top_gift` | off | {share: percent of wealth, to: recipients, every: once or yearly, wealth: GBP m}, rich-list donors | 503c | measurement arm, no rule; household arm; recipients are lines carved from D8 or D10b, totals unchanged |
 | Top spending `top_spending` | off | {return: share of the year's gain, capital: percent of wealth}, the top lines | 503c | measurement arm, no rule; household arm; not with `top_gift` |
+| Unit bill premium `unit_bill_premium` | 0 (off) | p in (0, 1]: a unit pays a bill at (1 + p) x price, the refund cap rises by the price only; needs `unit_holders` | 514c | a candidate to encourage take-up |
+| Unit dividend `unit_dividend` | 0 (off) | d in (0, 1] of the unit's value paid in cash each year, from L; needs `unit_holders` | 514c | a candidate to encourage take-up |
+| Unit price rule `unit_price_rule` | `fund` | `return`: only the fund's return moves the price | 514c | a study arm that measures the cost of holders sharing in receipts |
+| Unit redemption cap `unit_redemption_cap` | off | `share` of vested units a year, window closed below `closes_below_pct`; needs `unit_holders` | 514c | a candidate council rule |
 | Units in the base `units_in_base` | off | on: fund units count in the asset threshold index, the refund claim and the room to the threshold at a lien's collection (WDT 7.6) | 534c | household arm only |
 | Years run `horizon_years` | 100 | a whole number, 100 to 300 | 295c | the last year of a run differs from the same year of a longer run (liens settle, a death in it is not taxed) |
 
