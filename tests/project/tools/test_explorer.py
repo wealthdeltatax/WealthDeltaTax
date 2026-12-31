@@ -1,5 +1,6 @@
 """results/230c-dashboard/explorer.py (brief 374c S2, S3): the explorer is one static page built from two committed files behind a study switch, results/385c-threshold-grid/cells.csv (385c) and results/397c-schedule-authority/cells.csv (397c); the same input gives the same bytes; the committed page is the one the builder makes; the page embeds exactly the committed rows of each study (every value a string of a cell of its file; the one cell of 397c that did not converge is listed, not drawn); the stated bands are the 382c bands; every outcome axis opens on "any breach" (no tier privileged) and no colour is selected at the start; there are four stated colour bins; the grid's descent is three axes in the order start, years, shape; each study's reference cell is drawn as a strong line; every lever value the page offers is a value some drawn cell carries, so no cell outside the computed set can be reached. The page itself runs on a browser (check_headless.py), not here."""
 import csv
+import gzip
 import importlib.util
 import json
 import re
@@ -15,7 +16,8 @@ STUDY = {s["id"]: s for s in ex.STUDIES}
 
 
 def rows_of(study_id):
-    with open(ROOT / STUDY[study_id]["src"], newline="", encoding="utf-8") as f:
+    src = ROOT / STUDY[study_id]["src"]
+    with (gzip.open if src.suffix == ".gz" else open)(src, "rt", newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
@@ -33,15 +35,15 @@ def test_the_committed_page_is_the_one_the_builder_makes():
 
 
 def test_the_page_embeds_exactly_the_committed_rows_of_each_study():
-    assert D["order"] == ["grid", "schedule"]
-    for sid, want_n, want_listed in (("grid", 228, 0), ("schedule", 182, 1)):
+    assert D["order"] == ["grid", "schedule", "new"]
+    for sid, want_n, want_listed in (("grid", 228, 0), ("schedule", 182, 1), ("new", 1301, 0)):
         d, src = D["studies"][sid], rows_of(sid)
         keep = [r for r in src if not STUDY[sid]["where"] or r[STUDY[sid]["where"][0]] == STUDY[sid]["where"][1]]
         assert len(d["cells"]) == len(keep) == want_n and len(d["listed"]) == want_listed and len(src) == want_n + want_listed
         by_i = {str(i): r for i, r in enumerate(src)}
         for got in d["cells"]:
             want = by_i[got["_i"]]                                                     # the row of the file: a printed number names its source cell
-            assert all(isinstance(v, str) and v == want[k] for k, v in got.items() if k != "_i")   # copied as strings: no number is computed on the way in
+            assert all(isinstance(v, str) and v == want[k] for k, v in got.items() if k != "_i" and not (sid == "new" and k == "breach_pct"))   # copied as strings: no number is computed on the way in
         assert len({c["_i"] for c in d["cells"]}) == want_n                            # no row dropped or repeated
 
 
@@ -59,7 +61,7 @@ def test_the_bands_are_the_382c_bands_and_each_column_exists():
     assert [l for _, l in t["runway"][1]] == ["30 years or more", "20 to 30 years", "10 to 20 years", "5 to 10 years", "under 5 years"]
     for st in ex.STUDIES:
         cols = set(rows_of(st["id"])[0])
-        assert all(k in cols for _, (_, bands) in t.items() for k, _ in bands) and ex.ANY[0] in cols
+        assert all(k in cols for _, (_, bands) in t.items() for k, _ in bands) and st.get("anycol", ex.ANY[0]) in cols
         assert all(k in cols for k, _ in st["levers"] + st["filters"] + st["readout"])
     assert D["tiers"]["severity"]["bands"] == [list(b) for b in t["severity"][1]] and D["any"] == ["breach_pct", "any breach"]
 
@@ -101,3 +103,14 @@ def test_a_lever_value_is_offered_only_if_a_drawn_cell_carries_it():
         for k, _ in d["levers"] + d["filters"]:
             assert {c[k] for c in d["cells"]} == {r[k] for r in keep}                  # the values offered are the file's own, from the cells that were computed
     assert "ST.cells.some(c=>match(c,k)&&c[k]===v)" in PAGE                            # a button is enabled only if a remaining cell carries its value
+
+
+def test_508c_shows_both_rules_tier_labels_and_the_lien_mark():
+    d, rows = D["studies"]["new"], rows_of("new")
+    assert {c["arm"] for c in d["cells"]} == {"area", "endpoint", "control"} and d["values"]["arm"] == {"area": "area", "endpoint": "end-point", "control": "control"}
+    assert all(c["breach_pct"] == rows[int(c["_i"])]["breach_any_year_pct"] for c in d["cells"])
+    assert [s[1] for s in d["single"]] == ["tier 1 (lower is better)", "tier 2 (lower is better)"] and d["prefix"] == " (before lien fix)"
+    assert all(label.endswith("(before lien fix)") for k, label in d["readout"] if k != "paths")
+    assert "lien fix" in d["note"] and "lower is better" in d["note"]
+    ref = [c for c in d["cells"] if all(c[k] == v for k, v in d["reference"].items())]
+    assert sorted(c["arm"] for c in ref) == ["area"] * 2 + ["control"] * 2 + ["endpoint"] * 2

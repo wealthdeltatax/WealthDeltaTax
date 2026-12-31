@@ -1,11 +1,11 @@
 // 464c: the page's DOM code. Uses the functions of explorer_core.js (mean, fieldsOf, points, tableRows, swap ...), inlined before this file.
 'use strict';
-const D = JSON.parse(document.getElementById('data').textContent);
-let st = defaultState(D);
+const ALL = JSON.parse(document.getElementById('data').textContent).studies;
+let D = ALL[0], st = defaultState(D);
 const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const fmt = v => typeof v === 'number' ? (Math.abs(v) >= 1e4 || (v !== 0 && Math.abs(v) < 1e-2) ? v.toExponential(2) : String(+v.toPrecision(4))) : String(v);
-const flab = f => f.label + (f.unit ? ' (' + f.unit + ')' : '');
+const flab = f => f.label + (f.unit ? ' (' + f.unit + ')' : '') + (f.mark ? ', ' + f.mark : '');
 const W = 460, H = 350;
 
 function optionList(F, cur) {
@@ -65,8 +65,8 @@ function draw3d() {
   for (const [t, l] of A.x.ticks) T(P(t, 0, 0), 0, 11, l, 'middle');
   for (const [t, l] of A.y.ticks) T(P(0, t, 0), -4, 10, l, 'end');
   for (const [t, l] of A.z.ticks) T(P(0, 0, t), -5, 3, l, 'end');
-  const sh = l => l.length > 34 ? l.slice(0, 33) + '…' : l;
-  T(P(.5, 0, 0), 0, 32, 'x: ' + sh(A.x.label), 'middle', 'l'); T(P(0, 1, 0), 0, 14, 'y: ' + sh(A.y.label), 'middle', 'l'); T(P(0, 0, 1), 0, -8, 'z: ' + sh(A.z.label), 'middle', 'l');
+  const sh = a => { const n = a.f.mark ? 24 : 34, l = a.label; return (l.length > n ? l.slice(0, n - 1) + '…' : l) + (a.f.mark ? ' (' + a.f.mark + ')' : ''); };
+  T(P(.5, 0, 0), 0, 32, 'x: ' + sh(A.x), 'middle', 'l'); T(P(0, 1, 0), 0, 14, 'y: ' + sh(A.y), 'middle', 'l'); T(P(0, 0, 1), 0, -8, 'z: ' + sh(A.z), 'middle', 'l');
   const cf = fieldByKey(D, st, st.axes.c), cex = extent(D, st, cf);
   const pts = points(D, st).map(p => Object.assign(p, {q: project(...p.pos, st.az, st.el)})).sort((a, b) => a.q.depth - b.q.depth);
   for (const p of pts) { const [x, y] = P(...p.pos), [fx, fy] = P(p.pos[0], p.pos[1], 0); svg.appendChild(mk('line', {class: 'f', x1: x, y1: y, x2: fx, y2: fy})); }
@@ -92,7 +92,7 @@ function draw2d() {
   for (const [v, lab] of tk(fy, ey, sy)) { svg.appendChild(mk('line', {class: 'g', x1: l, y1: Y(v), x2: r, y2: Y(v)})); svg.appendChild(mk('text', {class: 'k', x: l - 4, y: Y(v) + 3, 'text-anchor': 'end'}, lab)); }
   for (const [v, lab] of tk(fx, ex, sx)) { svg.appendChild(mk('line', {class: 'g', x1: X(v), y1: t, x2: X(v), y2: b})); svg.appendChild(mk('text', {class: 'k', x: X(v), y: b + 12, 'text-anchor': 'middle'}, lab)); }
   svg.appendChild(mk('text', {class: 'l', x: (l + r) / 2, y: H - 8, 'text-anchor': 'middle'}, flab(fx)));
-  svg.appendChild(mk('text', {class: 'l', x: 12, y: (t + b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 12 ${(t + b) / 2})`}, flab(fy)));
+  svg.appendChild(mk('text', {class: 'l', x: 12, y: (t + b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 12 ${(t + b) / 2})`}, fy.mark ? (fy.label.length > 30 ? fy.label.slice(0, 29) + '…' : fy.label) + ' (' + fy.mark + ')' : flab(fy)));
   const cf = fieldByKey(D, st, st.axes.c), cex = extent(D, st, cf);
   const cells = selected(D, st).filter(c => fh.src !== 'lever' || st.slice.at === '' || String(c.lv[kh]) === String(st.slice.at));
   for (const c of cells) {
@@ -122,6 +122,7 @@ function pickCell(id) {
 function title() {
   const n = a => fieldByKey(D, st, st.axes[a]).label;
   $('title').textContent = `x ${n('x')}; y ${n('y')}; z ${n('z')}; colour ${n('c')}`;
+  $('note').textContent = D.note || '';
   $('arminfo').textContent = (D.arms.find(a => a.name === st.arm) || {}).note || '';
 }
 
@@ -150,5 +151,12 @@ let drag = null;
 $('s3').addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, st.az, st.el]; });
 addEventListener('pointerup', () => { drag = null; });
 addEventListener('pointermove', e => { if (!drag) return; st.az = drag[2] + (e.clientX - drag[0]) * .5; st.el = Math.max(-89, Math.min(89, drag[3] + (e.clientY - drag[1]) * .5)); draw3d(); });
-$('notdrawn').innerHTML = D.notDrawn.map(n => `<li><b>${esc(n.arm)}</b> (${n.rows} rows): ${esc(n.reason)}</li>`).join('');
-render();
+function setStudy(i) {
+  D = ALL[i]; st = defaultState(D);
+  $('readout').textContent = 'Click a point or a table row for its cell.';
+  $('notdrawn').innerHTML = D.notDrawn.map(n => `<li><b>${esc(n.arm)}</b> (${n.rows} rows): ${esc(n.reason)}</li>`).join('');
+  render();
+}
+$('study').innerHTML = ALL.map((s, i) => `<option value="${i}">${esc(s.label)}</option>`).join('');
+$('study').onchange = e => setStudy(+e.target.value);
+setStudy(0);

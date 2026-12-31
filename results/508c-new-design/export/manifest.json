@@ -1,0 +1,482 @@
+{
+ "brief": "508c",
+ "made_by": "525c",
+ "rows": 1301,
+ "columns": [
+  "stage",
+  "arm",
+  "context",
+  "sit",
+  "pace_x",
+  "fund_return",
+  "levy",
+  "death_phases",
+  "policy",
+  "scenario",
+  "variant",
+  "run_size",
+  "lag",
+  "window",
+  "res_block",
+  "stress",
+  "seed",
+  "paths",
+  "horizon",
+  "window_arm",
+  "cell",
+  "source",
+  "breach_any_year_pct",
+  "breach_by_year_100_pct",
+  "still_in_breach_at_horizon_pct",
+  "tier1_paths_pct",
+  "tier2_paths_pct",
+  "sev_S1_under5_pct",
+  "sev_S2_5to10_pct",
+  "sev_S3_10to20_pct",
+  "sev_S4_20plus_pct",
+  "per_P1_1to9_pct",
+  "per_P2_10to49_pct",
+  "per_P3_50to99_pct",
+  "per_P4_100plus_pct",
+  "run_R0_30plus_pct",
+  "run_R1_20to30_pct",
+  "run_R2_10to20_pct",
+  "run_R3_5to10_pct",
+  "run_R4_under5_pct",
+  "max_gap_p90",
+  "six_p50",
+  "never_six_pct",
+  "nine_p50",
+  "never_nine_pct",
+  "maj50_first_year_median",
+  "fund_pct_gdp_p50_y100",
+  "fund_pct_gdp_p50_y300",
+  "unpaid_refund_paths_pct",
+  "backstop_paths_pct",
+  "kept_by_success_filter_pct",
+  "combined_funding_met_pct_w1_20",
+  "combined_funding_met_pct_w21_50",
+  "combined_funding_met_pct_w51_100",
+  "combined_funding_met_pct_w101_200",
+  "combined_funding_met_pct_w201_300"
+ ],
+ "axes": [
+  {
+   "name": "stage",
+   "label": "study",
+   "unit": "",
+   "kind": "category"
+  },
+  {
+   "name": "arm",
+   "label": "arm",
+   "unit": "",
+   "kind": "category"
+  },
+  {
+   "name": "sit",
+   "label": "situation (a, b: never pooled)",
+   "unit": "",
+   "kind": "category"
+  },
+  {
+   "name": "pace_x",
+   "label": "pace x: share of the nine retired a year",
+   "unit": "% a year",
+   "kind": "ordered"
+  },
+  {
+   "name": "fund_return",
+   "label": "the fund's mean real return",
+   "unit": "% a year",
+   "kind": "ordered"
+  },
+  {
+   "name": "levy",
+   "label": "tranche levy",
+   "unit": "",
+   "kind": "category"
+  },
+  {
+   "name": "death_phases",
+   "label": "death phases of the household arm",
+   "unit": "count",
+   "kind": "ordered"
+  },
+  {
+   "name": "policy",
+   "label": "council policy",
+   "unit": "",
+   "kind": "category"
+  },
+  {
+   "name": "scenario",
+   "label": "scenario",
+   "unit": "",
+   "kind": "category"
+  },
+  {
+   "name": "variant",
+   "label": "one-lever variant (central = none)",
+   "unit": "",
+   "kind": "category"
+  },
+  {
+   "name": "run_size",
+   "label": "paths in the run",
+   "unit": "count",
+   "kind": "ordered"
+  },
+  {
+   "name": "lag",
+   "label": "council lag",
+   "unit": "years",
+   "kind": "ordered"
+  },
+  {
+   "name": "window",
+   "label": "assessment window",
+   "unit": "",
+   "kind": "category"
+  },
+  {
+   "name": "res_block",
+   "label": "block length of the draw",
+   "unit": "",
+   "kind": "category"
+  },
+  {
+   "name": "stress",
+   "label": "stress",
+   "unit": "",
+   "kind": "category"
+  },
+  {
+   "name": "seed",
+   "label": "seed of the path draw",
+   "unit": "",
+   "kind": "id"
+  }
+ ],
+ "outcome_columns": [
+  "breach_any_year_pct",
+  "breach_by_year_100_pct",
+  "still_in_breach_at_horizon_pct",
+  "tier1_paths_pct",
+  "tier2_paths_pct",
+  "sev_S1_under5_pct",
+  "sev_S2_5to10_pct",
+  "sev_S3_10to20_pct",
+  "sev_S4_20plus_pct",
+  "per_P1_1to9_pct",
+  "per_P2_10to49_pct",
+  "per_P3_50to99_pct",
+  "per_P4_100plus_pct",
+  "run_R0_30plus_pct",
+  "run_R1_20to30_pct",
+  "run_R2_10to20_pct",
+  "run_R3_5to10_pct",
+  "run_R4_under5_pct",
+  "max_gap_p90",
+  "six_p50",
+  "never_six_pct",
+  "nine_p50",
+  "never_nine_pct",
+  "maj50_first_year_median",
+  "fund_pct_gdp_p50_y100",
+  "fund_pct_gdp_p50_y300",
+  "unpaid_refund_paths_pct",
+  "backstop_paths_pct",
+  "kept_by_success_filter_pct",
+  "combined_funding_met_pct_w1_20",
+  "combined_funding_met_pct_w21_50",
+  "combined_funding_met_pct_w51_100",
+  "combined_funding_met_pct_w101_200",
+  "combined_funding_met_pct_w201_300"
+ ],
+ "flags": {},
+ "outcomes": {
+  "breach_any_year_pct": {
+   "source": "shortfall_paths_pct_gt_0p01",
+   "label": "paths with a shortfall over 0.01% of GDP in any year",
+   "unit": "% of paths",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "breach_by_year_100_pct": {
+   "source": "breach_by_year_100_pct",
+   "label": "the same, in any of years 1 to 100",
+   "unit": "% of paths",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "still_in_breach_at_horizon_pct": {
+   "source": "still_in_breach_at_horizon_pct",
+   "label": "paths still short in the last year",
+   "unit": "% of paths",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "tier1_paths_pct": {
+   "source": "tier1_paths_pct",
+   "label": "tier 1: share of paths where the long reserve had to pay a refund",
+   "unit": "% of paths",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "tier2_paths_pct": {
+   "source": "tier2_paths_pct",
+   "label": "tier 2: a refund unpaid, a government draw, or a claim deferred or lost",
+   "unit": "% of paths",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "sev_S1_under5_pct": {
+   "source": "sev_S1_under5_pct",
+   "label": "breaching paths, largest annual shortfall under 5% of GDP",
+   "unit": "% of paths",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "sev_S2_5to10_pct": {
+   "source": "sev_S2_5to10_pct",
+   "label": "breaching paths, largest annual shortfall 5 to 10% of GDP",
+   "unit": "% of paths",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "sev_S3_10to20_pct": {
+   "source": "sev_S3_10to20_pct",
+   "label": "breaching paths, largest annual shortfall 10 to 20% of GDP",
+   "unit": "% of paths",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "sev_S4_20plus_pct": {
+   "source": "sev_S4_20plus_pct",
+   "label": "breaching paths, largest annual shortfall 20% or more of GDP",
+   "unit": "% of paths",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "per_P1_1to9_pct": {
+   "source": "per_P1_1to9_pct",
+   "label": "breaching paths, 1 to 9 years in breach",
+   "unit": "% of paths",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "per_P2_10to49_pct": {
+   "source": "per_P2_10to49_pct",
+   "label": "breaching paths, 10 to 49 years in breach",
+   "unit": "% of paths",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "per_P3_50to99_pct": {
+   "source": "per_P3_50to99_pct",
+   "label": "breaching paths, 50 to 99 years in breach",
+   "unit": "% of paths",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "per_P4_100plus_pct": {
+   "source": "per_P4_100plus_pct",
+   "label": "breaching paths, 100 or more years in breach",
+   "unit": "% of paths",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "run_R0_30plus_pct": {
+   "source": "run_R0_30plus_pct",
+   "label": "all paths, lowest runway from year 50 30 or more years",
+   "unit": "% of paths",
+   "better": "",
+   "past_year_30": true
+  },
+  "run_R1_20to30_pct": {
+   "source": "run_R1_20to30_pct",
+   "label": "all paths, lowest runway from year 50 20 to 30 years",
+   "unit": "% of paths",
+   "better": "",
+   "past_year_30": true
+  },
+  "run_R2_10to20_pct": {
+   "source": "run_R2_10to20_pct",
+   "label": "all paths, lowest runway from year 50 10 to 20 years",
+   "unit": "% of paths",
+   "better": "",
+   "past_year_30": true
+  },
+  "run_R3_5to10_pct": {
+   "source": "run_R3_5to10_pct",
+   "label": "all paths, lowest runway from year 50 5 to 10 years",
+   "unit": "% of paths",
+   "better": "",
+   "past_year_30": true
+  },
+  "run_R4_under5_pct": {
+   "source": "run_R4_under5_pct",
+   "label": "all paths, lowest runway from year 50 under 5 years",
+   "unit": "% of paths",
+   "better": "",
+   "past_year_30": true
+  },
+  "max_gap_p90": {
+   "source": "shortfall_peak_p90",
+   "label": "largest annual shortfall, 90th percentile",
+   "unit": "% of GDP",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "six_p50": {
+   "source": "six_median",
+   "label": "year six taxes are replaced, median over paths that finish",
+   "unit": "year",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "never_six_pct": {
+   "source": "six_complete_cum_y300",
+   "label": "paths where six taxes are never replaced",
+   "unit": "% of paths",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "nine_p50": {
+   "source": "retired_year_p50",
+   "label": "year nine taxes are replaced, median (9999 = never)",
+   "unit": "year",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "never_nine_pct": {
+   "source": "unfinished_paths_pct",
+   "label": "paths where nine taxes are never replaced",
+   "unit": "% of paths",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "maj50_first_year_median": {
+   "source": "maj50_first_year_median",
+   "label": "first year half of households are ahead, median",
+   "unit": "year",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "fund_pct_gdp_p50_y100": {
+   "source": "fund_pct_gdp_p50_y100",
+   "label": "fund at year 100, median",
+   "unit": "% of GDP",
+   "better": "",
+   "past_year_30": true
+  },
+  "fund_pct_gdp_p50_y300": {
+   "source": "fund_pct_gdp_p50_y300",
+   "label": "fund at year 300, median",
+   "unit": "% of GDP",
+   "better": "",
+   "past_year_30": true
+  },
+  "unpaid_refund_paths_pct": {
+   "source": "unpaid_refund_paths_pct",
+   "label": "paths with an unpaid refund in any year",
+   "unit": "% of paths",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "backstop_paths_pct": {
+   "source": "backstop_paths_pct",
+   "label": "paths with a government draw in any year",
+   "unit": "% of paths",
+   "better": "lower",
+   "past_year_30": true
+  },
+  "kept_by_success_filter_pct": {
+   "source": "kept_by_success_filter_pct",
+   "label": "paths kept by the success filter of 442c",
+   "unit": "% of paths",
+   "better": "higher",
+   "past_year_30": true
+  },
+  "combined_funding_met_pct_w1_20": {
+   "source": "combined_funding_met_pct_w1_20",
+   "label": "paths with combined funding met, years 1 to 20",
+   "unit": "% of paths",
+   "better": "higher",
+   "past_year_30": false
+  },
+  "combined_funding_met_pct_w21_50": {
+   "source": "combined_funding_met_pct_w21_50",
+   "label": "paths with combined funding met, years 21 to 50",
+   "unit": "% of paths",
+   "better": "higher",
+   "past_year_30": true
+  },
+  "combined_funding_met_pct_w51_100": {
+   "source": "combined_funding_met_pct_w51_100",
+   "label": "paths with combined funding met, years 51 to 100",
+   "unit": "% of paths",
+   "better": "higher",
+   "past_year_30": true
+  },
+  "combined_funding_met_pct_w101_200": {
+   "source": "combined_funding_met_pct_w101_200",
+   "label": "paths with combined funding met, years 101 to 200",
+   "unit": "% of paths",
+   "better": "higher",
+   "past_year_30": true
+  },
+  "combined_funding_met_pct_w201_300": {
+   "source": "combined_funding_met_pct_w201_300",
+   "label": "paths with combined funding met, years 201 to 300",
+   "unit": "% of paths",
+   "better": "higher",
+   "past_year_30": true
+  }
+ },
+ "merge_arms": {
+  "name": "508c",
+  "lever": "rule",
+  "label": "assessment rule",
+  "values": {
+   "area": "area rule",
+   "endpoint": "end-point rule",
+   "control": "control"
+  }
+ },
+ "lien_note": "Figures past year 30 are from before 554c's lien fix, which may move them.",
+ "arms_note": "The control is the end-point rule without the new design's levers.",
+ "not_filled": [],
+ "partly_filled": {},
+ "inputs_lacking": {},
+ "inputs": [
+  {
+   "file": "rows-core.csv",
+   "rows": 999,
+   "sha256": "fd0ed2aa1e602f6bf0f02de57f2bcb8b2940b6a9b7118051b7b73fdb58a5d96a",
+   "role": "rows",
+   "replaced": 0
+  },
+  {
+   "file": "rows-central.csv",
+   "rows": 204,
+   "sha256": "0909968fe48419b4b8052e2e7a81ffb904f57cc447d748a6b5fbc2865cc81219",
+   "role": "rows",
+   "replaced": 0
+  },
+  {
+   "file": "rows-tails.csv",
+   "rows": 98,
+   "sha256": "31a4a7f9695fdd2d0b8ef1b8a444e7e02d3748353c0cd83a282adfd9c209bb0e",
+   "role": "rows",
+   "replaced": 0
+  }
+ ],
+ "arms": {
+  "control": "508c control: the end-point rule without the new design's levers",
+  "area": "508c new design, area assessment rule",
+  "endpoint": "508c new design, end-point assessment rule"
+ },
+ "statement": "Regions outside the grid are unknown, not failed. The grid is the cells listed here; a cell absent from the export was not run."
+}
