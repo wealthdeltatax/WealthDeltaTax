@@ -1,6 +1,6 @@
 # 557: A move to Route D starts the death grace period
 
-- **Status:** ready; agent 3
+- **Status:** done; PR 365 merged and retired 2026-12-31
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 1

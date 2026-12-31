@@ -1,0 +1,26 @@
+name: 555c timing study
+run-name: ${{ inputs.by || 'code' }} 555c timing
+on:
+  push:
+    branches: ['code/555c*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  # the tag is in the group name: an untagged push (the commit that records a run id) falls in another group and cannot replace a queued study run
+  group: study-555c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 555c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/555c-timing/run.py --workers {nproc} --out out
+      tables: results/555c-timing/tables.py out
+      out_dir: out
+      artifact: 555c-timing-results
+      print: tables.md gains.csv
+      print_max_kb: 6000
