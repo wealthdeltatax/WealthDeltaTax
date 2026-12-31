@@ -1,6 +1,6 @@
 # 555: What a holder gains by timing a declaration, area against end-point
 
-- **Status:** underway; agent 6
+- **Status:** done; PR 367 merged and retired 2026-12-31
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2

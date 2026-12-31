@@ -166,7 +166,7 @@ class HouseholdHook:
         dead = booking.empty(N0, PL0, PK0)                                                                   # the class floor (127c): a line whose units are all 0 cannot carry any flow (units grow multiplicatively), so it stays at 0; a line with negative wealth keeps its units. 241c: 'all 0' is within the cap's own tolerance (1e-7, as _check): a cap leaves dust of 1e-12 to 1e-7, whose noise the year's saving reinflates (1e8 fold) or whose sign it cannot cross
         self.wo = np.where(dead, self.PL - self.PK, 0.0)                                                      # a lien on a line with no units left is written off: the ledger reports it (132c)
         N1, self.PL = N1 - (self.PL - self.PK), self.PL - self.wo
-        if book.lien_refunds and book.refund_units: book.lien_room = np.maximum(self.PL, 0.0) + 0.0 * book.lien_room  # 507c: what a unit refund may pay off this year, after the dead lines' write-off (508c: set before it, a later refund paid a lien that was gone)
+        if (book.lien_refunds and book.refund_units) or book.pg_falls: book.lien_room = np.maximum(self.PL, 0.0) + 0.0 * book.lien_room  # 507c: what a unit refund may pay off this year, after the dead lines' write-off (508c: set before it, a later refund paid a lien that was gone)
         back = self._restart(book, dead & (N1 > 1e-12))                                              # 137c: a dead line whose year's saving is positive restarts from it (units = saving / price), so the floor does not fire
         self.fl = np.where(dead & ~back, -N1, 0.0)                                                  # what the floor added (+) or removed (-) in the year; an alarm, never tuned away
         for k in CLASSES[:3]:
@@ -226,7 +226,7 @@ class HouseholdHook:
         k2 = np.maximum(a - (self.PL - self.PK), 0.0)
         self.PL, self.PK, self.set_c = self.PL - a, self.PK - k2, self.set_c + a
         self.PG = np.minimum(self.PG, self.PK)
-        if book.lien_refunds and book.refund_units: book.lien_room = np.minimum(book.lien_room, np.maximum(self.PL - book.to_lien, 0.0))   # 508c: a lien paid in cash or written off leaves that much less for a later unit refund to pay
+        if (book.lien_refunds and book.refund_units) or book.pg_falls: book.lien_room = np.minimum(book.lien_room, np.maximum(self.PL - book.to_lien, 0.0))   # 508c: a lien paid in cash or written off leaves that much less for a later unit refund to pay
         moved = (k2 > 0) | (a > 0) if no_cash else k2 > 0                                       # 507c no_cash: no money reached the classes, so the route units rise with every pound of lien taken off
         if np.any(moved):
             book.pen, book.penp = book.pen + k2, book.penp + k2
@@ -279,7 +279,7 @@ class HouseholdHook:
             return
         book.to_lien = 0.0 * a
         self._cancel(self.q, a, no_cash=True)
-        self.set_c, self.wo = self.set_c - a, self.wo + a
+        self.set_c, self.wo, self.capped = self.set_c - a, self.wo + a, getattr(self, 'capped', 0.0) + a   # 554c: and in the year's account, as a cancelled lien (no payment made it)
         self._check(book)
 
     def redeem(self, book, val):
@@ -330,6 +330,7 @@ class HouseholdHook:
         self.q = self.q1 if self.c is not None else self._pay(self.q1, T)
         self._unit_lien(book)
         booking.cap_lien(self, book)
+        if book.pg_falls: book.lien_room = np.maximum(self.PL - book.to_lien, 0.0) + 0.0 * book.lien_room   # 554c: the year's new lien too, for a fall at a death
         self._check(book)
 
     def account(self):

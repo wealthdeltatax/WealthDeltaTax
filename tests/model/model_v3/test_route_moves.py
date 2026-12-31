@@ -101,3 +101,40 @@ def test_a_loss_on_a_d_sale_is_refunded_from_the_stake_that_moves_with_it():
     K.declare(b, 1.0, 1.0)
     fl = K.assess(b, lambda w: 0.5 + 0.0 * w, 1.0)
     assert np.isclose(fl.L[0], -0.16) and np.isclose(b.refunded[0], 0.12) and b.check()['units'] < 1e-12
+
+
+@pytest.mark.parametrize('waiver, years, dd', (('any', 5, 10.0), ('any', 0, 14.0), ('hard', 5, 14.0), ('none', 5, 14.0)))
+def test_557c_a_move_at_year_1_is_within_grace_at_a_death_in_year_2(waiver, years, dd):
+    """548c's case: record 10, true value 14 at death. Waived, the holding keeps 10 and nothing is billed."""
+    b = holding('B', b_to_d=1.0, death_waiver=waiver, waiver_years=years)
+    b.t = 1
+    K.move_b_to_d(b)
+    K.declare(b, 1.0, 1.0)
+    K.assess(b, RATE, 1.0)
+    K.rebase(b)
+    b.t, b.b_to_d = 2, 0.0
+    for x in b.R.values():
+        x['V'] = x['V'] * 1.4
+    fl = dict(K.step_death(b, RATE, 1.0))['tax_death']
+    assert np.isclose(fl.delta[0], dd - 10.0)
+
+
+def test_557c_the_part_moved_is_waived_and_the_older_unreset_holding_is_not():
+    """Route D holds 10 on a record of 10, B the same; B moves whole. Both are worth 14 at death: only the older half is auctioned (+4)."""
+    b = holding('D', b_to_d=1.0, death_waiver='any')
+    x = b.R['B']
+    x['f'], x['tot'], x['Wp'] = np.ones(1), np.ones(1), np.array([10.0])
+    b.t = 1
+    K.move_b_to_d(b)
+    for x in b.R.values():
+        x['V'] = x['V'] * 1.4
+    fl = dict(K.step_death(b, RATE, 1.0))['tax_death']
+    assert np.isclose(fl.delta[0], 4.0) and not b.moved_q.any()
+
+
+def test_557c_units_bought_after_a_move_are_not_waived():
+    b = holding('B', b_to_d=1.0, death_waiver='any')
+    b.t = 1
+    K.move_b_to_d(b)
+    K.grow_and_consume(b, 0.0, 0.0, share=np.ones(1))
+    assert np.isclose(b.moved_q[0].sum() * b.R['D']['f'][0], 1.0)

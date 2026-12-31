@@ -1,6 +1,6 @@
 # 538: Run future studies coarse first, then refine
 
-- **Status:** ready; agent 2; S1 after 539c S1; S2 may start (508c is merged)
+- **Status:** done; PR 366 merged and retired 2026-12-31
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
