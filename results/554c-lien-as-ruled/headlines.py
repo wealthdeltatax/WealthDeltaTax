@@ -8,13 +8,18 @@ from pathlib import Path
 MANIFEST = Path(__file__).parents[2] / 'model-specs' / 'outputs.yml'
 
 
+def name(v, i):
+    got = [f'{k} {v[k]}' for k in ('id', 'name', 'by', 'line', 'schedule', 'horizon') if isinstance(v, dict) and k in v and not isinstance(v[k], (dict, list))]
+    return ', '.join(got) or str(i)
+
+
 def leaves(x, at=()):
     if isinstance(x, dict):
         for k in x:
             yield from leaves(x[k], at + (str(k),))
     elif isinstance(x, list):
         for i, v in enumerate(x):
-            yield from leaves(v, at + (str(v.get('id', v.get('name', i))) if isinstance(v, dict) else str(i),))
+            yield from leaves(v, at + (name(v, i),))
     elif isinstance(x, (int, float)) and not isinstance(x, bool):
         yield at, float(x)
 
@@ -27,7 +32,7 @@ def main(before, after):
     for i in ids:
         x, y = dict(leaves(a.get(i, {}))), dict(leaves(b.get(i, {})))
         for k in sorted(set(x) | set(y)):
-            if x.get(k) == y.get(k):
+            if x.get(k) == y.get(k) or (k in x and k in y and abs(x[k] - y[k]) < 1e-9):   # rounding noise about zero
                 same += 1
             else:
                 print(f'| {i} | {" ".join(k)} | {x.get(k, "-")} | {y.get(k, "-")} |')
