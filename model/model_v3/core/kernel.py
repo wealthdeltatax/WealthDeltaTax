@@ -144,7 +144,7 @@ class Book:
 
     def __init__(self, n, V0, alpha0=None, has_cv=False, b_mode='sale', c_cap='units', verify_down='allow',
                  r_def=0.0, inc_allow=0.0, d_timing='annual', d_resets='death', death_waiver='none', waiver_years=5, forced_lien=False, floor=False,
-                 lien_refunds=False, estate_refund=False, auctions=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None, lien_refunds_routes=False, auction_fall=False, units_in_base=False, b_to_d=0.0, d_sale=0.0, inflation=0.0, pg_falls=False, lien_fund=False):
+                 lien_refunds=False, estate_refund=False, auctions=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None, lien_refunds_routes=False, auction_fall=False, units_in_base=False, b_to_d=0.0, d_sale=0.0, inflation=0.0, pg_falls=False, lien_fund=False, check=None):
         if not 0.0 <= inflation < 1.0:
             raise ValueError(f'inflation must lie in [0, 1), not {inflation!r}')
         if refund_units and b_mode == 'income':
@@ -204,14 +204,14 @@ class Book:
         k = int(self.waiver_years) + 1 if self.b_to_d and death_waiver == 'any' else 0      # 557c: the B to D moves within grace, lines by year (arrays, so a phase batch cuts them):
         self.moved_t, self.moved_q, self.moved_b = (np.full((n, k), -np.inf), np.zeros((n, k)), np.zeros((n, k))) if k else (None,) * 3     # year, share of the D holding, basis per unit
         if 'D' in self.R:
-            self.R['D']['bp'] = self.R['D']['dd'].copy()   # 500c: the basis per unit
+            self.R['D']['bp'], self.R['D']['v0'] = self.R['D']['dd'].copy(), self.R['D']['V'].copy()   # 500c: the basis per unit
         self.inc_left, self.inc_paid, self.inc_total = z(), z(), z()
         self.state_cash = z()
         self.lost_refund, self.unpaid_D, self.unpaid_B = z(), z(), z()
         self.paid, self.refunded = z(), z()
         self.ledger = None                 # household arm (120c): per line, the state's stake by class, kept by revenue.run_lines; None (the legacy arm) leaves the stake as units
         self.pen, self.penp = z(), z()     # the pension: a class balance in the assessed base, never a unit (it is not sold), and its value at the last assessment
-        self.vD = z()                      # share of Route D already auctioned at the true price (hazard lam_D)
+        self.vD, self.t_fig, self.looks = z(), z(), check   # 543c: the year the Route D figure was declared (0: at entry), the check (core/check.py). share of Route D already auctioned at the true price (hazard lam_D)
         self.refund_units, self.unit_share, self.unit_start = bool(refund_units), float(unit_share), unit_start
         if cap_shares not in ('received', 'lower'):
             raise ValueError(f'cap_shares must be received or lower, not {cap_shares!r}')
@@ -719,14 +719,14 @@ def declare(book, alpha_C, alpha_D, lam_D=0.0, reset_D=False):
         x = book.R[r]
         if r == 'D':
             continue
-        a = _arr(alpha_C, n) if r == 'C' else 1.0
-        x['dd'] = a * x['V']
+        x['dd'] = (_arr(alpha_C, n) if r == 'C' else 1.0) * x['V']
     D_excl = np.zeros(n)
     if 'D' in book.R:
         x = book.R['D']
         if book.d_timing == 'reset':                       # 500c: D is carried at its basis until a reset (518c: declared at alpha_D x V)
             m = _reset_mask(book, x)
             x['bp'] = np.where(m, _arr(alpha_D, n) * x['V'], x['bp'])
+            if book.looks is not None: lam_D = book.looks(book, x, m)          # 543c: the chance of a call follows the figure's ratio, not I-D14b
             if book.auctions:                              # 518c: the auctioned share of the holding is re-priced, up only
                 x['bp'] = x['bp'] + lam_D * np.maximum(x['V'] - x['bp'], 0.0)
                 if book.moved_b is not None:
@@ -760,9 +760,7 @@ def _reset_mask(book, x):
     """500c: the lines that reset Route D this year (the lever `route_d_resets`)."""
     if book.d_resets in ('soft5', 'hard5'):
         return np.full(book.n, book.t % 5 == 0)
-    if book.d_resets == 'fall':
-        return x['V'] < x['bp']
-    return np.zeros(book.n, bool)
+    return x['V'] < x['bp'] if book.d_resets == 'fall' else np.zeros(book.n, bool)
 
 
 def _waived(book):
@@ -986,6 +984,7 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
                 keep = keep + np.where(book.t - book.moved_t <= book.waiver_years, part, 0.0).sum(axis=1)
             x['dd'] = np.where(w, x['bp'], keep)
             x['bp'] = x['dd'].copy()
+            if book.looks is not None: book.t_fig = np.where(w, book.t_fig, book.t)    # 543c: the death's figure is new
             book.forcing = True
         Wn2 = book.declared()
         Wp2 = {r: book.R[r]['Wp'].copy() for r in book.routes}

@@ -1,0 +1,20 @@
+{
+ "brief": "543c",
+ "name": "declaration_check",
+ "args": [
+  "--lever",
+  "declaration_check={\"sigma\": 0.3}",
+  "--lever",
+  "route_d_timing=reset",
+  "--lever",
+  "route_d_resets=soft5",
+  "--lever",
+  "route_d_auctions=on",
+  "--lever",
+  "auction_fall=on",
+  "--lever",
+  "declaration={\"alpha\": 1.5}",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}
