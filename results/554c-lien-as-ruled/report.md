@@ -90,3 +90,33 @@ Run 52940326198 (commit 805b1b43), quick size (1,000 paths, 5 scenario-grid poin
 | O4b (non-payer saving, % of income) | S_high, long | unchanged | unchanged |
 
 The largest moves are at the upper end under `S_high`: long-run net revenue (14.5 to 29.6% of GDP) and burden with settlement at death (48.6 to 76.4% a year). These are the edges of a range, on every switched setting together; the run does not say which setting causes each.
+
+## Which settings move the headline ranges
+
+Run 52963540330 (commit dba4cabb), quick size: each setting on alone (with what it needs) against all off, and left out from all on. All cells: `attribution.md`; script: `attribution.py`. The top (p90) of each `S_high` range:
+
+| variant | net revenue, long (O1) | burden with death, long (O2d) | lifetime rate (O3) |
+|---|---|---|---|
+| all off | 14.5 | 48.6 | 100.5 |
+| all on (the defaults) | 29.6 | 76.4 | 124.8 |
+| only `route_d_timing reset` | 32.8 | 73.0 | 128.5 |
+
+`route_d_timing reset` makes the large moves in all three. No other setting alone moves O1 or O3 by more than 3 points.
+
+**Do not read these as effects.** Five variants failed I1 at the point `min_mid`, and the run drops a failed point from the range without marking the range: without `death_waiver` (O2d 9.3), without `route_d_resets` (9.8), without `route_d_timing` (23.5), only `lien_refunds` and only `lien_refunds_routes` (20.5). The top of O2d is a `min_mid` figure, so those five numbers are the top of the other four points, not an effect of the setting. The defaults and all-off runs have all five points.
+
+### Traced lines (rough size, exploratory, not run on Actions)
+
+**Revenue** (`median_high`, 200 paths; the point that makes the top: long-run O1 mean -0.9 to 13.9% of GDP under reset timing). One household (line 1146, same path) under all off and under reset timing alone:
+
+| year | all off: non-pension wealth, lien | reset timing: non-pension wealth, lien |
+|---|---|---|
+| 17 | 6,018, 0 | 6,018, 0 |
+| 18, after the first death | 1,410, 0 | 556, 0 |
+| 48, after the second | 229, 0 | 62, 0 |
+| 91 | 160, 0 | 0, 11.3 |
+| 100 | 170, 0 | 5, 27.5 |
+
+(Non-pension wealth is the classes less the pension, model units.) Reset timing takes more at each death. The pension is untouched and grows, the tax on its growth finds nothing on any route, and it becomes a pension lien, collected later and counted as a receipt. In aggregate under `S_high` the lien balance reaches about 230% of GDP against 2% with all off, and individual receipts in years 91 to 100 are about 45% of GDP against 11.
+
+**Burden and lifetime rate** (`min_mid`, 200 paths; the point that makes both tops). At the first death, among lines with the same wealth just before it, reset timing takes a median 14% more of that wealth than annual timing (four walks, about 630 lines each). Line 447: 40,803 before; 10,040 left under all off, 3,966 under reset timing.
