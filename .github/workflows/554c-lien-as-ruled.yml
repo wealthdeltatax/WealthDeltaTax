@@ -1,0 +1,29 @@
+# 554c: the lien as ruled (results/554c-lien-as-ruled/). Written from project/github/study-caller.yml.template. 48 cell-seeds, two workers, three jobs. A study run, not a check: a push starts it only with [r554c] in the head commit message.
+name: 554c lien as ruled study
+run-name: ${{ inputs.by || 'code' }} 554c lien as ruled study
+on:
+  push:
+    branches: ['code/554*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-554c-${{ github.ref }}-${{ contains(github.event.head_commit.message, '[r554c]') && github.event.head_commit.message || github.sha }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    if: contains(github.event.head_commit.message, '[r554c]') || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 554c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/554c-lien-as-ruled/run.py --block study --groups 3 --group ${{ matrix.group }} --workers 2 --fresh --out out
+      out_dir: out
+      artifact: ${{ format('554c-study-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 210
+      print: meta.json rows.csv series.csv
+      print_max_kb: 3000

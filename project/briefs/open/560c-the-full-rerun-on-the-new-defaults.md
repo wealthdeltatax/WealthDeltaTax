@@ -2,7 +2,7 @@
 
 - **Status:** hold; starts once 554c's default switch, 557c and 559c are merged
 - **Agent:** 5
-- **Needs:** ~554c, ~557c, ~559c
+- **Needs:** ~554c, ~559c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-31
@@ -32,3 +32,6 @@ The driver's smallest case; `standard-checks` and the headless page checks on th
 
 ## Out of scope
 Changing defaults or the model; new study cells beyond the above.
+
+## Added (guru, 2026-12-31): from the results in since
+- 554c finds the settings behind the default switch's headline moves before it merges; carry its findings and do not repeat it.

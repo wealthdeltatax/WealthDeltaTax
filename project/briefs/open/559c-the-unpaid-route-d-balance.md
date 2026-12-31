@@ -35,3 +35,6 @@ Changing a ruling; large runs.
 
 ## Conflicts
 `core/kernel.py` is shared with 554c, 557c and 530c: merge `main` before a fix.
+
+## Added (guru, 2026-12-31): from the results in since
+Trace on the new defaults too (`code/554-defaults`): the top of the `S_high` headline ranges moved a long way there, and unpaid or written-off balances may be part of it. Say whether they are.

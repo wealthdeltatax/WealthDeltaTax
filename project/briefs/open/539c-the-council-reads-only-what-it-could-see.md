@@ -1,8 +1,8 @@
 # 539: What the council's target does by reading the other paths
 
-- **Status:** ready; agent 2; S1 now; S2 once 554c's default switch is merged
+- **Status:** hold; S1 done on `code/539-council-reads`; S2 after the default switch and 560c
 - **Agent:** 2
-- **Needs:** none
+- **Needs:** ~554c, ~560c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-28
@@ -47,3 +47,6 @@ Merge `main` with 508c first. The "as now" arm expects merged cells to reproduce
 
 ## Added (guru, 2026-12-30)
 Baseline for runs: 508c's new arms plus 554c's two lien levers, once 554c is merged. Refunds do not yet reduce the pension lien in every case (`results/552c-rules-against-code/report.md`), which moves long-run receipts. If the author has not switched the defaults by then, set the levers in the driver.
+
+## Added (guru, 2026-12-31): from the results in since
+S2 runs on 560c's baseline (author, 2026-12-31). 538c was not built: run the cells in full.
