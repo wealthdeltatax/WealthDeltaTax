@@ -279,7 +279,7 @@ class HouseholdHook:
             return
         book.to_lien = 0.0 * a
         self._cancel(self.q, a, no_cash=True)
-        self.set_c, self.wo, self.capped = self.set_c - a, self.wo + a, self.capped + a   # 554c: and in the year's account, as a cancelled lien (no payment made it)
+        self.set_c, self.wo, self.capped = self.set_c - a, self.wo + a, getattr(self, 'capped', 0.0) + a   # 554c: and in the year's account, as a cancelled lien (no payment made it)
         self._check(book)
 
     def redeem(self, book, val):
