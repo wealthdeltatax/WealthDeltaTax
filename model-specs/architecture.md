@@ -204,7 +204,7 @@ core/household.py             120    150
 core/kernel.py                 1077   450
 core/levy.py                    190    160
 core/pack.py                   360    300
-core/pension_lien.py            80     95
+core/pension_lien.py            80     110
 core/record.py                 150     110
 core/replacement.py            420    250
 core/returns.py                260    220
@@ -230,7 +230,7 @@ runner/arm.py                  420    330
 runner/booking.py               90     90
 runner/context.py              190      0
 runner/flow_switches.py        200    150
-runner/fund_switches.py         140     78
+runner/fund_switches.py         140     85
 runner/groups.py                40     60
 runner/line_anchor.py          105    160
 runner/line_growth.py           70     80
