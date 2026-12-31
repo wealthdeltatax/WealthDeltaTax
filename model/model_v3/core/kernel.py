@@ -841,7 +841,12 @@ def settle_D(book, in_kind_declared=False):
     val = _move(book, fl, 'D', units)
     cred = units * price
     book.E_cash = book.E_cash + val
-    book.unpaid_D = book.unpaid_D + np.where(book.A_D > 0.0, due - cred, 0.0)
+    short = np.where(book.A_D > 0.0, due - cred, 0.0)
+    if book.cap_cb is not None:                                 # 559c, WDT 3.10, 4.9: what the units cannot cover is carried as a lien, as any route's excess is (_cap); it was left uncollected beside a full pension
+        over = np.where(short > 1e-9, short, 0.0)
+        book.cap_cb(book, over)
+        short = short - over
+    book.unpaid_D = book.unpaid_D + short
     book.A_D = np.zeros(book.n)
     _credit(book, fl, 'D', cred)
     return fl

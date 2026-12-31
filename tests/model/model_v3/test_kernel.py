@@ -45,6 +45,22 @@ def test_K1_one_line_hand_case_each_route():
     assert fl.value['D'][0] == pytest.approx(5.0) and b.A_D[0] == 0.0 and b.E_cash[0] == pytest.approx(5.0)
 
 
+def test_559c_the_bill_the_route_d_units_cannot_cover_goes_to_the_lien():
+    """559c, WDT 3.10, 4.9: annual Route D. 5 accrues on 100 of D, the units are then worth 3: 3 is paid in units and 2 goes to the hook's lien, none to unpaid_D. With no lien callback (the legacy arm) it stays unpaid."""
+    for lien in (True, False):
+        b, carried = K.Book(1, {'D': 100.0}), []
+        year(b, 0.5)                                   # accrued: 5
+        x = b.R['D']
+        x['V'] = np.array([3.0])                       # the holding is worth 3 at settlement
+        x['dd'] = x['V'].copy()
+        if lien:
+            b.cap_cb = lambda book, ex: carried.append(float(ex[0]))
+        fl = K.settle_D(b)
+        assert fl.value['D'][0] == pytest.approx(3.0) and b.A_D[0] == 0.0
+        assert sum(carried) == pytest.approx(2.0 if lien else 0.0)
+        assert b.unpaid_D[0] == pytest.approx(0.0 if lien else 2.0)
+
+
 def test_K2_loss_is_refunded_at_tau_times_loss():
     b = K.Book(1, {'A': 100.0})
     year(b, 0.5)                          # tax 5
