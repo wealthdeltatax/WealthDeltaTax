@@ -2,7 +2,7 @@
 
 - **Status:** hold; levers built on `code/514-unit-levers`; merge after 536c, study after 508c and 534c
 - **Agent:** 3
-- **Needs:** ~536c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-26

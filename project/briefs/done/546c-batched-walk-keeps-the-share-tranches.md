@@ -1,6 +1,6 @@
 # 546: The batched walk drops changes to the share tranches
 
-- **Status:** hold; done on `code/546-batched-tranches` (the fix was already in from 540c; one test added); merges with the stack after 508c
+- **Status:** done; PR 362 merged and retired 2026-12-31
 - **Agent:** 3
 - **Needs:** ~514c
 - **Length:** 1
