@@ -144,7 +144,7 @@ class Env:
 
 
 def env_of(ctx, theta, seq=None, key=()):
-    return Env(ctx, theta, ctx.pack, dict(lam_C=theta['I-D14a'] / 100, lam_D=theta['I-D14b'] / 100, **sw.lien_kw(ctx), **({'threshold_path': ctx.thr} if ctx.thr else {})), np.random.SeedSequence(0) if seq is None else seq, tuple(key), lambda b: ab.build(ctx.arm, ctx, theta, b))
+    return Env(ctx, theta, ctx.pack, dict(lam_C=theta['I-D14a'] / 100, lam_D=theta['I-D14b'] / 100, **sw.lien_kw(ctx), **({'inflation': ctx.infl} if ctx.infl else {}), **({'threshold_path': ctx.thr} if ctx.thr else {})), np.random.SeedSequence(0) if seq is None else seq, tuple(key), lambda b: ab.build(ctx.arm, ctx, theta, b))
 
 
 @dataclass(frozen=True)

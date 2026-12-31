@@ -158,6 +158,14 @@ def housing_gain(ctx):
     return ctx.reg['I-D1o'].central / 100
 
 
+def inflation(levers):
+    """549c, the lever `inflation_tax`: None at 0 (the default: the tax applies to the change after inflation), else the constant rate p a year, in [0, 1): the stored sums a nominal law would leave unindexed lose 1 / (1 + p) each year."""
+    v = levers.get('inflation_tax', 0)
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 <= v < 1:
+        raise ValueError(f'inflation_tax is a rate a year in [0, 1), not {v!r}')
+    return float(v) or None
+
+
 def lien_kw(ctx):
     """The book keywords the household arm adds to the run's `lam`: the lien deferral rate; none for the legacy arm."""
     a = _arm(ctx.arm)
