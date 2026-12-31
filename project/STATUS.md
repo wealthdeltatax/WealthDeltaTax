@@ -10,8 +10,8 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 525c (The chart and the 3D explorer load 508c's…) | 538c, then 539c |
-| Agent 3 | 536c (Build the route moves) | 514c, then 546c, 549c |
+| Agent 2 | 538c (Run future studies coarse first, then refi…) | 539c |
+| Agent 3 | 549c (What taxing inflation would do) | 514c |
 | Agent 4 | 543c (How far can a declaration stray before it…) | 544c, then 556c |
 | Agent 5 | 554c (The pension lien and the lien rate as rule…) | 529w, then 521c, 530c |
 | Agent 6 | 555c (What a holder gains by timing a declaratio…) | 438c |
