@@ -34,4 +34,4 @@ The driver's smallest case; `standard-checks` and the headless page checks on th
 Changing defaults or the model; new study cells beyond the above.
 
 ## Added (guru, 2026-12-31): from the results in since
-- The default switch moves the quick run's headline ranges a long way at the top of `S_high` (long-run net revenue 14.5 to 29.6% of GDP; burden with settlement at death 48.6 to 76.4% a year) and does not say which setting causes it (`results/554c-lien-as-ruled/headlines.md`, `code/554-defaults`). Attribute it: the settings one at a time on those outputs. A move that looks like a fault is reported before the full runs.
+- 554c finds the settings behind the default switch's headline moves before it merges; carry its findings and do not repeat it.
