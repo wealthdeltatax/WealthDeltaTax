@@ -264,10 +264,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "539c (What the council's target does by reading…)" },
+    { id: "2", name: "Agent 2", note: "530c (Guards and tooling tidy), then 539c" },
     { id: "3", name: "Agent 3", note: "514c (What could make holders take units), then 549c" },
     { id: "4", name: "Agent 4", note: "544c (Long studies leave a runner free for check…), then 559c, 556c, 543c" },
-    { id: "5", name: "Agent 5", note: "554c (The pension lien and the lien rate as rule…), then 530c, 529w, 521c, 560c" },
+    { id: "5", name: "Agent 5", note: "554c (The pension lien and the lien rate as rule…), then 529w, 521c, 560c" },
     { id: "6", name: "Agent 6", note: "558r (553r's auction sources into the bibliograp…), then 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 457r, 543c" },
@@ -284,7 +284,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "514c", lane: "3", at: 0, len: 2, st: "hold", t: "What could make holders take units", needs: [], why: "How many A and B holders take refunds in units moves the fund's safety a lot (507c, central a: 27.6% of paths reach tier 1 with none, 11.6% with half, none with all).", files: "results/514c-unit-takeup/; core/units.py, core/kernel.py, co…" },
     { id: "521c", lane: "5", at: 0, len: 3, st: "hold", t: "Who gains and who pays, by decile, on the new design", needs: [], why: "One table per decile of what households pay and are relieved of against today, year by year, before any paper says who gains.", files: "results/521c-deciles/, a workflow named 521c-*. No model cha…" },
     { id: "529w", lane: "5", at: 0, len: 3, st: "author", t: "Outline the rebuilt papers and draft what the rerun cannot change", needs: [], why: "A plan for the new set of papers, with draft text for the parts that rest on rulings, so that after 508c only the results need writing.", files: "papers/rebuilt/, project/progress/529w.md, project/brief-sug…" },
-    { id: "530c", lane: "5", at: 0, len: 1, st: "ready", t: "Guards and tooling tidy", needs: [], why: "Silent settings are refused or recorded, and small tooling faults are gone.", files: "model/model_v3/, tests/, .github/workflows/, results/INDEX.m…" },
+    { id: "530c", lane: "2", at: 0, len: 1, st: "ready", t: "Guards and tooling tidy", needs: [], why: "Silent settings are refused or recorded, and small tooling faults are gone.", files: "model/model_v3/, tests/, .github/workflows/, results/INDEX.m…" },
     { id: "539c", lane: "2", at: 0, len: 2, st: "hold", t: "What the council's target does by reading the other paths", needs: [{ id: "554c", soft: true }, { id: "560c", soft: true }], why: "Know how far published figures rest on the council seeing what no council could.", files: "results/539c-council-reads/, a workflow named 539c-*, projec…" },
     { id: "543c", lane: "4", at: 0, len: 2, st: "hold", t: "How far can a declaration stray before it is checked, and what is that worth?", needs: [], why: "Find the envelope: how far a holder can declare from the true value without tripping a check that targets statistical outliers, and how much they gain inside it.", files: "results/543c-declaration-envelope/, a workflow named 543c-*,…" },
     { id: "544c", lane: "4", at: 0, len: 1, st: "ready", t: "Long studies leave a runner free for checks", needs: [], why: "A long study uses at most 19 of the 20 hosted runners (GitHub Free's limit on concurrent jobs), so a check can start at once, and gives up more as checks ask for them.", files: "project/github/study-caller.yml.template; callers of studies…" },
