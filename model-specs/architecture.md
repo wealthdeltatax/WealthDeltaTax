@@ -202,14 +202,14 @@ core/fund_design.py            250    200
 core/fund_levers.py            110      0
 core/fund_size.py               90     90
 core/household.py             120    150
-core/kernel.py                 1112   450
+core/kernel.py                 1118   450
 core/levy.py                    190    160
 core/pack.py                   360    300
 core/pension_lien.py            80     110
 core/record.py                 150     110
 core/replacement.py            420    250
 core/returns.py                260    220
-core/revenue.py                701    350
+core/revenue.py                705    350
 core/scenarios.py              180     130
 core/schedule.py               170    120
 core/stepping.py               100    120
@@ -271,6 +271,7 @@ The block holds one row a file, sorted by file, and states no totals (407c): a s
 - Output layer (`out/`; `final_run.py` 260 and its tests 160 by 334c: the writer of the final run's files, arrays in and files out; `split.py` by 183c: the partial files of a split run and the checks before a merge)
 - `interface.py`, `run.py` and `overrides.py` (`run.py` by 183c: the unsplit run is plan, units and merge, one code path with the split run; `overrides.py` 25 and `test_overrides.py` 45 added by 302c for `--lever`)
 
+563c (the `peak` value of `assessment_rule`): `core/kernel.py` 1118 and `core/revenue.py` 705; raised by the agent, the guru confirms.
 563c (lien interest is no fall, the pension lien too): `core/kernel.py` 1112 and `runner/arm.py` 423; raised by the agent, the guru confirms.
 561c (the lever `death_gift_share`): `core/kernel.py` 1108 and `runner/switches.py` 285; raised by the agent, the guru confirms.
 

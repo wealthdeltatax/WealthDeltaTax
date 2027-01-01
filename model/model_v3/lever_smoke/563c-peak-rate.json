@@ -1,0 +1,8 @@
+{
+ "brief": "563c",
+ "name": "peak rate rule",
+ "args": [
+  "--lever",
+  "assessment_rule=peak"
+ ]
+}

@@ -22,6 +22,7 @@ Refund = tau x loss (C1 item 9): a fall in declared wealth is refunded at the ma
 gain, L = rate x delta for either sign. (v2 multiplied a loss by W_new / W_prev; v3 does not.) The rate is
 read at the new declared wealth, as in v2.
 Area rule (505c): a rate_fn that carries `area` (schedule.with_area, F(x) the area under the rate up to x) is charged L = idx x (F(W_new / idx) - F(W_prev / idx)) instead: a loss is refunded by the same area, under the same caps.
+Peak rule (563c): a rate_fn that carries `peak` (schedule.with_peak) charges the end-point form at the rate of the higher of the old and new wealth; the refund floor keeps the end-point form.
 Refunds in fund units (499c, `refund_units`; either rate rule, 510c): a refund passes units to the holder at the unit price instead of moving value back. Routes C and D always; A and B take the share `unit_share` as units, the
 rest in cash. The cap is what the fund received from the holder (E_cash + EC, pooled; shares at their true value when received), not the value of the state's units, and the fund keeps at least F(W_new + held) - F(start) (held: paid and not refunded), start being the
 opening total declared wealth (`unit_start` entry) or the lowest assessed since (low); an heir's start is zero. Units count in net worth at the price, which moves with the path's return g; they pay the holder's later tax before
@@ -388,7 +389,7 @@ def refund_claim(book, rate_fn, idx, W, phi):
     fall = max(phi - p / (1.0 + p), 0.0) if p else phi
     due = area_tax(rate_fn, idx, W * (1.0 - phi + fall) if p else W, W * (1.0 - phi))   # 505c: under the area rule, the area of the fall
     if due is None:
-        due = np.asarray(rate_fn(W * (1.0 - phi) / idx), dtype=float) * fall * W
+        due = np.asarray(rate_fn(rated_at(rate_fn, W * (1.0 - phi), W) / idx), dtype=float) * fall * W   # 563c, peak: the rate at the wealth before the fall
     return np.minimum(due, refund_cap(book))
 
 
@@ -579,6 +580,11 @@ def _route_tax(book, fl, r, Lr):
         _refund_cash(book, fl, r, Ln - red)
 
 
+def rated_at(rate_fn, W_new, W_prev):
+    """563c: the wealth whose marginal rate a change is charged at: the new, or, when rate_fn carries `peak`, the higher of old and new (a fall is refunded at the rate it fell from)."""
+    return np.maximum(W_new, W_prev) if getattr(rate_fn, 'peak', False) else W_new
+
+
 def area_tax(rate_fn, idx, W_new, W_prev):
     """505c: the area under the rate between W_prev and W_new at index idx (signed, credited pounds); None when rate_fn carries no area (end-point rule)."""
     F = getattr(rate_fn, 'area', None)
@@ -611,7 +617,7 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
     W_prev = np.maximum(sum(Wp[r] for r in book.routes) + book.penp - adj_p, 0.0)
     if book.refund_units:                                                          # 499c: units are part of net worth
         W_new, W_prev = W_new + unit_value(book), W_prev + book.Up
-    rate = np.asarray(rate_fn(W_new / idx), dtype=float)
+    rate = np.asarray(rate_fn(rated_at(rate_fn, W_new, W_prev) / idx), dtype=float)
     delta = W_new - W_prev
     d = {r: Wn[r] - Wp[r] for r in book.routes}
     if lien:

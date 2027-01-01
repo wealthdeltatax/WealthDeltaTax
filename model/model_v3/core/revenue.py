@@ -128,6 +128,8 @@ def _scaled(rate_fn, mu):
     if mu is None:
         return rate_fn
     f = lambda W: np.minimum(np.asarray(rate_fn(W), float) * mu, 1.0)
+    if getattr(rate_fn, 'peak', False):
+        f.peak = True                                                             # 563c
     F = getattr(rate_fn, 'area', None)
     if F is not None:                                                             # 505c: mu x the area, only while the 100% cap does not bite (else it is not mu x the area)
         if np.max(mu) * rate_fn.top > 1.0 + 1e-9:
@@ -139,6 +141,8 @@ def _scaled(rate_fn, mu):
 def _window_rate(rf, th, fl, dsum):
     """505c: the rate the `delta` window base multiplies its net delta by. End-point: the rate read at the window's end. Area: the mean rate over the net delta, so that rate x delta is the area between W_new - dsum and W_new."""
     due = K.area_tax(rf, th, fl.W_new, fl.W_new - dsum)
+    if getattr(rf, 'peak', False):                                                # 563c: the higher of the window's two ends
+        return np.asarray(rf(K.rated_at(rf, fl.W_new, fl.W_new - dsum) / th), float)
     return fl.rate if due is None else np.where(dsum != 0.0, due / np.where(dsum != 0.0, dsum, 1.0), 0.0)
 
 
