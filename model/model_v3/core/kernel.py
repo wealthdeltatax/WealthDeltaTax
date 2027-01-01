@@ -771,7 +771,7 @@ def _waived(book):
 
 
 def settle_forced(book):
-    """500c: settle the lien on a forced Route D reset by selling Route D units (the next death, the horizon). The payment is left out of the change in wealth."""
+    """500c: settle the lien on a forced Route D reset by selling Route D units (at the death that billed it, the horizon). The payment is left out of the change in wealth."""
     fl = Flows(book.n)
     if 'D' not in book.R or not np.any(book.LD):
         return fl
@@ -914,8 +914,10 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
     if hook is not None:
         g, share = hook.pre(book, t, g)
     deflate(book)                                              # 549c: after `pre`, which sets a new book's opening pension basis
-    book.LB = book.LB * (1.0 + book.r_def)                     # deferred balance accrues (lien)
-    book.LD = book.LD * (1.0 + book.r_def)
+    for a, b in (('LB', 'LBp'), ('LD', 'LDp')):                # deferred balance accrues (lien); its interest joins the last record too, so it is part of the bill and no fall (563c, A3)
+        owed = getattr(book, a) * book.r_def
+        setattr(book, a, getattr(book, a) + owed)
+        setattr(book, b, getattr(book, b) + owed)
     book.t = t
     _set_floor(book, idx if thr is None else thr)
     book.inc_left = book.inc_allow * idx                       # this year's income available to the WDT (income)
@@ -983,9 +985,6 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
     ops = []
     n = book.n
     _set_floor(book, thr)
-    first = book.lien_refunds_routes                                               # 534c, WDT 5.1: the death's refund reduces the forced lien before it is collected
-    if book.forced_lien and not first:
-        ops.append(('death_forced', settle_forced(book)))
     if death_verify and 'Cv' in book.R:
         ops.append(('verify_death', verify_C(book, 1.0)))
         ops.append(('tax_death_C', assess(book, rate_fn, thr)))
@@ -1026,7 +1025,7 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
             if book.d_timing == 'reset':
                 x['bp'] = x['dd'].copy()
         rebase(book)
-    if book.forced_lien and first:
+    if book.forced_lien:                                                          # 563c, WDT 4.10: the death's own bill is repaid at this death
         ops.append(('death_forced', settle_forced(book)))
     if 'D' in book.R:
         ops.append(('death_D', settle_D(book)))

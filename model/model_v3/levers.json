@@ -68,7 +68,7 @@
   "flow_cap_level": "off",
   "flow_cap_level_note": "Brief 396c. The level of flow_cap in percent (above 0): of L, of GDP or of the smoothed L. Needed when flow_cap is on.",
   "forced_reset_lien": "off",
-  "forced_reset_lien_note": "Brief 500c, runner/switches.py (`settlement`), core/kernel.py. Household arm only. off (default): the death reset bill is paid by sale at once. on: it is a lien on the asset, accrues at the lien rate, settled at the next death or the horizon.",
+  "forced_reset_lien_note": "Brief 500c, runner/switches.py (`settlement`), core/kernel.py. Household arm only. off (default): the death reset bill is paid by sale at once. on: it is a lien on the asset, repaid at that same death (563c, WDT.md 4.10), so it accrues nothing; the floor stops it.",
   "fund_base_elasticity": "off",
   "fund_base_gdp": "off",
   "fund_base_gdp_note": "Brief 413c, model-specs/returns-method.md 12, core/asset_base.py. Read only with return_size_effect share. fund_base_gdp is the external asset base the fund buys into, at the run's start, in UK GDPs (above 0; 2025 readings: listed equity 40, equity and bonds 81, household wealth of 23 economies 145); fund_base_growth its real growth a year as a fraction; fund_base_elasticity the long-run price elasticity of other holders' demand (above 0). The fund's share s = (S + L) / base lowers the mean return: drawn r - (r0 - g) x (1 - (1 - min(s, 1))^(1/z)), r0 = I-D1a; the spread of the draw stays. All three are scenario values, none sourced as a register row.",
