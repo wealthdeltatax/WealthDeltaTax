@@ -2,7 +2,7 @@
 
 - **Status:** ready; S1 only (the I1 fix, then the driver); S2, the full run, waits for the author
 - **Agent:** 5
-- **Needs:** none
+- **Needs:** 563c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-31
@@ -56,10 +56,8 @@ Changing defaults or the model; new study cells beyond the above.
 ## Added (guru, 2027-01-01): the control (author)
 - Keep the control pinned to the old design. S2 still waits for the author.
 
-## Added (guru, 2027-01-01): fix before S2 (561c)
-- Since 554c switched the defaults, 508c's driver silently drops a one-lever cell that sets a lever back to its first value (`results/508c-new-design/run.py` `core`; `runner/switches.py` `settlement`), so cells such as `waiver-none`, `floor-off` and `d-annual` run as the default with no error. Fix it in this driver and assert each cell differs from the central where it should, before any full run.
+## Added (guru, 2027-01-01): what S2 waits for
+- The dropped one-lever fault (561c) is fixed in the S1 driver on `code/560-driver`. S1 still needs a pull request and a merge.
+- The two lien fixes are now 563c S0.
+- The author's ruling on `WDT.md` 3.4 after 563c's study. If peak rate is taken, the driver needs it.
 - `death_gift_share` stays 0.
-
-## Added (guru, 2027-01-01): two more checks before S2
-- **Lien interest (ruling A3, `model-specs/route-moves.md`): part of the bill, left out of the change.** By reading, `core/kernel.py` `step_year` accrues `LB` and `LD` before `assess` and leaves `LBp`, `LDp`, so a year's interest counts as a fall and is partly refunded. With `lien_rate_fund` now on by default this is no longer nil. Check with a hand case; if confirmed, fix in its own pull request (`model/` added to Touches).
-- `forced_reset_lien on` carries a death bill to the next death, against `WDT.md` 4.10 (552c): fix with it, or drop the cell and say so.

@@ -82,7 +82,7 @@ Entry format, newest at the bottom:
 - Where: `core/kernel.py` (`step_year` accrues `LB` before `assess`)
 - Problem: with a lien rate above 0 the year's interest is a fall and is partly refunded. Whether it should be is question A3 of `model-specs/route-moves.md`; no effect at the central rate 0.
 - Suggested lane: c
-- Status: briefed as 560c (added notes)
+- Status: briefed as 563c (added notes)
 
 ### 508c's auction cells hold a lower bid's value high
 - Found by: guru / 527g, 2026-12-27
@@ -180,7 +180,7 @@ Entry format, newest at the bottom:
 - Where: `core/kernel.py` `_route_tax`
 - Problem: `project/WDT.md` 4.10 repays a lien on a change of owner, death included. Affects 508c's `forced-lien` cell.
 - Suggested lane: c
-- Status: briefed as 560c (added notes)
+- Status: briefed as 563c (added notes)
 
 ### 550c: Route D balance left unpaid on market paths
 - Found by: code / 550c, 2026-12-29

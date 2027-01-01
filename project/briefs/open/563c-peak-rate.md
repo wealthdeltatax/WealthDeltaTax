@@ -1,6 +1,6 @@
 # 563: Peak rate: refund a fall at the rate it fell from
 
-- **Status:** ready; S1 may start now; S2 after pull request 381 is merged
+- **Status:** ready; S0 and S1 may start now; S2 after pull request 381 is merged
 - **Agent:** 2
 - **Needs:** ~562c
 - **Length:** 2
@@ -31,12 +31,13 @@ Note for the report: under end-point today the rate below the threshold is zero,
 `model/model_v3/` (`core/kernel.py`, `runner/switches.py` or where the rule is read, `levers.json`, `lever-register.md`, `lever_smoke/563c-peak-rate.json`), `model-specs/architecture.md` (budget rows), `tests/model/model_v3/`, `results/563c-peak-rate/`, a workflow named `563c-*`.
 
 ## Stages and session budget
+- S0: the two lien fixes (added below), own pull request, merged before S2.
 - S1: the value, tests, smoke entry, pull request. Check: hand cases and the other two rules byte-equal.
 - S2: study, after 562c is merged.
 - S3: report in plain words, with what peak gives up.
 
 ## Acceptance criteria
-`endpoint` and `area` byte for byte as today. Peak equals end-point on any path that only rises. A single up-and-down returns exactly what was paid, where cap and floor allow. I1 passes.
+`endpoint` and `area` byte for byte as after S0. Peak equals end-point on any path that only rises. A single up-and-down returns exactly what was paid, where cap and floor allow. I1 passes.
 
 ## Checks to run
 Model tests for the rule; `standard-checks` on the pull request.
@@ -52,3 +53,8 @@ None.
 - 561c: 508c's driver drops a lever set back to its first value; check each cell differs (560c note).
 - 562c, moved here from its wording pass: trace one yearly random-spread case and say where the extra tax comes from (caps, unit refunds, bills not collected), with total tax, present value and end wealth under all three rules. Label strategies that use the true value as upper bounds; say catch figures rest on assumed look rates and errors.
 - Unit prices (562c suggestion, checked by reading): without `fund_units` the price follows the holder's return path, not the fund (`WDT.md` 7.1). 508c's settings turn `fund_units` on; single-holder drivers do not. Say which is used.
+
+## Added (guru, 2027-01-01): S0, two lien fixes (moved from 560c)
+Do these first: S2 here and 560c's full run both need them. Own pull request.
+- **Lien interest.** Ruling A3 (`model-specs/route-moves.md`): interest is part of the bill and left out of the change. By reading, not tested, `core/kernel.py` `step_year` accrues `LB` and `LD` before `assess` and leaves `LBp` and `LDp`, so a year's interest counts as a fall and is partly refunded. `lien_rate_fund` is on by default since 554c. Confirm with a hand case, fix, and give the size on a small run.
+- **Forced reset.** `forced_reset_lien on` carries a death bill to the next death, against `project/WDT.md` 4.10 (552c). Repay it at death, or say why the lever should be removed.
