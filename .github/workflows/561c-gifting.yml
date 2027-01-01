@@ -1,0 +1,29 @@
+# 561c: gifts before death, swept (results/561c-gifting/). Written from project/github/study-caller.yml.template. 120 cell-seeds, two workers, eight jobs. A study run, not a check: a push starts it only with [r561] in the head commit message.
+name: 561c gifting
+run-name: ${{ inputs.by || 'code' }} 561c gifting study
+on:
+  push:
+    branches: ['code/561*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-561c-${{ github.ref }}-${{ contains(github.event.head_commit.message, '[r561]') && github.event.head_commit.message || github.sha }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    if: contains(github.event.head_commit.message, '[r561]') || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 561c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/561c-gifting/run.py --groups 8 --group ${{ matrix.group }} --workers 2 --fresh --out out
+      out_dir: out
+      artifact: ${{ format('561c-study-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 270
+      print: meta.json rows.csv series.csv
+      print_max_kb: 3000
