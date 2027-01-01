@@ -1,6 +1,6 @@
 # 556: What the spread within groups does to the retirement year
 
-- **Status:** ready; S2 once pull request 379 is merged
+- **Status:** done; PR 383 merged and retired 2027-01-01
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2

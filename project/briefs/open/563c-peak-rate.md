@@ -2,7 +2,7 @@
 
 - **Status:** ready; S0 and S1 may start now; S2 after pull request 381 is merged
 - **Agent:** 2
-- **Needs:** ~562c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2027-01-01
