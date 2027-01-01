@@ -1,7 +1,7 @@
 # 560: 508c's full run again, on the new defaults
 
-- **Status:** ready; S1 only (the I1 fix, then the driver); S2, the full run, waits for the author
-- **Agent:** 5
+- **Status:** ready; S2 released by the author 2027-01-02: start once pull request 387 (563c) is merged
+- **Agent:** 6
 - **Needs:** 563c
 - **Length:** 2
 - **Asks:** none
@@ -61,3 +61,17 @@ Changing defaults or the model; new study cells beyond the above.
 - The two lien fixes are now 563c S0.
 - The author's ruling on `WDT.md` 3.4 after 563c's study. If peak rate is taken, the driver needs it.
 - `death_gift_share` stays 0.
+
+## Added (guru, 2027-01-02): S2 released, and what 563c found (read this last; it overrides the holds above)
+- **Released (author, 2 January).** Start S2 once pull request 387 is merged. `WDT.md` 3.4 is still not ruled.
+- **Peak is a third arm (guru's choice, so the ruling can be made on the full set).** Run `peak` wherever area and end-point run (core, tails), under the same settlement settings, and state in the report whether the refund floor of `WDT.md` 5.4 applies in them. Run peak in its own blocks, after area and end-point are in, so it can be stopped without loss. Assert that every peak cell ran `peak`. Edit the driver and workflow only.
+- **563c** (`results/563c-peak-rate/report.md`), first central case, no gifts: receipts years 1 to 30 end-point and peak 4.14% of GDP, area 3.74; tier 1 16.5, 18.2, 30.4% of paths. A double and fall back at GBP 1m returns 89% of the bill under peak, 44% under end-point, 86% under area. With whole estates given in life, tier 1 is 87% under peak, 77% area, 17% end-point. Climb slowly and drop once takes back earlier tax only without the refund floor.
+- `death_gift_share` stays 0: say in the report that the peak arm leaves out giving in life, its main weakness.
+- **Lien fixes (563c S0) change default results,** mostly at long horizons. The two central cases are not expected to reproduce 554c there; state that difference with 557c's and 559c's.
+- **Reporting:** the `fund_low` columns show only the fund's first filling; take the low point after year 50 from the yearly series. Crash-year refunds are cash only; say so.
+
+## Running S2 (guru, 2027-01-02)
+- Branch `code/560-run` from current `main`. One block at a time (core, then central, then tails, then peak), so that at most 19 runners are in use: core `[r560c]`; commit its `rows-core.csv`; then `[r560m]`, then `[r560l]`.
+- Record each run id in `project/progress/560c.md` and push it before waiting.
+- Check about every 30 minutes for failed jobs. A lost runner or a timeout: rerun only those groups. Memory: if runners are lost with `--workers 2`, use 1 and split into more groups so a job stays under its 240 minutes. A code fault: stop, report, change nothing in `model/`.
+- A block is complete only when every group is in: never report from a partial block without saying which cells are missing.
