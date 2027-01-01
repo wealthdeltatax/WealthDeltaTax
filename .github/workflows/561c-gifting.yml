@@ -15,6 +15,7 @@ jobs:
     if: contains(github.event.head_commit.message, '[r561]') || github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: false
+      max-parallel: 19      # 544c: leaves one runner free for checks
       matrix:
         group: [0, 1, 2, 3, 4, 5, 6, 7]
     uses: ./.github/workflows/study-reusable.yml
