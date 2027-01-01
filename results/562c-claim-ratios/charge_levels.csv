@@ -1,0 +1,17 @@
+type,holder,tax_less_refunds_plus_fees,charge_yearly,charge_total,charge_half,auction_ever
+property,"honest, declares once",6.783,1.293,4.132,1.752,0.99
+property,"honest, every 5 years",6.760,0.085,0.413,0.161,0.27
+property,"honest, every year",6.730,0.000,0.000,0.000,0.03
+property,"declares half, once",7.627,0.839,2.698,1.144,1.00
+private company,"honest, declares once",6.700,1.638,5.835,2.304,0.88
+private company,"honest, every 5 years",6.755,0.000,0.002,0.001,0.05
+private company,"honest, every year",6.730,0.000,0.000,0.000,0.03
+private company,"declares half, once",7.565,1.310,3.985,1.601,1.00
+chattels and art,"honest, declares once",6.682,1.697,6.339,2.430,0.78
+chattels and art,"honest, every 5 years",6.755,0.000,0.000,0.000,0.04
+chattels and art,"honest, every year",6.730,0.000,0.000,0.000,0.03
+chattels and art,"declares half, once",7.554,1.728,4.627,1.847,0.99
+other,"honest, declares once",6.698,1.671,6.100,2.372,0.84
+other,"honest, every 5 years",6.755,0.000,0.002,0.001,0.04
+other,"honest, every year",6.730,0.000,0.000,0.000,0.03
+other,"declares half, once",7.570,1.525,4.339,1.736,1.00
