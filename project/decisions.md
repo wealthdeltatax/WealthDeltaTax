@@ -8,6 +8,13 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2027-01-01
 
+- **Peak rate to be studied (author, 563c).** End-point is favoured; a third value rates a fall at the rate fallen from, to remove end-point's loss on a round trip. Not ruled.
+- **Noise drag is wanted (author, on 562c).** A noisy yearly declarer pays more, mostly through timing: declare on real events, and promptly. This replaces no rule and is not a levy.
+- **Lenders' valuations are public record (author).** Valuation bodies use them in a routine investigation; borrowing still sets no price (`WDT.md` 4.7).
+- **Estates and gifts (author, on 562c).** Estate scrutiny is worth demonstrating; how much gets checked is for the council and the valuation bodies' capacity. No special look for gifts: they would be too frequent.
+- **Rulings on 562c's results (author, to agent 6).** A new figure is looked at as if 1 year old (`WDT.md` 4.7; the model still gives it no look). The gain from declaring high and holding is accepted. No time charge is wanted.
+- **Yearly redeclaring is behaviour to encourage (author).** A holder who volunteers a figure every year has the best information on the asset, even where the figure leans low.
+- **560c keeps the old design as its control (author).** The final model is then updated from the findings; 438c freezes it after that.
 - **562c rulings, given to agent 6 (author).** A gift is one assessment for each side, each at its own window. Refunds count in lifetime tax paid. Giving is the baseline for death cases. No true value exists: only a flag and an auction test a declaration. Units should follow the fund's return. Reset only when a refund is paid. A yearly figure is never looked at in the headline, as modelled; "1 year old" and "looked at" shown beside (`results/562c-claim-ratios/design.md` section 0, on its branch).
 - **560c's I1 fix accepted, both changes (author, PR 379).** A lien cancelled by a unit refund on a line with no units comes off the pension's part first.
 - **562c widened, to agent 6 (author, on OA-20270101-01).** Adds redeclaring only when it helps. Only an auction counts as caught. Hiding below the threshold is an unmodelled residual (`WDT.md` 11.4).
