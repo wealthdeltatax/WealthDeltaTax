@@ -8,6 +8,7 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2027-01-02
 
+- **Giving may earn a refund (author).** No cap on the giver's refund; giving is judged on lives improved as well as receipts. A real gift is covered by `WDT-attribution.md`. Study: 565c, after 560c.
 - **560c's full run released (author).** Agent 6, after 563c merges (PR 387). The guru added `peak` as a third arm, run last; `WDT.md` 3.4 is not ruled.
 
 ## 2027-01-01
