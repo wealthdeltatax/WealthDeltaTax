@@ -110,14 +110,12 @@ def test_K5_lien_recursion():
     b = K.Book(1, {'B': 100.0}, b_mode='lien', r_def=0.02)
     year(b, 0.5)
     assert b.LB[0] == pytest.approx(5.0) and b.R['B']['s'][0] == 0.0            # no unit moves under a lien
-    year(b, 0.0)                          # LB accrues to 5.1; net-of-lien wealth falls 0.1; refund 0.01 cancels debt
-    assert b.LB[0] == pytest.approx(5.09, abs=1e-12)
-    year(b, 0.0)                          # LB = 5.09 x 1.02 = 5.1918; net wealth falls 0.1018; refund 0.01018
-    assert b.LB[0] == pytest.approx(5.1918 - 0.01018, abs=1e-12)
-    for LB_prev, LB_now in ((5.0, 5.09), (5.09, 5.1918 - 0.01018)):             # LB_t = LB_{t-1}(1+r) + L_t
-        assert LB_now == pytest.approx(LB_prev * 1.02 - 0.1 * (LB_prev * 1.02 - LB_prev), abs=1e-12)
+    year(b, 0.0)                          # LB accrues to 5.1; the interest is part of the bill, no fall (563c, A3)
+    assert b.LB[0] == pytest.approx(5.1, abs=1e-12)
+    year(b, 0.0)
+    assert b.LB[0] == pytest.approx(5.202, abs=1e-12) and b.refunded[0] == 0.0
     fl = K.settle_B(b)                                                          # sale at the horizon
-    assert b.LB[0] == 0.0 and fl.credited['B'][0] == pytest.approx(5.18162, abs=1e-9)
+    assert b.LB[0] == 0.0 and fl.credited['B'][0] == pytest.approx(5.202, abs=1e-9)
 
 
 def mixed_lines(n, T, seed, b_mode='sale', **kw):

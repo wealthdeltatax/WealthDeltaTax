@@ -211,6 +211,7 @@ class Book:
         self.lost_refund, self.unpaid_D, self.unpaid_B = z(), z(), z()
         self.paid, self.refunded = z(), z()
         self.ledger = None                 # household arm (120c): per line, the state's stake by class, kept by revenue.run_lines; None (the legacy arm) leaves the stake as units
+        self.owed_u, self.owed_p = z(), z()          # 563c: this year's interest on the pension lien (set by the household hook): the part netted from the units, the part netted from the pension
         self.pen, self.penp = z(), z()     # the pension: a class balance in the assessed base, never a unit (it is not sold), and its value at the last assessment
         self.vD, self.t_fig, self.looks = z(), z(), check   # 543c: the year the Route D figure was declared (0: at entry), the check (core/check.py). share of Route D already auctioned at the true price (hazard lam_D)
         self.refund_units, self.unit_share, self.unit_start = bool(refund_units), float(unit_share), unit_start
@@ -771,7 +772,7 @@ def _waived(book):
 
 
 def settle_forced(book):
-    """500c: settle the lien on a forced Route D reset by selling Route D units (the next death, the horizon). The payment is left out of the change in wealth."""
+    """500c: settle the lien on a forced Route D reset by selling Route D units (at the death that billed it, the horizon). The payment is left out of the change in wealth."""
     fl = Flows(book.n)
     if 'D' not in book.R or not np.any(book.LD):
         return fl
@@ -914,8 +915,10 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
     if hook is not None:
         g, share = hook.pre(book, t, g)
     deflate(book)                                              # 549c: after `pre`, which sets a new book's opening pension basis
-    book.LB = book.LB * (1.0 + book.r_def)                     # deferred balance accrues (lien)
-    book.LD = book.LD * (1.0 + book.r_def)
+    for a, b in (('LB', 'LBp'), ('LD', 'LDp')):                # deferred balance accrues (lien); its interest joins the last record too, so it is part of the bill and no fall (563c, A3)
+        owed = getattr(book, a) * book.r_def
+        setattr(book, a, getattr(book, a) + owed)
+        setattr(book, b, getattr(book, b) + owed)
     book.t = t
     _set_floor(book, idx if thr is None else thr)
     book.inc_left = book.inc_allow * idx                       # this year's income available to the WDT (income)
@@ -930,6 +933,10 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
     if book.verify_down == 'reset' and 'D' in book.R and not book.auction_fall:
         m = (D_excl < 0.0) & (Wn['D'] < Wp['D'])
         Wp['D'] = np.where(m, Wp['D'] + np.maximum(D_excl, Wn['D'] - Wp['D']), Wp['D'])
+    if np.any(book.owed_u) or np.any(book.owed_p):             # 563c, A3: the pension lien's interest is part of the bill: it leaves the last record, so it is no fall
+        F, was = book.family_true(), sum(Wp.values())
+        Wp = {r: v - book.owed_u * np.where(F > 0.0, _div(Wn[r], F), _div(v, was)) for r, v in Wp.items()}
+        book.penp = book.penp - book.owed_p
     fl = assess(book, rate_fn, idx if thr is None else thr, Wn, Wp)
     ops.append(('tax', fl))
     if np.any(proceeds):
@@ -983,9 +990,6 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
     ops = []
     n = book.n
     _set_floor(book, thr)
-    first = book.lien_refunds_routes                                               # 534c, WDT 5.1: the death's refund reduces the forced lien before it is collected
-    if book.forced_lien and not first:
-        ops.append(('death_forced', settle_forced(book)))
     if death_verify and 'Cv' in book.R:
         ops.append(('verify_death', verify_C(book, 1.0)))
         ops.append(('tax_death_C', assess(book, rate_fn, thr)))
@@ -1026,7 +1030,7 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
             if book.d_timing == 'reset':
                 x['bp'] = x['dd'].copy()
         rebase(book)
-    if book.forced_lien and first:
+    if book.forced_lien:                                                          # 563c, WDT 4.10: the death's own bill is repaid at this death
         ops.append(('death_forced', settle_forced(book)))
     if 'D' in book.R:
         ops.append(('death_D', settle_D(book)))
