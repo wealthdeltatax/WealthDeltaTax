@@ -68,7 +68,7 @@ jobs:
         run: |
           gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100" --jq '.artifacts[]|select(.name|startswith("556c-s2-"))|"\(.id) \(.name)"' > list.txt
           test "$(wc -l < list.txt)" -eq 132
-          while read -r id name; do gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > a.zip; unzip -q a.zip -d "fetched/$name"; done < list.txt
+          while read -r id name; do mkdir -p "fetched/$name"; gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > a.zip; unzip -q a.zip -d "fetched/$name"; done < list.txt
       - run: python -I results/556c-spread-retirement/tables.py fetched out
       - uses: actions/upload-artifact@v4
         with: {name: 556c-pooled, path: out}
