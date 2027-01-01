@@ -204,11 +204,13 @@ class HouseholdHook:
         sav, acc, gn = (sav, acc, gn) if getattr(self, 'scale', None) is None else (sav * self.scale[0], acc * self.scale[0], {k: v * self.scale[1] for k, v in gn.items()})   # 341c: line_anchor's factors, inside any wrapper of the year
         return hh.household_step('arm', q, dict(Y_L=inc * (1.0 + acc), C=(1.0 - sav) * inc, pen_in=acc * inc), dict(g=gn), dict(cpi=0.0, hfce=0.0), 'A', sink='net_financial', source_weights=dict(property=1.0))
 
-    def _pay(self, q, T):
-        """The payment T (a line's value moved to the state, negative a refund) on the classes q, pro rata to the positive non-pension balances; pension is never sold. Adds to the year's T and unpaid."""
+    def _pay(self, q, T, refund=True):
+        """The payment T (a line's value moved to the state, negative a refund) on the classes q, pro rata to the positive non-pension balances; pension is never sold. Adds to the year's T and unpaid.
+        `refund` (by line): a negative T is a real refund, which `lien_refunds` may net against the pension lien; False, it is a bookkeeping correction and never pays a lien (560c, author)."""
         w = {k: np.maximum(q[k], 0.0) for k in CLASSES[:3]}
         w['net_financial'] = np.where((sum(w.values()) <= 0.0) & (np.asarray(T) < 0), 1.0, w['net_financial'])      # a refund on a line with no positive non-pension balance goes to net financial (128c): a fall in the pension's value can refund a line the floor holds at 0; it raised I1 before
         a = np.minimum(np.maximum(-np.asarray(T, float), 0.0), np.maximum(self.PL - self.book.to_lien, 0.0)) if self.book.lien_refunds else 0.0
+        a = np.where(refund, a, 0.0)
         if np.any(a):                                                                              # 500c lien_refunds: a refund reduces the pension lien before it reaches the classes
             T = T + a
         q1, _, un = hh.apply_payment(q, T, w)
@@ -269,7 +271,8 @@ class HouseholdHook:
         if self.c is not None:
             return
         gap = self._n(self.q) - (self.PL - self.PK) - book.family_true()
-        self.q = self._pay(self.q, np.where(np.abs(gap) > 1e-12 * np.maximum(1.0, np.abs(self._n(self.q))), gap, 0.0))
+        self.q = self._pay(self.q, np.where(np.abs(gap) > 1e-12 * np.maximum(1.0, np.abs(self._n(self.q))), gap, 0.0),
+                          refund=book.family_true() != 0)                                   # 560c: with no units on any route nothing was refunded: the gap only brings the class total to its target
         self._unit_lien(book)
         self._check(book)
 

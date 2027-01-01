@@ -121,3 +121,26 @@ def test_508c_a_lien_written_off_or_paid_leaves_no_more_room_for_a_unit_refund_t
     book.lien_room = book.lien_room - book.to_lien
     h._unit_lien(book)
     assert np.isclose(book.lien_room[0], h.PL[0]) and book.lien_room[0] <= h.PL[0] + 1e-12
+
+
+def test_560c_a_correction_on_a_line_with_no_units_never_pays_the_lien():
+    """Classes 0.0015 under the netted lien and no units: `reconcile` brings the class total to 0 net of the lien, and the lien is not reduced (it raised I1 under `lien_refunds`)."""
+    h, book = lien_on(None, 1.0)
+    book.lien_refunds = True
+    h._scale(book, 0.0)
+    h.PK, book.pen, book.penp = np.array([0.0]), np.array([5.0]), np.array([5.0])      # the lien is netted from the units and classes, not the pension
+    h.q['net_financial'] = np.array([0.9985])
+    h.T, h.new, h.unpaid, h.big = 0.0, 0.0, 0.0, 0.0
+    h.reconcile(book)
+    assert h.PL[0] == 1.0 and h.PK[0] == 0.0 and h.set_c == 0.0 and np.isclose(h.q['net_financial'][0], 1.0, atol=1e-12) and np.isclose(h.T[0], -0.0015)
+
+
+def test_560c_a_refund_on_a_line_with_units_still_pays_the_lien():
+    h, book = lien_on(None, 1.0, cash=2.0)
+    book.lien_refunds = True
+    h._scale(book, 1.2)                                                            # the kernel gave units back: 2.4 against classes of 2.0 less the lien of 1.0
+    h.PK, book.pen, book.penp = np.array([0.0]), np.array([5.0]), np.array([5.0])      # the lien is netted from the units and classes, not the pension
+    h.q['net_financial'] = np.array([3.0])                                         # classes 3.0 less the lien is 2.0: a refund of 0.4
+    h.T, h.new, h.unpaid, h.big = 0.0, 0.0, 0.0, 0.0
+    h.reconcile(book)
+    assert np.isclose(h.PL[0], 0.6) and np.isclose(h.set_c[0], 0.4)
