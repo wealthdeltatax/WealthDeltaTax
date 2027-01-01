@@ -188,3 +188,11 @@ Entry format, newest at the bottom:
 - Problem: the representative ends years 31 to 100 with about GBP 2,000bn unpaid; see `results/550c-spread/tables.md`.
 - Suggested lane: c
 - Status: briefed as 559c
+
+### 562c: unit price follows the path's return, not the fund's, unless `fund_units` is on
+- Found by: code / 562c S1, 2027-01-01 (author asks the guru to investigate)
+- Where: `core/kernel.py` `step_year` (`price * (1 + g)` when no price is given); `core/revenue.py` strikes the fund's price only with `fund_units` (default off); 543c's drivers
+- Problem: `project/WDT.md` 7.1 prices a unit at L's net assets over the number of units. Without `fund_units` the price moves with the path's return g, before tax, refunds and releases, and never L's own record. In single-holder drivers g is the asset's own return, so units ride the asset (543c: hand paths such as x10 and the fall to 0.3; its simulated paths are economy returns).
+- To check: which published results depend on it (543c; default-run rows with unit refunds), and by how much. Reading of the code only; not measured.
+- Suggested lane: c
+- Status: open
