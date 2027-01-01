@@ -237,6 +237,91 @@ def cells():
     return [c for c in S.core_cells() if c['arm508'] in ('area', 'endpoint') and c['cell'].split('|')[1:] and c['cell'].split('|')[-1] in S.S.CENTRALS and c['cell'].split('|')[1] == S.S.T.POLICY]
 
 
+SPREADS, TYPES, PATHS, SLICES = (0.0, 3.0, 5.5, 7.0), 10, 1000, 8          # S2: one seed's 1,000 paths in slices (10 types need about 1.5 GB plus 0.063 GB a path); SD 0 is the model's own cell
+METER = {}                                                                       # per path: refunds lost to the caps by years 100 and the end, and the unpaid balances at the end (GBP bn)
+
+
+def meter():
+    """Read the book's running totals off every hook of the walk (nothing is walked differently). A line's figure is GBP m an adult: times its thousands of adults it is GBP bn."""
+    from model_v3.runner import arm as ab
+    build = ab.build
+
+    def metered(arm, ctx, theta, base, g=None, gdp_g=None):
+        ar = build(arm, ctx, theta, base, g, gdp_g)
+        if g is None:
+            return ar
+        T, adults, V = np.shape(g)[0], np.asarray(base.adults_k, float), METER['V']
+
+        def make():
+            h = ar.make()
+            receipts = h.receipts
+
+            def read():
+                out = receipts()
+                book = h.book
+                t = int(book.t)
+                if t in (100, T):
+                    for key, v in (('lost', book.lost_refund), ('unpaid', book.unpaid_B + book.unpaid_D)):
+                        x = (np.broadcast_to(v, book.n).reshape(-1, len(adults)) * adults).sum(axis=1) / V
+                        METER[f'{key}_{"end" if t == T else "y100"}'] = METER.get(f'{key}_{"end" if t == T else "y100"}', 0.0) + x
+                return out
+            h.receipts = read
+            return h
+        return replace(ar, make=make)
+    ab.build = metered
+
+
+def jobs():
+    """(cell, spread, first path, paths) of S2: both central scenarios under both rules, each spread, in slices; then the representative unsliced (spread -1), which shows what slicing itself does.
+    A slice is not a part of the 1,000-path run: the council acts on medians over the paths of its own run. Spread and representative are sliced alike."""
+    n = PATHS // SLICES
+    return [(c, sd, k * n, n) for c in cells() for sd in SPREADS for k in range(SLICES)] + [(c, -1.0, 0, PATHS) for c in cells()]
+
+
+# pooled as path-weighted means over the slices: each is a mean or a share over paths
+MEANS = ('tier1_paths_pct', 'tier2_paths_pct', 'unpaid_refund_paths_pct', 'backstop_paths_pct', 'management_failure_paths_pct', 'unpaid_D_bn', 'floor_written_off_bn_p50')
+
+
+def study(a):
+    R = setup(a.out, 0, a.horizon)
+    meter()
+    job = R.job
+    c, sd, first, n = jobs()[a.group]
+    n = a.paths or n
+    R.job = lambda *x, **k: job(*x, **{**k, 'a': first, 'n': n})
+    METER.update(V=c['nph'])
+    row, _, raw, seconds = run_cell(c, E.SEEDS[0], max(sd, 0.0), TYPES if sd > 0 else 1)
+    r, f = raw.r, raw.r['fund']
+    gdp = np.asarray(r['gdp'], float)
+    T, P = gdp.shape
+    assert P == n, (P, n)
+    cols, _, _ = E.ENV['record'].read(r, raw.thr, E.ENV['NOW']['ctx'].thr, E.ENV['NOW']['ctx'].levy)
+    hk = E.ENV['got']['hk']
+    six = np.asarray(R.AR.summary_functions()['times'](hk.time(1.0, list(hk.names)[:6]), R.H), float)
+    m = np.asarray(r['M1a'], float)
+    lien = np.asarray(raw.run['ledger']['rec']['bal'], float)
+    per = dict(retired_year=np.asarray(cols['retired_year'], float), six_year=six, shortfall_peak=np.asarray(cols['shortfall_peak_pct_gdp'], float))
+    for y in (100, T):
+        if y <= T:
+            tag = 'end' if y == T else 'y100'
+            per[f'fund_{tag}'] = 100.0 * np.asarray(f['stock'], float)[y - 1] / gdp[y - 1]
+            per[f'lien_{tag}'] = lien[y - 1]
+            per[f'lost_{tag}'], per[f'unpaid_{tag}'] = METER[f'lost_{tag}'], METER[f'unpaid_{tag}']
+    for lo, hi in ((1, 30), (31, 100), (101, T)):
+        if lo <= hi <= T:
+            per[f'receipts_y{lo}_{hi}'] = m[lo - 1:hi].mean(axis=0)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    head = dict(arm=c['arm508'], scenario=c['cell'].split('|')[-1], sd=sd, first=first, paths=P, horizon=T)
+    with open(out / 'paths.csv', 'w') as fh:
+        fh.write(','.join((*head, *per)) + '\n')
+        for i in range(P):
+            fh.write(','.join([str(v) for v in head.values()] + [f'{per[k][i]:.6g}' for k in per]) + '\n')
+    got = dict(**head, **{k: row[k] for k in MEANS if k in row}, unmet=dict(UNMET), seconds=round(seconds), peak_rss_gb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1048576, 2))
+    (out / 'row.json').write_text(json.dumps(got))
+    print(json.dumps(got), flush=True)
+
+
 def run_cell(c, seed, sd, types):
     SPEC.update(sd=sd, types=types)
     t = time.time()
@@ -309,6 +394,8 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--cost', action='store_true')
+    ap.add_argument('--study', action='store_true')
+    ap.add_argument('--group', type=int, default=0, help='study: which job of jobs()')
     ap.add_argument('--one', action='store_true', help='check: the first cell only')
     ap.add_argument('--sd', type=float, default=5.5)
     ap.add_argument('--types', type=int, default=10)
@@ -317,5 +404,5 @@ if __name__ == '__main__':
     ap.add_argument('--workers', type=int, default=1)
     ap.add_argument('--out', default='out')
     a = ap.parse_args()
-    assert a.check or a.cost, 'name --check or --cost: the study run is S2'
-    (check if a.check else cost)(a)
+    assert a.check + a.cost + a.study == 1, 'name one of --check, --cost, --study'
+    (check if a.check else cost if a.cost else study)(a)
