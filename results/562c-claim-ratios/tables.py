@@ -233,16 +233,17 @@ def main(run):
     again = read(HERE / 'redeclare.csv.gz')
     order = {'1': 0, '2': 1, '5': 2, '10': 3}
     def redeclare(keep, lead):
-        got = sorted((r for r in again if keep(r)), key=lambda r: (types.index(r['type']), r['rule'], float(r['e']), order[r['k']]))
+        one = {(r['variant'], r['type'], r['rule'], float(r['e']), r['k'], r['spread']): r for r in again if keep(r)}      # a strategy listed under two names gives one row
+        got = sorted(one.values(), key=lambda r: (types.index(r['type']), r['rule'], float(r['e']), order[r['k']]))
         return [[r[c] for c in lead] + [money(r['tax0_diff']), money(r['tax474_diff']), money(r['tax175_diff']), pct(r['tax0_paths_higher'], False), money(r['wealth_diff']), money(r['wealth_p5']), money(r['wealth_p95']),
                 pct(r['wealth_paths_higher'], False), f"{money(r['tax0_low'])} / {money(r['tax0_mid'])} / {money(r['tax0_high'])}", f"{money(r['wealth_low'])} / {money(r['wealth_mid'])} / {money(r['wealth_high'])}"] for r in got]
     cols = ['tax paid, undiscounted', 'tax PV 4.74%', 'tax PV 1.75%', 'paths paying more', 'final wealth', 'wealth p5', 'wealth p95', 'paths ending richer', 'tax by path third (low / mid / high)', 'wealth by path third']
     note = 'Declares once MINUS redeclares every k years, same ratio and spread, GBP m on GBP 10m. Tax above zero: not redeclaring pays more. Wealth above zero: not redeclaring ends richer.'
-    sect('T12 Not redeclaring, truthful figures', ['type', 'rule', 'k'] + cols, redeclare(lambda r: r['variant'] == 'central' and r['e'] == '1' and r['spread'] == 'none', ['type', 'rule', 'k']), note)
+    sect('T12 Not redeclaring, truthful figures', ['type', 'rule', 'k'] + cols, redeclare(lambda r: r['variant'] == 'central' and float(r['e']) == 1 and r['spread'] == 'none', ['type', 'rule', 'k']), note)
     sect('T12b Not redeclaring, other ratios and spreads (area, against every year and every 5)', ['type', 'ratio', 'spread', 'k'] + cols,
-         redeclare(lambda r: r['variant'] == 'central' and r['rule'] == 'area' and r['k'] in ('1', '5') and not (r['e'] == '1' and r['spread'] == 'none') and r['e'] in ('0.5', '0.7', '0.85', '1', '1.15', '1.4', '2'), ['type', 'e', 'spread', 'k']), note)
+         redeclare(lambda r: r['variant'] == 'central' and r['rule'] == 'area' and r['k'] in ('1', '5') and not (float(r['e']) == 1 and r['spread'] == 'none') and r['e'] in ('0.5', '0.7', '0.85', '1', '1.15', '1.4', '2'), ['type', 'e', 'spread', 'k']), note)
     sect('T12c Not redeclaring, truthful, against every year, by ending and variant (area)', ['type', 'variant'] + cols,
-         redeclare(lambda r: r['rule'] == 'area' and r['k'] == '1' and r['e'] == '1' and r['spread'] == 'none', ['type', 'variant']), note)
+         redeclare(lambda r: r['rule'] == 'area' and r['k'] == '1' and float(r['e']) == 1 and r['spread'] == 'none', ['type', 'variant']), note)
     rows = [[t, p, k, money(float(hidx[t, 'area', p, 'band none c=1.0 k=0']['tax0']) - float(hidx[t, 'area', p, f'band none c=1.0 k={k}']['tax0'])),
              money(float(hidx[t, 'area', p, 'band none c=1.0 k=0']['wealth']) - float(hidx[t, 'area', p, f'band none c=1.0 k={k}']['wealth']))] for t in types for p in paths for k in ('1', '5')]
     sect('T12d Not redeclaring on the hand paths (area, truthful)', ['type', 'path', 'k', 'tax paid, undiscounted', 'final wealth'], rows, note)

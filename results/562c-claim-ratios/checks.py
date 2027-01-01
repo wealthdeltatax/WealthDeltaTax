@@ -178,7 +178,7 @@ def matched(out):
                 m, c = run([S.strategy(holder, k=k)], v[:11], count=True, rule=rule, T=10)
                 tax, ref = float(m['tax'][2, 0, 0, 0]), float(m['refunds'][2, 0, 0, 0])
                 rows.append(dict(asset='Route D', path=name, rule=rule, holder=holder, window=1, tax=f'{tax:.4g}', refunds=f'{ref:.4g}',
-                                 pv474=f'{total(m):.4g}', pv175=f'{total(m, 0, 1):.4g}', end_wealth=f'{float(c["wealth"][0]):.4g}'))
+                                 pv474=f'{total(m):.4g}', pv175=f'{total(m, 0, 1):.4g}', end_wealth=f'{float(c["wealth"][0, 0, 0]):.4g}'))
             for window in (1, 3, 7):
                 tax, ref, pv, wealth = every_window('A', v, window, E.S1.RULES[rule])
                 rows.append(dict(asset='Route A', path=name, rule=rule, holder='assessed', window=window, tax=f'{tax:.4g}', refunds=f'{ref:.4g}',
