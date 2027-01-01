@@ -127,8 +127,8 @@ Gain PV **2.555**. The agreed figure moves nothing for the giver.
 ### 5. Reset only when it helps
 10; 20 from year 3; 8 from year 6; 20 at sale, year 10.
 - (a) Nothing paid. Reset at year 6 would refund 0 and set the basis to 8: sale then pays F(20) - F(8) = 8.690 against 7.366 quiet. Loses 1.324 (PV 0.833). The rule does not reset.
-- (b) The same holder after paying 7.366 at year 3 (an auction), asset left 12.634. Year 6, value 5.054: reset refunds F(12.634) - F(5.054) = 6.745 - 1.809 = 4.936 in units (under the cap); they grow to 5.940 by year 10. Year 10, asset 12.634: F(18.575) - F(9.990) = 6.274. Quiet instead: 0.
-  Reset against quiet: PV = +4.936 x .7574 - 6.274 x .6293 = **-0.210** (1.75%: -0.827; undiscounted -1.338). The units' growth is taxed as a gain. With the price held constant it would have been +0.273.
+- (b) The same holder after paying 7.366 at year 3 (an auction), asset left 12.634. Year 6, value 5.054: reset refunds F(12.634) - F(5.054) = 6.745 - 1.809 = 4.936 in units (under the cap). Units are part of net worth, so their growth is assessed each year: 0.160, 0.162 and 0.165 in years 7 to 9. Year 10, sale at 20: 5.698, units pay first (the driver, as 543c's, takes the year's unit gain and then the declaration as two assessments; as one it is 5.711). Quiet instead: 0.
+  Reset against quiet: **-0.184** in present value (1.75%: -0.766; undiscounted -1.249). With the unit price held constant it would have been +0.273. (Corrected in S2: the first figure, -0.210, left out the yearly assessments.)
 
 ## 7. What the model cannot represent
 
