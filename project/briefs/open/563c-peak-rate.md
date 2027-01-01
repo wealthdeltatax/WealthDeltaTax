@@ -1,7 +1,7 @@
 # 563: Peak rate: refund a fall at the rate it fell from
 
-- **Status:** ready; S0 merged, S1 reviewed (pull request 386); S2 next
-- **Agent:** 5 (took over from agent 2, out of tokens, 2027-01-01)
+- **Status:** ready; S0 merged, S1 reviewed (pull request 386); S2 next, agent 5 takes over from agent 2
+- **Agent:** 5
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none
