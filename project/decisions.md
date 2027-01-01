@@ -8,6 +8,12 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2027-01-01
 
+- **Transfers are recorded privately in a ledger (author; `WDT.md` 2.2).** Both sides, as they happen.
+- **561c's one-step gift is an accepted approximation (author).** In the rules the gift is each side's own assessment; the heir is assessed as normal afterwards.
+- **Peak rate to be studied (author, 563c).** End-point is favoured; a third value rates a fall at the rate fallen from, to remove end-point's loss on a round trip. Not ruled.
+- **Noise drag is wanted (author, on 562c).** A noisy yearly declarer pays more, mostly through timing: declare on real events, and promptly. This replaces no rule and is not a levy.
+- **Lenders' valuations are public record (author).** Valuation bodies use them in a routine investigation; borrowing still sets no price (`WDT.md` 4.7).
+- **Estates and gifts (author, on 562c).** Estate scrutiny is worth demonstrating; how much gets checked is for the council and the valuation bodies' capacity. No special look for gifts: they would be too frequent.
 - **Rulings on 562c's results (author, to agent 6).** A new figure is looked at as if 1 year old (`WDT.md` 4.7; the model still gives it no look). The gain from declaring high and holding is accepted. No time charge is wanted.
 - **Yearly redeclaring is behaviour to encourage (author).** A holder who volunteers a figure every year has the best information on the asset, even where the figure leans low.
 - **560c keeps the old design as its control (author).** The final model is then updated from the findings; 438c freezes it after that.

@@ -2,7 +2,7 @@
 
 - **Status:** ready; S1 only (the I1 fix, then the driver); S2, the full run, waits for the author
 - **Agent:** 5
-- **Needs:** none
+- **Needs:** 563c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-31
@@ -55,3 +55,9 @@ Changing defaults or the model; new study cells beyond the above.
 
 ## Added (guru, 2027-01-01): the control (author)
 - Keep the control pinned to the old design. S2 still waits for the author.
+
+## Added (guru, 2027-01-01): what S2 waits for
+- The dropped one-lever fault (561c) is fixed in the S1 driver on `code/560-driver`. S1 still needs a pull request and a merge.
+- The two lien fixes are now 563c S0.
+- The author's ruling on `WDT.md` 3.4 after 563c's study. If peak rate is taken, the driver needs it.
+- `death_gift_share` stays 0.

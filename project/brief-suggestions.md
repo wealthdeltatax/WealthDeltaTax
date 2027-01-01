@@ -82,7 +82,7 @@ Entry format, newest at the bottom:
 - Where: `core/kernel.py` (`step_year` accrues `LB` before `assess`)
 - Problem: with a lien rate above 0 the year's interest is a fall and is partly refunded. Whether it should be is question A3 of `model-specs/route-moves.md`; no effect at the central rate 0.
 - Suggested lane: c
-- Status: open
+- Status: briefed as 563c (added notes)
 
 ### 508c's auction cells hold a lower bid's value high
 - Found by: guru / 527g, 2026-12-27
@@ -180,7 +180,7 @@ Entry format, newest at the bottom:
 - Where: `core/kernel.py` `_route_tax`
 - Problem: `project/WDT.md` 4.10 repays a lien on a change of owner, death included. Affects 508c's `forced-lien` cell.
 - Suggested lane: c
-- Status: open
+- Status: briefed as 563c (added notes)
 
 ### 550c: Route D balance left unpaid on market paths
 - Found by: code / 550c, 2026-12-29
@@ -188,3 +188,17 @@ Entry format, newest at the bottom:
 - Problem: the representative ends years 31 to 100 with about GBP 2,000bn unpaid; see `results/550c-spread/tables.md`.
 - Suggested lane: c
 - Status: briefed as 559c
+
+### The household step's account check is tighter than rounding at a large balance
+- Found by: code / 556c, 2027-01-01
+- Where: `model/model_v3/core/household.py` (`household_step`)
+- Problem: a 300-year walk with households inside a line stopped with gap 1.8e-8 against net worth 7.8e7 and a year's change of 1.7 (run 53133448018). The limit is 1e-8 of the change; one rounding step of the balance exceeds it. 556c widens it in its driver only.
+- Suggested lane: c
+- Status: open
+
+### 561c: 508c's engine drops a lever set back to its first value
+- Found by: code / 561c, 2027-01-01
+- Where: `results/508c-new-design/run.py` (`core`), `runner/switches.py` (`settlement`)
+- Problem: since 554c switched the defaults, cells such as `waiver-none`, `floor-off` and `d-annual` run as the default, with no error. 560c reruns these cells: check before its S2.
+- Suggested lane: c
+- Status: briefed as 560c (added notes)

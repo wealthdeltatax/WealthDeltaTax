@@ -1,6 +1,6 @@
 # 562: How far a declaration can be wrong, and what the best cheat gains
 
-- **Status:** ready; S1 (design, no runs) may start now and stops for the author
+- **Status:** done; PR 381 merged and retired 2027-01-01
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2

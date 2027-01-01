@@ -1,0 +1,28 @@
+# 521c: tax paid and relieved by decile (results/521c-deciles/run.py). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# 508c and 534c are merged; S2 runs from main with pull request 379 (the I1 fix).
+name: 521c deciles study
+run-name: 521c ${{ inputs.by || 'code' }} deciles study
+on:
+  push:
+    branches: ['code/521*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-521c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 521c
+      role: ${{ inputs.by || 'code' }}
+      # 12 cell-seeds, over 7 GB each with the decile records: one worker (two lost the runner, run 53129181159), about 70 minutes
+      driver: results/521c-deciles/run.py --workers 1 --fresh --out out
+      tables: results/521c-deciles/tables.py out
+      out_dir: out
+      artifact: deciles-results
+      timeout: 240
+      print: meta.json deciles_period.csv
+      print_max_kb: 400

@@ -1,0 +1,78 @@
+# 556c: the spread within groups and the retirement year (results/556c-spread-retirement/). S2: 128 slices (4 cells x 4 spreads x 8 slices of one seed's 1,000 paths), 4 unsliced representatives, the household-type check, then one job that pools them.
+# S1's check and cost jobs ran as 52928971116. A study run: a push starts it only with [run] in the head commit message. Retire with the brief.
+name: 556c spread and retirement study
+run-name: ${{ inputs.by || 'code' }} 556c spread study S2
+on:
+  push:
+    branches: ['code/556*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      parallel: {description: 'Most slices at once (544c)', default: '18'}
+      from_run: {description: 'Pool this run only; no study', default: ''}
+concurrency:
+  group: study-556c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') }}
+  cancel-in-progress: false
+jobs:
+  study:
+    if: (github.event_name == 'workflow_dispatch' && inputs.from_run == '') || contains(github.event.head_commit.message, '[run]')
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.parallel || '18') }}   # with the finer job: 19
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 556c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/556c-spread-retirement/run.py --study --group ${{ matrix.group }} --out out
+      out_dir: out
+      artifact: 556c-s2-${{ matrix.group }}
+      timeout: 120
+      print: row.json
+  finer:
+    if: (github.event_name == 'workflow_dispatch' && inputs.from_run == '') || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 556c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/556c-spread-retirement/finer.py --out out
+      out_dir: out
+      artifact: 556c-finer
+      print: finer.csv
+  pool:
+    needs: study
+    if: ${{ !cancelled() && needs.study.result != 'skipped' }}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 556c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/556c-spread-retirement/tables.py fetched out
+      out_dir: out
+      artifact: 556c-pooled
+      fetch_pattern: 556c-s2-*
+      print: cells.csv
+      print_max_kb: 400
+  repool:                                                      # the slices of an earlier run, pooled again (its pool job failed on a script error)
+    if: (github.event_name == 'workflow_dispatch' && inputs.from_run != '') || contains(github.event.head_commit.message, '[pool]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {contents: read, actions: read}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -r requirements.txt
+      - name: Every slice of that run (download-artifact stopped at 100 of 133)
+        env: {GH_TOKEN: '${{ github.token }}', RUN: '${{ inputs.from_run || 53137291799 }}'}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100" --jq '.artifacts[]|select(.name|startswith("556c-s2-"))|"\(.id) \(.name)"' > list.txt
+          test "$(wc -l < list.txt)" -eq 132
+          while read -r id name; do mkdir -p "fetched/$name"; gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > a.zip; unzip -q a.zip -d "fetched/$name"; done < list.txt
+      - run: python -I results/556c-spread-retirement/tables.py fetched out
+      - uses: actions/upload-artifact@v4
+        with: {name: 556c-pooled, path: out}
+      - run: |
+          cd out
+          echo '=====TABLES-BEGIN====='; cat tables.md; echo; echo '=====TABLES-END====='; sha256sum tables.md
+          echo '=====FILE-BEGIN cells.csv ====='; gzip -9 -n -c cells.csv | base64 -w 200; echo '=====FILE-END cells.csv ====='; sha256sum cells.csv

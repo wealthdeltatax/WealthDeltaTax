@@ -202,7 +202,7 @@ core/fund_design.py            250    200
 core/fund_levers.py            110      0
 core/fund_size.py               90     90
 core/household.py             120    150
-core/kernel.py                 1077   450
+core/kernel.py                 1108   450
 core/levy.py                    190    160
 core/pack.py                   360    300
 core/pension_lien.py            80     110
@@ -243,7 +243,7 @@ runner/pool.py                  50    135
 runner/prereqs.py               70      0
 runner/runner.py               675    160
 runner/sweeps.py               280    100
-runner/switches.py             280     60
+runner/switches.py             285     60
 runner/transfers.py            160    129
 tests/model/model_v3/accept.sh         0     30
 tests/model/model_v3/test_converge.py 0     60
@@ -270,6 +270,8 @@ The block holds one row a file, sorted by file, and states no totals (407c): a s
 - Runner (399c: `runner.py` 530 for the joint fixed point, `core/revenue.py` unchanged in budget (the rate multiplier is `_scaled`), `core/threshold.py` 210 and `core/council.py` 125; 401c: `waterfall.py` +20 and `test_return_size.py` 70 for the return size effect; 396c: `flow_rule.py` 45 and its tests 110, `waterfall.py` +15 and `runner.py` +4 for the flow ceiling; 391c: `waterfall.py` +20 and its tests +60 for the GDP-form fund cap under the council, counted with 386c's rows; 386c: `runner.py` 511 for the controlled threshold's passes, `fund_switches.py` 96 for the watching control; 362c: `arm.py` 339, +8 for the household hook's rescale counters `rs` (ledger row N12; counted only, no number changes), `test_ledger_meta.py` outside the budget; 354c: `runner.py` +21 for the lever `incidence_scope` (`incidence_scope()`, the context field `scope`, the nine's names and the one rescale factor in `core_run`, `Raw.order` and `Raw.scale`), `test_incidence_nine.py` outside the budget; `fund_switches.py` 90 and its tests 78 by 304c for `fund_cost`; `runner.py` raised to 420 by 311c for `effects.apply` in `core_run`, to 410 by 295c for `horizon`, `test_horizon.py` 60 added; `runner.py`, `sweeps.py`, `groups.py`, four `out_*.py` groups; 084c; `arm.py` by 114c, its tests raised to 330 by 118c, itself to 160 by 119c, 180 by 120c, 215 by 121c, 245 by 126c, 310 by 128c and 255 by 127c and 280 by 132c and 330 by 133c)
 - Output layer (`out/`; `final_run.py` 260 and its tests 160 by 334c: the writer of the final run's files, arrays in and files out; `split.py` by 183c: the partial files of a split run and the checks before a merge)
 - `interface.py`, `run.py` and `overrides.py` (`run.py` by 183c: the unsplit run is plan, units and merge, one code path with the split run; `overrides.py` 25 and `test_overrides.py` 45 added by 302c for `--lever`)
+
+561c (the lever `death_gift_share`): `core/kernel.py` 1108 and `runner/switches.py` 285; raised by the agent, the guru confirms.
 
 557c (a B to D move starts the grace period): `core/kernel.py` 1074; confirmed by the guru, and 1077 so that 554c fits beside it.
 
