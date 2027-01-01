@@ -14,7 +14,7 @@
 
 ## Design
 - 508c's core, central and tail cells, same seeds, on the defaults after the switch; the unit settings set by the driver as 508c set them. Drop `forced-lien` (contrary to `WDT.md` 4.10) or label it so.
-- Declaration cells: add entry only and later only beside 508c's (`declaration` `open`, `persist`; OA-20261230-02).
+- No declaration cells, 508c's included: declarations are studied apart in 562c (author, 1 January).
 - Report each headline figure against 508c's, and whether the recommended policy and the worst six change.
 - Rebuild the export for the chart and the 3D explorer (525c) and remove the mark on figures past year 30.
 
@@ -51,7 +51,7 @@ Changing defaults or the model; new study cells beyond the above.
 - Do not start S2. The author first checks that the applied briefs are in the intended spirit and that the declaration cells find out what is needed; those cells may change.
 
 ## Added (guru, 2027-01-01): declarations move to 562c
-- 562c studies claim ratios. Proposed, not yet released by the author: run this brief without declaration cells.
+- 562c studies claim ratios. Released by the author (1 January): run this brief without declaration cells.
 
 ## Added (guru, 2027-01-01): the control (author)
 - Keep the control pinned to the old design. S2 still waits for the author.

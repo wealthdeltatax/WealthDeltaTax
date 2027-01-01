@@ -8,6 +8,8 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2027-01-01
 
+- **560c runs without declaration cells (author).**
+- **A breaking-point sweep of behavioural loss after 560c (author, 564c).** The policy fails at a point if more than 5% of paths are short by over 0.5% of GDP, or more than 10% never retire all nine taxes.
 - **Transfers are recorded privately in a ledger (author; `WDT.md` 2.2).** Both sides, as they happen.
 - **561c's one-step gift is an accepted approximation (author).** In the rules the gift is each side's own assessment; the heir is assessed as normal afterwards.
 - **Peak rate to be studied (author, 563c).** End-point is favoured; a third value rates a fall at the rate fallen from, to remove end-point's loss on a round trip. Not ruled.
