@@ -1,6 +1,6 @@
 # 560: 508c's full run again, on the new defaults
 
-- **Status:** hold; starts once 554c's default switch, 557c and 559c are merged
+- **Status:** ready; S1 starts once pull requests 371 and 376 are merged
 - **Agent:** 5
 - **Needs:** ~554c, ~559c
 - **Length:** 2
@@ -35,3 +35,13 @@ Changing defaults or the model; new study cells beyond the above.
 
 ## Added (guru, 2026-12-31): from the results in since
 - 554c finds the settings behind the default switch's headline moves before it merges; carry its findings and do not repeat it.
+
+## Added (guru, 2027-01-01): fix I1 first (author)
+- **Ruled:** a bookkeeping correction never pays a lien; only a real refund reduces one.
+- In S1, before any run: `reconcile` (`runner/arm.py`) must not net its correction against the pension lien. 554c's trial (net only where the family value is not 0) cleared two traced variants; check it gives the ruled result on a line with no units, and test the `min_mid` point in all five variants. This is the one model change this brief makes; `model/` is added to Touches for it.
+- The cause and the traces: `results/554c-lien-as-ruled/report.md`, follow-up 2. Full size is unchecked.
+
+## Added (guru, 2027-01-01): read before reporting
+- Carry `points_missing` into every headline range and the export; a range with a dropped point says so.
+- 554c follow-up 1: of the revenue move 14.5 to 29.6% of GDP, 13.1 points are 559c's fault; burden with death and lifetime rate moved because of reset timing. Do not retrace.
+- Keep the unit levers of 514c, `inflation_tax` and `declaration_check` off.

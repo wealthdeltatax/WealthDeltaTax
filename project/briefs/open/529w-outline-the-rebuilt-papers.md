@@ -48,3 +48,9 @@ The split between papers (S1).
 ## Added (guru, 2026-12-31): from the results in since
 - 555c: area against end-point on timing depends on the measure (present value end-point by 0.5 points, end wealth area by 1.4, GBP 10m, with checks); write no claim that either resists timing better.
 - State that the model's new defaults include the lien, refund and Route D rules once `code/554-defaults` merges; figures from before it are on the old defaults.
+
+## Added (guru, 2027-01-01): what the latest studies change
+- 549c: taxing inflation (a council decision, off by default) raises receipts in years 1 to 30 (area rule, situation a: 3.74, 4.32, 4.88% of GDP at 0, 2, 4% a year) and brings the retirement year forward; every decile's rate in life rises. Quote only as a sensitivity.
+- 514c: whether holders take units is not predicted. Unit levers are sensitivities only (author, 1 January): name none as a proposal, and say their sizes are illustrative.
+- 543c S2: a check whose chance follows the declared-to-true ratio barely moves honest holders; declaring high raises early receipts and lowers late net tax slightly. It covers holders who redeclare every 5 years only; declare once and hold is not studied. Declarations are still under discussion: leave a gap.
+- 554c: the lien rules are now defaults; figures before pull request 369 are on the old defaults and some carry 559c's fault. Quote none of them.

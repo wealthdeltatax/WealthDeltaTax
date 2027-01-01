@@ -635,3 +635,9 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 - Happened: brief 545r in Automated mode fixes the scope and has one stage; no template was put to the author.
 - Cost: none. Suggest: say in the guide that a brief's Design section counts as the confirmed scope.
 - Status: fixed 2026-12-31 (agent-research.md)
+
+### 2026-12-31 · 558r · research
+- Instruction: `project/agents/reference/research/bib-conventions.md`, sync rules: nothing says a new entry needs a ledger row, or that open rows need a tag listed in `tests/project/test_source_check_458.py`.
+- Happened: 16 entries marked unchecked broke two tests (`assert 37 == 53`); the fix is in a test file the brief does not touch.
+- Cost: pull request left red for a ruling. Suggest: let the test accept rows dated after 458r without a hand-kept tag list.
+- Status: fixed (530c item 9, pull request 372)

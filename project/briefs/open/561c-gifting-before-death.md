@@ -1,6 +1,6 @@
 # 561: What giving before death saves
 
-- **Status:** hold; starts once 554c's default switch is merged
+- **Status:** ready
 - **Agent:** 3
 - **Needs:** ~554c
 - **Length:** 2
@@ -43,3 +43,6 @@ Predicting take-up; gifts to many recipients; changing defaults.
 
 ## Conflicts
 `core/kernel.py` is shared with 530c and 559c's fix: merge `main` first.
+
+## Added (guru, 2027-01-01)
+- Some long-run points stop on I1 (554c follow-up 2); 560c S1 fixes it. Build and test now; merge main after that fix before the full run, and list any point left out (`points_missing`).

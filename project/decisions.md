@@ -6,6 +6,12 @@ Entries to 2026-12-23: `archive/project/2026-12-26/decisions-to-2026-12-23.md`.
 
 Standing model conventions (author, on 036r; checked by `tests/model/model_v3/accept.sh --r6`): returns are arithmetic means in the generator and the identity check, geometric when quoted as the holder's return; a fall is refunded at tau x loss; the refund envelope resets at death.
 
+## 2027-01-01
+
+- **A bookkeeping correction never pays a lien (author, on 554c).** Only a real refund does. Fixed in 560c S1.
+- **514c's unit levers stay sensitivities (author).** Off by default; the sizes used are illustrative, not proposals.
+- **The declaration study stays open (author, on 543c).** To be discussed separately before any further declaration study; declare once and hold is not yet run.
+
 ## 2026-12-31
 
 - **The legacy digest is re-pinned for the retired outputs (author).** O7 and OD1, pull request 373, captured after 369 merges. 530c.

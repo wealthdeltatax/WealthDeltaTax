@@ -1,6 +1,6 @@
 # 521: Who gains and who pays, by decile, on the new design
 
-- **Status:** hold; S1 done on `code/521-deciles`; S2 starts once 554c's default switch is merged
+- **Status:** hold; S1 done on `code/521-deciles`; S2 after 560c S1 (the I1 fix)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
@@ -55,3 +55,6 @@ Baseline for runs: 508c's new arms plus 554c's two lien levers, once 554c is mer
 ## Added (guru, 2026-12-31): what the finished briefs change
 - 508c and 534c are merged.
 - 550c: a line is one representative household, so the model holds no spread inside a decile. Report the spread between lines only and say so; do not present it as the spread between households. 550c found receipts in years 1 to 30 low by 3 to 18% for this reason (`results/550c-spread/report.md`).
+
+## Added (guru, 2027-01-01)
+- The default switch is merged (369). 560c fixes an accounting fault that stops some long-run points (554c follow-up 2): merge main after 560c S1, and list any point left out.

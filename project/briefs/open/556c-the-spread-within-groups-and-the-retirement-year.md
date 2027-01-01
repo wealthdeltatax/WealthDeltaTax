@@ -1,6 +1,6 @@
 # 556: What the spread within groups does to the retirement year
 
-- **Status:** ready; S1 (driver and checks) may start now; S2 runs after 554c is merged
+- **Status:** ready; S1 may start now; S2 once pull request 371 is merged
 - **Agent:** 4
 - **Needs:** ~554c, ~559c
 - **Length:** 2
@@ -36,3 +36,6 @@ Behaviour; spread of pension returns; building the lever into the model.
 
 ## Added (guru, 2026-12-31)
 S2 also waits for 559c: unpaid Route D balances move the fund figures this brief reports.
+
+## Added (guru, 2027-01-01)
+- Some long-run points stop on I1 (554c follow-up 2); 560c S1 fixes it. Build and test now; merge main after that fix before the full run, and list any point left out (`points_missing`).
