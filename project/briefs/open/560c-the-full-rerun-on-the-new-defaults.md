@@ -2,7 +2,7 @@
 
 - **Status:** ready; S2 released by the author 2027-01-02: start once pull request 387 (563c) is merged
 - **Agent:** 6
-- **Needs:** 563c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-31

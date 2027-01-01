@@ -1,6 +1,6 @@
 # 563: Peak rate: refund a fall at the rate it fell from
 
-- **Status:** ready; S0 merged, S1 reviewed (pull request 386); S2 next, agent 5 takes over from agent 2
+- **Status:** done; PR 387 merged and retired 2027-01-02
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
