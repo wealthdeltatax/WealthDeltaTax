@@ -43,3 +43,9 @@ Changing the default or a rule; limits on giving or on its refund; the control t
 
 ## Open questions
 None.
+
+## Added (guru, 2027-01-02): from OpenAI's review (OA-20270102-03)
+- Per gift configuration, one reconciliation: value given; giver's refund; recipient's tax on receipt, apart from tax on later growth; net flow to the fund at the time; refund kept, spent or given on. Value is conserved at the transfer apart from WDT cash and unit flows.
+- Per recipient group: starting wealth against the threshold, gift size, share above the threshold after, concentration before and after. Proportions are marked assumed.
+- S1 says whether a gift can be modelled as a lifetime transfer in its own year. If only 561c's death-step form is possible without a model change, say so beside every figure.
+- A charity's wealth is counted once: state how the corporate levy and the controller's attribution fit together.
