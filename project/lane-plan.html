@@ -265,9 +265,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "563c (Peak rate), then 539c" },
-    { id: "3", name: "Agent 3", note: "561c (What giving before death saves)" },
+    { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "556c (What the spread within groups does to the…)" },
-    { id: "5", name: "Agent 5", note: "521c (Who gains and who pays, by decile, on the…), then 560c, 529w" },
+    { id: "5", name: "Agent 5", note: "560c (508c's full run again, on the new defaults), then 529w" },
     { id: "6", name: "Agent 6", note: "562c (How far a declaration can be wrong, and wh…), then 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 457r" },
@@ -281,12 +281,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
     { id: "457r", lane: "E", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },
     { id: "464c", lane: "G", at: 0, len: 3, st: "hold", t: "The 3D explorer: the extent of the WDT", needs: [], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
-    { id: "521c", lane: "5", at: 0, len: 3, st: "ready", t: "Who gains and who pays, by decile, on the new design", needs: [], why: "One table per decile of what households pay and are relieved of against today, year by year, before any paper says who gains.", files: "results/521c-deciles/, a workflow named 521c-*. No model cha…" },
     { id: "529w", lane: "5", at: 0, len: 3, st: "author", t: "Outline the rebuilt papers and draft what the rerun cannot change", needs: [], why: "A plan for the new set of papers, with draft text for the parts that rest on rulings, so that after 508c only the results need writing.", files: "papers/rebuilt/, project/progress/529w.md, project/brief-sug…" },
     { id: "539c", lane: "2", at: 0, len: 2, st: "hold", t: "What the council's target does by reading the other paths", needs: [{ id: "560c", soft: true }], why: "Know how far published figures rest on the council seeing what no council could.", files: "results/539c-council-reads/, a workflow named 539c-*, projec…" },
     { id: "556c", lane: "4", at: 0, len: 2, st: "ready", t: "What the spread within groups does to the retirement year", needs: [], why: "550c found one household per group collects 3 to 18% too little in years 1 to 30, and did not run the fund.", files: "results/556c-spread-retirement/, a workflow named 556c-*." },
     { id: "560c", lane: "5", at: 0, len: 3, st: "ready", t: "508c's full run again, on the new defaults", needs: [], why: "554c reran the two central cases only.", files: "results/560c-baseline/, a workflow named 560c-*; results/508…" },
-    { id: "561c", lane: "3", at: 0, len: 2, st: "ready", t: "What giving before death saves", needs: [], why: "Giving in life gets the giver a refund; an estate passing at death does not (3.2).", files: "core/kernel.py, runner/switches.py, levers.json, lever-regis…" },
     { id: "562c", lane: "6", at: 0, len: 3, st: "ready", t: "How far a declaration can be wrong, and what the best cheat gains", needs: [], why: "Two boundaries for a Route D holder, under both assessment rules: the **neutral band** (how wrong an honest declarer can be before either side meaningfully gains or loses) and the **best cheat** (the most a holder can gain with every penalty paid, and what the state loses).", files: "results/562c-claim-ratios/, a workflow named 562c-*." },
     { id: "563c", lane: "2", at: 0, len: 3, st: "ready", t: "Peak rate: refund a fall at the rate it fell from", needs: [{ id: "562c", soft: true }], why: "End-point is simple and collects more early, but a rise and fall back loses money for good, most for smaller fortunes.", files: "model/model_v3/ (core/kernel.py, runner/switches.py or where…" }
   ];
