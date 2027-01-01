@@ -259,6 +259,8 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None, ste
     rate = sc.knots_function(spec['knots'], b.w_min) if spec.get('knots') else sc.rate_function(spec['k_ln'], spec['tau_0'], spec['tau_m'], b.w_min, 'logistic_ln')      # 397c: a curve by knots
     if ctx.area:                                                                                                     # 505c
         rate = sc.with_area(rate, sc.knots_area(spec['knots'], b.w_min), spec['knots'][-1][1]) if spec.get('knots') else sc.with_area(rate, sc.area_function(spec['k_ln'], spec['tau_0'], spec['tau_m'], b.w_min, 'logistic_ln'), spec['tau_m'])
+    if ctx.peak:                                                                                                     # 563c
+        rate = sc.with_peak(rate)
     lam, ar = {**env_of(ctx, theta).lam, **sw.phase_kw(ctx.arm), **({'threshold_path': thr} if thr else {})}, ab.build(ctx.arm, ctx, theta, b, g, gdp_g)
     ar = tx.hooked(ar, b, plan)
     if thr and thr.get('mu') is not None and ar.name == 'legacy':

@@ -43,11 +43,16 @@ class RunnerError(ValueError):
 
 
 def _area(levers):
-    """505c: the lever assessment_rule, endpoint (default, also when absent) or area."""
+    """505c: the lever assessment_rule, endpoint (default, also when absent), area or peak (563c); True for area."""
     v = levers.get('assessment_rule', 'endpoint')
-    if v not in ('endpoint', 'area'):
-        raise RunnerError(f'assessment_rule is endpoint or area, got {v!r}')
+    if v not in ('endpoint', 'area', 'peak'):
+        raise RunnerError(f'assessment_rule is endpoint, area or peak, got {v!r}')
     return v == 'area'
+
+
+def _peak(levers):
+    """563c: whether assessment_rule is peak (`_area` checks the value)."""
+    return levers.get('assessment_rule') == 'peak'
 
 
 def incidence_method(levers):
@@ -126,6 +131,7 @@ class Ctx:
     lnet: object = lever(None, sw.lien_netting)   # switches.lien_netting(levers) (433c): None (net, default) | 'gross': the assessment reads the gross pension
     order: object = lever(None, fs.order)   # fund_switches.order (276c): None, the replacement rule's parallel order
     paydown: object = lever(None, wf.paydown_setting)   # waterfall.paydown_setting(levers) (410c): None | dict(q, how, rate, stock)
+    peak: bool = lever(False, _peak)   # 563c: assessment_rule 'peak': a change is charged at the rate of the higher of the old and new wealth
     pglien: object = lever(None, sw.pension_gain_lien)   # switches.pension_gain_lien(levers) (425c; on by default, 433c): None (off) | True: the gain tax of a unit-free line is a lien
     promise: object = lever(None, promise)   # promise(levers) (313c): None, no coverage floor | {'cover', 'fall'}
     rate: object = lever(None, ths.rate_setting)   # threshold.rate_setting(levers) (399c): the lever `rate_control`
