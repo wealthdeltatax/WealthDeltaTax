@@ -1,7 +1,7 @@
 # 563: Peak rate: refund a fall at the rate it fell from
 
-- **Status:** ready; S0 and S1 may start now; S2 after pull request 381 is merged
-- **Agent:** 2
+- **Status:** ready; S0 merged, S1 reviewed (pull request 386); S2 next
+- **Agent:** 5 (took over from agent 2, out of tokens, 2027-01-01)
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none
@@ -58,3 +58,8 @@ None.
 Do these first: S2 here and 560c's full run both need them. Own pull request.
 - **Lien interest.** Ruling A3 (`model-specs/route-moves.md`): interest is part of the bill and left out of the change. By reading, not tested, `core/kernel.py` `step_year` accrues `LB` and `LD` before `assess` and leaves `LBp` and `LDp`, so a year's interest counts as a fall and is partly refunded. `lien_rate_fund` is on by default since 554c. Confirm with a hand case, fix, and give the size on a small run.
 - **Forced reset.** `forced_reset_lien on` carries a death bill to the next death, against `project/WDT.md` 4.10 (552c). Repay it at death, or say why the lever should be removed.
+
+## Handover (guru, 2027-01-01)
+- S1 reviewed and accepted, with its `delta` window reading and its two line-budget rises.
+- S2 runs from current `main` once pull request 386 is merged. Progress and both change reports: `project/progress/563c.md`.
+- S2 must show by fortune size how much less than was paid a single up-and-down returns when the tax comes out of the holding (S1 hand case: 0.963 returned on 0.984 paid).
