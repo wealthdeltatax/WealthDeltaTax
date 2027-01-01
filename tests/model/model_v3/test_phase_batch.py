@@ -57,6 +57,14 @@ def test_batched_equals_the_phase_loop_under_the_lower_cap(sale):
     same(fa, fb)
 
 
+def test_batched_equals_the_phase_loop_with_route_moves_under_the_lower_cap():
+    """546c: 536c's moves and sales also change the share tranches."""
+    book = dict(refund_units=True, unit_share=1.0, cap_shares='lower', share_sale=3, d_timing='reset', b_to_d=0.1, d_sale=0.1)
+    (a, fa, _), (b, fb, _) = (walk(batch, 40, 12, 5, 3, 0.0474, **book) for batch in (False, True))
+    same(a, b)
+    same(fa, fb)
+
+
 def test_the_switch_default_follows_the_path_count(monkeypatch):
     called = []
     monkeypatch.setattr(rv, '_walk_batched', lambda *a, **k: called.append(1) or (_ for _ in ()).throw(StopIteration))

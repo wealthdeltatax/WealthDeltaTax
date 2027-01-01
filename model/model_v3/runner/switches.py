@@ -11,7 +11,7 @@ The housing gain is read from I-D1o (central) in `arm.household_inputs`. `scenar
 """
 import numpy as np
 
-from model_v3.core import units as un
+from model_v3.core import check as ck, units as un
 
 FUND = ('safe', 'market')
 MARKET_LABEL = "the path's market return, like the legacy arm (a labelled scenario value: the fund_return axis, the high case)"
@@ -158,6 +158,14 @@ def housing_gain(ctx):
     return ctx.reg['I-D1o'].central / 100
 
 
+def inflation(levers):
+    """549c, the lever `inflation_tax`: None at 0 (the default: the tax applies to the change after inflation), else the constant rate p a year, in [0, 1): the stored sums a nominal law would leave unindexed lose 1 / (1 + p) each year."""
+    v = levers.get('inflation_tax', 0)
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 <= v < 1:
+        raise ValueError(f'inflation_tax is a rate a year in [0, 1), not {v!r}')
+    return float(v) or None
+
+
 def lien_kw(ctx):
     """The book keywords the household arm adds to the run's `lam`: the lien deferral rate; none for the legacy arm."""
     a = _arm(ctx.arm)
@@ -167,7 +175,8 @@ def lien_kw(ctx):
 SETTLE = (('route_d_timing', 'd_timing', ('annual', 'reset')), ('route_d_resets', 'd_resets', ('death', 'soft5', 'hard5', 'fall')), ('death_waiver', 'death_waiver', ('none', 'hard', 'any')),
           ('forced_reset_lien', 'forced_lien', ('off', 'on')), ('settlement_floor', 'floor', ('off', 'on')), ('lien_refunds', 'lien_refunds', ('off', 'on')), ('estate_refund', 'estate_refund', ('off', 'on')), ('route_d_auctions', 'auctions', ('off', 'on')),
           ('route_b_payment', 'b_mode', ('sale', 'lien')),
-          ('lien_refunds_routes', 'lien_refunds_routes', ('off', 'on')), ('auction_fall', 'auction_fall', ('off', 'on')), ('units_in_base', 'units_in_base', ('off', 'on')))
+          ('lien_refunds_routes', 'lien_refunds_routes', ('off', 'on')), ('auction_fall', 'auction_fall', ('off', 'on')), ('units_in_base', 'units_in_base', ('off', 'on')),
+          ('lien_falls_pension', 'pg_falls', ('off', 'on')), ('lien_rate_fund', 'lien_fund', ('off', 'on')))
 
 
 def settlement(levers):
@@ -181,6 +190,16 @@ def settlement(levers):
             out[kw] = True if values == ('off', 'on') else v
     if out.get('auction_fall') and not out.get('auctions'):
         raise ValueError('auction_fall needs route_d_auctions on: without it no corrective auction acts')
+    if check := ck.setting(levers.get('declaration_check', 'off')):                                   # 543c
+        out['check'] = check if out.get('d_timing') == 'reset' and out.get('auctions') and out.get('auction_fall') else ck.refuse()
+    for key, kw in (('route_b_to_d_share', 'b_to_d'), ('route_d_sale_share', 'd_sale')):          # 536c
+        v = levers.get(key, 0)
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 <= v <= 1:
+            raise ValueError(f'{key} is a share in [0, 1], not {v!r}')
+        if v:
+            if out.get('d_timing') != 'reset':
+                raise ValueError(f'{key} needs route_d_timing reset')
+            out[kw] = float(v)
     form, share, start = levers.get('refund_form', 'today'), levers.get('refund_unit_share', 0.5), levers.get('refund_start', 'entry')
     if form not in ('today', 'units') or start not in ('entry', 'low') or isinstance(share, bool) or not isinstance(share, (int, float)) or not 0 <= share <= 1:
         raise ValueError(f'refund_form is today or units, refund_start entry or low, refund_unit_share in [0, 1]: {form!r}, {start!r}, {share!r}')

@@ -1,20 +1,20 @@
 # Status board
 
-Maintained by the guru. Last updated 2026-12-29 (current work is in Recently done, the order below and the lane plan). Plan view: `project/lane-plan.html`. Results dashboard: `results/230c-dashboard/index.html`.
+Maintained by the guru. Last updated 2027-01-01 (current work is in Recently done, the order below and the lane plan). Plan view: `project/lane-plan.html`. Results dashboard: `results/230c-dashboard/index.html`.
 
 ## Where the project is
-Model v3 is a range model (government revenue, taxpayer burden and non-payer savings, reported across labelled scenario axes, never a central forecast; the household arm is built). The council study is done to a provisional map: **run 10** (415c) shows breach at most 1% under the proactive council at the default, with the fund's return deciding it (435c: 4.74% and above holds); the nine fail to complete in 22 to 39% of paths in a without breach; the declaration study (428c), the route split (440c), the fund-rule map (436c) and the household block (434c) are merged, all provisional until the receipts and fund-return mix is calibrated. Success is a **beneficiary envelope** (443c, 444c). Current work is the **council design** (479c): pilot and scenario screen run (484c, 485c, PR 297), policies measured (486c, PR 300; the author's choice pending), then add one, leave one out (487c), confirmation (488c) and tails (489c), with year stepping (491c) to cut their cost. The model-of-record freeze (438c) waits for 488c. Old papers are not updated; the papers are being rebuilt.
+Model v3 is a range model (government revenue, taxpayer burden and non-payer savings, reported across labelled scenario axes, never a central forecast; the household arm is built). The new design is run (508c) and the rules as ruled are now the defaults (554c). Next is the full rerun on those defaults (560c), which first fixes an accounting fault at some long-run points. Open with the author: area or end-point assessment, and declarations. The model-of-record freeze (438c) is held. Old papers are not updated; the papers are being rebuilt (529w).
 
 ## Agents
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 525c (The chart and the 3D explorer load 508c's…) | 538c, then 539c |
-| Agent 3 | 536c (Build the route moves) | 514c, then 546c, 549c |
-| Agent 4 | 543c (How far can a declaration stray before it…) | 544c, then 556c |
-| Agent 5 | 554c (The pension lien and the lien rate as rule…) | 529w, then 521c, 530c |
-| Agent 6 | 555c (What a holder gains by timing a declaratio…) | 438c |
+| Agent 2 | 539c (What the council's target does by reading…) |  |
+| Agent 3 | 561c (What giving before death saves) |  |
+| Agent 4 | 556c (What the spread within groups does to the…) |  |
+| Agent 5 | 521c (Who gains and who pays, by decile, on the…) | 560c, then 529w |
+| Agent 6 | 562c (How far a declaration can be wrong, and wh…) | 438c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -22,10 +22,9 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 
 ## Runs started (not waited for; author reads them)
 
-## Order of merges and runs (2026-12-30)
-- **Model code merges in this order:** 554c, 536c, 514c, 546c, 549c, then 530c's later items and 543c S2 (508c, 531c and 534c are merged). Each builds on the one before; 438c last, after its rework.
-- **Large runs, one at a time:** 554c, 549c, 539c S2, 521c S2, 514c S2, 543c S2, 556c S2. 544c's measurement when nothing is running.
-- **Meanwhile, with few runners:** 543c S1b, 545r, 525c S1, 530c items 4 to 6, 521c S1, and the builds (checks only).
+## Order of merges and runs (2027-01-01)
+- **Model code:** 560c's I1 fix goes in first; 438c last, after its rework.
+- **Large runs, one at a time:** 560c, 556c S2, 561c, 521c S2, 539c S2 (after 560c).
 
 ## Recently done
 - 2026-12-27: 524c (PR 342): the two views cannot read 508c unchanged; plan for 525c in results/524c-explorer-inputs/.

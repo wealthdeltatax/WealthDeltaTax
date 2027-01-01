@@ -4,7 +4,7 @@
 
 ## Front matter skeleton
 
-Not a spoke: the spoke front matter of `template.md` section 2 does not apply to this unit. Outputs listing it in `outputs.yml`: O1, O1a, O1b, O2, O2d, O3, O4a, O4b, O7, O8, OS1, OH1b, OH1b2, OH1c, DH1a, DH1b, DH1c, OD1.
+Not a spoke: the spoke front matter of `template.md` section 2 does not apply to this unit. Outputs listing it in `outputs.yml`: O1, O1a, O1b, O2, O2d, O3, O4a, O4b, O8, OS1, OH1b, OH1b2, OH1c, DH1a, DH1b, DH1c.
 
 ## Neighbours (`order.md` sections 2 and 3)
 
@@ -27,7 +27,6 @@ Not a spoke: the spoke front matter of `template.md` section 2 does not apply to
 | O3 | M3 | Taxpayer burden, gain-weighted lifetime rate | headline | H3, FISC, PAY |
 | O4a | M4a | Non-payer savings, share of tax bill | headline | H0, H3, PAY, FUND, FIRST, HYPO |
 | O4b | M4b | Non-payer savings, share of income | headline | H3, PAY, FUND, FIRST |
-| O7 | M7 | Tolerant zone (C.1 over TW(1)) | supporting | H5, DECL, FISC |
 | O8 | M8 | Reform-in-place benchmark (same revenue, same people) | comparison | H5, FISC |
 | OS1 | S1 | Capitalisation of retired property taxes (on against off) | sensitivity | H5, WIDER |
 | OH1b | M3 | Lifetime rate on gains under today's taxes (M3-today and M3-all-tax) for payers | problem | H1 |
@@ -36,7 +35,6 @@ Not a spoke: the spoke front matter of `template.md` section 2 does not apply to
 | DH1a |  | UK top wealth shares, latest year with its range | data_fact | H1 |
 | DH1b |  | UK tax receipts by line | data_fact | H1 |
 | DH1c |  | Tax bill of non-payers by income decile | data_fact | H1, PAY |
-| OD1 | M7 | Declaration curve across alpha (C.1 over TW(1), refund protection lost) | supporting | H5, DECL |
 
 ## Register input families
 

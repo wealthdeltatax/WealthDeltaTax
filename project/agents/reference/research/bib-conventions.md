@@ -229,6 +229,8 @@ After every ingestion or web-check run, verify:
 
 4. **`references_only` entries:** Where a `citations` record has `"relationship": "references_only"` and `"sections": []`, the `.bib` entry's `note` field should carry the orphan-reference flag text so it is visible at reference-generation time.
 
+5. **Ledger row:** every new entry needs a row in `research/source-check/ledger.csv`. An open row's `evidence` starts with the brief's tag, e.g. `[558r]`.
+
 ---
 
 ## Internal Bibliography format

@@ -1,0 +1,60 @@
+# 554c, before the default switch merges (author, 2026-12-31): which setting moves the headline ranges. A push starts it only with [r554a] in the head commit message. Retire with the brief.
+name: 554c attribution
+run-name: ${{ inputs.by || 'code' }} 554c attribution study
+on:
+  push:
+    branches: ['code/554*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+permissions:
+  contents: read
+env:
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'
+jobs:
+  list:
+    if: contains(github.event.head_commit.message, '[r554a]') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    outputs:
+      names: ${{ steps.n.outputs.names }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: n
+        run: |
+          echo "names=$(python3 -I results/554c-lien-as-ruled/attribution.py list)" >> "$GITHUB_OUTPUT"
+  run:
+    name: ${{ matrix.variant }}
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ${{ fromJSON(needs.list.outputs.names) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with: {python-version: '${{ env.PYTHON_VERSION }}'}
+      - run: |
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          pip install -r requirements.txt
+      - run: python -I results/554c-lien-as-ruled/attribution.py run ${{ matrix.variant }} ${{ matrix.variant }}.json
+      - uses: actions/upload-artifact@v4
+        with: {name: 'attr-${{ matrix.variant }}', path: '${{ matrix.variant }}.json'}
+  table:
+    needs: run
+    if: ${{ !cancelled() && needs.run.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'attr-*', path: got}
+      - name: Print the table (project/tools/decode_read.py reads it)
+        run: |
+          python3 -I results/554c-lien-as-ruled/attribution.py table got > attribution.md
+          echo "=====FILE-BEGIN attribution.md ====="
+          gzip -9 -n -c attribution.md | base64 -w 200
+          echo "=====FILE-END attribution.md ====="
+          sha256sum attribution.md

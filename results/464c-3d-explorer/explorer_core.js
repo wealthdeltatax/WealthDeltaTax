@@ -14,7 +14,7 @@ function fieldsOf(D, arm) {
     vs.sort((a, b) => num ? a - b : String(a).localeCompare(String(b)));
     out.push({key: l.name, label: l.label, unit: l.unit, type: num ? 'num' : 'cat', src: 'lever', values: vs});
   }
-  for (const o of D.outcomes.filter(o => cs.length && cs.every(c => o.name in c.o))) out.push({key: o.name, label: o.label, unit: o.unit || '', type: 'num', src: 'outcome', headline: !!o.headline});
+  for (const o of D.outcomes.filter(o => cs.length && cs.every(c => o.name in c.o))) out.push({key: o.name, label: o.label, unit: o.unit || '', type: 'num', src: 'outcome', headline: !!o.headline, mark: o.mark || ''});
   return out;
 }
 
@@ -61,10 +61,11 @@ function defaultState(D, armName) {
   const arm = armName || D.arms[0].name, F = fieldsOf(D, arm), has = k => F.some(f => f.key === k);
   const pick = (k, alt) => has(k) ? k : alt;
   const [f0, f1, f2] = F.filter(f => f.src === 'lever').concat(F.filter(f => f.src === 'outcome')).map(f => f.key);
+  const open = D.opening || {axes: {x: pick('pace_x', f0), y: pick('fund_return', f1), z: pick('breach_any_year_pct', f2), c: has('sit') ? 'sit' : f0}, filters: {}};
   return {
-    arm, filters: {},
-    axes: {x: pick('pace_x', f0), y: pick('fund_return', f1), z: pick('breach_any_year_pct', f2), c: has('sit') ? 'sit' : f0},
-    scale: {x: 'log', y: 'lin', z: 'lin', c: 'lin'},
+    arm, filters: Object.assign({}, open.filters),
+    axes: Object.assign({}, open.axes),
+    scale: {x: open.axes.x === 'pace_x' ? 'log' : 'lin', y: 'lin', z: 'lin', c: 'lin'},
     az: -55, el: 27, slice: {x: null, y: null, hold: null, at: ''}, pick: null,
   };
 }

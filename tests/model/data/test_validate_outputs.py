@@ -155,7 +155,7 @@ def test_v5_not_a_finite_number(run, doc, bad):
 
 
 def test_v5_missing_field(run, doc):
-    cell(doc, "O7").pop("lo")
+    cell(doc, "OS1").pop("lo")
     assert hits(run(doc, "fixture"), "V5", "error")
 
 
@@ -166,7 +166,7 @@ def test_v6_ordering(run, doc):
     c["p10"], c["mean"], c["p90"] = 1.0, 9.0, 2.0
     f = run(doc, "fixture")
     assert hits(f, "V6", "warning") and not hits(f, "V6", "error")
-    c = cell(doc, "O7")
+    c = cell(doc, "OS1")
     c["lo"], c["hi"] = 3.0, 1.0
     assert hits(run(doc, "fixture"), "V6", "error")
     c["lo"], c["point"], c["hi"] = 1.0, 9.0, 2.0

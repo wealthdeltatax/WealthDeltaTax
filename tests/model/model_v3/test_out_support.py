@@ -1,4 +1,4 @@
-"""Brief 087c: the support group fills O7, OD1, OW1, OW2, OW3, OM1 and OS1 in Samples."""
+"""Brief 087c: the support group fills OW1, OW2, OW3, OM1 and OS1 in Samples."""
 import numpy as np
 import pytest
 
@@ -23,27 +23,14 @@ def cells(ev):
 def test_every_id_has_one_cell_per_manifest_vocabulary(cells, out):
     by = {o['id']: o for o in out['outputs']}
     assert set(cells) == set(S.IDS) and all(i in by for i in cells)
-    n = {'O7': 1, 'OD1': 16, 'OW1': 20, 'OW2': 9, 'OW3': 5 * 3 + 5, 'OM1': 9, 'OS1': 3}
+    n = {'OW1': 20, 'OW2': 9, 'OW3': 5 * 3 + 5, 'OM1': 9, 'OS1': 3}
     assert {i: len(c) for i, c in cells.items()} == n
-    assert {k[1] for k in cells['OD1']} == {(('alpha_grid', a),) for a in by['OD1']['by']['alpha_grid']}
     assert {k[2] for k in cells['OW3']} == {'M15a', 'M15b'} and {k[0] for k in cells['OW3'] if k[2] == 'M15b'} == {'transition'}
 
 
 def test_shapes_follow_the_summary_forms(cells):
-    assert all(v.shape == (3,) for i in ('O7', 'OD1') for v in cells[i].values())            # point_and_range: [point, lo, hi]
+    assert all(v.shape == (3,) for v in cells['OS1'].values())                               # point_and_range: [point, lo, hi]
     assert all(v.shape == (P,) for i in ('OW1', 'OW2', 'OW3', 'OM1') for v in cells[i].values())   # one entry per path
-
-
-def test_the_zone_contains_alpha_one_and_c1_is_zero_there(ev, cells):
-    z, c = ev['support']['decl']['zone'], ev['support']['decl']['M7c']
-    assert np.all(z['lo'] <= 1.0) and np.all(z['hi'] >= 1.0) and np.all(c['a100'] == 0.0)
-    assert cells['O7'][('single', (), None)][1] <= 1.0 <= cells['O7'][('single', (), None)][2]
-
-
-def test_274c_the_legacy_arm_curve_stays_the_bare_line(ctx, ev):
-    raw, al = R.core_run(ctx, ctx.centre, SPEC, *G()), [a for _, a in S.ALPHA]
-    bare = U.declaration_curve(U.declaration_runs(raw.rate, raw.g[:raw.base.G + 1], float(ctx.reg['I-D14h'].central), al), al)[0][1]
-    assert raw.c > 0 and np.allclose(ev['support']['decl']['M7c']['a075'], bare, atol=1e-12)
 
 
 def test_m9_is_m1_less_x_and_the_cap_outputs_are_sane(cells):

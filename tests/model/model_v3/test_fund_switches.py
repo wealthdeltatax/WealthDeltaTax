@@ -74,3 +74,10 @@ def test_the_lever_file_sets_the_fund_cost(ctx, lv):   # 304c
     assert g == dict(share=0.5, years=5, floor=0.0, cooperates=True) and fs.kw(replace(on(ctx, mode='waterfall'), gov=g))['waterfall']['gov'] == g
     with pytest.raises(ValueError, match='fund_cost'):
         fs.cost(dict(lv, fund_cost='government', gov_cost_share=1.5))
+
+
+@pytest.mark.parametrize('over', (dict(retirement_pace='share'), dict(pace_carry='on')))
+def test_530c_a_pace_setting_under_the_parallel_order_is_refused(lv, over):
+    with pytest.raises(ValueError, match='ascending'):
+        fs.order(dict(lv, **over))
+    assert fs.order(dict(lv, retirement_order='ascending', **over))['order'] == 'ascending'

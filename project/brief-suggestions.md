@@ -116,6 +116,14 @@ Entry format, newest at the bottom:
 ### 533r: `source_check_453.py` recipe text still says the share is I-T5d
 - Where: `project/tools/source_check_453.py`, the I-T5f recipe string ("share to income over 125,140, I-T5d; not held").
 - Problem: since 533r, I-T5d holds only the top-5,000 share; the 52% is HMRC 2024-25 (ST6). Text only; no number changes.
+
+### The council's T2 target reads the other paths of its run
+- Found by: code / 538c S1, 2026-12-28
+- Where: `core/council_policy.py` `see` (the median return and median GDP growth of year t over the run's paths); `core/fund_gap.py` `rates` takes the same kind of median
+- Problem: one path's council acts on what happens in the other simulated paths, which no council could see. A path's record therefore depends on the number and choice of paths in its run (8 paths against 4 and 4: 14 and 15 of 30 per-path columns differ; 0 with the medians held, `results/538c-coarse-to-fine/additive.py`), so runs below a seed's 1,000 paths cannot be added up. The effect at 1,000 paths was not measured.
+- To check: what the council should read (the path's own history, or a fixed reference), and how far published T2 figures move.
+- Suggested lane: c
+- Status: open
 - 2026-12-28, code (537c), for the guru: the batched walk (`revenue._walk_batched`, default up to 150 paths when the fund does not step the walk) drops every change to the share tranches: `_putv` returns a 2-D array unchanged. So under `refund_cap_shares=lower` it gives other numbers than the phase-by-phase walk (20 paths, the 510c smoke entry, main `db0bd8d`: `WDT_PHASE_BATCH=0` and `1` outputs differ; with `received` they are identical). 537c leaves it as it is. The 508c study cell walks unbatched. A fix: write per-line 2-D arrays back, with a batched-equals-unbatched test.
 
 ### 508c: Route B and D liens are capped at the threshold only when collected
@@ -131,6 +139,11 @@ Entry format, newest at the bottom:
 - Problem: when redeemed cash joins a line whose family value is next to nothing (4e-6 against 1.7e6), the route prices are multiplied by about 4e11; 60 years later the line is assessed 5e28 and the run stops. Studies with unit refunds before 508c are not checked.
 - Suggested lane: c
 - Status: open (fixed on code/508-new-design, 2026-12-29, approved; effect on earlier studies not checked)
+
+### 546c: unit refunds with lien refunds and Route D reset timing stop on identity I1
+- Found by: code / 546c, 2026-12-29
+- Where: the household walk, seen on `main` 69a73d5f and `code/508-new-design`; cause not traced
+- Problem: `--lever refund_form=units --lever route_d_timing=reset --lever lien_refunds=on` (rough, 20 paths) stops with "I1 fails: the book's family value is not the class total, or its pension is not", batched and phase by phase. It runs with `lien_refunds` off, with the 508c arm levers added (`estate_refund`, `death_waiver`, `refund_start`, `refund_cap_shares`, `route_d_resets`) and under `--fund waterfall`.
 - 2026-12-28, code (537c), for the guru: the batched walk (`revenue._walk_batched`, default up to 150 paths when the fund does not step the walk) drops every change to the share tranches: `_putv` returns a 2-D array unchanged. So under `refund_cap_shares=lower` it gives other numbers than the phase-by-phase walk (20 paths, the 510c smoke entry, main `db0bd8d`: `WDT_PHASE_BATCH=0` and `1` outputs differ; with `received` they are identical). 537c leaves it as it is. The 508c study cell walks unbatched. A fix: write per-line 2-D arrays back, with a batched-equals-unbatched test. **Dropped (guru, 2026-12-29): already fixed by 540c (546c, 547c).**
 
 ### 508c: unit refunds could issue many times the fund's whole supply
@@ -174,4 +187,4 @@ Entry format, newest at the bottom:
 - Where: `core/kernel.py` (`settle_D`, `settle_forced`), household arm
 - Problem: the representative ends years 31 to 100 with about GBP 2,000bn unpaid; see `results/550c-spread/tables.md`.
 - Suggested lane: c
-- Status: open
+- Status: briefed as 559c
