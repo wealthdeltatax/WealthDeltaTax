@@ -8,6 +8,8 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2027-01-01
 
+- **Yearly redeclaring is behaviour to encourage (author).** A holder who volunteers a figure every year has the best information on the asset, even where the figure leans low. Open: whether such a figure is never looked at, as modelled, or looked at lightly (562c shows both).
+- **560c keeps the old design as its control (author).** The final model is then updated from the findings; 438c freezes it after that.
 - **562c rulings, given to agent 6 (author).** A gift is one assessment for each side, each at its own window. Refunds count in lifetime tax paid. Giving is the baseline for death cases. No true value exists: only a flag and an auction test a declaration. Units should follow the fund's return. Reset only when a refund is paid. A yearly figure is never looked at in the headline, as modelled; "1 year old" and "looked at" shown beside (`results/562c-claim-ratios/design.md` section 0, on its branch).
 - **560c's I1 fix accepted, both changes (author, PR 379).** A lien cancelled by a unit refund on a line with no units comes off the pension's part first.
 - **562c widened, to agent 6 (author, on OA-20270101-01).** Adds redeclaring only when it helps. Only an auction counts as caught. Hiding below the threshold is an unmodelled residual (`WDT.md` 11.4).
