@@ -8,6 +8,7 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2027-01-01
 
+- **Estates and gifts (author, on 562c).** Estate scrutiny is worth demonstrating; how much gets checked is for the council and the valuation bodies' capacity. No special look for gifts: they would be too frequent.
 - **Rulings on 562c's results (author, to agent 6).** A new figure is looked at as if 1 year old (`WDT.md` 4.7; the model still gives it no look). The gain from declaring high and holding is accepted. No time charge is wanted.
 - **Yearly redeclaring is behaviour to encourage (author).** A holder who volunteers a figure every year has the best information on the asset, even where the figure leans low.
 - **560c keeps the old design as its control (author).** The final model is then updated from the findings; 438c freezes it after that.
