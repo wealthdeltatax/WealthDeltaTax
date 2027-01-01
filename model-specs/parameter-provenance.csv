@@ -459,6 +459,7 @@ levers.window_stagger,lever,"Assessment window `assessment_window`, `window_base
 levers.auction_fall,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.commit_basis,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.commit_share,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
+levers.death_gift_share,lever,,0,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.death_waiver,lever,,any,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.debt_paydown_fund,lever,,moved,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.debt_paydown_share,lever,,0,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,

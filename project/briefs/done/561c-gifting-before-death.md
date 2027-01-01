@@ -1,6 +1,6 @@
 # 561: What giving before death saves
 
-- **Status:** ready
+- **Status:** done; PR 380 merged and retired 2027-01-01
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2

@@ -1,6 +1,6 @@
 # 521: Who gains and who pays, by decile, on the new design
 
-- **Status:** ready; S2 once pull request 379 (the I1 fix) is merged
+- **Status:** done; PR 382 merged and retired 2027-01-01
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2

@@ -188,3 +188,10 @@ Entry format, newest at the bottom:
 - Problem: the representative ends years 31 to 100 with about GBP 2,000bn unpaid; see `results/550c-spread/tables.md`.
 - Suggested lane: c
 - Status: briefed as 559c
+
+### 561c: 508c's engine drops a lever set back to its first value
+- Found by: code / 561c, 2027-01-01
+- Where: `results/508c-new-design/run.py` (`core`), `runner/switches.py` (`settlement`)
+- Problem: since 554c switched the defaults, cells such as `waiver-none`, `floor-off` and `d-annual` run as the default, with no error. 560c reruns these cells: check before its S2.
+- Suggested lane: c
+- Status: open
