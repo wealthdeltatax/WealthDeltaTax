@@ -1,0 +1,37 @@
+asset,path,rule,holder,window,tax,refunds,pv474,pv175,end_wealth
+Route D,steady,area,yearly,1,5.57,0,4.431,5.102,12.36
+Route D,steady,area,every 5,1,6.328,0,4.567,5.592,12.48
+Route D,steady,area,held,1,7.366,0,4.635,6.192,12.63
+Route A,steady,area,assessed,1,5.57,0,4.431,5.102,12.36
+Route A,steady,area,assessed,3,5.918,0,4.507,5.335,12.42
+Route A,steady,area,assessed,7,6.585,0,4.619,5.763,12.52
+Route D,steady,end-point,yearly,1,5.6,0,4.457,5.13,12.32
+Route D,steady,end-point,every 5,1,6.495,0,4.695,5.743,12.27
+Route D,steady,end-point,held,1,7.75,0,4.877,6.516,12.25
+Route A,steady,end-point,assessed,1,5.6,0,4.457,5.13,12.32
+Route A,steady,end-point,assessed,3,6.008,0,4.581,5.418,12.29
+Route A,steady,end-point,assessed,7,6.802,0,4.777,5.956,12.26
+Route D,one jump,area,yearly,1,7.366,0,5.843,6.754,12.63
+Route D,one jump,area,every 5,1,7.366,0,5.843,6.754,12.63
+Route D,one jump,area,held,1,7.366,0,4.635,6.192,12.63
+Route A,one jump,area,assessed,1,7.366,0,5.843,6.754,12.63
+Route A,one jump,area,assessed,3,7.366,0,5.579,6.637,12.63
+Route A,one jump,area,assessed,7,7.366,0,5.326,6.523,12.63
+Route D,one jump,end-point,yearly,1,7.75,0,6.148,7.106,12.25
+Route D,one jump,end-point,every 5,1,7.75,0,6.148,7.106,12.25
+Route D,one jump,end-point,held,1,7.75,0,4.877,6.516,12.25
+Route A,one jump,end-point,assessed,1,7.75,0,6.148,7.106,12.25
+Route A,one jump,end-point,assessed,3,7.75,0,5.87,6.984,12.25
+Route A,one jump,end-point,assessed,7,7.75,0,5.604,6.864,12.25
+Route D,jump then fall,area,yearly,1,15.57,3.476,9.914,11.23,13.35
+Route D,jump then fall,area,every 5,1,15.33,3.476,9.971,11.13,13.26
+Route D,jump then fall,area,held,1,7.366,0,4.635,6.192,12.63
+Route A,jump then fall,area,assessed,1,15.33,3.476,9.759,11.03,13.26
+Route A,jump then fall,area,assessed,3,15.33,3.476,9.317,10.84,13.26
+Route A,jump then fall,area,assessed,7,15.33,3.476,8.895,10.65,13.26
+Route D,jump then fall,end-point,yearly,1,16.46,3.051,10.92,12.42,12.3
+Route D,jump then fall,end-point,every 5,1,16.25,3.051,10.97,12.34,12.22
+Route D,jump then fall,end-point,held,1,7.75,0,4.877,6.516,12.25
+Route A,jump then fall,end-point,assessed,1,16.25,3.051,10.79,12.25,12.22
+Route A,jump then fall,end-point,assessed,3,16.25,3.051,10.3,12.04,12.22
+Route A,jump then fall,end-point,assessed,7,16.25,3.051,9.833,11.83,12.22

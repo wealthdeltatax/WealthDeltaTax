@@ -19,6 +19,7 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 ## Entries
 
 (Triaged 2026-12-31: every earlier entry is in the archive; new entries go below.)
+- 2027-01-01 code 562c: `decode_read.py` rejected a 1.2 MB printed file in six of eight jobs ("Only base64 data is allowed") though the block in the log was clean base64 and its sha256 matched when decoded by hand.
 
 ### 2027-01-01 · 561c · code
 - Instruction: none: the 508c study engine (`results/508c-new-design/run.py`, `core`)
