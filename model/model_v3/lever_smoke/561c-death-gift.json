@@ -1,0 +1,8 @@
+{
+ "brief": "561c",
+ "name": "half of each estate given before death",
+ "args": [
+  "--lever",
+  "death_gift_share=0.5"
+ ]
+}

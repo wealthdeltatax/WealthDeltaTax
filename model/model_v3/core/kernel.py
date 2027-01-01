@@ -144,7 +144,7 @@ class Book:
 
     def __init__(self, n, V0, alpha0=None, has_cv=False, b_mode='sale', c_cap='units', verify_down='allow',
                  r_def=0.0, inc_allow=0.0, d_timing='annual', d_resets='death', death_waiver='none', waiver_years=5, forced_lien=False, floor=False,
-                 lien_refunds=False, estate_refund=False, auctions=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None, lien_refunds_routes=False, auction_fall=False, units_in_base=False, b_to_d=0.0, d_sale=0.0, inflation=0.0, pg_falls=False, lien_fund=False, check=None):
+                 lien_refunds=False, estate_refund=False, auctions=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None, lien_refunds_routes=False, auction_fall=False, units_in_base=False, b_to_d=0.0, d_sale=0.0, inflation=0.0, pg_falls=False, lien_fund=False, check=None, death_gift=0.0):
         if not 0.0 <= inflation < 1.0:
             raise ValueError(f'inflation must lie in [0, 1), not {inflation!r}')
         if refund_units and b_mode == 'income':
@@ -162,6 +162,7 @@ class Book:
         if d_timing not in D_TIMINGS or d_resets not in D_RESETS or death_waiver not in D_WAIVERS:
             raise ValueError(f'd_timing {d_timing!r}, d_resets {d_resets!r} or death_waiver {death_waiver!r} is not one of {D_TIMINGS}, {D_RESETS}, {D_WAIVERS}')
         self.n = n
+        self.death_gift = float(death_gift)                              # 561c: lever death_gift_share
         self.inflation = float(inflation)                               # 549c: lever inflation_tax
         self.d_timing, self.d_resets, self.death_waiver, self.waiver_years = d_timing, d_resets, death_waiver, waiver_years
         self.forced_lien, self.floor, self.lien_refunds = bool(forced_lien), bool(floor), bool(lien_refunds)
@@ -954,6 +955,23 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
     return ops
 
 
+def _gift(book, rate_fn, thr):
+    """561c, WDT 3.2, 4.6: the share `death_gift` of the estate is given just before the death. The giver is assessed once on the fall of what is declared, so a Route D gain on the part given is billed (true value, no waiver, no auction) and netted in
+    the same year's refund: tau x (gain - value) = -tau x record. Liens first, cap, floor and refund form are the usual ones; the refund stays in the line and passes at death. Nothing leaves the line: the recipient and the heir are one, taxed by the
+    heir's assessment. Returns (flows, the units given by route, pension given, fund units given)."""
+    s = book.death_gift
+    gave = {r: s * book.R[r]['f'] for r in book.routes}
+    gpen, gU = s * book.pen, s * book.U
+    Wn = {r: (1.0 - s) * v for r, v in book.declared().items()}
+    book.pen, book.U = book.pen - gpen, book.U - gU
+    book.forcing = book.d_timing == 'reset'                    # an agreed figure is a realised price: Route D may choose its refund form, as after a death auction
+    fl = assess(book, rate_fn, thr, Wn)
+    book.forcing = False
+    book.pen, book.U = book.pen + gpen, book.U + gU
+    rebase(book)
+    return fl, gave, gpen, gU
+
+
 def step_death(book, rate_fn, idx, death_verify=False, thr=None):
     """
     Death of the holder, after the year's assessment. Death verifies Route C with certainty (D6) and holds a
@@ -972,6 +990,10 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
         ops.append(('verify_death', verify_C(book, 1.0)))
         ops.append(('tax_death_C', assess(book, rate_fn, thr)))
         rebase(book)
+    gave = None
+    if book.death_gift:
+        fl, gave, gpen, gU = _gift(book, rate_fn, thr)
+        ops.append(('tax_death', fl))                          # counted with what a death triggers (O2d, not O2)
     if 'D' in book.R:
         x = book.R['D']
         dd_old = x['dd'].copy()
@@ -991,8 +1013,18 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
         if book.verify_down == 'reset':
             m = Wn2['D'] < Wp2['D']
             Wp2['D'] = np.where(m, Wp2['D'] + np.maximum(x['f'] * (x['dd'] - dd_old), Wn2['D'] - Wp2['D']), Wp2['D'])
+        if gave is not None:                                   # 561c: the death assesses what the giver kept
+            kept = {r: 1.0 - np.clip(_div(gave[r], book.R[r]['f']), 0.0, 1.0) for r in book.routes}
+            Wn2, Wp2 = ({r: kept[r] * W[r] for r in book.routes} for W in (Wn2, Wp2))
+            held = gU * book.price
+            book.pen, book.penp, book.U, book.Up = book.pen - gpen, book.penp - gpen, book.U - gU, book.Up - held
         ops.append(('tax_death', assess(book, rate_fn, thr, Wn2, Wp2)))
         book.forcing = False
+        if gave is not None:                                   # the part given is held at the agreed figure: the recipient's value and basis
+            book.pen, book.U = book.pen + gpen, book.U + gU
+            x['dd'] = kept['D'] * x['dd'] + (1.0 - kept['D']) * x['V']
+            if book.d_timing == 'reset':
+                x['bp'] = x['dd'].copy()
         rebase(book)
     if book.forced_lien and first:
         ops.append(('death_forced', settle_forced(book)))
