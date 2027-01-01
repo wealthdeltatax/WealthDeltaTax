@@ -13,7 +13,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 2 | 539c (What the council's target does by reading…) |  |
 | Agent 3 | free |  |
 | Agent 4 | free |  |
-| Agent 5 | 563c (Peak rate) | 529w |
+| Agent 5 | 529w (Outline the rebuilt papers and draft what…) |  |
 | Agent 6 | 560c (508c's full run again, on the new defaults) | 438c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
