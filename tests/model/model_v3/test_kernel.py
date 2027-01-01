@@ -9,6 +9,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3] / 'model'))
+from model_v3.core import check as ck
 from model_v3.core import kernel as K  # noqa: E402
 from model_v3.core import schedule as S  # noqa: E402
 
@@ -295,3 +296,16 @@ def test_K11_a_route_change_of_rounding_size_takes_no_share_of_the_tax():
     cr = lambda fl, r: fl.credited[r][0] if r in fl.credited else 0.0       # a route that takes no share is not in the dict
     assert dust.L[0] == base.L[0] and cr(dust, 'C') == cr(base, 'C') == 0.0 and cr(dust, 'A') == cr(base, 'A')
     assert cr(real, 'C') > 0.0 and cr(real, 'C') == pytest.approx(real.L[0] * 1e-6 / (30.0 + 1e-6))
+
+
+def test_543c_the_check_reprices_more_of_a_figure_the_further_it_is_off():
+    """543c: S1's chances (m = 2 sigma, rho 0: all three bodies beyond the margin): an honest figure almost never called, off by 3 sigma mostly; the opening figure is looked at at 1 sigma, and a figure is not looked at in the year it is declared."""
+    c = ck.Check(sigma=0.3, rho=0.0, hazard=1.0)
+    true = np.exp(np.array([0.0, 0.9, -0.9]))
+    p = c.chance(true, np.ones(3), 2.0)
+    assert p[0] == pytest.approx(2 * 0.02275 ** 3, rel=0.01) and p[1] == pytest.approx(p[2]) and p[1] == pytest.approx(0.8413 ** 3, rel=0.01)
+    book = type('B', (), dict(t=5, t_fig=np.zeros(3)))()
+    q = c(book, dict(V=true, bp=np.ones(3), v0=true), np.array([False, False, True]))
+    assert q[1] == pytest.approx(p[1]) and q[2] == 0.0 and list(book.t_fig) == [0, 0, 5]
+    with pytest.raises(ValueError):
+        ck.setting({'m': 2.0})

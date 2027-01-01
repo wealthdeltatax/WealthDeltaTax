@@ -35,6 +35,8 @@
   "debt_stock_gdp_pct": 85.2,
   "declaration": "off",
   "declaration_note": "Brief 428c, core/declare.py (`setting`), core/revenue.py. Household arm only. off (default: everyone declares true values, every number as before, byte for byte) or {\"alpha\": ratio or list of K ratios of declared to true value, \"share\": K shares of adults (a number or a list by line, summing to 1; not needed when K is 1), \"open\": \"alpha\" (default: the opening basis is declared at alpha and grandfathered) or \"honest\", \"years\": the years whose wealth by type is kept}. The ratio applies to Routes C and D for life and passes to heirs; nothing is detected or penalised. A study scenario, not a forecast of behaviour.",
+  "declaration_check": "off",
+  "declaration_check_note": "Brief 543c, core/check.py, runner/switches.py (`settlement`). Household arm only; needs route_d_timing reset, route_d_auctions on and auction_fall on. off (default): the flat hazard I-D14b. A dict {sigma, m, m_entry, rho, hazard} (margins in sigmas): the chance that a look calls the auction rises with how far the Route D figure stands from the true value, every opening figure looked at; replaces I-D14b on Route D. sigma is judgement from proxies (results/545r-valuer-error/report.md), no fee charged.",
   "effect_asset_pass": 0.5,
   "effect_base_pts": 0,
   "effect_capital_share": 0.4,
