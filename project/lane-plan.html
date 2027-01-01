@@ -271,7 +271,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "6", name: "Agent 6", note: "560c (508c's full run again, on the new defaults), then 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 457r" },
-    { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 464c, 564c" }
+    { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 464c, 564c, 565c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
@@ -284,7 +284,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "529w", lane: "5", at: 0, len: 3, st: "author", t: "Outline the rebuilt papers and draft what the rerun cannot change", needs: [], why: "A plan for the new set of papers, with draft text for the parts that rest on rulings, so that after 508c only the results need writing.", files: "papers/rebuilt/, project/progress/529w.md, project/brief-sug…" },
     { id: "539c", lane: "2", at: 0, len: 2, st: "hold", t: "What the council's target does by reading the other paths", needs: [{ id: "560c", soft: true }], why: "Know how far published figures rest on the council seeing what no council could.", files: "results/539c-council-reads/, a workflow named 539c-*, projec…" },
     { id: "560c", lane: "6", at: 0, len: 3, st: "ready", t: "508c's full run again, on the new defaults", needs: [], why: "554c reran the two central cases only.", files: "results/560c-baseline/, a workflow named 560c-*; results/508…" },
-    { id: "564c", lane: "G", at: 0, len: 3, st: "hold", t: "How large a behavioural loss before the policy fails", needs: [{ id: "560c" }], why: "496c swept behavioural responses and none broke the policy, so it does not say how much loss the policy can take.", files: "results/564c-breaking-point/, a workflow named 564c-*; model…" }
+    { id: "564c", lane: "G", at: 0, len: 3, st: "hold", t: "How large a behavioural loss before the policy fails", needs: [{ id: "560c" }], why: "496c swept behavioural responses and none broke the policy, so it does not say how much loss the policy can take.", files: "results/564c-breaking-point/, a workflow named 564c-*; model…" },
+    { id: "565c", lane: "G", at: 0, len: 3, st: "hold", t: "What giving does: follow the refund and the recipients", needs: [{ id: "560c" }], why: "561c and 563c read giving as a cost: tier 1 rises sharply.", files: "results/565c-giving/, a workflow named 565c-*; model/ only i…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
