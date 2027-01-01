@@ -8,6 +8,8 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2027-01-01
 
+- **Transfers are recorded privately in a ledger (author; `WDT.md` 2.2).** Both sides, as they happen.
+- **561c's one-step gift is an accepted approximation (author).** In the rules the gift is each side's own assessment; the heir is assessed as normal afterwards.
 - **Peak rate to be studied (author, 563c).** End-point is favoured; a third value rates a fall at the rate fallen from, to remove end-point's loss on a round trip. Not ruled.
 - **Noise drag is wanted (author, on 562c).** A noisy yearly declarer pays more, mostly through timing: declare on real events, and promptly. This replaces no rule and is not a levy.
 - **Lenders' valuations are public record (author).** Valuation bodies use them in a routine investigation; borrowing still sets no price (`WDT.md` 4.7).

@@ -25,3 +25,7 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: `download-artifact@v4` fetched only 100 of the run's 133 artifacts ("Found 100 artifact(s)"), so a pool job gets part of the slices with no error.
 - Cost: one failed pool run and a workflow job of its own that pages through `gh api`.
 - Suggest: page through the artifacts in the reusable workflow, or fail when a run has more than 100.
+### 2027-01-01 · 561c · code
+- Instruction: none: the 508c study engine (`results/508c-new-design/run.py`, `core`)
+- Happened: a lever override back to its first value (`death_waiver=none`) did nothing: `settlement` omits first values and the engine merges onto the defaults' `ctx.settle`, now `any`. Cells ran identical, no error.
+- Cost: one wasted diagnostic run. Any later rerun of 508c's one-lever cells would be silently unchanged.
