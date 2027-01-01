@@ -1,6 +1,6 @@
 # 560: 508c's full run again, on the new defaults
 
-- **Status:** ready; S1 starts once pull requests 371 and 376 are merged
+- **Status:** ready; S1 only (the I1 fix, then the driver); S2, the full run, waits for the author
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
@@ -46,3 +46,6 @@ Changing defaults or the model; new study cells beyond the above.
 - Carry `points_missing` into every headline range and the export; a range with a dropped point says so.
 - 554c follow-up 1: of the revenue move 14.5 to 29.6% of GDP, 13.1 points are 559c's fault; burden with death and lifetime rate moved because of reset timing. Do not retrace.
 - Keep the unit levers of 514c, `inflation_tax` and `declaration_check` off.
+
+## Added (guru, 2027-01-01): hold the full run (author)
+- Do not start S2. The author first checks that the applied briefs are in the intended spirit and that the declaration cells find out what is needed; those cells may change.
