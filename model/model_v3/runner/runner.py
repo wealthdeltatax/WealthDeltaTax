@@ -441,7 +441,7 @@ def level1(ctx, specs, rng, n=N1, chunk=CHUNK, theta=None, workers=1, cap=None):
             g, sp, key = gs[j[0]], specs[j[1]], (j[0],); gd = np.full(g.shape, ctx.gdp_g)
             if not (one_path_ok(getattr(ctx, 'arm', None)) and not getattr(ctx, 'fund', None) and not getattr(ctx, 'scen', None)): return evaluate(ctx, th, sp, g, gd, seq=seq, key=key), rec    # a fund switch reads the market paths (216c)ec
             rest = evaluate(ctx, th, sp, g[:, :1], gd[:, :1], seq=seq, key=key, only=tuple(m.NAME for m in GROUPS if m.NAME != 'support'))   # 193c: a scenario constant on every path, so one path
-            return {**tile(rest, g.shape[1]), 'support': evaluate(ctx, th, sp, g, gd, seq=seq, key=key, only=('support',))['support']}, rec   # the return-path outputs (O7, OD1, OW2) keep the n paths
+            return {**tile(rest, g.shape[1]), 'support': evaluate(ctx, th, sp, g, gd, seq=seq, key=key, only=('support',))['support']}, rec   # the return-path output (OW2) keeps the n paths
     outs = pmap(unit, jobs, workers)
     for _, rec in outs:
         for k, v in (rec or {}).items(): cap.setdefault(k, v)

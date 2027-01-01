@@ -10,7 +10,7 @@ spoke: DECL
 question: ""            # blank: the writer and author set it
 status: draft
 budget: {cap: 6000}
-outputs: [O7, OD1]   # the set of outputs.yml entries that list DECL
+outputs: []   # the set of outputs.yml entries that list DECL
 inputs: []             # fixed at drafting from the families below (hooks.md Q7: ids)
 depends: [MECH, VAL]
 ---
@@ -27,10 +27,7 @@ depends: [MECH, VAL]
 
 ## Outputs whose `element:` lists this page
 
-| Id | Metric | Title | Kind | Element (all pages) |
-|---|---|---|---|---|
-| O7 | M7 | Tolerant zone (C.1 over TW(1)) | supporting | H5, DECL, FISC |
-| OD1 | M7 | Declaration curve across alpha (C.1 over TW(1), refund protection lost) | supporting | H5, DECL |
+None.
 
 ## Register input families
 

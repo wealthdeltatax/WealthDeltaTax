@@ -1,15 +1,13 @@
 """
-out_support.py -- output group: support, declaration and welfare (model v3, brief 087c)
+out_support.py -- output group: support and welfare (model v3, brief 087c)
 ======================================================================================
 Interface: groups.py. Layer L3.5: reads core only; the runner's `Raw`, `Env` and `again` arrive as arguments. Ids and the core function behind each (core/support.py):
-  O7   M7   declaration_runs, declaration_curve, tolerant_zone: a Route C line of I-D14h pounds m at each alpha (household arm: with consumption I-D14c and hazard I-D14a; legacy arm: bare), G holding years and a sale year, the schedule's rate
-  OD1  M7c, M7d   the same curve at the manifest's eight alphas, by path
   OW1  M13  welfare (I-H5a, I-D14c, the base's lines and weights), per band: payer-weighted mean over the band's lines; one value per chunk, repeated over its paths
   OW2  M14  lockin (I-T7a); whole years drawn jointly from the pack's housing_tr and bond_tr (real, same year for both) with env.rng('support'); one value per chunk
   OW3  M15a, M15b  envelope, liquidity_timing on a kernel rerun with per-year capture (one death phase, deaths every G years); M15b first I-D14e years
   OM1  M1, X, M9  migration_effect (I-D5c, I-D9d, I-M6l, I-T3q, I-D14c); the payer count is the full receipts run's (`again({}, True)`)
 Cells follow outputs.yml: p10_mean_p90 ids keep the per-path (level 1) or per-draw (level 2) array; point_and_range ids hold [point, lo, hi] = [mean, P10, P90] over it;
-O7 holds [1.0, mean lower edge, mean upper edge] of the tolerant zone. A band with no payer at launch is nan, as in O2. 
+A band with no payer at launch is nan, as in O2. 
   OS1  S1  s1_effect on again({}, tweak=...) with capitalise (pack property_share by band, I-D10b); m1, m2 (overall) and payer_count at the short horizon; [mean, P10, P90]
 """
 from __future__ import annotations
@@ -23,9 +21,8 @@ from model_v3.core import kernel as K
 from model_v3.core import revenue as rv
 from model_v3.core import support as U
 
-NAME, IDS = 'support', ('O7', 'OD1', 'OW1', 'OW2', 'OW3', 'OM1', 'OS1')
+NAME, IDS = 'support', ('OW1', 'OW2', 'OW3', 'OM1', 'OS1')
 HZ = ('transition', 'short', 'long')
-ALPHA = (('a050', .5), ('a075', .75), ('a100', 1.0), ('a125', 1.25), ('a150', 1.5), ('a200', 2.0), ('a300', 3.0), ('a500', 5.0))
 GAIN, HOLD = (('pct25', .25), ('pct50', .5), ('pct75', .75)), (('y5', 5), ('y10', 10), ('y20', 20))
 SYS = (('wdt', 'wdt'), ('income_tax_cgt', 'income_tax_gains'), ('stock_wealth_tax', 'stock_wealth_tax'), ('consumption_tax', 'consumption_tax'))
 TOL = 1e-12
@@ -102,16 +99,12 @@ def _s1(raw, env, again):
 
 def per_path(raw, env, again):
     """Per-path arrays for one chunk of paths; the certainty-equivalent leaves hold the chunk's one value repeated over its paths."""
-    b, P, al = raw.base, raw.g.shape[1], [a for _, a in ALPHA]
+    b, P = raw.base, raw.g.shape[1]
     old = raw.arm['arm'] == 'legacy'
-    run = {} if old else dict(consumption=raw.c, lam_C=env.lam['lam_C'])   # 274c: the household arm's Route C line carries the wealth lines' consumption I-D14c and verification hazard I-D14a; the legacy arm keeps the bare line
-    c1, lost = U.declaration_curve(U.declaration_runs(raw.rate, raw.g[:b.G + 1], _row(env, 'I-D14h'), al, **run), al)
-    zlo, zhi = U.tolerant_zone(al, c1)
     cew = U.welfare(raw.rate, raw.g[:b.G], b.V0, b.weights, _row(env, 'I-H5a'), b.w_min, raw.c if old else 0.0, hook=None if old else env.arm(b).make(), **{k: v for k, v in env.lam.items() if k != 'threshold_path'})[0]   # M13: the household arm's comparators sit on its account (126c)
     pw, hA, hB = b.weights * (b.wealth >= b.w_min), *_assets(env, max(n for _, n in HOLD), P)
     one = lambda v: np.full(P, v)
-    return {'decl': {'M7c': {k: c1[i] for i, (k, _) in enumerate(ALPHA)}, 'M7d': {k: lost[i] for i, (k, _) in enumerate(ALPHA)}, 'zone': {'lo': zlo, 'hi': zhi}},
-            'welfare': {k: {s: one(U.wmean(cew[u][m], pw[m]) if pw[m].any() else np.nan) for s, u in SYS} for k, m in bd._groups(b.band).items()},
+    return {'welfare': {k: {s: one(U.wmean(cew[u][m], pw[m]) if pw[m].any() else np.nan) for s, u in SYS} for k, m in bd._groups(b.band).items()},
             'lock': {g: {h: one(U.lockin(hA, hB, _row(env, 'I-T7a') / 100, e, n, _row(env, 'I-H5a'))[0]) for h, n in HOLD} for g, e in GAIN},
             'env': _envelope(raw, env), 'mig': _migration(raw, env, again), 's1': _s1(raw, env, again)}
 
@@ -125,11 +118,9 @@ def cells(e):
     """{output id: {(horizon, by, line): array}} from this group's per-path results of one schedule."""
     if not e:
         return {}
-    d, w, k, v, m, s1 = (e[x] for x in ('decl', 'welfare', 'lock', 'env', 'mig', 's1'))
+    w, k, v, m, s1 = (e[x] for x in ('welfare', 'lock', 'env', 'mig', 's1'))
     ev = lambda b: (('entry_year', 'value_per_cohort'), ('wealth_band', b))
-    out = {'O7': {('single', (), None): np.array([1.0, np.nanmean(d['zone']['lo']), np.nanmean(d['zone']['hi'])])},
-            'OD1': {('single', (('alpha_grid', a),), l): _tri(d[l][a]) for l in ('M7c', 'M7d') for a, _ in ALPHA},
-            'OW2': {('single', (('embedded_gain_band', g), ('holding_period', h)), None): k[g][h] for g, _ in GAIN for h, _ in HOLD},
+    out = {'OW2': {('single', (('embedded_gain_band', g), ('holding_period', h)), None): k[g][h] for g, _ in GAIN for h, _ in HOLD},
             'OS1': {('single', (('quantity', q),), None): _tri(x) for q, x in s1.items()}}
     out['OW1'] = {('single', (('tax_system', s), ('wealth_band', b)), None): w[b][s] for b in w for s, _ in SYS}
     if v:
