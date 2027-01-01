@@ -200,6 +200,11 @@ def settlement(levers):
             if out.get('d_timing') != 'reset':
                 raise ValueError(f'{key} needs route_d_timing reset')
             out[kw] = float(v)
+    gift = levers.get('death_gift_share', 0)                                                          # 561c
+    if isinstance(gift, bool) or not isinstance(gift, (int, float)) or not 0 <= gift <= 1:
+        raise ValueError(f'death_gift_share is a share in [0, 1], not {gift!r}')
+    if gift:
+        out['death_gift'] = float(gift)
     form, share, start = levers.get('refund_form', 'today'), levers.get('refund_unit_share', 0.5), levers.get('refund_start', 'entry')
     if form not in ('today', 'units') or start not in ('entry', 'low') or isinstance(share, bool) or not isinstance(share, (int, float)) or not 0 <= share <= 1:
         raise ValueError(f'refund_form is today or units, refund_start entry or low, refund_unit_share in [0, 1]: {form!r}, {start!r}, {share!r}')
