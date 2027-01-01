@@ -24,7 +24,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 
 ## Order of merges and runs (2027-01-01)
 - **Model code:** 560c's I1 fix goes in first; 438c last, after its rework.
-- **Large runs, one at a time:** 560c, 556c S2, 561c, 521c S2, 539c S2 (after 560c).
+- **Large runs, one at a time:** 560c, 539c S2 (after 560c).
 
 ## Recently done
 - 2026-12-27: 524c (PR 342): the two views cannot read 508c unchanged; plan for 525c in results/524c-explorer-inputs/.
