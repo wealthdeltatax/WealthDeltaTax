@@ -1,6 +1,6 @@
 # 530: Guards and tooling tidy
 
-- **Status:** ready; part 1 merged (PR 351); the rest may start (534c is merged)
+- **Status:** done; PR 373 merged and retired 2027-01-01
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1

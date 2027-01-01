@@ -1,6 +1,6 @@
 # 549: What taxing inflation would do
 
-- **Status:** hold; S1 and S2 merged (PR 363); S3 starts once 554c's default switch is merged
+- **Status:** done; PR 377 merged and retired 2027-01-01
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3

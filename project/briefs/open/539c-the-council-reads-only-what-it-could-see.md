@@ -2,7 +2,7 @@
 
 - **Status:** hold; S1 done on `code/539-council-reads`; S2 after the default switch and 560c
 - **Agent:** 2
-- **Needs:** ~554c, ~560c
+- **Needs:** ~560c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-28

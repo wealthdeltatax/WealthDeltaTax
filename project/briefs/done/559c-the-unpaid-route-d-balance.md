@@ -1,6 +1,6 @@
 # 559: What the unpaid Route D balance is
 
-- **Status:** underway; S1 reported (PR 370); the fix, PR 371, merges after 554c's default switch
+- **Status:** done; PR 371 merged and retired 2027-01-01
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1

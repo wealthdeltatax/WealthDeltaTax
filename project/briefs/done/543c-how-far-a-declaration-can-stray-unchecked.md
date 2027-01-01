@@ -1,6 +1,6 @@
 # 543: How far can a declaration stray before it is checked, and what is that worth?
 
-- **Status:** hold; S1 to S1d done and reported; S2 starts once 554c and 557c are merged
+- **Status:** done; PR 375 merged and retired 2027-01-01
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2

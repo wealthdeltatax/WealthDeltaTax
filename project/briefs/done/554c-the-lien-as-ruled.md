@@ -1,6 +1,6 @@
 # 554: The pension lien and the lien rate as ruled
 
-- **Status:** underway; agent 5; PR 364 open, then the default switch
+- **Status:** done; PR 376 merged and retired 2027-01-01
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2

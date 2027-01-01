@@ -1,6 +1,6 @@
 # 514: What could make holders take units
 
-- **Status:** hold; levers merged (PR 361); S2 study starts once 554c's default switch is merged
+- **Status:** done; PR 378 merged and retired 2027-01-01
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
