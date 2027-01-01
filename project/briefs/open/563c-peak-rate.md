@@ -46,3 +46,9 @@ Changing the default; wealth-banded refund caps (the cap is not what causes the 
 
 ## Open questions
 None.
+
+## Added (guru, 2027-01-01): from 561c, 562c and 521c
+- 561c: under end-point a whole gift refunds nothing (the rate at wealth left is zero); under area, tier 1 paths go from 30 to 77% at share 1 (W0-a). Peak rate refunds a gift at the old rate: run 561c's shares 0, 0.5 and 1 under peak and report tier 1 and the fund first.
+- 561c: 508c's driver drops a lever set back to its first value; check each cell differs (560c note).
+- 562c, moved here from its wording pass: trace one yearly random-spread case and say where the extra tax comes from (caps, unit refunds, bills not collected), with total tax, present value and end wealth under all three rules. Label strategies that use the true value as upper bounds; say catch figures rest on assumed look rates and errors.
+- Unit prices (562c suggestion, checked by reading): without `fund_units` the price follows the holder's return path, not the fund (`WDT.md` 7.1). 508c's settings turn `fund_units` on; single-holder drivers do not. Say which is used.

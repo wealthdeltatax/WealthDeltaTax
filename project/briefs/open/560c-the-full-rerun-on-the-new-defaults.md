@@ -55,3 +55,7 @@ Changing defaults or the model; new study cells beyond the above.
 
 ## Added (guru, 2027-01-01): the control (author)
 - Keep the control pinned to the old design. S2 still waits for the author.
+
+## Added (guru, 2027-01-01): fix before S2 (561c)
+- Since 554c switched the defaults, 508c's driver silently drops a one-lever cell that sets a lever back to its first value (`results/508c-new-design/run.py` `core`; `runner/switches.py` `settlement`), so cells such as `waiver-none`, `floor-off` and `d-annual` run as the default with no error. Fix it in this driver and assert each cell differs from the central where it should, before any full run.
+- `death_gift_share` stays 0.
