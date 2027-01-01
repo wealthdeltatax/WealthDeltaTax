@@ -8,6 +8,8 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2027-01-01
 
+- **562c widened, to agent 6 (author, on OA-20270101-01).** Adds redeclaring only when it helps. Only an auction counts as caught. Hiding below the threshold is an unmodelled residual (`WDT.md` 11.4).
+- **Declaration study briefed as 562c (author).** Neutral band as a share of tax paid; both discount rates; a soft reset before death stays enough, with entry-level scrutiny of the estate tested beside it; a time charge is tested (missed tax with interest from the last proven value is the guru's proposal).
 - **A bookkeeping correction never pays a lien (author, on 554c).** Only a real refund does. Fixed in 560c S1.
 - **514c's unit levers stay sensitivities (author).** Off by default; the sizes used are illustrative, not proposals.
 - **The declaration study stays open (author, on 543c).** To be discussed separately before any further declaration study; declare once and hold is not yet run.

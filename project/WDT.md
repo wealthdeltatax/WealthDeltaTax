@@ -114,7 +114,7 @@ Declaring the high figure afresh every year does worse than this: tax is paid on
 11.1 Area or end-point (3.4); the start-up source (6.3).
 11.2 Closed: a lien on leaving the country (4.10).
 11.3 How heavily each decile is affected against today: a household study follows the full rerun.
-11.4 A holder near the threshold can declare low, stay under it and never meet an entry check. Not priced (543c).
+11.4 A holder near the threshold can declare low, stay under it and never meet an entry check. Not priced (543c). Kept as an unmodelled residual: near the threshold effective rates are very low, so the tax lost is small, and destroying wealth to stay under is no gain (author, 2027-01-01).
 11.5 Closed: unlisted companies with outside owners (9.6, 10.3).
 11.6 Whether the tax applies to the cash change in wealth or the change after inflation is the council's decision; the sensitivity is to be shown.
 
