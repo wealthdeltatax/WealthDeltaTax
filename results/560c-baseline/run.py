@@ -3,9 +3,9 @@
     `refunds-today`, `resets-death` and `cap-received` cells would have run as the central case. The settlement is built here from levers.json with the cell's levers over it.
   - `control` is pinned to the old design (508c's control ran on the old defaults).
   - `forced-lien` is dropped (contrary to WDT.md 4.10).
-  - Each declaration cell gains `-entry` (the holder at entry only: persist first) and `-later` (the opening basis honest: open honest) beside it. `--no-decl` drops every declaration cell.
+  - No declaration cells, 508c's included: declarations are studied apart in 562c.
   - The tail scenarios are 508c's and any the worst six of this run's core rows add (rows-core.csv here).
-  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/560c-baseline/run.py --block core|central|tails --groups N --group K --workers 2 --fresh --out out      (--plan; --paths, --horizon, --only: smoke; --no-decl)"""
+  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/560c-baseline/run.py --block core|central|tails --groups N --group K --workers 2 --fresh --out out      (--plan; --paths, --horizon, --only: smoke)"""
 import importlib.util
 import json
 import sys
@@ -27,11 +27,8 @@ OLD = dict(route_d_timing='annual', route_d_resets='death', death_waiver='none',
 N.ONE['refunds-today'] = ({k: OLD[k] for k in ('refund_form', 'refund_start', 'refund_cap_shares')} | dict(refund_unit_share=0.5), ('fund_units', 'unit_holders'), {})
 N.ARMS['control'] = ('endpoint', dict(OLD))
 del N.ONE['forced-lien']
-for name in N.DECL:
-    lever, drop, other = N.ONE[name]
-    for tag, more in (('entry', dict(persist='first')), ('later', dict(open='honest'))):
-        N.ONE[f'{name}-{tag}'] = (dict(lever, declaration={**lever['declaration'], **more}), drop, other)
-DECL = tuple(n for n in N.ONE if n.startswith('decl'))
+for name in N.DECL:                                                                  # no declaration cells: studied apart in 562c (author, 2027-01-01)
+    del N.ONE[name]
 BASE_SETUP = E.setup
 
 
@@ -64,8 +61,7 @@ def core_cells():
 
 def central_cells():
     have = {c['cell']: c for c in C.cells()}
-    return ([N.one(have[f'{S.T.POLICY}|{s}'], 'area', n, E.SEEDS) for s in S.CENTRALS for n in N.ONE if n != 'central']
-            + [N.one(have[f'{S.T.POLICY}|{s}'], 'endpoint', n, E.SEEDS) for s in S.CENTRALS for n in DECL])
+    return [N.one(have[f'{S.T.POLICY}|{s}'], 'area', n, E.SEEDS) for s in S.CENTRALS for n in N.ONE if n != 'central']
 
 
 def tail_cells(smoke):
@@ -85,7 +81,7 @@ def tail_cells(smoke):
 def check_cells(cells):
     """Every one-lever cell differs from its arm's central case in what it runs under."""
     from model_v3.core import units as un
-    effect = lambda c: (settle_of(c['new']), un.setting({**DEFAULTS, **c['new']}), c['new'].get('declaration'), c.get('sched'), c.get('lam_d'), c.get('couple'), c.get('quarter'), c['new'].get('route_b_payment'))
+    effect = lambda c: (settle_of(c['new']), un.setting({**DEFAULTS, **c['new']}), c.get('sched'), c.get('lam_d'), c.get('couple'), c.get('quarter'), c['new'].get('route_b_payment'))
     central = effect(dict(new=N.ARMS['area'][1]))
     same = sorted({c['one'] for c in cells if c['arm508'] == 'area' and c['one'] != 'central' and effect(c) == central})
     assert not same, f'these cells run as the central case: {same}'
@@ -96,13 +92,11 @@ def check_cells(cells):
 if __name__ == '__main__':
     C.M.selftest()
     sys.path.insert(0, str(ROOT / 'model'))
-    argv = [x for x in sys.argv[1:] if x != '--no-decl']
+    argv = sys.argv[1:]
     block = argv[argv.index('--block') + 1]
     i = argv.index('--block')
     a = E.args_parser().parse_args(argv[:i] + argv[i + 2:])
     cells = {'core': core_cells, 'central': central_cells, 'tails': lambda: tail_cells(a.plan or a.paths)}[block]()
-    if '--no-decl' in sys.argv:
-        cells = [c for c in cells if not c['one'].startswith('decl')]
     assert len({c['cell'] for c in cells}) == len(cells)
     check_cells(cells)
     E.main('560c', cells, a, lambda j: 870.0)
