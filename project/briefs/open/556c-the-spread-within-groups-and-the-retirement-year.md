@@ -1,6 +1,6 @@
 # 556: What the spread within groups does to the retirement year
 
-- **Status:** ready; S1 may start now; S2 once pull request 371 is merged
+- **Status:** ready; S2 once pull request 379 is merged
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2

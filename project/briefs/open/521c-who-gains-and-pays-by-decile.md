@@ -1,6 +1,6 @@
 # 521: Who gains and who pays, by decile, on the new design
 
-- **Status:** hold; S1 done on `code/521-deciles`; S2 after 560c S1 (the I1 fix)
+- **Status:** ready; S2 once pull request 379 (the I1 fix) is merged
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
