@@ -19,3 +19,9 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 ## Entries
 
 (Triaged 2026-12-31: every earlier entry is in the archive; new entries go below.)
+
+### 2027-01-01 · 556c · code
+- Instruction: `.github/workflows/study-reusable.yml` (`fetch_pattern`)
+- Happened: `download-artifact@v4` fetched only 100 of the run's 133 artifacts ("Found 100 artifact(s)"), so a pool job gets part of the slices with no error.
+- Cost: one failed pool run and a workflow job of its own that pages through `gh api`.
+- Suggest: page through the artifacts in the reusable workflow, or fail when a run has more than 100.
