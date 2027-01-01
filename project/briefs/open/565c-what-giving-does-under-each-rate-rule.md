@@ -21,7 +21,7 @@
 Area, end-point and peak side by side.
 1. **Why tier 1 moves.** 561c has one recipient and still shows a large rise. Split the gift's effect into the giver's refund, the recipient's tax, their timing, and the later tax on growth. Say which drives tier 1.
 2. **Follow the refund.** It stays with the giver: show how much is given on, taxed at death in the heirs' hands, or spent, and what of it returns as tax.
-3. **Recipients.** One gift split among 1, 10, 100 and 10,000 recipients, some with no wealth and some rich, and one recipient that pays no WDT (a charity or public fund).
+3. **Recipients.** One gift split among 1, 10, 100 and 10,000 recipients, some with no wealth and some rich, and a charity in two forms: one that spends what it receives (no WDT) and one that accumulates (pays through the corporate levy and its controller, `project/WDT-attribution.md` 3 and 5). Show how much of each the model can hold.
 4. **Gift shares.** Realistic ranges beside 561c's 0, 0.5 and 1, each marked as assumed unless a source is found.
 5. **What giving achieves.** Number who receive, how much each, and the concentration of wealth after, beside the fiscal figures. No claim about lower government spending: the model does not hold it.
 
