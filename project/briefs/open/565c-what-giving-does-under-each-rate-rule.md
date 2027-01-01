@@ -21,7 +21,7 @@
 Area, end-point and peak side by side.
 1. **Why tier 1 moves.** 561c has one recipient and still shows a large rise. Split the gift's effect into the giver's refund, the recipient's tax, their timing, and the later tax on growth. Say which drives tier 1.
 2. **Follow the refund.** It stays with the giver: show how much is given on, taxed at death in the heirs' hands, or spent, and what of it returns as tax.
-3. **Recipients.** One gift split among 1, 10, 100 and 10,000 recipients, some with no wealth and some rich, and a charity in two forms: one that spends what it receives (no WDT) and one that accumulates (pays through the corporate levy and its controller, `project/WDT-attribution.md` 3 and 5). Show how much of each the model can hold.
+3. **Recipients.** One gift split among 1, 10, 100 and 10,000 recipients, some with no wealth and some rich, and a charity (see Charities below). Show how much of that the model can hold.
 4. **Gift shares.** Realistic ranges beside 561c's 0, 0.5 and 1, each marked as assumed unless a source is found.
 5. **What giving achieves.** Number who receive, how much each, and the concentration of wealth after, beside the fiscal figures. No claim about lower government spending: the model does not hold it.
 
@@ -48,4 +48,11 @@ None.
 - Per gift configuration, one reconciliation: value given; giver's refund; recipient's tax on receipt, apart from tax on later growth; net flow to the fund at the time; refund kept, spent or given on. Value is conserved at the transfer apart from WDT cash and unit flows.
 - Per recipient group: starting wealth against the threshold, gift size, share above the threshold after, concentration before and after. Proportions are marked assumed.
 - S1 says whether a gift can be modelled as a lifetime transfer in its own year. If only 561c's death-step form is possible without a model change, say so beside every figure.
-- A charity's wealth is counted once: state how the corporate levy and the controller's attribution fit together.
+
+## Charities (guru, 2027-01-02, from `project/WDT-attribution.md`)
+- A charity has no owner: its wealth is carried by whoever controls it (3.1, 3.2), possibly several with stated shares (3.4). It counts in their net worth and towards their rate (5.1).
+- What it holds at the assessment is a rise for the controller, taxed as any receipt (5.2, 5.3). Money spent on its work leaves that wealth (5.2): a gift spent before the assessment adds nothing; money held, taxed, then spent is a fall, refunded only up to what the fund received from that controller (5.4).
+- A share nobody accepts pays the maximum rate on rises, with no refund, and the charity is liable (4.2).
+- The corporate levy is not a second charge: a UK holder's levy on listed companies' gains is credited against their own WDT (`WDT.md` 9.4; `model-specs/corporate-levy.md`). It applies to a charity only through listed shares it holds, or as the collector where no one accepts (1.3, 4.2). A gift of cash does not meet the levy.
+- A donor who still controls the charity carries the gift themselves, so has no fall on it (3.1, 5.1).
+- Study cases: spends within the year; accumulates with one unrelated controller; accumulates then spends down; no one accepts.
