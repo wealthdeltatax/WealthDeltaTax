@@ -191,7 +191,7 @@ def merge(files, g, a):
         docs.append(d); info = info or sp.dec(b['info']); tg.append(dict(point=pt, status='target_not_met' if cap else 'met', shortfalls={k: dict(reached=v[0], target=v[1]) for k, v in cap.items()}))
         print(f'{pt or "legacy"}: {len(d)} outputs', flush=True)
     if not docs: sys.exit('every grid point failed: ' + '; '.join(failed))
-    outs = scenario_range(docs) if len(docs) > 1 else docs[0]; mark_no_payer(outs); n2, pts = g.n2, g.pts
+    outs = scenario_range(docs) if len(docs) > 1 else docs[0]; mark_no_payer(outs); asm.mark_missing(outs, failed); n2, pts = g.n2, g.pts
     for c in outs.get('O1e', {}).get('cells', []): c.update(point=NO_SIGN if c['point'] is None else c['point'], **({} if n2 else dict(lo=NOT_RUN_RUN, hi=NOT_RUN_RUN)))   # no root in 0 to 15; no range over draws at 0 draws
     outs.update({o: {'summary': e['summary'], 'cells': [], 'not_run': NOT_RUN_RUN} for o, e in asm.entries(g.man).items() if ('map' if o in PENDING else PART_OF.get(o, 'level1')) not in parts})   # a part not run: its ids carry the marker, never a value (178c)
     outs.update({oid: {'summary': asm.entries(g.man)[oid]['summary'], 'cells': [], 'pending': lab} for oid, lab in PENDING.items()})

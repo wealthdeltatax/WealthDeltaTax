@@ -1,0 +1,53 @@
+# 554c follow-up (author, 2026-12-31): the reset-timing effect apart from 559c's fault. A push starts it only with [r554s] in the head commit message. Retire with the brief.
+name: 554c reset effect
+run-name: ${{ inputs.by || 'code' }} 554c reset-timing effect
+on:
+  push:
+    branches: ['code/554*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+permissions:
+  contents: read
+env:
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'
+jobs:
+  run:
+    if: contains(github.event.head_commit.message, '[r554s]') || github.event_name == 'workflow_dispatch'
+    name: ${{ matrix.variant }} ${{ matrix.code }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ['off', only-route_d_timing, all]
+        code: [main, fix371]
+    steps:
+      - uses: actions/checkout@v4
+      - if: matrix.code == 'fix371'
+        run: git apply results/554c-lien-as-ruled/fix371.patch
+      - run: |
+          echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with: {python-version: '${{ env.PYTHON_VERSION }}'}
+      - run: |
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          pip install -r requirements.txt
+      - run: python -I results/554c-lien-as-ruled/attribution.py run ${{ matrix.variant }} ${{ matrix.variant }}__${{ matrix.code }}.json
+      - uses: actions/upload-artifact@v4
+        with: {name: 'reset-${{ matrix.variant }}-${{ matrix.code }}', path: '${{ matrix.variant }}__${{ matrix.code }}.json'}
+  table:
+    needs: run
+    if: ${{ !cancelled() && needs.run.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'reset-*', path: got}
+      - name: Print the table (project/tools/decode_read.py reads it)
+        run: |
+          python3 -I results/554c-lien-as-ruled/reset_effect.py got > reset-effect.md
+          echo "=====FILE-BEGIN reset-effect.md ====="
+          gzip -9 -n -c reset-effect.md | base64 -w 200
+          echo "=====FILE-END reset-effect.md ====="
+          sha256sum reset-effect.md

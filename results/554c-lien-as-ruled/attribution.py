@@ -39,7 +39,8 @@ def run(name, out):
     if r.returncode:
         res['error'] = (r.stderr.strip().splitlines() or ['no output'])[-1]
     else:
-        doc = json.loads((ROOT / 'attr-out' / 'outputs.json').read_text())['outputs']
+        full = json.loads((ROOT / 'attr-out' / 'outputs.json').read_text())
+        doc, res['failed'] = full['outputs'], full['run']['arm']['failed']   # a point that failed is out of every range
         res['cells'] = {f'{o} {c["schedule"]} {c["horizon"]}': [c.get('p10'), c.get('p90')] for o in ('O1', 'O2d', 'O3') for c in doc[o]['cells'] if keep(o, c)}
     Path(out).write_text(json.dumps(res))
 

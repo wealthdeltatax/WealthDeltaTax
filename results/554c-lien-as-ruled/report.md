@@ -120,3 +120,29 @@ Run 52963540330 (commit dba4cabb), quick size: each setting on alone (with what 
 (Non-pension wealth is the classes less the pension, model units.) Reset timing takes more at each death. The pension is untouched and grows, the tax on its growth finds nothing on any route, and it becomes a pension lien, collected later and counted as a receipt. In aggregate under `S_high` the lien balance reaches about 230% of GDP against 2% with all off, and individual receipts in years 91 to 100 are about 45% of GDP against 11.
 
 **Burden and lifetime rate** (`min_mid`, 200 paths; the point that makes both tops). At the first death, among lines with the same wealth just before it, reset timing takes a median 14% more of that wealth than annual timing (four walks, about 630 lines each). Line 447: 40,803 before; 10,040 left under all off, 3,966 under reset timing.
+
+## Follow-up 1: reset timing apart from 559c's fault
+
+Run 53039028122 (commit 64844c0a), quick size, all five points in every variant: current main with and without pull request 371's `kernel.py` change (`fix371.patch`). Top (p90) of each `S_high` range; every cell in `reset-effect.md`.
+
+| variant | net revenue, long | burden with death, long | lifetime rate |
+|---|---|---|---|
+| all off, main (the old figures) | 14.5 | 48.6 | 100.5 |
+| all off, with the fix | 27.6 | 49.4 | 100.5 |
+| only reset timing | 32.8 | 73.0 | 128.5 |
+| the defaults (same with and without the fix) | 29.6 | 76.4 | 124.8 |
+
+- **Revenue: mostly the fault.** Of 14.5 to 29.6, 13.1 points are 559c's fault going away; 2 are left. Reset timing alone adds 5.2 over the fixed baseline, and the other settings take back 3.2.
+- **Burden with death and lifetime rate: reset timing.** The fault moves them by 0.8 and 0.
+- This corrects the section above: its revenue trace compares against the faulty annual timing, so the lien it shows is largely what annual timing should also have collected. The larger death charge it shows stands.
+
+## Follow-up 2: why I1 fails at `min_mid`
+
+`HouseholdHook._pay` (`runner/arm.py`) treats every negative payment as a tax refund and, under `lien_refunds`, pays the pension lien with it. `reconcile` also calls `_pay`, with a bookkeeping correction, not a refund. On a line with no units on any route (family value 0) whose classes sum to a small negative, the correction should bring the class total to 0; instead it goes to the lien, `_cancel` has no units to raise, and the class total stays short by exactly that amount. I1 then refuses the point.
+
+- Seen at the failing line in two variants: only `lien_refunds` (200 paths; gap 0.0015) and the defaults without `death_waiver` (1,000 paths; gap 0.0074).
+- A trial change, netting only where the family value is not 0, cleared both. It is not committed: whether such a correction may ever pay a lien is a model choice, and it changes figures.
+- The other three variants also have `lien_refunds on`; their lines were not traced.
+- The defaults pass at quick size. Full size is not checked, and 560c runs at full size: fix this first.
+
+A range that left a point out now names it (`points_missing` on each cell; nothing is written when no point failed).
