@@ -26,5 +26,5 @@ jobs:
       driver: results/562c-claim-ratios/study.py --job ${{ matrix.job }} --workers {nproc} --out out
       out_dir: out
       artifact: ${{ format('562c-{0}-{1}', matrix.job, github.run_id) }}
-      print: cells.csv catch.csv choose.csv handpaths.csv matched.csv check543c.csv hand.txt
+      print: cells.csv catch.csv choose.csv handpaths.csv redeclare.csv matched.csv check543c.csv hand.txt
       print_max_kb: 6000

@@ -268,7 +268,7 @@ def simulate(strats, V, d, p):
     unpaid = sum(b.unpaid_B + b.unpaid_D for b in books)               # a bill larger than the holding: the kernel records it and collects nothing
     count['unpaid'] = np.bincount(sid, unpaid, ns)
     count['short'] = np.bincount(sid, (unpaid > 1e-6) * 1.0, ns)
-    count['wealth'] = np.bincount(sid, sum(b.family_true() + K.unit_value(b) for b in books), ns)
+    count['wealth'] = sum(b.family_true() + K.unit_value(b) for b in books).reshape(shape)      # by line, for paired differences
     out = {key: v.reshape((len(RATES),) + shape) for key, v in money.items()}
     assert all(np.isfinite(v).all() for v in out.values())
     return out, count

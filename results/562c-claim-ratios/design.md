@@ -14,6 +14,14 @@ No runs, no model change, no driver yet. Extends 543c (`results/543c-declaration
 | tax baseline | Giving is the default way wealth passes. Death cases show the tax of a gift of the same estate on the same date, then what the death route adds or takes away. |
 | units | Fund units should follow the fund's return (section 2). |
 
+### Second rulings (2027-01-01, after S3)
+
+| # | ruling |
+|---|---|
+| F | A new figure is treated as 1 year old for the look chance; this is now the study headline, and the sensitivities are swept around it (age 0, 0.5, 2, looked at for certain; look rate 0.5% to 10%). Ruling A is superseded. The model is unchanged; hand cases and checks keep age 0. |
+| G | The gain from declaring high and holding is accepted: the tax is paid up front, and the payoff to the holder depends on inflation nobody can predict. |
+| H | A time charge is not wanted. The study instead measures whether not redeclaring raises, lowers or leaves unchanged tax paid and final wealth (`redeclare.csv`; every difference is declares-once minus redeclaring). |
+
 ## 1. Definitions
 
 - **Value:** "true value" below means the price an auction would find on that date. It is a modelling device: the holder cannot know it, and no one can unless an auction or sale happens. Nothing here calls a declaration wrong; the only finding is an auction.
