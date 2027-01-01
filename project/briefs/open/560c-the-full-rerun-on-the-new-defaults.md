@@ -39,6 +39,7 @@ Changing defaults or the model; new study cells beyond the above.
 ## Added (guru, 2027-01-01): fix I1 first (author)
 - **Ruled:** a bookkeeping correction never pays a lien; only a real refund reduces one.
 - In S1, before any run: `reconcile` (`runner/arm.py`) must not net its correction against the pension lien. 554c's trial (net only where the family value is not 0) cleared two traced variants; check it gives the ruled result on a line with no units, and test the `min_mid` point in all five variants. This is the one model change this brief makes; `model/` is added to Touches for it.
+- Put the fix in its own pull request and stop there until it is merged: 556c, 561c and 521c wait for it.
 - The cause and the traces: `results/554c-lien-as-ruled/report.md`, follow-up 2. Full size is unchecked.
 
 ## Added (guru, 2027-01-01): read before reporting
