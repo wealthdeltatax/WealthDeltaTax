@@ -35,7 +35,7 @@ Single holders on the same paths, extending 543c's drivers. No change under `mod
 
 **Adaptive.** Redeclare only when it helps: reset after a fall to claim the refund, stay quiet while values rise, every figure honest on its day. Also high at entry, then low when the true value or the figure's age passes a stated trigger.
 
-**Best cheat.** A wider grid, 0.25 to 4, for entry and later ratio. It is the best among the strategies tested, not an optimum; say so.
+**Best cheat.** A wider grid, 0.25 to 4, for entry and later ratio. It is the best among the strategies tested, not an optimum; say so. Choose it on one set of paths and score it on another (OA-20261231-04), so that luck on the paths does not count as a gain.
 
 **Endings.** Sale (reveals the true price), death with an heir (the heir then holds and later sells, or holds on), gift. Heir's own wealth varied, since it sets the end-point rate.
 
@@ -48,6 +48,8 @@ Single holders on the same paths, extending 543c's drivers. No change under `mod
 **Catch point, precisely.** Report the chance of an auction by declaration, its cumulative chance by year and the expected time to it. Looks and flags are listed apart.
 
 **Assessment window.** Held at 1 year; the most important strategies again at 5.
+
+**Matched paths (OA-20261231-05).** Same opening and closing value reached by steady growth, by one jump, and by a jump then a fall, under both rules: tax, refunds, present value and end wealth, for an honest holder redeclaring each year and at 5, and holding. Also an asset assessed every window (Route A or B) at windows 1, 3 and 7, since a longer window lumps gains together under end-point; if the driver cannot hold such an asset without a change under `model/`, work it by hand.
 
 **Estate scrutiny variant.** The estate declaration is looked at like an opening figure: certain look, margin 1 sigma.
 
