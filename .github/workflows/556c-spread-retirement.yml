@@ -9,12 +9,13 @@ on:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
       parallel: {description: 'Most slices at once (544c)', default: '18'}
+      from_run: {description: 'Pool this run only; no study', default: ''}
 concurrency:
   group: study-556c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') }}
   cancel-in-progress: false
 jobs:
   study:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    if: (github.event_name == 'workflow_dispatch' && inputs.from_run == '') || contains(github.event.head_commit.message, '[run]')
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(inputs.parallel || '18') }}   # with the finer job: 19
@@ -30,7 +31,7 @@ jobs:
       timeout: 120
       print: row.json
   finer:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    if: (github.event_name == 'workflow_dispatch' && inputs.from_run == '') || contains(github.event.head_commit.message, '[run]')
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 556c
@@ -52,3 +53,26 @@ jobs:
       fetch_pattern: 556c-s2-*
       print: cells.csv
       print_max_kb: 400
+  repool:                                                      # the slices of an earlier run, pooled again (its pool job failed on a script error)
+    if: (github.event_name == 'workflow_dispatch' && inputs.from_run != '') || contains(github.event.head_commit.message, '[pool]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {contents: read, actions: read}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: 556c-s2-*
+          path: fetched
+          run-id: ${{ inputs.from_run || '53137291799' }}
+          github-token: ${{ github.token }}
+      - run: python -I results/556c-spread-retirement/tables.py fetched out
+      - uses: actions/upload-artifact@v4
+        with: {name: 556c-pooled, path: out}
+      - run: |
+          cd out
+          echo '=====TABLES-BEGIN====='; cat tables.md; echo; echo '=====TABLES-END====='; sha256sum tables.md
+          echo '=====FILE-BEGIN cells.csv ====='; gzip -9 -n -c cells.csv | base64 -w 200; echo '=====FILE-END cells.csv ====='; sha256sum cells.csv

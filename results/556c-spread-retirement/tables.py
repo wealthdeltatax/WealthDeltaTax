@@ -41,8 +41,15 @@ for c in cells:
 for c in cells:
     if c[2] < 0:
         continue
-    rep = {(r['first'], i): float(r['retired_year']) for i, r in enumerate([r for r in rows if key(r) == (c[0], c[1], 0.0)])}
-    now = {(r['first'], i): float(r['retired_year']) for i, r in enumerate([r for r in rows if key(r) == c])}
+    def by_path(sd):                                                             # a path is (its slice, its row within the slice); files are read in name order, not slice order
+        seen, out = {}, {}
+        for r in rows:
+            if key(r) == (c[0], c[1], sd):
+                i = seen[r['first']] = seen.get(r['first'], -1) + 1
+                out[(r['first'], i)] = float(r['retired_year'])
+        return out
+    rep, now = by_path(0.0), by_path(c[2])
+    assert rep.keys() == now.keys(), (c, len(rep), len(now))
     both = [(now[k], rep[k]) for k in now if now[k] > 0 and rep[k] > 0]
     diff = np.array([a - b for a, b in both])
     got[c].update(paired_paths=len(both), paired_change_median=float(np.median(diff)) if diff.size else float('nan'), paired_later_pct=float(100 * (diff > 0).mean()) if diff.size else float('nan'))
