@@ -63,12 +63,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.13'}
       - run: pip install -r requirements.txt
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: 556c-s2-*
-          path: fetched
-          run-id: ${{ inputs.from_run || '53137291799' }}
-          github-token: ${{ github.token }}
+      - name: Every slice of that run (download-artifact stopped at 100 of 133)
+        env: {GH_TOKEN: '${{ github.token }}', RUN: '${{ inputs.from_run || 53137291799 }}'}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100" --jq '.artifacts[]|select(.name|startswith("556c-s2-"))|"\(.id) \(.name)"' > list.txt
+          test "$(wc -l < list.txt)" -eq 132
+          while read -r id name; do gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > a.zip; unzip -q a.zip -d "fetched/$name"; done < list.txt
       - run: python -I results/556c-spread-retirement/tables.py fetched out
       - uses: actions/upload-artifact@v4
         with: {name: 556c-pooled, path: out}
