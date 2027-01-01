@@ -1,5 +1,6 @@
 """Brief 133c, block 1: the tax a route cannot pay is carried as a lien (the kernel's cap callback, default off) and settled."""
 import numpy as np
+import pytest
 
 from model_v3.core import kernel as K
 from model_v3.runner import arm, booking
@@ -155,3 +156,18 @@ def test_560c_a_unit_refund_on_a_line_with_no_units_comes_off_the_pensions_part_
     h.T, h.new, h.unpaid, h.big, book.to_lien = 0.0, 0.0, 0.0, 0.0, np.array([0.4])
     h.reconcile(book)
     assert np.isclose(h.PL[0], 0.6) and np.isclose(h.PK[0], 0.59) and np.isclose(book.pen[0], 4.41) and np.isclose(h.wo[0], 0.4)
+
+
+@pytest.mark.parametrize('units_part,pension_part', [(2.0, 1.0), (3.0, 0.0), (0.0, 3.0)])
+def test_563c_pension_lien_interest_is_no_fall(units_part, pension_part):
+    """A3: a lien of 3 at 10% is 3.3 a year later; wherever it is netted, the 0.3 is neither a fall nor refunded."""
+    st = dict(pos=dict(property=np.array([10.0]), net_financial=np.array([0.0]), physical=np.array([0.0]), pension=np.array([5.0])), income=np.array([0.0]), sav=np.array([0.0]), acc=np.array([0.0]))
+    h = arm.HouseholdHook(st, dict(property=0.0, net_financial=0.0, physical=0.0, pension=0.0), 0.0)
+    book = K.Book(1, {'A': np.array([10.0])}, r_def=0.1)
+    h._start(book)
+    h.PL, h.PK = np.array([units_part + pension_part]), np.array([pension_part])
+    book.pen = book.penp = np.array([5.0 - pension_part])
+    h._scale(book, (10.0 - units_part) / 10.0)
+    h.reconcile = lambda b: None
+    fl = K.step_year(book, lambda w: 0.5 + 0.0 * w, 1.0, np.zeros(1), 0.0, hook=h, t=1)[-1][1]
+    assert np.isclose(h.PL[0], 3.3) and abs(fl.delta[0]) < 1e-12 and book.refunded[0] == 0.0

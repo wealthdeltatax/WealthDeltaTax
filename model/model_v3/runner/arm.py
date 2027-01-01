@@ -161,12 +161,15 @@ class HouseholdHook:
         self.gh.append(self.dv)
         self.q1, self.acct = self._year(self.q, inc, self.sav, self.acc, gn)
         PL0, PK0, self.PL, self.PK = self.PL, self.PK, pl.accrue(self.PL, book.r_def), pl.accrue(self.PK, book.r_def)    # the lien accrues at the kernel's deferral rate (132c); U = PL - PK is the part netted from the units
+        book.owed_p = (PK0 - self.PG) * book.r_def                                                 # 563c: this year's interest netted from the pension (none on the gross part, self.PG not yet accrued)
         self.PG = pl.accrue(self.PG, book.r_def)                                                   # 433c: the gross-arm part accrues with PK (zero under net)
+        book.owed_u = (PL0 - PK0) * book.r_def
         self.nw0, self.T, self.unpaid, self.new, self.accr, self.set_c, self.set_p = sum(self.q[k] for k in CLASSES) - PL0, 0.0, 0 * PL0, 0.0, self.PL - PL0, 0.0, 0.0
         N1, N0, self.ex = self._n(self.q1), N0 - (PL0 - PK0), 0 * PL0
         dead = booking.empty(N0, PL0, PK0)                                                                   # the class floor (127c): a line whose units are all 0 cannot carry any flow (units grow multiplicatively), so it stays at 0; a line with negative wealth keeps its units. 241c: 'all 0' is within the cap's own tolerance (1e-7, as _check): a cap leaves dust of 1e-12 to 1e-7, whose noise the year's saving reinflates (1e8 fold) or whose sign it cannot cross
         self.wo = np.where(dead, self.PL - self.PK, 0.0)                                                      # a lien on a line with no units left is written off: the ledger reports it (132c)
         N1, self.PL = N1 - (self.PL - self.PK), self.PL - self.wo
+        book.owed_u = np.where(dead, 0.0, book.owed_u)                                                # 563c: a dead line has no record to lower
         if (book.lien_refunds and book.refund_units) or book.pg_falls: book.lien_room = np.maximum(self.PL, 0.0) + 0.0 * book.lien_room  # 507c: what a unit refund may pay off this year, after the dead lines' write-off (508c: set before it, a later refund paid a lien that was gone)
         back = self._restart(book, dead & (N1 > 1e-12))                                              # 137c: a dead line whose year's saving is positive restarts from it (units = saving / price), so the floor does not fire
         self.capped = self.capped + np.where(back, self.wo, 0.0)                                     # 530c: its written-off lien is in the year's account (a line that stays dead has it inside `fl`)

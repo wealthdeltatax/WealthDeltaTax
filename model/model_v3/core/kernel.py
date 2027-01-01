@@ -211,6 +211,7 @@ class Book:
         self.lost_refund, self.unpaid_D, self.unpaid_B = z(), z(), z()
         self.paid, self.refunded = z(), z()
         self.ledger = None                 # household arm (120c): per line, the state's stake by class, kept by revenue.run_lines; None (the legacy arm) leaves the stake as units
+        self.owed_u, self.owed_p = z(), z()          # 563c: this year's interest on the pension lien (set by the household hook): the part netted from the units, the part netted from the pension
         self.pen, self.penp = z(), z()     # the pension: a class balance in the assessed base, never a unit (it is not sold), and its value at the last assessment
         self.vD, self.t_fig, self.looks = z(), z(), check   # 543c: the year the Route D figure was declared (0: at entry), the check (core/check.py). share of Route D already auctioned at the true price (hazard lam_D)
         self.refund_units, self.unit_share, self.unit_start = bool(refund_units), float(unit_share), unit_start
@@ -932,6 +933,10 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
     if book.verify_down == 'reset' and 'D' in book.R and not book.auction_fall:
         m = (D_excl < 0.0) & (Wn['D'] < Wp['D'])
         Wp['D'] = np.where(m, Wp['D'] + np.maximum(D_excl, Wn['D'] - Wp['D']), Wp['D'])
+    if np.any(book.owed_u) or np.any(book.owed_p):             # 563c, A3: the pension lien's interest is part of the bill: it leaves the last record, so it is no fall
+        F, was = book.family_true(), sum(Wp.values())
+        Wp = {r: v - book.owed_u * np.where(F > 0.0, _div(Wn[r], F), _div(v, was)) for r, v in Wp.items()}
+        book.penp = book.penp - book.owed_p
     fl = assess(book, rate_fn, idx if thr is None else thr, Wn, Wp)
     ops.append(('tax', fl))
     if np.any(proceeds):
