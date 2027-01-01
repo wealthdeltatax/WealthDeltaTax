@@ -1,0 +1,253 @@
+size,path,pay,form,rule,paid,refunded,net,refused,end_market,end_wealth
+1,"x2 one step up, one fall",outside,cash,area,0.28341,0.28341,0,0,1,1
+1,"x2 one step up, one fall",outside,cash,end-point,0.3445,0.21302,0.13148,0,1,1
+1,"x2 one step up, one fall",outside,cash,peak,0.3445,0.3445,0,0,1,1
+1,"x2 one step up, one fall",outside,floor,area,0.28341,0.21678,0.066622,0.066622,1,1.0751
+1,"x2 one step up, one fall",outside,floor,end-point,0.3445,0.21302,0.13148,0,1,1.1065
+1,"x2 one step up, one fall",outside,floor,peak,0.3445,0.25327,0.091226,0.091226,1,1.081
+1,"x2 one step up, one fall",asset,cash,area,0.28341,0.21872,0.064687,0,1,1.077
+1,"x2 one step up, one fall",asset,cash,end-point,0.3445,0.15216,0.19234,0,1,0.97991
+1,"x2 one step up, one fall",asset,cash,peak,0.3445,0.2527,0.091796,0,1,1.0805
+1,"x2 one step up, one fall",asset,floor,area,0.28341,0.21872,0.064687,0,1,1.077
+1,"x2 one step up, one fall",asset,floor,end-point,0.3445,0.15216,0.19234,0,1,0.97991
+1,"x2 one step up, one fall",asset,floor,peak,0.3445,0.2527,0.091796,0,1,1.0805
+1,"x2 climb in 5 steps, one fall",outside,cash,area,0.28341,0.28341,0,0,1,1
+1,"x2 climb in 5 steps, one fall",outside,cash,end-point,0.29637,0.21302,0.083349,0,1,1
+1,"x2 climb in 5 steps, one fall",outside,cash,peak,0.29637,0.29637,0,0.048131,1,1
+1,"x2 climb in 5 steps, one fall",outside,floor,area,0.28341,0.21678,0.066622,0.066622,1,1.0751
+1,"x2 climb in 5 steps, one fall",outside,floor,end-point,0.29637,0.21302,0.083349,0,1,1.1065
+1,"x2 climb in 5 steps, one fall",outside,floor,peak,0.29637,0.21989,0.076477,0.12461,1,1.0476
+1,"x2 climb in 5 steps, one fall",asset,cash,area,0.24888,0.21113,0.037751,0,1,1.0519
+1,"x2 climb in 5 steps, one fall",asset,cash,end-point,0.25892,0.1542,0.10472,0,1,0.98811
+1,"x2 climb in 5 steps, one fall",asset,cash,peak,0.25892,0.25583,0.0030867,0,1,1.0897
+1,"x2 climb in 5 steps, one fall",asset,floor,area,0.24888,0.21113,0.037751,0,1,1.0519
+1,"x2 climb in 5 steps, one fall",asset,floor,end-point,0.25892,0.1542,0.10472,0,1,0.98811
+1,"x2 climb in 5 steps, one fall",asset,floor,peak,0.25892,0.23777,0.021145,0.018059,1,1.0717
+1,"x2 one jump, fall in 5 steps",outside,cash,area,0.28341,0.28341,0,0,1,1
+1,"x2 one jump, fall in 5 steps",outside,cash,end-point,0.3445,0.27007,0.074427,0,1,1
+1,"x2 one jump, fall in 5 steps",outside,cash,peak,0.3445,0.29637,0.048131,0,1,1
+1,"x2 one jump, fall in 5 steps",outside,floor,area,0.28341,0.19721,0.0862,0.0894,1,1.0873
+1,"x2 one jump, fall in 5 steps",outside,floor,end-point,0.3445,0.17313,0.17137,0.099413,1,1.0742
+1,"x2 one jump, fall in 5 steps",outside,floor,peak,0.3445,0.19023,0.15427,0.10862,1,1.0827
+1,"x2 one jump, fall in 5 steps",asset,cash,area,0.28341,0.24523,0.038175,0,1,1.0393
+1,"x2 one jump, fall in 5 steps",asset,cash,end-point,0.3445,0.21738,0.12711,0,1,0.98753
+1,"x2 one jump, fall in 5 steps",asset,cash,peak,0.3445,0.24213,0.10237,0,1,1.0069
+1,"x2 one jump, fall in 5 steps",asset,floor,area,0.28341,0.23823,0.045177,0,1,1.065
+1,"x2 one jump, fall in 5 steps",asset,floor,end-point,0.3445,0.2122,0.1323,0,1,1.0116
+1,"x2 one jump, fall in 5 steps",asset,floor,peak,0.3445,0.23453,0.10997,0,1,1.0314
+1,"x10 one step up, one fall",outside,cash,area,4.788,4.788,0,0,1,1
+1,"x10 one step up, one fall",outside,cash,end-point,6.1248,1.9172,4.2076,0,1,1
+1,"x10 one step up, one fall",outside,cash,peak,6.1248,6.1248,0,0,1,1
+1,"x10 one step up, one fall",outside,floor,area,4.788,2.6779,2.1101,2.1101,1,1.2839
+1,"x10 one step up, one fall",outside,floor,end-point,6.1248,1.9172,4.2076,0,1,1.9586
+1,"x10 one step up, one fall",outside,floor,peak,6.1248,2.3301,3.7947,3.7947,1,1
+1,"x10 one step up, one fall",asset,cash,area,4.788,1.8652,2.9228,0,1,2.3864
+1,"x10 one step up, one fall",asset,cash,end-point,6.1248,0.33672,5.788,0,1,0.72425
+1,"x10 one step up, one fall",asset,cash,peak,6.1248,1.7132,4.4116,0,1,2.1007
+1,"x10 one step up, one fall",asset,floor,area,4.788,1.8652,2.9228,0,1,2.3864
+1,"x10 one step up, one fall",asset,floor,end-point,6.1248,0.33672,5.788,0,1,0.72425
+1,"x10 one step up, one fall",asset,floor,peak,6.1248,1.7132,4.4116,0,1,2.1007
+1,"x10 climb in 5 steps, one fall",outside,cash,area,4.788,4.788,8.8818e-16,0,1,1
+1,"x10 climb in 5 steps, one fall",outside,cash,end-point,5.1701,1.9172,3.2529,0,1,1
+1,"x10 climb in 5 steps, one fall",outside,cash,peak,5.1701,5.1701,0,0.95471,1,1
+1,"x10 climb in 5 steps, one fall",outside,floor,area,4.788,2.6779,2.1101,2.1101,1,1.2839
+1,"x10 climb in 5 steps, one fall",outside,floor,end-point,5.1701,1.9172,3.2529,0,1,1.9586
+1,"x10 climb in 5 steps, one fall",outside,floor,peak,5.1701,2.1142,3.0558,4.0105,1,1
+1,"x10 climb in 5 steps, one fall",asset,cash,area,2.759,1.532,1.227,0,1,1.9904
+1,"x10 climb in 5 steps, one fall",asset,cash,end-point,2.7983,0.38405,2.4142,0,1,0.79951
+1,"x10 climb in 5 steps, one fall",asset,cash,peak,2.7983,1.8946,0.90368,0,1,2.31
+1,"x10 climb in 5 steps, one fall",asset,floor,area,2.759,1.532,1.227,0,1,1.9904
+1,"x10 climb in 5 steps, one fall",asset,floor,end-point,2.7983,0.38405,2.4142,0,1,0.79951
+1,"x10 climb in 5 steps, one fall",asset,floor,peak,2.7983,1.8038,0.99443,0.090748,1,2.2193
+1,"x10 one jump, fall in 5 steps",outside,cash,area,4.788,4.788,0,2.2204e-16,1,1
+1,"x10 one jump, fall in 5 steps",outside,cash,end-point,6.1248,4.3285,1.7962,0,1,1
+1,"x10 one jump, fall in 5 steps",outside,cash,peak,6.1248,5.1701,0.95471,0,1,1
+1,"x10 one jump, fall in 5 steps",outside,floor,area,4.788,1.9458,2.8422,2.9235,1,1.7663
+1,"x10 one jump, fall in 5 steps",outside,floor,end-point,6.1248,1.2375,4.8873,3.1922,1,1.6187
+1,"x10 one jump, fall in 5 steps",outside,floor,peak,6.1248,1.6937,4.4311,3.5315,1,1.8135
+1,"x10 one jump, fall in 5 steps",asset,cash,area,4.788,2.8139,1.9741,0,1,1.604
+1,"x10 one jump, fall in 5 steps",asset,cash,end-point,6.1248,1.3921,4.7326,0,1,0.81588
+1,"x10 one jump, fall in 5 steps",asset,cash,peak,6.1248,1.9529,4.1718,0,1,1.1646
+1,"x10 one jump, fall in 5 steps",asset,floor,area,4.788,2.5558,2.2322,0,1,2.2738
+1,"x10 one jump, fall in 5 steps",asset,floor,end-point,6.1248,1.3753,4.7495,0,1,1.3004
+1,"x10 one jump, fall in 5 steps",asset,floor,peak,6.1248,1.7352,4.3896,0,1,1.5785
+1,x2 then to half the threshold,outside,cash,area,0.28341,0.28341,0,0.11303,0.075,0.075
+1,x2 then to half the threshold,outside,cash,end-point,0.3445,0,0.3445,0,0.075,0.075
+1,x2 then to half the threshold,outside,cash,peak,0.3445,0.3445,0,0.31866,0.075,0.075
+1,x2 then to half the threshold,outside,floor,area,0.28341,0.28341,0,0.11303,0.075,0.16019
+1,x2 then to half the threshold,outside,floor,end-point,0.3445,0,0.3445,0,0.075,0.075
+1,x2 then to half the threshold,outside,floor,peak,0.3445,0.3445,0,0.31866,0.075,0.087919
+1,x2 then to half the threshold,asset,cash,area,0.28341,0.28341,0,0.019827,0.075,0.34778
+1,x2 then to half the threshold,asset,cash,end-point,0.3445,0,0.3445,0,0.075,0.062081
+1,x2 then to half the threshold,asset,cash,peak,0.3445,0.3445,0,0.14195,0.075,0.40658
+1,x2 then to half the threshold,asset,floor,area,0.28341,0.28341,0,0.019827,0.075,0.34778
+1,x2 then to half the threshold,asset,floor,end-point,0.3445,0,0.3445,0,0.075,0.062081
+1,x2 then to half the threshold,asset,floor,peak,0.3445,0.3445,0,0.14195,0.075,0.40658
+10,"x2 one step up, one fall",outside,cash,area,7.3655,7.3655,0,0,10,10
+10,"x2 one step up, one fall",outside,cash,end-point,7.7503,6.8053,0.94498,0,10,10
+10,"x2 one step up, one fall",outside,cash,peak,7.7503,7.7503,0,0,10,10
+10,"x2 one step up, one fall",outside,floor,area,7.3655,2.0216,5.344,5.344,10,10
+10,"x2 one step up, one fall",outside,floor,end-point,7.7503,1.8475,5.9028,4.9578,10,10
+10,"x2 one step up, one fall",outside,floor,peak,7.7503,1.8475,5.9028,5.9028,10,10
+10,"x2 one step up, one fall",asset,cash,area,7.3655,4.2109,3.1546,0,10,10.528
+10,"x2 one step up, one fall",asset,cash,end-point,7.7503,3.611,4.1392,0,10,9.7359
+10,"x2 one step up, one fall",asset,cash,peak,7.7503,4.3636,3.3867,0,10,10.488
+10,"x2 one step up, one fall",asset,floor,area,7.3655,4.2109,3.1546,0,10,10.528
+10,"x2 one step up, one fall",asset,floor,end-point,7.7503,3.611,4.1392,0,10,9.7359
+10,"x2 one step up, one fall",asset,floor,peak,7.7503,4.3636,3.3867,0,10,10.488
+10,"x2 climb in 5 steps, one fall",outside,cash,area,7.3655,7.3655,0,0,10,10
+10,"x2 climb in 5 steps, one fall",outside,cash,end-point,7.4563,6.8053,0.65102,0,10,10
+10,"x2 climb in 5 steps, one fall",outside,cash,peak,7.4563,7.4563,0,0.29396,10,10
+10,"x2 climb in 5 steps, one fall",outside,floor,area,7.3655,2.0216,5.344,5.344,10,10
+10,"x2 climb in 5 steps, one fall",outside,floor,end-point,7.4563,1.7921,5.6642,5.0132,10,10
+10,"x2 climb in 5 steps, one fall",outside,floor,peak,7.4563,1.7921,5.6642,5.9582,10,10
+10,"x2 climb in 5 steps, one fall",asset,cash,area,5.7519,4.1093,1.6425,0,10,10.305
+10,"x2 climb in 5 steps, one fall",asset,cash,end-point,5.8128,3.632,2.1808,0,10,9.7832
+10,"x2 climb in 5 steps, one fall",asset,cash,peak,5.8128,4.3863,1.4265,0,10,10.538
+10,"x2 climb in 5 steps, one fall",asset,floor,area,5.7519,4.1093,1.6425,0,10,10.305
+10,"x2 climb in 5 steps, one fall",asset,floor,end-point,5.8128,3.632,2.1808,0,10,9.7832
+10,"x2 climb in 5 steps, one fall",asset,floor,peak,5.8128,4.3863,1.4265,0,10,10.538
+10,"x2 one jump, fall in 5 steps",outside,cash,area,7.3655,7.3655,0,0,10,10
+10,"x2 one jump, fall in 5 steps",outside,cash,end-point,7.7503,7.2673,0.48295,0,10,10
+10,"x2 one jump, fall in 5 steps",outside,cash,peak,7.7503,7.4563,0.29396,0,10,10
+10,"x2 one jump, fall in 5 steps",outside,floor,area,7.3655,1.8819,5.4837,5.4837,10,10.696
+10,"x2 one jump, fall in 5 steps",outside,floor,end-point,7.7503,1.5679,6.1824,5.6995,10,10.681
+10,"x2 one jump, fall in 5 steps",outside,floor,peak,7.7503,1.6255,6.1248,5.8308,10,10.709
+10,"x2 one jump, fall in 5 steps",asset,cash,area,7.3655,5.2515,2.114,0,10,10.328
+10,"x2 one jump, fall in 5 steps",asset,cash,end-point,7.7503,4.9441,2.8062,0,10,9.8939
+10,"x2 one jump, fall in 5 steps",asset,cash,peak,7.7503,5.1441,2.6062,0,10,10.057
+10,"x2 one jump, fall in 5 steps",asset,floor,area,7.3655,4.817,2.5485,0,10,10.542
+10,"x2 one jump, fall in 5 steps",asset,floor,end-point,7.7503,4.5553,3.1949,0,10,10.118
+10,"x2 one jump, fall in 5 steps",asset,floor,peak,7.7503,4.7064,3.0439,0,10,10.253
+10,"x10 one step up, one fall",outside,cash,area,75.036,75.036,0,0,10,10
+10,"x10 one step up, one fall",outside,cash,end-point,78.469,61.248,17.222,0,10,10
+10,"x10 one step up, one fall",outside,cash,peak,78.469,78.469,0,0,10,10
+10,"x10 one step up, one fall",outside,floor,area,75.036,13.013,62.023,62.023,10,10
+10,"x10 one step up, one fall",outside,floor,end-point,78.469,10.331,68.139,50.917,10,10
+10,"x10 one step up, one fall",outside,floor,peak,78.469,10.331,68.139,68.139,10,10
+10,"x10 one step up, one fall",asset,cash,area,75.036,15.592,59.444,0,10,18.089
+10,"x10 one step up, one fall",asset,cash,end-point,78.469,6.9819,71.487,0,10,9.135
+10,"x10 one step up, one fall",asset,cash,peak,78.469,15.168,63.301,0,10,17.321
+10,"x10 one step up, one fall",asset,floor,area,75.036,15.592,59.444,0,10,18.089
+10,"x10 one step up, one fall",asset,floor,end-point,78.469,6.9819,71.487,0,10,9.135
+10,"x10 one step up, one fall",asset,floor,peak,78.469,15.168,63.301,0,10,17.321
+10,"x10 climb in 5 steps, one fall",outside,cash,area,75.036,75.036,0,0,10,10
+10,"x10 climb in 5 steps, one fall",outside,cash,end-point,76.369,61.248,15.122,0,10,10
+10,"x10 climb in 5 steps, one fall",outside,cash,peak,76.369,76.369,0,2.1002,10,10
+10,"x10 climb in 5 steps, one fall",outside,floor,area,75.036,13.013,62.023,62.023,10,10
+10,"x10 climb in 5 steps, one fall",outside,floor,end-point,76.369,10.111,66.258,51.137,10,10
+10,"x10 climb in 5 steps, one fall",outside,floor,peak,76.369,10.111,66.258,68.358,10,10
+10,"x10 climb in 5 steps, one fall",asset,cash,area,32.889,11.827,21.062,0,10,13.821
+10,"x10 climb in 5 steps, one fall",asset,cash,end-point,32.714,5.464,27.25,0,10,7.3143
+10,"x10 climb in 5 steps, one fall",asset,cash,peak,32.714,12.763,19.951,0,10,14.613
+10,"x10 climb in 5 steps, one fall",asset,floor,area,32.889,11.827,21.062,0,10,13.821
+10,"x10 climb in 5 steps, one fall",asset,floor,end-point,32.714,5.464,27.25,0,10,7.3143
+10,"x10 climb in 5 steps, one fall",asset,floor,peak,32.714,12.493,20.221,0.2702,10,14.343
+10,"x10 one jump, fall in 5 steps",outside,cash,area,75.036,75.036,0,0,10,10
+10,"x10 one jump, fall in 5 steps",outside,cash,end-point,78.469,72.925,5.5446,0,10,10
+10,"x10 one jump, fall in 5 steps",outside,cash,peak,78.469,76.369,2.1002,0,10,10
+10,"x10 one jump, fall in 5 steps",outside,floor,area,75.036,13.013,62.023,62.023,10,16.16
+10,"x10 one jump, fall in 5 steps",outside,floor,end-point,78.469,10.331,68.139,62.594,10,14.206
+10,"x10 one jump, fall in 5 steps",outside,floor,peak,78.469,10.331,68.139,66.038,10,13.067
+10,"x10 one jump, fall in 5 steps",asset,cash,area,75.036,27.825,47.211,0,10,15.783
+10,"x10 one jump, fall in 5 steps",asset,cash,end-point,78.469,21.088,57.381,0,10,11.507
+10,"x10 one jump, fall in 5 steps",asset,cash,peak,78.469,24.495,53.974,0,10,14.1
+10,"x10 one jump, fall in 5 steps",asset,floor,area,75.036,22.181,52.855,0,10,18.33
+10,"x10 one jump, fall in 5 steps",asset,floor,end-point,78.469,17.871,60.599,0,10,14.819
+10,"x10 one jump, fall in 5 steps",asset,floor,peak,78.469,19.141,59.328,0,10,15.84
+10,x2 then to half the threshold,outside,cash,area,7.3655,7.3655,0,4.901,0.075,0.075
+10,x2 then to half the threshold,outside,cash,end-point,7.7503,0,7.7503,0,0.075,0.075
+10,x2 then to half the threshold,outside,cash,peak,7.7503,7.7503,0,7.6921,0.075,0.075
+10,x2 then to half the threshold,outside,floor,area,7.3655,7.3655,0,4.901,0.075,1.3073
+10,x2 then to half the threshold,outside,floor,end-point,7.7503,0,7.7503,0,0.075,0.075
+10,x2 then to half the threshold,outside,floor,peak,7.7503,7.7503,0,7.6921,0.075,0.10406
+10,x2 then to half the threshold,asset,cash,area,7.3655,6.7448,0.62078,0,0.075,6.7921
+10,x2 then to half the threshold,asset,cash,end-point,7.7503,0,7.7503,0,0.075,0.045936
+10,x2 then to half the threshold,asset,cash,peak,7.7503,7.7503,0,0.94416,0.075,7.7962
+10,x2 then to half the threshold,asset,floor,area,7.3655,6.7448,0.62078,0,0.075,6.7921
+10,x2 then to half the threshold,asset,floor,end-point,7.7503,0,7.7503,0,0.075,0.045936
+10,x2 then to half the threshold,asset,floor,peak,7.7503,7.7503,0,0.94416,0.075,7.7962
+100,"x2 one step up, one fall",outside,cash,area,88.034,88.034,0,0,100,100
+100,"x2 one step up, one fall",outside,cash,end-point,88.572,87.188,1.3836,0,100,100
+100,"x2 one step up, one fall",outside,cash,peak,88.572,88.572,0,0,100,100
+100,"x2 one step up, one fall",outside,floor,area,88.034,10.593,77.44,77.44,100,100
+100,"x2 one step up, one fall",outside,floor,end-point,88.572,10.198,78.374,76.991,100,100
+100,"x2 one step up, one fall",outside,floor,peak,88.572,10.198,78.374,78.374,100,100
+100,"x2 one step up, one fall",asset,cash,area,88.034,48.453,39.581,0,100,104.44
+100,"x2 one step up, one fall",asset,cash,end-point,88.572,47.399,41.173,0,100,103.11
+100,"x2 one step up, one fall",asset,cash,peak,88.572,48.732,39.84,0,100,104.45
+100,"x2 one step up, one fall",asset,floor,area,88.034,48.453,39.581,0,100,104.44
+100,"x2 one step up, one fall",asset,floor,end-point,88.572,47.399,41.173,0,100,103.11
+100,"x2 one step up, one fall",asset,floor,peak,88.572,48.732,39.84,0,100,104.45
+100,"x2 climb in 5 steps, one fall",outside,cash,area,88.034,88.034,0,0,100,100
+100,"x2 climb in 5 steps, one fall",outside,cash,end-point,88.165,87.188,0.97731,0,100,100
+100,"x2 climb in 5 steps, one fall",outside,cash,peak,88.165,88.165,0,0.40629,100,100
+100,"x2 climb in 5 steps, one fall",outside,floor,area,88.034,10.593,77.44,77.44,100,100
+100,"x2 climb in 5 steps, one fall",outside,floor,end-point,88.165,10.154,78.012,77.035,100,100
+100,"x2 climb in 5 steps, one fall",outside,floor,peak,88.165,10.154,78.012,78.418,100,100
+100,"x2 climb in 5 steps, one fall",asset,cash,area,67.682,47.432,20.25,0,100,102.28
+100,"x2 climb in 5 steps, one fall",asset,cash,end-point,67.773,46.56,21.213,0,100,101.34
+100,"x2 climb in 5 steps, one fall",asset,cash,peak,67.773,47.891,19.882,0,100,102.67
+100,"x2 climb in 5 steps, one fall",asset,floor,area,67.682,47.432,20.25,0,100,102.28
+100,"x2 climb in 5 steps, one fall",asset,floor,end-point,67.773,46.56,21.213,0,100,101.34
+100,"x2 climb in 5 steps, one fall",asset,floor,peak,67.773,47.891,19.882,0,100,102.67
+100,"x2 one jump, fall in 5 steps",outside,cash,area,88.034,88.034,0,0,100,100
+100,"x2 one jump, fall in 5 steps",outside,cash,end-point,88.572,87.889,0.68301,0,100,100
+100,"x2 one jump, fall in 5 steps",outside,cash,peak,88.572,88.165,0.40629,0,100,100
+100,"x2 one jump, fall in 5 steps",outside,floor,area,88.034,10.593,77.44,77.44,100,101.85
+100,"x2 one jump, fall in 5 steps",outside,floor,end-point,88.572,10.198,78.374,77.691,100,101.48
+100,"x2 one jump, fall in 5 steps",outside,floor,peak,88.572,10.198,78.374,77.968,100,101.43
+100,"x2 one jump, fall in 5 steps",asset,cash,area,88.034,61.026,27.008,0,100,103.02
+100,"x2 one jump, fall in 5 steps",asset,cash,end-point,88.572,60.552,28.02,0,100,102.38
+100,"x2 one jump, fall in 5 steps",asset,cash,peak,88.572,60.877,27.695,0,100,102.64
+100,"x2 one jump, fall in 5 steps",asset,floor,area,88.034,54.598,33.435,0,100,103.99
+100,"x2 one jump, fall in 5 steps",asset,floor,end-point,88.572,54.208,34.364,0,100,103.37
+100,"x2 one jump, fall in 5 steps",asset,floor,peak,88.572,54.437,34.135,0,100,103.58
+100,"x10 one step up, one fall",outside,cash,area,803.4,803.4,0,0,100,100
+100,"x10 one step up, one fall",outside,cash,end-point,807.4,784.69,22.703,0,100,100
+100,"x10 one step up, one fall",outside,cash,peak,807.4,807.4,0,0,100,100
+100,"x10 one step up, one fall",outside,floor,area,803.4,86.647,716.75,716.75,100,100
+100,"x10 one step up, one fall",outside,floor,end-point,807.4,83.313,724.08,701.38,100,100
+100,"x10 one step up, one fall",outside,floor,peak,807.4,83.313,724.08,724.08,100,100
+100,"x10 one step up, one fall",asset,cash,area,803.4,152.96,650.44,0,100,172.62
+100,"x10 one step up, one fall",asset,cash,end-point,807.4,133.63,673.76,0,100,152.89
+100,"x10 one step up, one fall",asset,cash,peak,807.4,153.44,653.96,0,100,172.7
+100,"x10 one step up, one fall",asset,floor,area,803.4,152.96,650.44,0,100,172.62
+100,"x10 one step up, one fall",asset,floor,end-point,807.4,133.63,673.76,0,100,152.89
+100,"x10 one step up, one fall",asset,floor,peak,807.4,153.44,653.96,0,100,172.7
+100,"x10 climb in 5 steps, one fall",outside,cash,area,803.4,803.4,0,0,100,100
+100,"x10 climb in 5 steps, one fall",outside,cash,end-point,805.06,784.69,20.366,0,100,100
+100,"x10 climb in 5 steps, one fall",outside,cash,peak,805.06,805.06,0,2.3363,100,100
+100,"x10 climb in 5 steps, one fall",outside,floor,area,803.4,86.647,716.75,716.75,100,100
+100,"x10 climb in 5 steps, one fall",outside,floor,end-point,805.06,83.079,721.98,701.62,100,100
+100,"x10 climb in 5 steps, one fall",outside,floor,peak,805.06,83.079,721.98,724.32,100,100
+100,"x10 climb in 5 steps, one fall",asset,cash,area,333.5,110.75,222.75,0,100,125.18
+100,"x10 climb in 5 steps, one fall",asset,cash,end-point,333.24,94.103,239.14,0,100,108.35
+100,"x10 climb in 5 steps, one fall",asset,cash,peak,333.24,112.85,220.39,0,100,127.1
+100,"x10 climb in 5 steps, one fall",asset,floor,area,333.5,110.75,222.75,0,100,125.18
+100,"x10 climb in 5 steps, one fall",asset,floor,end-point,333.24,94.103,239.14,0,100,108.35
+100,"x10 climb in 5 steps, one fall",asset,floor,peak,333.24,112.55,220.69,0.29947,100,126.8
+100,"x10 one jump, fall in 5 steps",outside,cash,area,803.4,803.4,0,0,100,100
+100,"x10 one jump, fall in 5 steps",outside,cash,end-point,807.4,800.52,6.8768,0,100,100
+100,"x10 one jump, fall in 5 steps",outside,cash,peak,807.4,805.06,2.3363,0,100,100
+100,"x10 one jump, fall in 5 steps",outside,floor,area,803.4,86.647,716.75,716.75,100,107.11
+100,"x10 one jump, fall in 5 steps",outside,floor,end-point,807.4,83.313,724.08,717.21,100,104.84
+100,"x10 one jump, fall in 5 steps",outside,floor,peak,807.4,83.313,724.08,721.75,100,103.24
+100,"x10 one jump, fall in 5 steps",asset,cash,area,803.4,274.71,528.69,0,100,158.84
+100,"x10 one jump, fall in 5 steps",asset,cash,end-point,807.4,265.57,541.82,0,100,152.76
+100,"x10 one jump, fall in 5 steps",asset,cash,peak,807.4,271.01,536.39,0,100,157.06
+100,"x10 one jump, fall in 5 steps",asset,floor,area,803.4,207.04,596.36,0,100,168.92
+100,"x10 one jump, fall in 5 steps",asset,floor,end-point,807.4,201.81,605.59,0,100,164.66
+100,"x10 one jump, fall in 5 steps",asset,floor,peak,807.4,203.46,603.93,0,100,165.99
+100,x2 then to half the threshold,outside,cash,area,88.034,88.034,0,79.937,0.075,0.075
+100,x2 then to half the threshold,outside,cash,end-point,88.572,0,88.572,0,0.075,0.075
+100,x2 then to half the threshold,outside,cash,peak,88.572,88.572,0,88.505,0.075,0.075
+100,x2 then to half the threshold,outside,floor,area,88.034,88.034,0,79.937,0.075,4.1234
+100,x2 then to half the threshold,outside,floor,end-point,88.572,0,88.572,0,0.075,0.075
+100,x2 then to half the threshold,outside,floor,peak,88.572,88.572,0,88.505,0.075,0.10821
+100,x2 then to half the threshold,asset,cash,area,88.034,88.034,0,2.3543,0.075,88.076
+100,x2 then to half the threshold,asset,cash,end-point,88.572,0,88.572,0,0.075,0.041786
+100,x2 then to half the threshold,asset,cash,peak,88.572,88.572,0,8.8562,0.075,88.614
+100,x2 then to half the threshold,asset,floor,area,88.034,88.034,0,2.3543,0.075,88.076
+100,x2 then to half the threshold,asset,floor,end-point,88.572,0,88.572,0,0.075,0.041786
+100,x2 then to half the threshold,asset,floor,peak,88.572,88.572,0,8.8562,0.075,88.614

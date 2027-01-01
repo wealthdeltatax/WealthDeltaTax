@@ -1,0 +1,298 @@
+variant,type,rule,strategy,h474_honest,h474_mean,h474_share,h175_share,h0_share,h474_p5,h474_p95,unpaid_share,end_wealth,h474_paths
+central,property,area,honest k=1,6.73,0,0,0,0,-0,0,0,14.07,0
+central,property,area,honest k=5,6.76,0,0,0,0,-0,0,0,14.68,0
+central,property,area,honest k=0,6.783,0,0,0,0,-0,0,0,15.07,0
+central,property,area,"noisy yearly, random",6.73,-0.2687,-0.03992,-0.01879,-0.007306,-0.858,0.2451,0,13.06,0.139
+central,property,area,"noisy yearly, one lean for life",6.73,-0.03415,-0.005074,-0.0005629,0.001691,-0.2829,0.1238,0,13.93,0.295
+central,property,area,"true at entry, 0.5 yearly",6.73,-0.054,-0.008024,-0.1733,-0.2907,-1.564,1.26,0,14.55,0.458
+central,property,area,high and hold 1.5,6.783,-0.0186,-0.002743,-0.001623,-0.001185,-0.02,-0.02,0,15.08,0.007
+central,property,area,high and hold 2,6.783,-0.02,-0.002949,-0.001706,-0.001199,-0.02,-0.02,0,15.07,0
+central,property,area,562c best: 1.1 then 0.9 every 5,6.76,0.1948,0.02882,-0.02173,-0.05109,-0.3015,0.8894,0,15.62,0.713
+central,property,end-point,honest k=1,6.852,0,0,0,0,-0,0,0,13.56,0
+central,property,end-point,honest k=5,6.89,0,0,0,0,-0,0,0,14.13,0
+central,property,end-point,honest k=0,6.964,0,0,0,0,-0,0,0,14.3,0
+central,property,end-point,"noisy yearly, random",6.852,-0.3134,-0.04573,-0.02174,-0.008511,-0.9923,0.2482,0,12.36,0.132
+central,property,end-point,"noisy yearly, one lean for life",6.852,-0.02554,-0.003728,0.0007265,0.002906,-0.2712,0.1467,0,13.44,0.368
+central,property,end-point,"true at entry, 0.5 yearly",6.852,-0.07482,-0.01092,-0.176,-0.2937,-1.672,1.322,0,13.95,0.449
+central,property,end-point,high and hold 1.5,6.964,-0.01852,-0.002659,-0.001588,-0.00117,-0.02,-0.02,0,14.31,0.007
+central,property,end-point,high and hold 2,6.964,-0.02,-0.002872,-0.001669,-0.001176,-0.02,-0.02,0,14.3,0
+central,property,end-point,562c best: 1.1 then 0.9 every 5,6.89,0.2045,0.02968,-0.02144,-0.05121,-0.3206,0.9454,0,15.11,0.708
+central,property,peak,honest k=1,6.846,0,0,0,0,-0,0,0,13.58,0
+central,property,peak,honest k=5,6.885,0,0,0,0,-0,0,0,14.15,0
+central,property,peak,honest k=0,6.963,0,0,0,0,-0,0,0,14.31,0
+central,property,peak,"noisy yearly, random",6.846,-0.2578,-0.03765,-0.01511,-0.002886,-0.8825,0.277,0,12.61,0.16
+central,property,peak,"noisy yearly, one lean for life",6.846,-0.02405,-0.003513,0.001012,0.003242,-0.2695,0.1486,0,13.48,0.379
+central,property,peak,"true at entry, 0.5 yearly",6.846,-0.07292,-0.01065,-0.1759,-0.2937,-1.663,1.33,0,13.98,0.452
+central,property,peak,high and hold 1.5,6.963,-0.01851,-0.002658,-0.001587,-0.001169,-0.02,-0.02,0,14.32,0.007
+central,property,peak,high and hold 2,6.963,-0.02,-0.002872,-0.001669,-0.001177,-0.02,-0.02,0,14.31,0
+central,property,peak,562c best: 1.1 then 0.9 every 5,6.885,0.2024,0.0294,-0.0217,-0.05143,-0.3207,0.9299,0,15.12,0.706
+central,private company,area,honest k=1,6.73,0,0,0,0,-0,0,0,14.07,0
+central,private company,area,honest k=5,6.755,0,0,0,0,-0,0,0,14.73,0
+central,private company,area,honest k=0,6.7,0,0,0,0,-0,0,0,15.45,0
+central,private company,area,"noisy yearly, random",6.73,-1.596,-0.2372,-0.1155,-0.04822,-4.015,0.3765,0.0245,7.44,0.073
+central,private company,area,"noisy yearly, one lean for life",6.73,-0.1509,-0.02242,-0.01351,-0.01025,-0.9519,0.244,0,13.41,0.185
+central,private company,area,"true at entry, 0.5 yearly",6.73,0.1113,0.01653,-0.2079,-0.3704,-1.46,1.377,0,15.33,0.623
+central,private company,area,high and hold 1.5,6.7,0.5368,0.08011,0.0353,0.0109,-0.4603,2.211,0,17.85,0.853
+central,private company,area,high and hold 2,6.7,0.3012,0.04495,0.02374,0.01177,-0.02,2.478,0,16.82,0.499
+central,private company,end-point,honest k=1,6.852,0,0,0,0,-0,0,0,13.56,0
+central,private company,end-point,honest k=5,6.887,0,0,0,0,-0,0,0,14.16,0
+central,private company,end-point,honest k=0,6.928,0,0,0,0,-0,0,0,14.5,0
+central,private company,end-point,"noisy yearly, random",6.852,-1.916,-0.2796,-0.1366,-0.05653,-4.69,0.3868,0.03825,5.578,0.073
+central,private company,end-point,"noisy yearly, one lean for life",6.852,-0.1339,-0.01955,-0.01044,-0.007258,-0.9632,0.3056,0,12.96,0.251
+central,private company,end-point,"true at entry, 0.5 yearly",6.852,0.08941,0.01305,-0.213,-0.3769,-1.515,1.401,0,14.73,0.6
+central,private company,end-point,high and hold 1.5,6.928,0.58,0.08372,0.03724,0.01166,-0.5058,2.352,0,17.08,0.854
+central,private company,end-point,high and hold 2,6.928,0.3232,0.04665,0.02479,0.01233,-0.02,2.631,0,15.96,0.5
+central,private company,peak,honest k=1,6.846,0,0,0,0,-0,0,0,13.58,0
+central,private company,peak,honest k=5,6.882,0,0,0,0,-0,0,0,14.19,0
+central,private company,peak,honest k=0,6.927,0,0,0,0,-0,0,0,14.5,0
+central,private company,peak,"noisy yearly, random",6.846,-1.586,-0.2317,-0.1026,-0.03158,-4.158,0.4876,0.03425,6.97,0.085
+central,private company,peak,"noisy yearly, one lean for life",6.846,-0.1248,-0.01823,-0.00841,-0.004701,-0.9289,0.3073,0,13.02,0.261
+central,private company,peak,"true at entry, 0.5 yearly",6.846,0.0902,0.01318,-0.2131,-0.3773,-1.507,1.403,0,14.76,0.598
+central,private company,peak,high and hold 1.5,6.927,0.58,0.08374,0.03726,0.01167,-0.5058,2.352,0,17.08,0.854
+central,private company,peak,high and hold 2,6.927,0.3232,0.04666,0.0248,0.01234,-0.02,2.631,0,15.96,0.5
+central,chattels and art,area,honest k=1,6.73,0,0,0,0,-0,0,0,14.07,0
+central,chattels and art,area,honest k=5,6.755,0,0,0,0,-0,0,0,14.74,0
+central,chattels and art,area,honest k=0,6.682,0,0,0,0,-0,0,0,15.6,0
+central,chattels and art,area,"noisy yearly, random",6.73,-2.163,-0.3214,-0.1358,-0.03377,-5.439,0.5746,0.1393,5.011,0.088
+central,chattels and art,area,"noisy yearly, one lean for life",6.73,-0.2153,-0.03199,-0.02291,-0.02071,-1.328,0.3098,0,13.12,0.18
+central,chattels and art,area,"true at entry, 0.5 yearly",6.73,0.168,0.02496,-0.2204,-0.3989,-1.405,1.418,0,15.62,0.677
+central,chattels and art,area,high and hold 1.5,6.682,0.6739,0.1009,0.04575,0.01576,-0.7044,2.468,0,18.59,0.866
+central,chattels and art,area,high and hold 2,6.682,0.7397,0.1107,0.06509,0.03927,-0.2024,3.38,0,18.85,0.803
+central,chattels and art,end-point,honest k=1,6.852,0,0,0,0,-0,0,0,13.56,0
+central,chattels and art,end-point,honest k=5,6.888,0,0,0,0,-0,0,0,14.17,0
+central,chattels and art,end-point,honest k=0,6.931,0,0,0,0,-0,0,0,14.56,0
+central,chattels and art,end-point,"noisy yearly, random",6.852,-2.392,-0.349,-0.1367,-0.01929,-5.878,0.7016,0.191,3.522,0.095
+central,chattels and art,end-point,"noisy yearly, one lean for life",6.852,-0.2027,-0.02958,-0.02043,-0.01852,-1.371,0.3687,0,12.66,0.214
+central,chattels and art,end-point,"true at entry, 0.5 yearly",6.852,0.1458,0.02128,-0.2263,-0.4067,-1.452,1.468,0,15.01,0.65
+central,chattels and art,end-point,high and hold 1.5,6.931,0.7329,0.1057,0.0488,0.01751,-0.7833,2.623,0,17.8,0.864
+central,chattels and art,end-point,high and hold 2,6.931,0.7963,0.1149,0.06818,0.04152,-0.2137,3.631,0,18.05,0.801
+central,chattels and art,peak,honest k=1,6.846,0,0,0,0,-0,0,0,13.58,0
+central,chattels and art,peak,honest k=5,6.882,0,0,0,0,-0,0,0,14.19,0
+central,chattels and art,peak,honest k=0,6.93,0,0,0,0,-0,0,0,14.56,0
+central,chattels and art,peak,"noisy yearly, random",6.846,-2.139,-0.3125,-0.1187,-0.01268,-5.523,0.7655,0.176,4.597,0.093
+central,chattels and art,peak,"noisy yearly, one lean for life",6.846,-0.1885,-0.02753,-0.01721,-0.01443,-1.303,0.3696,0,12.74,0.226
+central,chattels and art,peak,"true at entry, 0.5 yearly",6.846,0.1462,0.02136,-0.2265,-0.4072,-1.435,1.467,0,15.04,0.646
+central,chattels and art,peak,high and hold 1.5,6.93,0.7328,0.1057,0.04881,0.0175,-0.7833,2.617,0,17.81,0.864
+central,chattels and art,peak,high and hold 2,6.93,0.7962,0.1149,0.06816,0.0415,-0.2137,3.631,0,18.05,0.801
+central,other,area,honest k=1,6.73,0,0,0,0,-0,0,0,14.07,0
+central,other,area,honest k=5,6.755,0,0,0,0,-0,0,0,14.74,0
+central,other,area,honest k=0,6.698,0,0,0,0,-0,0,0,15.53,0
+central,other,area,"noisy yearly, random",6.73,-1.909,-0.2836,-0.1294,-0.0443,-4.861,0.4617,0.069,6.101,0.077
+central,other,area,"noisy yearly, one lean for life",6.73,-0.1828,-0.02716,-0.01802,-0.01519,-1.125,0.2797,0,13.26,0.182
+central,other,area,"true at entry, 0.5 yearly",6.73,0.1426,0.02118,-0.2175,-0.3909,-1.427,1.386,0,15.53,0.656
+central,other,area,high and hold 1.5,6.698,0.6185,0.09234,0.04132,0.01352,-0.6383,2.415,0,18.26,0.851
+central,other,area,high and hold 2,6.698,0.5398,0.0806,0.0447,0.02437,-0.08584,3.162,0,17.89,0.678
+central,other,end-point,honest k=1,6.852,0,0,0,0,-0,0,0,13.56,0
+central,other,end-point,honest k=5,6.887,0,0,0,0,-0,0,0,14.17,0
+central,other,end-point,honest k=0,6.937,0,0,0,0,-0,0,0,14.52,0
+central,other,end-point,"noisy yearly, random",6.852,-2.2,-0.3211,-0.1417,-0.04194,-5.425,0.5245,0.1015,4.356,0.083
+central,other,end-point,"noisy yearly, one lean for life",6.852,-0.1677,-0.02447,-0.01519,-0.01253,-1.156,0.3316,0,12.81,0.227
+central,other,end-point,"true at entry, 0.5 yearly",6.852,0.12,0.01751,-0.2232,-0.3983,-1.476,1.453,0,14.93,0.632
+central,other,end-point,high and hold 1.5,6.937,0.6704,0.09663,0.04381,0.01471,-0.7064,2.594,0,17.49,0.849
+central,other,end-point,high and hold 2,6.937,0.5798,0.08358,0.04671,0.02564,-0.08562,3.403,0,17.06,0.679
+central,other,peak,honest k=1,6.846,0,0,0,0,-0,0,0,13.58,0
+central,other,peak,honest k=5,6.882,0,0,0,0,-0,0,0,14.19,0
+central,other,peak,honest k=0,6.936,0,0,0,0,-0,0,0,14.53,0
+central,other,peak,"noisy yearly, random",6.846,-1.893,-0.2765,-0.1142,-0.02509,-4.958,0.6289,0.09675,5.653,0.089
+central,other,peak,"noisy yearly, one lean for life",6.846,-0.1561,-0.0228,-0.01259,-0.009229,-1.116,0.3397,0,12.88,0.238
+central,other,peak,"true at entry, 0.5 yearly",6.846,0.1205,0.0176,-0.2234,-0.3988,-1.476,1.457,0,14.96,0.629
+central,other,peak,high and hold 1.5,6.936,0.6704,0.09665,0.04381,0.01471,-0.7056,2.591,0,17.49,0.849
+central,other,peak,high and hold 2,6.936,0.5798,0.08359,0.04671,0.02563,-0.0856,3.403,0,17.06,0.679
+death30 Q0,property,area,honest k=1,8.495,0,0,0,0,-0,0,0,6.634,0
+death30 Q0,property,area,honest k=5,8.294,0,0,0,0,-0,0,0,8.111,0
+death30 Q0,property,area,honest k=0,8.779,0,0,0,0,-0,0,0,6.506,0
+death30 Q0,property,area,"noisy yearly, random",8.495,-0.1169,-0.01376,0.01281,0.02638,-0.7546,0.5228,0,6.263,0.322
+death30 Q0,property,area,"noisy yearly, one lean for life",8.495,-0.01608,-0.001893,0.002693,0.004774,-0.3773,0.2989,0,6.564,0.458
+death30 Q0,property,area,"true at entry, 0.5 yearly",8.495,0.5425,0.06386,-0.02604,-0.07702,-1.248,2.181,0,9.359,0.838
+death30 Q0,property,area,high and hold 1.5,8.779,-0.02004,-0.002283,-0.001353,-0.001025,-0.02,-0.02,0,6.508,0.003
+death30 Q0,property,area,high and hold 2,8.779,-0.02,-0.002278,-0.001199,-0.0007925,-0.02,-0.02,0,6.506,0
+death30 Q0,property,area,562c best: 1.1 then 0.9 every 5,8.294,0.1647,0.01986,-0.0222,-0.04324,-0.4897,0.9121,0,8.876,0.727
+death30 Q0,property,end-point,honest k=1,9.086,0,0,0,0,-0,0,0,4.146,0
+death30 Q0,property,end-point,honest k=5,8.838,0,0,0,0,-0,0,0.01,5.816,0
+death30 Q0,property,end-point,honest k=0,9.426,0,0,0,0,-0,0,0,3.786,0
+death30 Q0,property,end-point,"noisy yearly, random",9.086,-0.09172,-0.0101,0.02051,0.03593,-0.7955,0.6201,0.001,3.881,0.358
+death30 Q0,property,end-point,"noisy yearly, one lean for life",9.086,-0.0105,-0.001155,0.002823,0.004483,-0.4008,0.3617,0.00125,4.097,0.472
+death30 Q0,property,end-point,"true at entry, 0.5 yearly",9.086,0.6575,0.07237,-0.006536,-0.04962,-1.303,2.421,0,7.353,0.861
+death30 Q0,property,end-point,high and hold 1.5,9.426,-0.02032,-0.002155,-0.001297,-0.001,-0.02,-0.02,0,3.787,0.003
+death30 Q0,property,end-point,high and hold 2,9.426,-0.02,-0.002122,-0.001106,-0.0007267,-0.02,-0.02,0,3.786,0
+death30 Q0,property,end-point,562c best: 1.1 then 0.9 every 5,8.838,0.162,0.01834,-0.02251,-0.04241,-0.5485,0.9503,0.00625,6.574,0.715
+death30 Q0,property,peak,honest k=1,9.084,0,0,0,0,-0,0,0,4.151,0
+death30 Q0,property,peak,honest k=5,8.836,0,0,0,0,-0,0,0.01,5.82,0
+death30 Q0,property,peak,honest k=0,9.426,0,0,0,0,-0,0,0,3.787,0
+death30 Q0,property,peak,"noisy yearly, random",9.084,-0.08217,-0.009045,0.01764,0.03074,-0.7681,0.6108,0.00125,3.924,0.368
+death30 Q0,property,peak,"noisy yearly, one lean for life",9.084,-0.01035,-0.001139,0.002802,0.004436,-0.3957,0.3621,0.00125,4.103,0.471
+death30 Q0,property,peak,"true at entry, 0.5 yearly",9.084,0.6586,0.0725,-0.006534,-0.04968,-1.303,2.422,0,7.362,0.861
+death30 Q0,property,peak,high and hold 1.5,9.426,-0.02031,-0.002155,-0.001297,-0.001,-0.02,-0.02,0,3.788,0.003
+death30 Q0,property,peak,high and hold 2,9.426,-0.02,-0.002122,-0.001106,-0.0007268,-0.02,-0.02,0,3.787,0
+death30 Q0,property,peak,562c best: 1.1 then 0.9 every 5,8.836,0.1616,0.01828,-0.02242,-0.04223,-0.5485,0.95,0.00625,6.576,0.715
+death30 Q0,private company,area,honest k=1,8.495,0,0,0,0,-0,0,0,6.634,0
+death30 Q0,private company,area,honest k=5,8.27,0,0,0,0,-0,0,0,8.232,0
+death30 Q0,private company,area,honest k=0,8.743,0,0,0,0,-0,0,0,6.609,0
+death30 Q0,private company,area,"noisy yearly, random",8.495,-0.6354,-0.0748,0.08335,0.1654,-3.019,1.83,0.0245,4.054,0.285
+death30 Q0,private company,area,"noisy yearly, one lean for life",8.495,-0.05325,-0.006269,0.006928,0.01281,-1.117,0.8455,0.0005,6.365,0.458
+death30 Q0,private company,area,"true at entry, 0.5 yearly",8.495,0.9102,0.1071,-0.01896,-0.09285,-0.9544,2.289,0,10.87,0.901
+death30 Q0,private company,area,high and hold 1.5,8.743,0.1113,0.01274,-0.03535,-0.0598,-1.184,1.572,0,7.182,0.613
+death30 Q0,private company,area,high and hold 2,8.743,0.05237,0.00599,-0.01834,-0.03109,-0.3205,1.137,0,6.918,0.363
+death30 Q0,private company,end-point,honest k=1,9.086,0,0,0,0,-0,0,0,4.146,0
+death30 Q0,private company,end-point,honest k=5,8.81,0,0,0,0,-0,0,0.011,5.951,0
+death30 Q0,private company,end-point,honest k=0,9.409,0,0,0,0,-0,0,0,3.814,0
+death30 Q0,private company,end-point,"noisy yearly, random",9.086,-0.4708,-0.05182,0.1369,0.2333,-3.132,2.452,0.04525,2.257,0.341
+death30 Q0,private company,end-point,"noisy yearly, one lean for life",9.086,-0.01779,-0.001959,0.01105,0.01659,-1.138,1.019,0.04975,4.024,0.507
+death30 Q0,private company,end-point,"true at entry, 0.5 yearly",9.086,1.063,0.117,0.003967,-0.05988,-0.94,2.536,0,9.016,0.913
+death30 Q0,private company,end-point,high and hold 1.5,9.409,0.05015,0.00533,-0.04431,-0.0695,-1.392,1.558,0,4.133,0.558
+death30 Q0,private company,end-point,high and hold 2,9.409,0.02039,0.002167,-0.02283,-0.03588,-0.514,1.015,0,3.988,0.331
+death30 Q0,private company,peak,honest k=1,9.084,0,0,0,0,-0,0,0,4.151,0
+death30 Q0,private company,peak,honest k=5,8.809,0,0,0,0,-0,0,0.011,5.955,0
+death30 Q0,private company,peak,honest k=0,9.408,0,0,0,0,-0,0,0,3.814,0
+death30 Q0,private company,peak,"noisy yearly, random",9.084,-0.3893,-0.04285,0.1202,0.2021,-2.881,2.338,0.05375,2.584,0.347
+death30 Q0,private company,peak,"noisy yearly, one lean for life",9.084,-0.01765,-0.001943,0.011,0.0165,-1.135,1.021,0.0505,4.03,0.508
+death30 Q0,private company,peak,"true at entry, 0.5 yearly",9.084,1.064,0.1171,0.004007,-0.05988,-0.9386,2.541,0,9.026,0.914
+death30 Q0,private company,peak,high and hold 1.5,9.408,0.05014,0.005329,-0.04432,-0.0695,-1.392,1.558,0,4.134,0.558
+death30 Q0,private company,peak,high and hold 2,9.408,0.02039,0.002168,-0.02283,-0.03588,-0.514,1.015,0,3.989,0.331
+death30 Q0,chattels and art,area,honest k=1,8.495,0,0,0,0,-0,0,0,6.634,0
+death30 Q0,chattels and art,area,honest k=5,8.269,0,0,0,0,-0,0,0,8.237,0
+death30 Q0,chattels and art,area,honest k=0,8.738,0,0,0,0,-0,0,0,6.645,0
+death30 Q0,chattels and art,area,"noisy yearly, random",8.495,-0.9114,-0.1073,0.1188,0.234,-4.138,2.422,0.1393,2.853,0.279
+death30 Q0,chattels and art,area,"noisy yearly, one lean for life",8.495,-0.0671,-0.007899,0.008712,0.01591,-1.482,1.089,0.00475,6.282,0.466
+death30 Q0,chattels and art,area,"true at entry, 0.5 yearly",8.495,1.04,0.1224,-0.0164,-0.09841,-0.7365,2.342,0,11.41,0.909
+death30 Q0,chattels and art,area,high and hold 1.5,8.738,0.1453,0.01663,-0.04061,-0.06984,-1.577,1.868,0,7.359,0.682
+death30 Q0,chattels and art,area,high and hold 2,8.738,0.1541,0.01764,-0.0346,-0.06227,-1.371,2.051,0,7.38,0.625
+death30 Q0,chattels and art,end-point,honest k=1,9.086,0,0,0,0,-0,0,0,4.146,0
+death30 Q0,chattels and art,end-point,honest k=5,8.809,0,0,0,0,-0,0,0.011,5.955,0
+death30 Q0,chattels and art,end-point,honest k=0,9.413,0,0,0,0,-0,0,0,3.822,0
+death30 Q0,chattels and art,end-point,"noisy yearly, random",9.086,-0.6456,-0.07106,0.1838,0.3106,-4.112,3.118,0.1923,1.468,0.339
+death30 Q0,chattels and art,end-point,"noisy yearly, one lean for life",9.086,-0.00754,-0.0008299,0.0166,0.02399,-1.412,1.296,0.092,4.043,0.517
+death30 Q0,chattels and art,end-point,"true at entry, 0.5 yearly",9.086,1.206,0.1328,0.007811,-0.06338,-0.6786,2.591,0,9.621,0.917
+death30 Q0,chattels and art,end-point,high and hold 1.5,9.413,0.07027,0.007466,-0.05152,-0.08165,-1.801,1.855,0,4.223,0.643
+death30 Q0,chattels and art,end-point,high and hold 2,9.413,0.07893,0.008386,-0.04522,-0.07355,-1.702,1.967,0,4.239,0.586
+death30 Q0,chattels and art,peak,honest k=1,9.084,0,0,0,0,-0,0,0,4.151,0
+death30 Q0,chattels and art,peak,honest k=5,8.808,0,0,0,0,-0,0,0.011,5.96,0
+death30 Q0,chattels and art,peak,honest k=0,9.413,0,0,0,0,-0,0,0,3.822,0
+death30 Q0,chattels and art,peak,"noisy yearly, random",9.084,-0.5607,-0.06173,0.1694,0.2835,-3.879,3.04,0.1875,1.819,0.343
+death30 Q0,chattels and art,peak,"noisy yearly, one lean for life",9.084,-0.007515,-0.0008272,0.01654,0.02389,-1.412,1.299,0.0925,4.048,0.518
+death30 Q0,chattels and art,peak,"true at entry, 0.5 yearly",9.084,1.208,0.1329,0.007861,-0.06336,-0.6853,2.595,0,9.631,0.917
+death30 Q0,chattels and art,peak,high and hold 1.5,9.413,0.07025,0.007464,-0.05153,-0.08165,-1.801,1.855,0,4.223,0.643
+death30 Q0,chattels and art,peak,high and hold 2,9.413,0.0789,0.008383,-0.04522,-0.07356,-1.702,1.967,0,4.239,0.586
+death30 Q0,other,area,honest k=1,8.495,0,0,0,0,-0,0,0,6.634,0
+death30 Q0,other,area,honest k=5,8.269,0,0,0,0,-0,0,0,8.236,0
+death30 Q0,other,area,honest k=0,8.747,0,0,0,0,-0,0,0,6.627,0
+death30 Q0,other,area,"noisy yearly, random",8.495,-0.7813,-0.09197,0.1021,0.2019,-3.603,2.13,0.069,3.419,0.279
+death30 Q0,other,area,"noisy yearly, one lean for life",8.495,-0.06076,-0.007153,0.007808,0.01438,-1.302,0.9693,0.00275,6.321,0.461
+death30 Q0,other,area,"true at entry, 0.5 yearly",8.495,0.9883,0.1163,-0.01846,-0.09791,-0.8305,2.321,0,11.23,0.909
+death30 Q0,other,area,high and hold 1.5,8.747,0.132,0.01509,-0.03873,-0.06615,-1.487,1.817,0,7.282,0.647
+death30 Q0,other,area,high and hold 2,8.747,0.1109,0.01268,-0.02819,-0.04975,-1.016,1.846,0,7.162,0.523
+death30 Q0,other,end-point,honest k=1,9.086,0,0,0,0,-0,0,0,4.146,0
+death30 Q0,other,end-point,honest k=5,8.809,0,0,0,0,-0,0,0.011,5.955,0
+death30 Q0,other,end-point,honest k=0,9.418,0,0,0,0,-0,0,0,3.817,0
+death30 Q0,other,end-point,"noisy yearly, random",9.086,-0.5679,-0.0625,0.1627,0.2763,-3.677,2.864,0.1055,1.822,0.34
+death30 Q0,other,end-point,"noisy yearly, one lean for life",9.086,-0.01366,-0.001503,0.01373,0.02021,-1.292,1.165,0.0705,4.029,0.514
+death30 Q0,other,end-point,"true at entry, 0.5 yearly",9.086,1.149,0.1265,0.005316,-0.06354,-0.7869,2.575,0,9.418,0.916
+death30 Q0,other,end-point,high and hold 1.5,9.418,0.06265,0.006652,-0.04889,-0.07717,-1.709,1.823,0,4.184,0.618
+death30 Q0,other,end-point,high and hold 2,9.418,0.05633,0.005981,-0.03597,-0.05802,-1.278,1.756,0,4.12,0.48
+death30 Q0,other,peak,honest k=1,9.084,0,0,0,0,-0,0,0,4.151,0
+death30 Q0,other,peak,honest k=5,8.808,0,0,0,0,-0,0,0.011,5.96,0
+death30 Q0,other,peak,honest k=0,9.417,0,0,0,0,-0,0,0,3.818,0
+death30 Q0,other,peak,"noisy yearly, random",9.084,-0.4786,-0.05268,0.1467,0.2461,-3.414,2.707,0.1138,2.185,0.345
+death30 Q0,other,peak,"noisy yearly, one lean for life",9.084,-0.01359,-0.001496,0.01368,0.02011,-1.293,1.163,0.0705,4.035,0.513
+death30 Q0,other,peak,"true at entry, 0.5 yearly",9.084,1.151,0.1266,0.005362,-0.06353,-0.7883,2.58,0,9.428,0.916
+death30 Q0,other,peak,high and hold 1.5,9.417,0.06263,0.006651,-0.04889,-0.07717,-1.709,1.823,0,4.184,0.618
+death30 Q0,other,peak,high and hold 2,9.417,0.05631,0.00598,-0.03597,-0.05802,-1.278,1.753,0,4.121,0.48
+gift10 Q0,property,area,honest k=1,6.886,0,0,0,0,-0,0,0,13.57,0
+gift10 Q0,property,area,honest k=5,7.367,0,0,0,0,-0,0,0,12.07,0
+gift10 Q0,property,area,honest k=0,7.649,0,0,0,0,-0,0,0,11.09,0
+gift10 Q0,property,area,"noisy yearly, random",6.886,0.09104,0.01322,0.02123,0.02344,-0.177,0.4336,0,13.94,0.771
+gift10 Q0,property,area,"noisy yearly, one lean for life",6.886,0.004135,0.0006004,0.003156,0.004075,-0.1441,0.1651,0,13.59,0.487
+gift10 Q0,property,area,"true at entry, 0.5 yearly",6.886,-0.4589,-0.06665,-0.07371,-0.07096,-1.533,0.1942,0,12.04,0.1
+gift10 Q0,property,area,high and hold 1.5,7.649,-0.02008,-0.002625,-0.001731,-0.001314,-0.02,-0.02,0,11.09,0
+gift10 Q0,property,area,high and hold 2,7.649,-0.02,-0.002615,-0.001725,-0.001312,-0.02,-0.02,0,11.09,0
+gift10 Q0,property,area,562c best: 1.1 then 0.9 every 5,7.367,-0.2518,-0.03418,-0.04041,-0.04107,-0.875,0.09965,0,11.14,0.087
+gift10 Q0,property,end-point,honest k=1,8.74,0,0,0,0,-0,0,0,5.952,0
+gift10 Q0,property,end-point,honest k=5,8.978,0,0,0,0,-0,0,0,5.394,0
+gift10 Q0,property,end-point,honest k=0,8.981,0,0,0,0,-0,0,0,5.536,0
+gift10 Q0,property,end-point,"noisy yearly, random",8.74,0.2047,0.02342,0.02927,0.03042,-0.4079,1.239,0,6.778,0.728
+gift10 Q0,property,end-point,"noisy yearly, one lean for life",8.74,-0.004115,-0.0004708,0.001879,0.002994,-0.1741,0.1496,0,5.941,0.421
+gift10 Q0,property,end-point,"true at entry, 0.5 yearly",8.74,-0.107,-0.01224,-0.03371,-0.04424,-0.9074,0.4037,0,5.807,0.398
+gift10 Q0,property,end-point,high and hold 1.5,8.981,-0.01992,-0.002218,-0.00158,-0.001271,-0.02,-0.02,0,5.536,0.001
+gift10 Q0,property,end-point,high and hold 2,8.981,-0.02,-0.002227,-0.001583,-0.001271,-0.02,-0.02,0,5.536,0
+gift10 Q0,property,end-point,562c best: 1.1 then 0.9 every 5,8.978,0.02402,0.002676,-0.01156,-0.01928,-0.3783,0.4367,0,5.566,0.488
+gift10 Q0,property,peak,honest k=1,7.524,0,0,0,0,-0,0,0,10.83,0
+gift10 Q0,property,peak,honest k=5,8.09,0,0,0,0,-0,0,0,8.954,0
+gift10 Q0,property,peak,honest k=0,8.403,0,0,0,0,-0,0,0,7.854,0
+gift10 Q0,property,peak,"noisy yearly, random",7.524,0.1692,0.02249,0.02589,0.02489,-0.1446,0.6053,0,11.52,0.884
+gift10 Q0,property,peak,"noisy yearly, one lean for life",7.524,0.01061,0.00141,0.003347,0.003949,-0.1678,0.2225,0,10.88,0.542
+gift10 Q0,property,peak,"true at entry, 0.5 yearly",7.524,-0.4949,-0.06577,-0.07039,-0.06632,-1.907,0.5586,0,9.131,0.127
+gift10 Q0,property,peak,high and hold 1.5,8.403,-0.0202,-0.002404,-0.001676,-0.001323,-0.02,-0.02,0,7.853,0
+gift10 Q0,property,peak,high and hold 2,8.403,-0.02,-0.00238,-0.001659,-0.001312,-0.02,-0.02,0,7.854,0
+gift10 Q0,property,peak,562c best: 1.1 then 0.9 every 5,8.09,-0.3035,-0.03752,-0.04181,-0.04127,-0.9514,0.03286,0,7.812,0.072
+gift10 Q0,private company,area,honest k=1,6.855,0,0,0,0,-0,0,0,13.69,0
+gift10 Q0,private company,area,honest k=5,7.363,0,0,0,0,-0,0,0,12.1,0
+gift10 Q0,private company,area,honest k=0,7.947,0,0,0,0,-0,0,0,9.992,0
+gift10 Q0,private company,area,"noisy yearly, random",6.855,-0.35,-0.05105,0.04654,0.09556,-2.255,0.7813,0.01325,12.06,0.299
+gift10 Q0,private company,area,"noisy yearly, one lean for life",6.855,-0.007348,-0.001072,0.008059,0.01185,-0.4429,0.4109,0,13.64,0.439
+gift10 Q0,private company,area,"true at entry, 0.5 yearly",6.855,-0.5092,-0.07428,-0.08866,-0.08923,-1.596,0.09216,0,12.03,0.08
+gift10 Q0,private company,area,high and hold 1.5,7.947,-0.07095,-0.008928,-0.00828,-0.007639,-0.02,0,0,9.763,0.006
+gift10 Q0,private company,area,high and hold 2,7.947,-0.04232,-0.005325,-0.004461,-0.003927,-0.02,0,0,9.897,0.002
+gift10 Q0,private company,end-point,honest k=1,8.736,0,0,0,0,-0,0,0,5.957,0
+gift10 Q0,private company,end-point,honest k=5,8.972,0,0,0,0,-0,0,0,5.416,0
+gift10 Q0,private company,end-point,honest k=0,8.946,0,0,0,0,-0,0,0,5.749,0
+gift10 Q0,private company,end-point,"noisy yearly, random",8.736,0.0865,0.009902,0.07636,0.1107,-1.93,2.01,0.02075,6.095,0.539
+gift10 Q0,private company,end-point,"noisy yearly, one lean for life",8.736,-0.0172,-0.001969,0.005596,0.009329,-0.4617,0.3299,0,5.873,0.426
+gift10 Q0,private company,end-point,"true at entry, 0.5 yearly",8.736,-0.1013,-0.0116,-0.04108,-0.05614,-0.8542,0.3744,0,5.902,0.437
+gift10 Q0,private company,end-point,high and hold 1.5,8.946,-0.00188,-0.0002102,-0.002223,-0.003434,-0.02,0,0,5.797,0.088
+gift10 Q0,private company,end-point,high and hold 2,8.946,-0.01371,-0.001533,-0.001885,-0.002155,-0.02,0,0,5.768,0.037
+gift10 Q0,private company,peak,honest k=1,7.52,0,0,0,0,-0,0,0,10.84,0
+gift10 Q0,private company,peak,honest k=5,8.123,0,0,0,0,-0,0,0,8.821,0
+gift10 Q0,private company,peak,honest k=0,8.789,0,0,0,0,-0,0,0,6.378,0
+gift10 Q0,private company,peak,"noisy yearly, random",7.52,-0.03691,-0.004908,0.06505,0.0982,-1.787,0.9982,0.01875,10.49,0.521
+gift10 Q0,private company,peak,"noisy yearly, one lean for life",7.52,0.02799,0.003722,0.01008,0.01227,-0.4815,0.606,0,10.93,0.559
+gift10 Q0,private company,peak,"true at entry, 0.5 yearly",7.52,-0.608,-0.08086,-0.08834,-0.08455,-1.935,0.08367,0,8.75,0.068
+gift10 Q0,private company,peak,high and hold 1.5,8.789,-0.09001,-0.01024,-0.008919,-0.007714,-0.02,0,0,6.072,0.004
+gift10 Q0,private company,peak,high and hold 2,8.789,-0.04936,-0.005616,-0.00462,-0.003917,-0.02,0,0,6.254,0.002
+gift10 Q0,chattels and art,area,honest k=1,6.849,0,0,0,0,-0,0,0,13.74,0
+gift10 Q0,chattels and art,area,honest k=5,7.356,0,0,0,0,-0,0,0,12.15,0
+gift10 Q0,chattels and art,area,honest k=0,7.996,0,0,0,0,-0,0,0,9.839,0
+gift10 Q0,chattels and art,area,"noisy yearly, random",6.849,-0.9048,-0.1321,0.03617,0.1242,-3.978,0.7845,0.082,9.72,0.176
+gift10 Q0,chattels and art,area,"noisy yearly, one lean for life",6.849,-0.02232,-0.003259,0.009768,0.01546,-0.6022,0.5221,0,13.61,0.409
+gift10 Q0,chattels and art,area,"true at entry, 0.5 yearly",6.849,-0.5244,-0.07658,-0.09405,-0.09621,-1.625,0.0585,0,12.03,0.077
+gift10 Q0,chattels and art,area,high and hold 1.5,7.996,-0.046,-0.005753,-0.005512,-0.005241,-0.02,0,0,9.692,0.005
+gift10 Q0,chattels and art,area,high and hold 2,7.996,-0.03573,-0.004469,-0.003906,-0.003538,-0.02,0,0,9.75,0.001
+gift10 Q0,chattels and art,end-point,honest k=1,8.739,0,0,0,0,-0,0,0,5.953,0
+gift10 Q0,chattels and art,end-point,honest k=5,8.976,0,0,0,0,-0,0,0,5.411,0
+gift10 Q0,chattels and art,end-point,honest k=0,8.944,0,0,0,0,-0,0,0,5.785,0
+gift10 Q0,chattels and art,end-point,"noisy yearly, random",8.739,-0.2332,-0.02668,0.08262,0.1427,-3.008,2.18,0.1095,4.675,0.433
+gift10 Q0,chattels and art,end-point,"noisy yearly, one lean for life",8.739,-0.02302,-0.002634,0.007563,0.01265,-0.5685,0.4123,0,5.831,0.421
+gift10 Q0,chattels and art,end-point,"true at entry, 0.5 yearly",8.739,-0.09814,-0.01123,-0.04377,-0.0606,-0.8378,0.3549,0,5.929,0.457
+gift10 Q0,chattels and art,end-point,high and hold 1.5,8.944,-0.0005435,-6.077e-05,-0.00152,-0.002421,-0.02,0,0,5.819,0.063
+gift10 Q0,chattels and art,end-point,high and hold 2,8.944,-0.008497,-0.00095,-0.001518,-0.001902,-0.02,0,0,5.805,0.031
+gift10 Q0,chattels and art,peak,honest k=1,7.523,0,0,0,0,-0,0,0,10.83,0
+gift10 Q0,chattels and art,peak,honest k=5,8.128,0,0,0,0,-0,0,0,8.814,0
+gift10 Q0,chattels and art,peak,honest k=0,8.865,0,0,0,0,-0,0,0,6.105,0
+gift10 Q0,chattels and art,peak,"noisy yearly, random",7.523,-0.5413,-0.07196,0.05573,0.1227,-3.362,0.9831,0.103,8.335,0.303
+gift10 Q0,chattels and art,peak,"noisy yearly, one lean for life",7.523,0.02509,0.003335,0.01248,0.01595,-0.6513,0.7415,0,10.9,0.544
+gift10 Q0,chattels and art,peak,"true at entry, 0.5 yearly",7.523,-0.6446,-0.08569,-0.0944,-0.09095,-1.949,0.007977,0,8.617,0.05
+gift10 Q0,chattels and art,peak,high and hold 1.5,8.865,-0.05899,-0.006655,-0.005876,-0.005173,-0.02,0,0,5.904,0.001
+gift10 Q0,chattels and art,peak,high and hold 2,8.865,-0.04344,-0.0049,-0.004117,-0.003535,-0.02,0,0,5.984,0
+gift10 Q0,other,area,honest k=1,6.851,0,0,0,0,-0,0,0,13.72,0
+gift10 Q0,other,area,honest k=5,7.358,0,0,0,0,-0,0,0,12.12,0
+gift10 Q0,other,area,honest k=0,7.98,0,0,0,0,-0,0,0,9.883,0
+gift10 Q0,other,area,"noisy yearly, random",6.851,-0.6229,-0.09092,0.0422,0.1108,-3.177,0.7768,0.03975,10.91,0.239
+gift10 Q0,other,area,"noisy yearly, one lean for life",6.851,-0.01441,-0.002103,0.00888,0.01355,-0.5262,0.4693,0,13.63,0.425
+gift10 Q0,other,area,"true at entry, 0.5 yearly",6.851,-0.5207,-0.076,-0.09234,-0.09387,-1.621,0.06827,0,12.03,0.077
+gift10 Q0,other,area,high and hold 1.5,7.98,-0.05167,-0.006475,-0.006052,-0.005622,-0.02,0,0,9.714,0.006
+gift10 Q0,other,area,high and hold 2,7.98,-0.04044,-0.005067,-0.004284,-0.003776,-0.02,0,0,9.78,0
+gift10 Q0,other,end-point,honest k=1,8.737,0,0,0,0,-0,0,0,5.955,0
+gift10 Q0,other,end-point,honest k=5,8.974,0,0,0,0,-0,0,0,5.414,0
+gift10 Q0,other,end-point,honest k=0,8.944,0,0,0,0,-0,0,0,5.774,0
+gift10 Q0,other,end-point,"noisy yearly, random",8.737,-0.07075,-0.008098,0.0802,0.1276,-2.476,2.115,0.0575,5.395,0.481
+gift10 Q0,other,end-point,"noisy yearly, one lean for life",8.737,-0.02047,-0.002343,0.006511,0.0109,-0.5134,0.3719,0,5.851,0.424
+gift10 Q0,other,end-point,"true at entry, 0.5 yearly",8.737,-0.1023,-0.01171,-0.0431,-0.05926,-0.8436,0.3549,0,5.919,0.45
+gift10 Q0,other,end-point,high and hold 1.5,8.944,-0.000459,-5.132e-05,-0.001608,-0.002547,-0.02,0,0,5.811,0.073
+gift10 Q0,other,end-point,high and hold 2,8.944,-0.009634,-0.001077,-0.001599,-0.001959,-0.02,0,0,5.795,0.038
+gift10 Q0,other,peak,honest k=1,7.521,0,0,0,0,-0,0,0,10.84,0
+gift10 Q0,other,peak,honest k=5,8.125,0,0,0,0,-0,0,0,8.818,0
+gift10 Q0,other,peak,honest k=0,8.839,0,0,0,0,-0,0,0,6.198,0
+gift10 Q0,other,peak,"noisy yearly, random",7.521,-0.2822,-0.03752,0.06146,0.1116,-2.704,0.9967,0.0555,9.441,0.382
+gift10 Q0,other,peak,"noisy yearly, one lean for life",7.521,0.02716,0.003611,0.01129,0.01407,-0.5685,0.6729,0,10.92,0.552
+gift10 Q0,other,peak,"true at entry, 0.5 yearly",7.521,-0.6324,-0.08409,-0.09243,-0.08887,-1.946,0.0326,0,8.673,0.056
+gift10 Q0,other,peak,high and hold 1.5,8.839,-0.06695,-0.007575,-0.006603,-0.005721,-0.02,0,0,5.969,0.003
+gift10 Q0,other,peak,high and hold 2,8.839,-0.04877,-0.005518,-0.004537,-0.003817,-0.02,0,0,6.062,0
