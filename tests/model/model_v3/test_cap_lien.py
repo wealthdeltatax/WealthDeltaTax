@@ -144,3 +144,14 @@ def test_560c_a_refund_on_a_line_with_units_still_pays_the_lien():
     h.T, h.new, h.unpaid, h.big = 0.0, 0.0, 0.0, 0.0
     h.reconcile(book)
     assert np.isclose(h.PL[0], 0.6) and np.isclose(h.set_c[0], 0.4)
+
+
+def test_560c_a_unit_refund_on_a_line_with_no_units_comes_off_the_pensions_part_of_the_lien():
+    """The classes hold the 0.01 netted from the units and there are no units: a unit refund of 0.4 leaves that part in place, so I1 holds."""
+    h, book = lien_on(None, 1.0)
+    h._scale(book, 0.0)
+    h.PK, book.pen, book.penp = np.array([0.99]), np.array([4.01]), np.array([4.01])
+    h.q['net_financial'] = np.array([0.01])
+    h.T, h.new, h.unpaid, h.big, book.to_lien = 0.0, 0.0, 0.0, 0.0, np.array([0.4])
+    h.reconcile(book)
+    assert np.isclose(h.PL[0], 0.6) and np.isclose(h.PK[0], 0.59) and np.isclose(book.pen[0], 4.41) and np.isclose(h.wo[0], 0.4)

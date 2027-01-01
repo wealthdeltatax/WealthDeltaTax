@@ -227,6 +227,7 @@ class HouseholdHook:
         """500c: take `a` off the pension lien: first the part netted from the units, then the part netted from the kernel's pension (restored there, and the units rescaled to the classes `q` net of what is left)."""
         book = self.book
         k2 = np.maximum(a - (self.PL - self.PK), 0.0)
+        if no_cash: k2 = np.where(book.family_true() == 0, np.minimum(a, self.PK), k2)            # 560c: with no units to raise, a cancelled lien comes off the pension's part first, or the classes are left ahead of the units (I1)
         self.PL, self.PK, self.set_c = self.PL - a, self.PK - k2, self.set_c + a
         self.PG = np.minimum(self.PG, self.PK)
         if (book.lien_refunds and book.refund_units) or book.pg_falls: book.lien_room = np.minimum(book.lien_room, np.maximum(self.PL - book.to_lien, 0.0))   # 508c: a lien paid in cash or written off leaves that much less for a later unit refund to pay
