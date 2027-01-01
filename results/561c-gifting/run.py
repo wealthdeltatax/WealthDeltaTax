@@ -48,7 +48,7 @@ def watch():
         b.death_gift = 0.0
         was = b.unpaid_B + b.unpaid_D
         death(b, rate_fn, idx, death_verify, thr)
-        return K.net_worth(b) - (b.unpaid_B + b.unpaid_D - was)
+        return K.net_worth(b) + b.to_lien - (b.unpaid_B + b.unpaid_D - was)                 # to_lien: a refund that pays the pension lien, not yet taken off it
 
     def step_death(book, rate_fn, idx, death_verify=False, thr=None):
         rec = NOW['rec']
@@ -59,7 +59,7 @@ def watch():
         was = book.unpaid_B + book.unpaid_D
         lost, wo = book.lost_refund.copy(), book.written_off.copy()
         ops = death(book, rate_fn, idx, death_verify, thr)
-        here = K.net_worth(book) - (book.unpaid_B + book.unpaid_D - was)
+        here = K.net_worth(book) + book.to_lien - (book.unpaid_B + book.unpaid_D - was)
         L, P, t = len(rec['adults_k']), rec['P'], int(book.t) - 1
         fold = lambda x: np.broadcast_to(x, book.n).reshape(P, L)
         w = rec['adults_k'] / rec['phases']
