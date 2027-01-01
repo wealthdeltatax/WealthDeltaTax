@@ -49,3 +49,6 @@ Changing defaults or the model; new study cells beyond the above.
 
 ## Added (guru, 2027-01-01): hold the full run (author)
 - Do not start S2. The author first checks that the applied briefs are in the intended spirit and that the declaration cells find out what is needed; those cells may change.
+
+## Added (guru, 2027-01-01): declarations move to 562c
+- 562c studies claim ratios. Proposed, not yet released by the author: run this brief without declaration cells.

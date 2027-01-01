@@ -266,7 +266,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "539c (What the council's target does by reading…)" },
     { id: "3", name: "Agent 3", note: "561c (What giving before death saves)" },
-    { id: "4", name: "Agent 4", note: "556c (What the spread within groups does to the…)" },
+    { id: "4", name: "Agent 4", note: "556c (What the spread within groups does to the…), then 562c" },
     { id: "5", name: "Agent 5", note: "560c (508c's full run again, on the new defaults), then 529w, 521c" },
     { id: "6", name: "Agent 6", note: "438c (The model of record)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
@@ -286,7 +286,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "539c", lane: "2", at: 0, len: 2, st: "hold", t: "What the council's target does by reading the other paths", needs: [{ id: "560c", soft: true }], why: "Know how far published figures rest on the council seeing what no council could.", files: "results/539c-council-reads/, a workflow named 539c-*, projec…" },
     { id: "556c", lane: "4", at: 0, len: 2, st: "ready", t: "What the spread within groups does to the retirement year", needs: [], why: "550c found one household per group collects 3 to 18% too little in years 1 to 30, and did not run the fund.", files: "results/556c-spread-retirement/, a workflow named 556c-*." },
     { id: "560c", lane: "5", at: 0, len: 3, st: "ready", t: "508c's full run again, on the new defaults", needs: [], why: "554c reran the two central cases only.", files: "results/560c-baseline/, a workflow named 560c-*; results/508…" },
-    { id: "561c", lane: "3", at: 0, len: 2, st: "ready", t: "What giving before death saves", needs: [], why: "Giving in life gets the giver a refund; an estate passing at death does not (3.2).", files: "core/kernel.py, runner/switches.py, levers.json, lever-regis…" }
+    { id: "561c", lane: "3", at: 0, len: 2, st: "ready", t: "What giving before death saves", needs: [], why: "Giving in life gets the giver a refund; an estate passing at death does not (3.2).", files: "core/kernel.py, runner/switches.py, levers.json, lever-regis…" },
+    { id: "562c", lane: "4", at: 0, len: 3, st: "ready", t: "How far a declaration can be wrong, and what the best cheat gains", needs: [], why: "Two boundaries for a Route D holder, under both assessment rules: the **neutral band** (how wrong an honest declarer can be before either side meaningfully gains or loses) and the **best cheat** (the most a holder can gain with every penalty paid, and what the state loses).", files: "results/562c-claim-ratios/, a workflow named 562c-*." }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
