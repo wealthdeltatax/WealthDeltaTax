@@ -189,6 +189,13 @@ Entry format, newest at the bottom:
 - Suggested lane: c
 - Status: briefed as 559c
 
+### The household step's account check is tighter than rounding at a large balance
+- Found by: code / 556c, 2027-01-01
+- Where: `model/model_v3/core/household.py` (`household_step`)
+- Problem: a 300-year walk with households inside a line stopped with gap 1.8e-8 against net worth 7.8e7 and a year's change of 1.7 (run 53133448018). The limit is 1e-8 of the change; one rounding step of the balance exceeds it. 556c widens it in its driver only.
+- Suggested lane: c
+- Status: open
+
 ### 561c: 508c's engine drops a lever set back to its first value
 - Found by: code / 561c, 2027-01-01
 - Where: `results/508c-new-design/run.py` (`core`), `runner/switches.py` (`settlement`)
