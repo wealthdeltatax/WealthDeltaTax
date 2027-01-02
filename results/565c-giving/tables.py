@@ -88,6 +88,20 @@ def main():
                 a, b = by[('life', f'{n}-{w}-base', rule, s)], by[('death', 's0', rule, s)]
                 body.append([n[1:], w[1:], rule, s] + [fmt(mean(a, c) - mean(b, c), d) for c, d in (('tier1_paths_pct', 1), ('receipts_y1_30', 3), ('fund_pct_gdp_p50_y100', 0))])
     out += ['## 5. What adding the recipient lines alone moves (baseline less share 0)', ''] + table(['recipients', 'each, GBP m', 'rule', 'scenario', 'tier 1', 'receipts y1-30', 'fund y100'], body)
+    body = []
+    for t in ('n1-w0.001', 'n10-w0.001', 'n100-w0.001', 'n10000-w0.001'):
+        for rule in RULES:
+            for s in scen:
+                arms = [t + '-base', t + '-once'] + ([t + '-yearly'] if ('life', t + '-yearly', rule, s) in by else [])
+                for tag in arms:
+                    k = by[('life', tag, rule, s)]
+                    cells = []
+                    for y in (1, 30, 100):
+                        g, rc, sh = (mean(k, f'life_{x}_y{y}') for x in ('givers_wealth_bn', 'recipients_wealth_bn', 'givers_share_pct'))
+                        cells += [fmt(sh, 3), fmt(rc * sh / g, 3)]
+                    body.append([t.split('-')[0][1:], tag.rsplit('-', 1)[1], rule, s] + cells)
+    out += ['## 6. Life form: shares of household wealth held by givers and by recipients, %', ''] + table(
+        ['recipients', 'gift', 'rule', 'scenario', 'givers y1', 'recipients y1', 'givers y30', 'recipients y30', 'givers y100', 'recipients y100'], body)
     (HERE / 'tables.md').write_text('\n'.join(out))
     print('tables.md written')
 
