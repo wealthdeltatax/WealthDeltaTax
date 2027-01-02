@@ -7,7 +7,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 ## 1. What it is for
 1.1 Tax changes in net worth. When a change is assessed and settled depends on the assessment window and the asset's route.
 1.2 Use what it raises to build a fund, then retire today's taxes.
-1.3 Progressive on changes, with no one-off levy on existing wealth. The author's view is that spreading wealth steadily beats sharp redistribution; the mechanism does not guarantee it.
+1.3 Progressive on changes. The tax has no one-off levy on existing wealth; one could be considered to start the fund (6.3). The author's view is that spreading wealth steadily beats sharp redistribution; the mechanism does not guarantee it.
 1.4 Success is the good that reaches households as taxes are retired, weighed against how far replacement gets and what the fund or its backstop risks.
 
 ## 2. Principles
@@ -23,9 +23,9 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 3.1 The base is the change in net worth. Existing debts, unpaid liens among them, reduce it. The bill being assessed is not deducted first. WDT payments and refunds are left out of the change.
 3.2 A gift or inheritance is a rise for the recipient, who is taxed, and, for a gift in life, a fall for the giver, who is refunded under the usual rules. An estate passing at death is not a fall that is refunded (3.10). Spouses included. Splitting among several recipients lowers the tax, and that is wanted. The result is a heavier charge on inheritance than today's, on purpose. Much of what death forces (3.10) can be avoided by giving before death at times that suit the family.
 3.3 Rate. The entry rate is **[council]**; 4% is the model's illustration and a coherent policy suggestion. The ceiling is **[council]**; 90% is the illustration, 50 and 70% have also been tried.
-3.4 **[open]** How a change is rated: the area under the marginal-rate curve between old and new net worth, or the whole change at the new wealth's rate (end-point). Area brings an honest round trip back to where it started. End-point keeps qualities the author values. **[testing]**
+3.4 **[open]** How a change is rated: the area under the marginal-rate curve between old and new net worth, or the whole change at the new wealth's rate (end-point). Area brings an honest round trip back to where it started. End-point keeps qualities the author values. **[testing]** A third rule, peak (a fall is rated at the wealth it fell from), is also under study (563c).
 3.5 Threshold: half the median house price per adult (about £150,000). **[council]** may start it higher and bring it down.
-3.6 No bill or lien takes net worth below the threshold; the rest is written off. While net worth is below it, nothing is assessed; if it rises above, assessment resumes at the next window. **[open]** watching people near the threshold without charging them.
+3.6 No bill or lien takes net worth below the threshold; the rest is written off. While net worth is below it, nothing is assessed; if it rises above, assessment resumes at the next window. A zone below the threshold is likely to be watched, with reporting enforced there, to find anyone who could cross it. **[open]** how wide the zone is and what is reported.
 3.7 A household elects one window of 1, 2, 3, 5 or 7 years for its whole portfolio, annual by default. The change is assessed and settled at the window's end, at the rate read there. Route D needs no valuation each window; its events are assessed at the window's end (4.6). A longer window carries interest at the fund's return on what is delayed, bills and refunds alike, and no extra levy.
 3.8 Leaving the country is covered in CLOSE. Its closure bonds stand (4.10).
 3.9 Trusts, charities and other controlled wealth: whoever can control it carries it in their net worth; a share nobody accepts pays a flat maximum rate on rises, with no refunds, as for an unattributed foreign holder (`project/WDT-attribution.md`). Refunds go only to people.
@@ -60,7 +60,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 ## 6. The fund
 6.1 Two reserves. The short one (S) is liquid, earns a safe rate and is for refunds only. The long one (L) is invested, tops up S, and pays toward retired taxes.
 6.2 S is set at six times the reserve unit A. **[model]** A is the five-year average of positive net receipts.
-6.3 A fund needs something to start with. **[model]** a government loan of 5% of GDP, held back from releases until repaid. Private loans, grants or donations would also do; the real choice is **[open]**.
+6.3 A fund needs something to start with. A government loan, private loans, grants, donations or a one-off levy could provide it, alone or together; **[council]** chooses. **[model]** a government loan of 5% of GDP, held back from releases until repaid.
 6.4 The fund sells what it receives under its own mandate, and may try to sell into a hot market.
 6.5 Growth for its own sake is not the goal, though size may be needed.
 
@@ -74,7 +74,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 7.7 They are both an investment in L and a form of refund that spares the fund's cash. How many take them matters a lot for its safety. **[testing]** what would encourage it.
 
 ## 8. The council
-8.1 Modelled levers: the fund target, the pace of retiring taxes, rates, the threshold and the reserve settings, with a fixed order of retirement. **[open]** which of these the constitution actually gives it.
+8.1 Modelled levers: the fund target, the pace of retiring taxes, rates, the threshold and the reserve settings, with a fixed order of retirement. For now, and to be checked against a full list (567g): the **[council]** sets the entry rate, ceiling, threshold, fund target, pace of retiring taxes, reserves, vesting period, levy rates, time charge, whether inflation is taxed and how the fund starts; the constitution fixes the base, routes, refund cap and floor, rating rule (3.4) and order of retirement.
 8.2 Policy now selected in the model: cut as fast as the fund allows, toward a fund that can carry the finished plan, holding 40 to 80 years of runway.
 8.3 Responses to strain in the model: pause, lower the threshold, raise the rate, raise the levy, reinstate a tax.
 8.4 How the council is constituted is covered in GOV. The three chambers and the executive bodies stand.
@@ -82,7 +82,7 @@ Marks: **[council]** a setting the council holds, **[model]** an assumption made
 ## 9. Replacing today's taxes
 9.1 First six: corporation tax, council tax, business rates, capital gains tax, inheritance tax, stamp duties.
 9.2 Then, if the fund allows: income tax, National Insurance, VAT.
-9.3 Refund shortfalls, and any borrowing to cover them, are measured and kept small; an unpaid refund is an outcome, not a single definition of failure. A tax not retired after 300 years is not a breach.
+9.3 Refund shortfalls, and any borrowing to cover them, are measured and kept small; an unpaid refund is an outcome, not a single definition of failure. A tax not retired after 300 years is not a breach. A fund that runs out of units or of cash is a management failure.
 9.4 **Under development:** a corporate levy on listed companies' gains, credited to UK holders against their WDT, with separate treatment of holdings abroad. It collects and attributes the holders' tax; it is not sized to replace corporation tax. Its rates, the foreign rate included, and its pace are council settings, shown as sensitivities. The default phases it in as corporation tax and business rates retire. Unlisted companies are taxed through their owners (9.6).
 9.5 The pilot and launch are covered in PHASE1.
 9.6 Unlisted companies, however owned: every company incorporated or doing business here, on its UK business, is carried by a beneficial owner, who holds it as any asset (4.1); a resident nominee is taxed as the holder. An identified outside owner pays the flat foreign rate, set by the council as for listed companies, with no refunds. Chains end at the last identified holder. A share nobody takes on pays the maximum rate on rises, as a company liability (3.9), on a professional value; if it is auctioned and nobody decides, it is sold to the highest bidder, which any owner prevents by declaring. A foreign company with no UK link is out of reach.
@@ -111,10 +111,10 @@ Declaring the high figure afresh every year does worse than this: tax is paid on
 10.3 The WDT stops at the jurisdiction's edge. Profits paid out to outside owners are not a rise in anything the WDT holds and go untaxed by it; an outside owner who never sells may never be billed, or may hold a lien that never falls due. A government can tax payouts by its ordinary means.
 
 ## 11. Open
-11.1 Area or end-point (3.4); the start-up source (6.3).
+11.1 The rating rule: area, end-point or peak (3.4).
 11.2 Closed: a lien on leaving the country (4.10).
 11.3 How heavily each decile is affected against today: a household study follows the full rerun.
-11.4 A holder near the threshold can declare low, stay under it and never meet an entry check. Not priced (543c). Kept as an unmodelled residual: near the threshold effective rates are very low, so the tax lost is small, and destroying wealth to stay under is no gain (author, 2027-01-01).
+11.4 A holder near the threshold can declare low, stay under it and never meet an entry check. Not priced (543c). Kept as an unmodelled residual: near the threshold effective rates are very low, so the tax lost is small, and destroying wealth to stay under is no gain (author, 2027-01-01). The watched zone (3.6) is meant to find those who could cross.
 11.5 Closed: unlisted companies with outside owners (9.6, 10.3).
 11.6 Whether the tax applies to the cash change in wealth or the change after inflation is the council's decision; the sensitivity is to be shown.
 
@@ -137,6 +137,7 @@ Declaring the high figure afresh every year does worse than this: tax is paid on
 | Unit market price | not modelled; the rerun tests discounts; no redemption queue beyond deferral |
 | Lien as the one state credit (4.10) | lien due dates not checked against 4.10 |
 | Start-up loan | a model assumption |
+| Watched zone below the threshold (3.6) | not modelled |
 | Inflation | the model runs in real terms: inflation is not taxed |
 | Corporate levy | flat by default; the policy runs charge it in full from year 1 while corporation tax is still collected |
 | Households | representative groups, not people |

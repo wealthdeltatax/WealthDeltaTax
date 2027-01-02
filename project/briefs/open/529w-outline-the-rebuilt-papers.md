@@ -1,6 +1,6 @@
 # 529: Outline the rebuilt papers and draft what the rerun cannot change
 
-- **Status:** author; S1 to S3 done on `write/529w-outline-rebuilt-papers`; the author reviews `papers/rebuilt/mech.md` and `corp.md`
+- **Status:** author; S1 to S3 done on `write/529w-outline-rebuilt-papers`; the author reviews `papers/rebuilt/mech.md` and `corp.md` once code work has mostly stopped (2027-01-02)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
@@ -54,3 +54,6 @@ The split between papers (S1).
 - 514c: whether holders take units is not predicted. Unit levers are sensitivities only (author, 1 January): name none as a proposal, and say their sizes are illustrative.
 - 543c S2: a check whose chance follows the declared-to-true ratio barely moves honest holders; declaring high raises early receipts and lowers late net tax slightly. It covers holders who redeclare every 5 years only; declare once and hold is not studied. Declarations are still under discussion: leave a gap.
 - 554c: the lien rules are now defaults; figures before pull request 369 are on the old defaults and some carry 559c's fault. Quote none of them.
+
+## Added (guru, 2027-01-02)
+Declare once and hold is now studied (562c, repeated under peak in 563c), so the drafts' gap on it can be filled: `results/562c-claim-ratios/report.md`.

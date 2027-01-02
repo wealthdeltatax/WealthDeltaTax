@@ -58,17 +58,6 @@
       "qs": []
     },
     {
-      "id": "skills",
-      "t": "Re-upload the five role skills to your claude.ai account",
-      "tag": "now",
-      "when": "Before the next agent session that loads a role skill",
-      "why": "The account copies of the role skills name guide paths that no longer exist (seen with `wdt-code` and `wdt-guru`). The repo copies are correct.",
-      "steps": [
-        "Upload the five `project/skills/*.skill` files (rebuilt 2026-12-05, brief 275c: stubs now 7 lines) to your claude.ai account, replacing the old copies"
-      ],
-      "qs": []
-    },
-    {
       "id": "branches",
       "t": "Delete the old remote branches",
       "tag": "now",

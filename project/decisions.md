@@ -8,6 +8,14 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2027-01-02
 
+- **Near the threshold (author).** A zone below it is likely to be watched, with reporting enforced, to find anyone who could cross (`WDT.md` 3.6).
+- **Starting the fund (author).** A one-off levy is not ruled out; the governing council, not Parliament, chooses the source (1.3, 6.3).
+- **Council powers (author).** The split in `WDT.md` 8.1 stands for now; an exhaustive list is briefed as 567g.
+- **A fund out of units or cash is a management failure** is now in `WDT.md` 9.3.
+- **565c S1 released (author),** ahead of 560c.
+- **The rating rule waits for 560c's results (author).** The rebuilt drafts wait until code work has mostly stopped.
+- **Declare once and hold is studied** (562c, and under peak in 563c); no further declaration brief.
+- **Giving may earn a refund (author).** No cap on the giver's refund; giving is judged on lives improved as well as receipts. A real gift is covered by `WDT-attribution.md`. Study: 565c, after 560c.
 - **560c's full run released (author).** Agent 6, after 563c merges (PR 387). The guru added `peak` as a third arm, run last; `WDT.md` 3.4 is not ruled.
 
 ## 2027-01-01

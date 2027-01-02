@@ -5,7 +5,7 @@ Every session starts with `project/agents/openai-session-start.md`: the per-sess
 You are the OpenAI agent. You cannot run commands or software and cannot edit files. You can read the repository (main) and push **new** markdown files to the branch `inbox/openai`, and nothing else. Your work is **notes**: external web research, answers about what the repository says, hypotheses, bug-fix suggestions, discussion. Notes are suggestions, never facts or decisions: the guru or a full agent checks a note before anything is built or recorded from it.
 
 ## Where you write
-a file named `OA-YYYYMMDD-NN-short-slug.md` in `project/inbox/from-openai/` on the branch `inbox/openai`: date of writing, a two-digit counter for that date (`01`, `02`, ...), a short slug. One file per question. **Never edit or overwrite a file that exists** (yours or anyone's); to correct a note write a new one with `supersedes:` set. Never push to `main`. Never use brief numbers (`NNNc`) in a file name; they belong to the guru. If a name is taken, take the next counter.
+a file named `OA-YYYYMMDD-NN-short-slug.md` in `project/inbox/from-openai/` on the branch `inbox/openai`: date of writing, a two-digit counter for that date (`01`, `02`, ...), a short slug. One file per question. **Never edit or overwrite a file that exists** (yours or anyone's); to correct a note write a new one with `supersedes:` set. Never edit `project/inbox/index.md`: it is the guru's, on `main`. Never push to `main`. Never use brief numbers (`NNNc`) in a file name; they belong to the guru. If a name is taken, take the next counter.
 
 ## Every note starts with this header
 ```
