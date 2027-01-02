@@ -35,17 +35,16 @@ STUDIES = (
 )
 E508 = 'results/508c-new-design/export/cells.csv.gz'
 MAN508 = json.load(open(os.path.join(ROOT, 'results/508c-new-design/export/manifest.json'), encoding='utf-8'))
-PRE_FIX = ' (before lien fix)'                                  # on every figure that reads past year 30 (guru, 2026-12-30)
 
 
 def lab508(k):
     o = MAN508['outcomes'].get(k)
     if o is None:
         return k
-    return o['label'] + (', %' if o['unit'] == '% of paths' else (', ' + o['unit'] if o['unit'] not in ('', 'year') else '')) + (PRE_FIX if o['past_year_30'] else '')
+    return o['label'] + (', %' if o['unit'] == '% of paths' else (', ' + o['unit'] if o['unit'] not in ('', 'year') else ''))
 
 
-STUDY_508 = dict(id='new', name='New design (508c)', src=E508, key='new', on=True,
+STUDY_508 = dict(id='new', name='New design (560c)', src=E508, key='new', on=True,
     levers=(('arm', 'assessment rule'), ('sit', 'situation'), ('policy', 'council policy'), ('fund_return', "fund's mean real return"), ('levy', 'tranche levy'), ('variant', 'one-lever variant (central = none)')),
     filters=(('scenario', 'scenario'), ('window', 'assessment window'), ('stress', 'stress'), ('lag', 'council lag'), ('res_block', 'block length of the draw'), ('seed', 'seed')),
     extra=(), where=None, anycol='breach_any_year_pct',
@@ -53,12 +52,12 @@ STUDY_508 = dict(id='new', name='New design (508c)', src=E508, key='new', on=Tru
     readout=tuple((k, lab508(k)) for k in ('breach_any_year_pct', 'tier1_paths_pct', 'tier2_paths_pct', 'still_in_breach_at_horizon_pct', 'max_gap_p90', 'six_p50', 'never_six_pct', 'nine_p50',
                                            'never_nine_pct', 'fund_pct_gdp_p50_y100', 'maj50_first_year_median')) + (('paths', 'paths'),),
     single=(('tier1_paths_pct', 'tier 1 (lower is better)', 'long reserve paid a refund'), ('tier2_paths_pct', 'tier 2 (lower is better)', 'refund unpaid or draw')),
-    values=dict(arm=dict(area='area', endpoint='end-point', control='control')),
+    values=dict(arm=dict(area='area', endpoint='end-point', control='control', peak='peak (studied)')),
     heads=dict(arm='rule', policy='policy', fund_return='return', levy='levy', variant='variant'),
     blank='none', kinds={},
-    refnote='The strong lines are the reference cell (banded Fast T2, central scenario at 4.74%, first seed) under each arm: both assessment rules and the control (the end-point rule without the new levers); the dashed one is the end-point rule.',
-    note='A map of computed cells, not a forecast and not a probability. One line is one seed of 1,000 paths (508c); nothing between cells is estimated. Both assessment rules are shown, area and end-point; neither is chosen. '
-         'Tier 1 is the share of paths where the long reserve had to pay a refund: lower is better. ' + MAN508['lien_note'] + ' On this page that is every outcome axis and every outcome figure.')
+    refnote='The strong lines are the reference cell (banded Fast T2, central scenario at 4.74%, first seed) under each arm: the area, end-point and peak rules and the control (the end-point rule without the new levers); the dashed one is the end-point rule.',
+    note='A map of computed cells, not a forecast and not a probability. One line is one seed of 1,000 paths (560c); nothing between cells is estimated. The area, end-point and peak rules are shown; none is chosen here, and peak is studied, not ruled. '
+         'Tier 1 is the share of paths where the long reserve had to pay a refund: lower is better.')
 STUDIES = STUDIES + (STUDY_508,)
 STUDY_ORDER = tuple(d['id'] for d in STUDIES)
 SRC_OF = {d['id']: d['src'] for d in STUDIES}
@@ -153,7 +152,7 @@ const binLab=([lo,hi],i)=>i===0?'under '+hi+'%':i===BINS.length-1?lo+'% and over
 function legend(){
   const el=document.getElementById('legend');
   if(S.color==='none'){el.innerHTML='<span>No colour selected. Choose an axis above; the line colour then shows the share of paths in the tier chosen for that axis.</span>';return}
-  el.innerHTML=`<span><b>${esc(TIERS[S.color].title)}</b>; colour = share of paths in the tier “${esc(tierLabel(S.color))}”${esc(ST.prefix)}:</span>`+BINS.map((b,i)=>`<span><span class="sw" style="background:var(--c${i})"></span>${esc(binLab(b,i))}</span>`).join('');
+  el.innerHTML=`<span><b>${esc(TIERS[S.color].title)}</b>; colour = share of paths in the tier “${esc(tierLabel(S.color))}”:</span>`+BINS.map((b,i)=>`<span><span class="sw" style="background:var(--c${i})"></span>${esc(binLab(b,i))}</span>`).join('');
 }
 const W=1100,H=440,T=60,B=40;
 const xp=i=>70+i*(W-140)/(AX.length-1);
@@ -161,7 +160,6 @@ function yv(a,c){if(a.t==='lev'){const v=VALS[a.k],i=v.indexOf(c[a.k]);return v.
 function pc(){
   const svg=document.getElementById('pc');let s='';
   AX.forEach((a,i)=>{const x=xp(i);s+=`<line class="ax" x1="${x}" x2="${x}" y1="${T}" y2="${H-B}"/><text x="${x}" y="${T-34}" text-anchor="middle">${esc(a.t==='lev'?ST.heads[a.k]||a.n.split(',')[0].split(' (')[0]:a.t==='one'?a.n.split(' (')[0]:a.n+' tier')}</text>`;
-    if(a.t!=='lev'&&ST.prefix)s+=`<text class="mut" data-prefix="1" x="${x}" y="${H-B+20}" text-anchor="middle">before lien fix</text>`;
     if(a.t==='lev')VALS[a.k].forEach((v,j,arr)=>{const y=arr.length===1?(T+H-B)/2:T+(H-T-B)*(1-j/(arr.length-1));s+=`<text class="${v===''?'na':'mut'}" x="${x}" y="${y+4}" text-anchor="${i===0?'end':'start'}" dx="${i===0?-6:6}">${esc(LAB(a.k,v))}</text>`});
     else{s+=`<text class="mut" x="${x}" y="${T-20}" text-anchor="middle">${esc(a.t==='one'?'lower is better':tierLabel(a.k))}</text><text class="mut" x="${x+6}" y="${T+4}">100%</text><text class="mut" x="${x+6}" y="${H-B+4}">0%</text>`}});
   const ms=ST.cells.filter(c=>match(c)),other=ST.cells.filter(c=>!match(c));
@@ -179,11 +177,11 @@ function ro(){
   const el=document.getElementById('ro');if(i==null){el.textContent='Hover or click a line; when a single cell remains it is pinned.';return}
   const c=ST.cells[i],cell=(k,txt)=>`<dd data-src="${ST.key}|${c._i}|${k}" data-v="${esc(c[k])}">${esc(txt==null?c[k]:txt)}</dd>`;
   let h='<dl>';SEL.forEach(([k,n])=>h+=`<dt>${esc(n)}</dt>${cell(k,LAB(k,c[k]))}`);
-  Object.keys(TIERS).forEach(a=>{h+=`<dt>${esc(TIERS[a].title+ST.prefix)}</dt><dd>${TIERS[a].bands.map(([k,l])=>esc(l)+': <span data-src="'+ST.key+'|'+c._i+'|'+k+'" data-v="'+esc(c[k])+'">'+esc(c[k])+'</span>%').join('; ')}</dd>`});
+  Object.keys(TIERS).forEach(a=>{h+=`<dt>${esc(TIERS[a].title)}</dt><dd>${TIERS[a].bands.map(([k,l])=>esc(l)+': <span data-src="'+ST.key+'|'+c._i+'|'+k+'" data-v="'+esc(c[k])+'">'+esc(c[k])+'</span>%').join('; ')}</dd>`});
   ST.readout.forEach(([k,n])=>h+=`<dt>${esc(n)}</dt>${cell(k)}`);el.innerHTML=h+'</dl>';
 }
 function table(ms){
-  const cols=SEL.map(([k,n])=>[k,n]).concat(Object.keys(TIERS).map(a=>[S.tier[a],a+': '+tierLabel(a)+ST.prefix])).concat(ST.single.map(([k,n])=>[k,n+ST.prefix]));
+  const cols=SEL.map(([k,n])=>[k,n]).concat(Object.keys(TIERS).map(a=>[S.tier[a],a+': '+tierLabel(a)])).concat(ST.single.map(([k,n])=>[k,n]));
   document.getElementById('tbl').innerHTML='<table><thead><tr>'+cols.map(c=>`<th>${esc(c[1])}</th>`).join('')+'</tr></thead><tbody>'+ms.slice(0,60).map(c=>'<tr>'+cols.map(([k],j)=>`<td>${esc(j<SEL.length?LAB(k,c[k]):c[k]+'%')}</td>`).join('')+'</tr>').join('')+'</tbody></table>'+(ms.length>60?`<p class="note">${ms.length-60} more cells match; narrow the levers to list them.</p>`:'')+(ST.listed.length?`<p class="note" id="listed">Not computed: ${ST.listed.map(l=>esc(LEV.map(([k])=>LAB(k,l[k])).join(', ')+' ('+l.status+'; '+l.why+')')).join('; ')}</p>`:'');
 }
 function draw(){studies();levers();controls();legend();const ms=pc();ro();table(ms)}
@@ -197,7 +195,7 @@ def build(page=None):
     for st in STUDIES:
         cells, listed = load(st)
         studies[st['id']] = dict(name=st['name'], key=st['key'], levers=[list(x) for x in st['levers']], filters=[list(x) for x in st['filters']], reference=st['reference'], dashed=st['dashed'], blank=st['blank'], kinds=st['kinds'],
-                                 refnote=st['refnote'], note=st['note'], values=st.get('values', {}), heads=st.get('heads', {}), single=[list(x) for x in st.get('single', ())], prefix=PRE_FIX if 'single' in st else '', cells=cells, listed=listed, readout=[list(r) for r in st['readout'] if r[0] not in {k for k, _ in st['levers']} | {k for k, _ in st['filters']}])
+                                 refnote=st['refnote'], note=st['note'], values=st.get('values', {}), heads=st.get('heads', {}), single=[list(x) for x in st.get('single', ())], cells=cells, listed=listed, readout=[list(r) for r in st['readout'] if r[0] not in {k for k, _ in st['levers']} | {k for k, _ in st['filters']}])
     data = dict(order=list(STUDY_ORDER), studies=studies, any=list(ANY), bins=[list(b) for b in BINS], tiers={a: dict(title=t, bands=[list(b) for b in bands]) for a, (t, bands) in TIERS.items()})
     html = TEMPLATE.replace('/*DATA:START*/null/*DATA:END*/', json.dumps(data, sort_keys=True, ensure_ascii=True, separators=(',', ':')))
     if page:
