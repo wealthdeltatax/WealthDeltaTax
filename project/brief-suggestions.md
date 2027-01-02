@@ -210,3 +210,5 @@ Entry format, newest at the bottom:
 - Problem: `@v4` stops at 100 artifacts with no error (run 53268759182: 100 of 134, token passed); any of these that fetches by pattern from a run with more would take a part of it. Not checked which can exceed 100.
 - Suggested lane: w
 - Status: briefed 568c
+
+- **565c's follow-ups (guru, 2027-01-02):** research to read IFS R243 in full and add it to the references (565c cites a search extract). Found by: guru / 565c review. Status: open

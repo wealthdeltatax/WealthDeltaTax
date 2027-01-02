@@ -17,7 +17,7 @@ Paper short names: WP 1, VAL 5, CORP 6, CORP.A 6a, GOV 7, GOV.B 7b, RATES 8, SWE
 | 7 | Rate ceiling τm | council | WDT 3.3, 8.1; SWEEPS 10 | Legacy reference 70%; model illustration 90% | `tau_m` |
 | 8 | Steepness k of the rate curve | council | SWEEPS 10 | Author, 2 January 2027 | `k_ln` |
 | 9 | Rate changes in response to strain, or after the fund fills | council | WDT 8.3; RATES 9.5 | — | `rate_control` |
-| 10 | Threshold level, and whether to start higher and bring it down | council | WDT 3.5, 8.1; SCOPE 5 #17; ADD 2 | Legacy canonical £2m; ruling half median house price per adult | threshold ratio; `threshold_path` `descending`, `controlled` (386c, 482c) |
+| 10 | Threshold level, and whether to start higher and bring it down | council | WDT 3.5, 8.1; SCOPE 5 #17; ADD 2 | Legacy canonical £2m; no floor in theory; author's judgement for today half median house price per adult | threshold ratio; `threshold_path` `descending`, `controlled` (386c, 482c) |
 | 11 | Threshold index (what it moves with) | council | ADD 3; register 424c | Author, 2 January 2027 | `threshold_path` `index` |
 | 12 | Nothing taken or assessed below the threshold; the rest written off | constitution | WDT 3.6 | — | `settlement_floor` |
 | 13 | Watched zone below the threshold: width and what is reported | undecided | WDT 3.6, 11.4 | — | — |

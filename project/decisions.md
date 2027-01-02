@@ -18,6 +18,8 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 - **One liquidity facility (author; 4.10)** for liens, closure bonds and liquidity loans; the corporate loan facility is not dropped yet. Details open.
 - **Units (author; 7.2).** The Custodian splits, with majority support of holders with voting rights.
 - **Also agreed (567g):** unaccepted shares pay the maximum rate; no attribution on-ramp; no privacy election; estate disputes under ordinary law.
+- **Threshold has no floor (author; `WDT.md` 3.5).** Half a median house per adult is his judgement for today's spread of wealth, not a limit.
+- **A flat economy (author).** If wealth evened out, all would bear the same burden, which he does not expect to be resented; he does not think it likely, as the WDT still encourages and preserves accumulation. By the time it reached all households valuation would be mature and most people born under it.
 - **Near the threshold (author).** A zone below it is likely to be watched, with reporting enforced, to find anyone who could cross (`WDT.md` 3.6).
 - **Starting the fund (author).** A one-off levy is not ruled out; the governing council, not Parliament, chooses the source (1.3, 6.3).
 - **Council powers (author).** The split in `WDT.md` 8.1 stands for now; an exhaustive list is briefed as 567g.
@@ -27,6 +29,8 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 - **Declare once and hold is studied** (562c, and under peak in 563c); no further declaration brief.
 - **Giving may earn a refund (author).** No cap on the giver's refund; giving is judged on lives improved as well as receipts. A real gift is covered by `WDT-attribution.md`. Study: 565c, after 560c.
 - **560c's full run released (author).** Agent 6, after 563c merges (PR 387). The guru added `peak` as a third arm, run last; `WDT.md` 3.4 is not ruled.
+- **565c accepted (guru).** With the giver's refund unpaid, giving changes tier 1 by at most 1.4 points: the refund drives the rise (death form, an upper bound, four scenarios). Who receives is measured for rich-list lifetime gifts only. Gift shares are assumed.
+- **564c S1 accepted (guru).** The new loss levers are off by default. "No loss equals 560c" is shown at smoke size only; S2 must show it at full size.
 
 ## 2027-01-01
 

@@ -11,8 +11,8 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | free |  |
-| Agent 3 | 565c (What giving does) |  |
-| Agent 4 | 568c (Two checks that can stop or pass wrongly) | 539c |
+| Agent 3 | free |  |
+| Agent 4 | 539c (What the council's target does by reading…) |  |
 | Agent 5 | 564c (How large a behavioural loss before the po…) |  |
 | Agent 6 | free |  |
 | OpenAI agent (notes only) | free |  |
@@ -24,9 +24,10 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - None outstanding.
 
 ## Order of merges and runs (2027-01-02)
-- **Large runs one at a time (author):** 565c S2, 539c S2, 564c. 568c any time. 438c waits for its rework.
+- **Large runs one at a time (author):** 565c's are done; next 539c S2 (after 568c merges), then 564c (after the rating rule is ruled). 438c waits for its rework.
 
 ## Recently done
+- 2027-01-02: 565c (PR 393, what giving does) and 568c (PR 391) merged and retired; 564c S1 (PR 392) merged, S2 waits.
 - 2027-01-02: 560c (PR 389), 566c (PR 388) and 567g (PR 390) merged and retired; 568c briefed; 529w and 438c held.
 - 2026-12-27: 524c (PR 342): the two views cannot read 508c unchanged; plan for 525c in results/524c-explorer-inputs/.
 - 2026-12-27: 520r retired (OpenAI notes: equal company burden not supported at current levy rates); 522r moved to agent 2.

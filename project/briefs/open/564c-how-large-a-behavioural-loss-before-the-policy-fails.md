@@ -1,6 +1,6 @@
 # 564: How large a behavioural loss before the policy fails
 
-- **Status:** ready; S1 released (560c merged)
+- **Status:** ready; S1 done (pull request 392); S2 waits for the rating rule and 539c's run
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
@@ -44,3 +44,9 @@ None.
 ## Added (guru, 2027-01-02)
 - 560c is merged and its recommendation holds under area, end-point and peak. The rating rule is ruled after 565c: S1 builds the driver for all three and stops; S2 runs the ruled rule.
 - S2's runs come after 565c's and 539c's (large runs one at a time).
+
+## Added (guru, 2027-01-02): S1 read; the two questions answered (read this last)
+- **The two largest:** the two lines that cross a threshold with the least base actually lost (`taxed_base_pct_gdp_*`), since ladder sizes of different lines are not comparable. If fewer than two cross, fill with the line that moves the nearer threshold most. Run them together at a quarter, half and three quarters of each crossing size, as proposed.
+- **Launch as departures:** build it, as an extra arm beside the launch line: a share of holders gone at launch, out of households, units and council alike. The existing line shrinks each holder, which also lowers their rate, so it is not comparable with the other losses.
+- The provenance rows outside `Touches` are accepted. Add the lever to `model-specs/lever-register.md` and `effects.md`.
+- After these, open the pull request for S1 and stop. S2's order is unchanged.

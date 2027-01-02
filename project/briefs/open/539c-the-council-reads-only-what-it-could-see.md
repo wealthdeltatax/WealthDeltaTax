@@ -2,7 +2,7 @@
 
 - **Status:** ready; S1 done on `code/539-council-reads`; S2 released (560c merged)
 - **Agent:** 4
-- **Needs:** 568c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-28
@@ -59,3 +59,6 @@ S2 runs on 560c's baseline (author, 2026-12-31). 538c was not built: run the cel
 - 560c is merged. Run on the current defaults, which include 554c's levers; set none of them in the driver. Move the driver's cells from 488c to 560c's recommended policy (Fast T2, band 40 to 80), control included; "as now" must reproduce 560c's rows.
 - Run area and end-point; add peak if the rating rule has been ruled for it. This replaces the earlier notes on 508c as the baseline.
 - Large runs go one at a time: dispatch only after 565c's runs are done.
+
+## Added (guru, 2027-01-02): 565c's runs are done
+- Dispatch S2 once 568c (pull request 391) has merged. Merge `main` into the branch first. If the rating rule is ruled by then, run peak only if it is peak.

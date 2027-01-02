@@ -121,8 +121,13 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - name: All artifacts can be listed (568c; download-artifact@v8 with a token pages up to 1,000)
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=1" --jq .total_count)" -le 1000
+      - uses: actions/download-artifact@v8
         with:
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
           pattern: headline-dry-*
           path: results-out
       - name: Commit the output files to the results branch (only)

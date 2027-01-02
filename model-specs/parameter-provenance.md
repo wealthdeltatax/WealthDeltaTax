@@ -12,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (376).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (152); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (154); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/292c-headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -32,9 +32,9 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 376 | 133 | 75 | 156 | 12 |
-| levers | 152 | 0 | 0 | 53 | 99 |
+| levers | 154 | 0 | 0 | 53 | 101 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 539 | 143 | 75 | 209 | 112 |
+| all | 541 | 143 | 75 | 209 | 114 |
 
 Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 19 register rows have no single central value (text or list rows); their value cell is empty.
 
@@ -214,7 +214,7 @@ Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 
 Ranked by how far the failure axes move across the row's own range, **from the reads that already exist**; no run was made for this section. A ranking within one read is an order, not a value: the reads sit on different bases (311c on the pre-389c pack at the old pace, run 8 on the 31.46% pack, 385c on 3,000 paths), and the rerun of run 8 on the rebased pack (389c) moves its numbers by about a point. Effect levers have no range of their own (assumed, default 0), so their move is read at the largest size 311c ran. The summary counts above are regenerated with the table; OA-20261212-14 found the old hand-kept counts stale.
 
-112 not-evidenced rows: 26 ranked from an existing read, 8 read as not moving the axes, 78 unranked with the cheapest run that would rank them.
+114 not-evidenced rows: 26 ranked from an existing read, 8 read as not moving the axes, 80 unranked with the cheapest run that would rank them.
 
 ### Ranked (largest move of political failure first; moves not in percentage points come after the ones that are)
 
@@ -282,9 +282,11 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.declaration_check | 543c: off by default; a study arm whose sigma is judgement from proxies and whose look rate has no source; not evidenced | 543c: results/543c-declaration-envelope/model-tables.md |
 | levers.effect_asset_pass | 311c held it at 0.5; no read varies it | 311c cells E1 10 and B1 2 at 0.25 and 0.75, a and b: 8 cells of 600 paths, about 8 weight |
 | levers.effect_capital_share | 311c held it at 0.4; no read varies it | the same cells at 0.2 and 0.6: about 8 weight |
+| levers.effect_erosion_household | 564c: new; a switch for what a lost base leaves; 564c varies it | 564c S2 (rate-off and migration-off arms) |
 | levers.effect_erosion_mean_years | 496c: new; run 13 varies or holds it | run 13 (496c) stage 1 |
 | levers.effect_erosion_pct | 496c: new; run 13 varies or holds it | run 13 (496c) stage 1 |
 | levers.effect_erosion_ramp_years | 496c: new; run 13 varies or holds it | run 13 (496c) stage 1 |
+| levers.effect_exit_pct | 564c: new; a size 564c pushes | 564c S2 (exit ladder) |
 | levers.effect_growth_start | 496c: new; run 13 varies or holds it | run 13 (496c) stage 1 |
 | levers.effect_inflow_years | 311c held it at 10 years; no read varies it | M1 2 in a and b at 5 and 20 years: 4 cells, about 4 weight |
 | levers.effect_migration_pct | 496c: new; run 13 varies or holds it | run 13 (496c) stage 1 |
@@ -822,9 +824,11 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.effect_capital_share | prose in 4. Judgement constants | 0.4 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.effect_debt_pct | `effect_debt_pct` (S1d) | 0 |  |  |  | model-specs/lever-register.md |  | assumption |  | `effect_debt_pct` (S1d) |
 | levers.effect_efficiency_pct |  | 0 |  |  |  |  |  | not evidenced |  |  |
+| levers.effect_erosion_household | prose in 4. Judgement constants | off |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.effect_erosion_mean_years | prose in 4. Judgement constants | 5 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.effect_erosion_pct | prose in 4. Judgement constants | 0 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.effect_erosion_ramp_years | prose in 4. Judgement constants | 5 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
+| levers.effect_exit_pct | prose in 4. Judgement constants | 0 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.effect_growth_pts |  | 0 |  |  |  |  |  | not evidenced |  |  |
 | levers.effect_growth_start | prose in 4. Judgement constants | 1 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.effect_inflow_pct |  | 0 |  |  |  |  |  | not evidenced |  |  |
