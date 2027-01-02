@@ -2,7 +2,7 @@
 
 - **Status:** ready; S1 done on `code/539-council-reads`; S2 once pull request 389 has merged
 - **Agent:** 4
-- **Needs:** ~560c, 568c
+- **Needs:** 568c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-28

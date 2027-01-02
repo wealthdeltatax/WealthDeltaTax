@@ -8,6 +8,8 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2027-01-02
 
+- **560c: full rerun on the switched defaults (PR 389).** Fast T2, band 40 to 80, holds under area, end-point and peak. Receipts years 1 to 30 unchanged (central a: 3.74, 4.14, 4.14% of GDP); worst-scenario tier 1 69.9, 39.0, 42.9%. Rating rule not ruled.
+- **566c: study tooling (PR 388).** Large printed files decode, the reusable workflow fetches every artifact or fails, and 508c cells run what they say.
 - **Liquidity loans (author; `WDT.md` 4.10):** for companies and individuals, in the one facility; not modelled; terms to be reasoned in the papers.
 - **Unit votes (author; 7.2):** all holders vote; unissued units have none until issued.
 - **Order (author):** the rating rule is ruled after 565c. Large runs one at a time: 565c, 539c, 564c.

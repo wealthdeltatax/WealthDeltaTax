@@ -1,6 +1,6 @@
 # 567: Every power and setting, and who holds it
 
-- **Status:** ready
+- **Status:** done; PR 390 merged and retired 2027-01-02
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1

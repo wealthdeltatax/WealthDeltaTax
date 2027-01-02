@@ -1,6 +1,6 @@
 # 560: 508c's full run again, on the new defaults
 
-- **Status:** underway; S2 main and peak runs read 2027-01-02, tails-new and peak-tails-new running, then S3
+- **Status:** done; PR 389 merged and retired 2027-01-02
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2
