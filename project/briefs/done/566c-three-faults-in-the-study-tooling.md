@@ -1,6 +1,6 @@
 # 566: Three faults in the study tooling
 
-- **Status:** ready
+- **Status:** done; PR 388 merged and retired 2027-01-02
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1

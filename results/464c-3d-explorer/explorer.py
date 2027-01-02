@@ -62,7 +62,7 @@ def build_data(export):
     for o in outcomes:
         m = meta.get(o['name'])
         if m:
-            o.update(label=m['label'] + (' [lower is better]' if o['name'].startswith('tier') else ''), unit=m['unit'], mark='before lien fix' if m['past_year_30'] else '')
+            o.update(label=m['label'] + (' [lower is better]' if o['name'].startswith('tier') else ''), unit=m['unit'])
     if merge and any(r[c] != '' and float(r[c]) >= 9999 for r in rows for c in ('six_p50', 'nine_p50') if c in r):
         raise SystemExit('a median year is 9999 (never): it must not be drawn as a year')
     cells = []
@@ -76,8 +76,8 @@ def build_data(export):
     for r in rows: ctx.setdefault(WINDOWS if r['window_arm'] else r['arm'], r['context'])
     arm_list = [{'name': a, 'label': ('arm ' + a if a != WINDOWS else 'windows arm') + ': ' + ctx[a], 'note': ''} for a in sorted(drawn, key=lambda a: (a == WINDOWS, a))]
     if merge:
-        arm_list = [{'name': a, 'label': 'area rule, end-point rule and control', 'note': ''} for a in sorted(drawn)]
-    extra = {'note': 'Both assessment rules are shown. ' + manifest['arms_note'] + ' ' + manifest['lien_note'],
+        arm_list = [{'name': a, 'label': 'area, end-point and peak rules, and the control', 'note': ''} for a in sorted(drawn)]
+    extra = {'note': 'The area, end-point and peak rules are shown beside the control. ' + manifest['arms_note'],
              'opening': {'axes': {'x': 'fund_return', 'y': 'sit', 'z': 'breach_any_year_pct', 'c': merge['lever']}, 'filters': {'variant': 'central', 'policy': 'fast-T2-band40-80'}}} if merge else {}
     return {**extra, 'brief': manifest['brief'], 'levers': levers, 'outcomes': outcomes, 'arms': arm_list, 'cells': cells, 'notDrawn': not_drawn}
 
@@ -119,7 +119,7 @@ table{border-collapse:collapse;font-size:12px;width:100%}th,td{border:1px solid 
 
 def render(exports):
     exports = [exports] if isinstance(exports, (str, Path)) else list(exports)
-    d = {'studies': [dict(build_data(e), label=Path(e).parent.name) for e in exports]}
+    d = {'studies': [dict(build_data(e), label=json.loads((Path(e) / 'manifest.json').read_text()).get('label', Path(e).parent.name)) for e in exports]}
     core = (HERE / 'explorer_core.js').read_text().replace("if (typeof module !== 'undefined')", "if (false)")
     return (PAGE.replace('%DATA%', json.dumps(d, sort_keys=True, separators=(',', ':'), allow_nan=False).replace('</', '<\\/'))
             .replace('%CORE%', core).replace('%PAGE%', (HERE / 'explorer_page.js').read_text()))
@@ -127,7 +127,7 @@ def render(exports):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--export', action='append', help='repeatable; the first opens. Default: 442c and 508c')
+    ap.add_argument('--export', action='append', help='repeatable; the first opens. Default: 442c and 560c')
     ap.add_argument('--out', default=str(HERE / 'explorer.html'))
     a = ap.parse_args()
     exports = [Path(e) for e in a.export or (ROOT / 'results' / '442c-run11' / 'export', ROOT / 'results' / '508c-new-design' / 'export')]

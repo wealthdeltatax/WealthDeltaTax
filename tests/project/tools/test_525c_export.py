@@ -89,10 +89,10 @@ def test_same_input_same_bytes(tmp_path):
 def test_the_committed_export_is_the_final_rows(tmp_path):
     import importlib.util
     from pathlib import Path
-    d = Path(__file__).resolve().parents[3] / 'results' / '508c-new-design'
-    spec = importlib.util.spec_from_file_location('export525', d / 'export' / 'export.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-    m.write(*m.build([d / f'rows-{b}.csv' for b in ('core', 'central', 'tails')]), tmp_path)
+    d = Path(__file__).resolve().parents[3] / 'results' / '560c-baseline'; out = d.parent / '508c-new-design' / 'export'
+    spec = importlib.util.spec_from_file_location('export525', out / 'export.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    m.write(*m.build([d / f'rows-{b}.csv' for b in ('core', 'central', 'tails', 'tails-new', 'peak', 'peak-tails', 'peak-tails-new')]), tmp_path)
     import gzip                                                       # the packed bytes depend on the machine's zlib: compare what they unpack to
-    same = gzip.decompress((tmp_path / 'cells.csv.gz').read_bytes()) == gzip.decompress((d / 'export' / 'cells.csv.gz').read_bytes())
+    same = gzip.decompress((tmp_path / 'cells.csv.gz').read_bytes()) == gzip.decompress((out / 'cells.csv.gz').read_bytes())
     assert same, 'cells.csv.gz'
-    assert (tmp_path / 'manifest.json').read_text() == (d / 'export' / 'manifest.json').read_text()
+    assert (tmp_path / 'manifest.json').read_text() == (out / 'manifest.json').read_text()

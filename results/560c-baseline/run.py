@@ -4,8 +4,9 @@
   - `control` is pinned to the old design (508c's control ran on the old defaults).
   - `forced-lien` is dropped (contrary to WDT.md 4.10).
   - No declaration cells, 508c's included: declarations are studied apart in 562c.
-  - The tail scenarios are 508c's and any the worst six of this run's core rows add (rows-core.csv here).
-  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/560c-baseline/run.py --block core|central|tails --groups N --group K --workers 2 --fresh --out out      (--plan; --paths, --horizon, --only: smoke)"""
+  - The tail scenarios are 508c's (`tails`) and any the worst six of this run's core rows add (`tails-new`, needs rows-core.csv here).
+  - `peak` (563c) is a third rule, run beside core and tails under the same settings, in its own blocks (`peak`, `peak-tails`, `peak-tails-new`). Every job asserts the walk got the rule its cell asks for.
+  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/560c-baseline/run.py --block core|central|tails|tails-new|peak|peak-tails|peak-tails-new --groups N --group K --workers 2 --fresh --out out      (--plan; --paths, --horizon, --only: smoke)"""
 import importlib.util
 import json
 import sys
@@ -29,7 +30,9 @@ N.ARMS['control'] = ('endpoint', dict(OLD))
 del N.ONE['forced-lien']
 for name in N.DECL:                                                                  # no declaration cells: studied apart in 562c (author, 2027-01-01)
     del N.ONE[name]
-BASE_SETUP = E.setup
+N.ARMS['peak'] = ('peak', N.NEW)
+RULE = {}
+BASE_SETUP, BASE_WORK = E.setup, E.work
 
 
 def settle_of(lv):
@@ -47,16 +50,42 @@ def setup(*a, **k):
 
     def core(ctx, *x, **y):
         lv = E.ENV['NOW']['lv'] or {}
-        return inner(replace(ctx, settle=None) if lv.get('route_d_timing') else ctx, *x, **y)
+        if lv.get('route_d_timing'):
+            ctx = replace(ctx, settle=None)
+        return inner(replace(ctx, peak=lv.get('assessment_rule') == 'peak'), *x, **y)          # 505c's wrapper sets `area` only; without this a peak cell runs as end-point
     R.hl.cs.ct.core = core
+    watch_rule()
     return R
 
 
-E.setup = setup
+def watch_rule():
+    from model_v3.core import revenue as rv
+    if getattr(rv, 'c560', False):
+        return
+    rv.c560 = True
+    walk = rv.run_lines
+
+    def run_lines(base, rate_fn, g, *a, **k):
+        RULE.update(area=getattr(rate_fn, 'area', None) is not None and rate_fn.area is not False, peak=bool(getattr(rate_fn, 'peak', False)))
+        return walk(base, rate_fn, g, *a, **k)
+    rv.run_lines = run_lines
 
 
-def core_cells():
-    return [N.one(c, arm, 'central', E.SEEDS) for arm in N.ARMS for c in C.cells()]
+def work(item):
+    RULE.clear()
+    i, row, ser, err = BASE_WORK(item)
+    if not err:
+        want = dict(area=item[1]['rule'] == 'area', peak=item[1]['rule'] == 'peak')
+        if RULE != want:
+            return i, None, [], f"{item[1]['cell']} seed {item[1]['seed']} 560c: the walk ran {RULE}, the cell asks for {want}"
+    return i, row, ser, err
+
+
+E.setup, E.work = setup, work
+
+
+def core_cells(arms=('control', 'area', 'endpoint')):
+    return [N.one(c, arm, 'central', E.SEEDS) for arm in arms for c in C.cells()]
 
 
 def central_cells():
@@ -64,18 +93,21 @@ def central_cells():
     return [N.one(have[f'{S.T.POLICY}|{s}'], 'area', n, E.SEEDS) for s in S.CENTRALS for n in N.ONE if n != 'central']
 
 
-def tail_cells(smoke):
-    """508c's tail scenarios, then any this run's worst six adds: needs this run's core rows."""
-    old = N.chosen()
-    new = []
-    if (HERE / 'rows-core.csv').exists():
+def tail_cells(new, arms=('area', 'endpoint')):
+    """508c's tail scenarios, or (`new`) those this run's worst six adds to them: needs this run's core rows."""
+    names = N.chosen()
+    if new:
+        if not (HERE / 'rows-core.csv').exists():
+            sys.exit('560c: results/560c-baseline/rows-core.csv is missing; run and collect the core block first')
         here, N.HERE = N.HERE, HERE
-        new = N.chosen()
+        names = [s for s in N.chosen() if s not in names]
         N.HERE = here
-    elif not smoke:
-        sys.exit('560c tails: results/560c-baseline/rows-core.csv is missing; run and collect the core block first')
     have = {c['cell']: c for c in C.cells()}
-    return [N.one(have[f'{S.T.POLICY}|{s}'], arm, 'central', S.T.NEW_SEEDS) for arm in ('area', 'endpoint') for s in dict.fromkeys(old + new)]
+    return [N.one(have[f'{S.T.POLICY}|{s}'], arm, 'central', S.T.NEW_SEEDS) for arm in arms for s in names]
+
+
+BLOCKS = {'core': core_cells, 'central': central_cells, 'tails': lambda: tail_cells(False), 'tails-new': lambda: tail_cells(True),
+          'peak': lambda: core_cells(('peak',)), 'peak-tails': lambda: tail_cells(False, ('peak',)), 'peak-tails-new': lambda: tail_cells(True, ('peak',))}
 
 
 def check_cells(cells):
@@ -96,7 +128,7 @@ if __name__ == '__main__':
     block = argv[argv.index('--block') + 1]
     i = argv.index('--block')
     a = E.args_parser().parse_args(argv[:i] + argv[i + 2:])
-    cells = {'core': core_cells, 'central': central_cells, 'tails': lambda: tail_cells(a.plan or a.paths)}[block]()
+    cells = BLOCKS[block]()
     assert len({c['cell'] for c in cells}) == len(cells)
     check_cells(cells)
     E.main('560c', cells, a, lambda j: 870.0)

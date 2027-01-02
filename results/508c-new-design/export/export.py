@@ -1,11 +1,11 @@
-"""525c S1: the export of 508c's rows that both views load (results/524c-explorer-inputs/ section 4, in 442c's format: cells.csv.gz and manifest.json).
+"""525c S1, rebuilt by 560c: the export of 560c's rows (results/560c-baseline/) that both views load, in 442c's format: cells.csv.gz and manifest.json. The folder keeps its 525c place.
 
-    python3 -I results/508c-new-design/export/export.py --rows rows-core.csv [rows-central.csv rows-tails.csv] [--over rerun.csv ...] [--out results/508c-new-design/export]
+    python3 -I results/508c-new-design/export/export.py --rows rows-core.csv [...] [--over rerun.csv ...] [--out results/508c-new-design/export]
 
 One row per arm, cell, seed and run size. Columns are taken by name and values are copied as text, so every exported figure equals a row of the input.
 A column an input does not carry is left empty and named in the manifest; nothing is derived except `levy` (from the variant), `never_six_pct`
 (100 - six complete by year 300) and the two parts of the cell name. `--over` rows (534c's reruns) replace the row with the same key, or are added.
-`rows-core-first.csv` (the first, superseded core run) is refused. The same input gives the same bytes."""
+`rows-core-first.csv` (508c's first, superseded core run) is refused. The same input gives the same bytes."""
 import argparse
 import csv
 import gzip
@@ -18,10 +18,9 @@ HERE = Path(__file__).resolve().parent
 REFUSED = ('rows-core-first.csv',)
 KEY = ('arm508', 'cell', 'seed', 'paths')                      # a variant's cell name does not carry the arm
 NEEDED = KEY + ('variant', 'sit', 'x', 'R', 'nph')             # without these a row cannot be placed: the export stops
-ARMS = dict(control="508c control: the end-point rule without the new design's levers", area='508c new design, area assessment rule', endpoint='508c new design, end-point assessment rule')
-RULES = dict(area='area rule', endpoint='end-point rule', control='control')
-WITHIN_30 = ('combined_funding_met_pct_w1_20',)                # every other outcome reads years past 30
-LIEN_NOTE = "Figures past year 30 are from before 554c's lien fix, which may move them."
+ARMS = dict(control="control: the end-point rule without the new design's levers", area='new design, area assessment rule', endpoint='new design, end-point assessment rule',
+            peak='new design, peak rule (studied, not ruled)')
+RULES = dict(area='area rule', endpoint='end-point rule', control='control', peak='peak rule (studied)')
 LEVY = {'levy-coupled': 'coupled', 'levy-quarter': 'quarter'}  # every other variant runs the full levy
 
 
@@ -107,7 +106,7 @@ def export_row(r):
     parts = r['cell'].split('|')
     if len(parts) != 3:
         raise SystemExit(f'cell name {r["cell"]!r} is not <arm or variant>|<policy>|<scenario>')
-    row = dict(stage='508c', arm=r['arm508'], context=ARMS[r['arm508']], levy=LEVY.get(r['variant'], 'full'), policy=parts[1], scenario=parts[2], variant=r['variant'],
+    row = dict(stage='560c', arm=r['arm508'], context=ARMS[r['arm508']], levy=LEVY.get(r['variant'], 'full'), policy=parts[1], scenario=parts[2], variant=r['variant'],
                run_size=r['paths'], seed=r['seed'], paths=r['paths'], horizon=r.get('horizon', ''), window_arm='', cell=r['cell'], source=r['_source'])
     row.update({name: r.get(src, '') for name, src in LEVERS.items()})
     for o in OUTCOMES:
@@ -127,9 +126,9 @@ def build(rows_files, over_files=()):
         raise SystemExit('two rows share every lever and seed: a lever is missing from the table')
     empty = [o['name'] for o in OUTCOMES if all(r[o['name']] == '' for r in rows)]
     partial = {o['name']: sum(r[o['name']] == '' for r in rows) for o in OUTCOMES if o['name'] not in empty and any(r[o['name']] == '' for r in rows)}
-    man = dict(brief='508c', made_by='525c', rows=len(rows), columns=COLUMNS, axes=AXES, outcome_columns=[o['name'] for o in OUTCOMES if o['name'] not in empty],
-               flags={}, outcomes={o['name']: dict({k: o[k] for k in ('source', 'label', 'unit', 'better')}, past_year_30=o['name'] not in WITHIN_30) for o in OUTCOMES},
-               merge_arms=dict(name='508c', lever='rule', label='assessment rule', values=RULES), lien_note=LIEN_NOTE, arms_note="The control is the end-point rule without the new design's levers.",
+    man = dict(brief='560c', label='560c-baseline', made_by='560c', rows=len(rows), columns=COLUMNS, axes=AXES, outcome_columns=[o['name'] for o in OUTCOMES if o['name'] not in empty],
+               flags={}, outcomes={o['name']: {k: o[k] for k in ('source', 'label', 'unit', 'better')} for o in OUTCOMES},
+               merge_arms=dict(name='560c', lever='rule', label='assessment rule', values=RULES), arms_note="The control is the end-point rule without the new design's levers. The peak rule is studied, not ruled.",
                not_filled=empty, partly_filled=partial, inputs_lacking=lacking, inputs=inputs, arms=ARMS,
                statement='Regions outside the grid are unknown, not failed. The grid is the cells listed here; a cell absent from the export was not run.')
     return rows, man

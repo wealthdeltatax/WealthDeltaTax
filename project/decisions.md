@@ -8,6 +8,16 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2027-01-02
 
+- **560c: full rerun on the switched defaults (PR 389).** Fast T2, band 40 to 80, holds under area, end-point and peak. Receipts years 1 to 30 unchanged (central a: 3.74, 4.14, 4.14% of GDP); worst-scenario tier 1 69.9, 39.0, 42.9%. Rating rule not ruled.
+- **566c: study tooling (PR 388).** Large printed files decode, the reusable workflow fetches every artifact or fails, and 508c cells run what they say.
+- **Liquidity loans (author; `WDT.md` 4.10):** for companies and individuals, in the one facility; not modelled; terms to be reasoned in the papers.
+- **Unit votes (author; 7.2):** all holders vote; unissued units have none until issued.
+- **Order (author):** the rating rule is ruled after 565c. Large runs one at a time: 565c, 539c, 564c.
+- **Who holds what (author, on 567g; `WDT.md` 8.1).** The council holds the rate-curve shape and steepness, auction margins and fees, and the threshold index; the constitution holds the five windows, pension-lien netting (replaces 2026-12-16) and that revenue retires taxes.
+- **The council comes first (author; 8.4)** and writes the constitution.
+- **One liquidity facility (author; 4.10)** for liens, closure bonds and liquidity loans; the corporate loan facility is not dropped yet. Details open.
+- **Units (author; 7.2).** The Custodian splits, with majority support of holders with voting rights.
+- **Also agreed (567g):** unaccepted shares pay the maximum rate; no attribution on-ramp; no privacy election; estate disputes under ordinary law.
 - **Near the threshold (author).** A zone below it is likely to be watched, with reporting enforced, to find anyone who could cross (`WDT.md` 3.6).
 - **Starting the fund (author).** A one-off levy is not ruled out; the governing council, not Parliament, chooses the source (1.3, 6.3).
 - **Council powers (author).** The split in `WDT.md` 8.1 stands for now; an exhaustive list is briefed as 567g.

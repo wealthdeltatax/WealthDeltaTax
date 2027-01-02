@@ -1,6 +1,6 @@
 # 565: What giving does: follow the refund and the recipients
 
-- **Status:** ready; S1 released by the author 2027-01-02; S2 after 560c
+- **Status:** ready; S2 released (560c merged)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
@@ -60,3 +60,8 @@ None.
 ## Added (guru, 2027-01-02): S1 released
 - Run S1 now, without waiting for 560c, and stop for the guru. S2 waits for 560c and reads its cells.
 - Also in S1, hand cases only (527g's open question, `project/brief-suggestions.md`): does a giver gain from a high agreed figure on a Route D gift? Check reset and gift netted in one window; cap or floor binding; other wealth below the threshold or very large; the recipient later resetting the figure down; giver and recipient choosing the figure together.
+
+## Added (guru, 2027-01-02): S1 accepted, S2 released
+- S1 read on `code/565c-giving`. Run S2 as `design.md` proposes, all four parts, once pull request 389 has merged. No change under `model/`.
+- Say beside every figure which gift form it is (death-step, one recipient; or `top_gift`, rich list only).
+- 527g is closed by S1's hand cases: no gain to a giver from a high agreed figure in any case tried; the pressure is towards a low one.

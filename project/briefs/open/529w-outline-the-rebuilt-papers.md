@@ -1,7 +1,7 @@
 # 529: Outline the rebuilt papers and draft what the rerun cannot change
 
-- **Status:** author; S1 to S3 done on `write/529w-outline-rebuilt-papers`; the author reviews `papers/rebuilt/mech.md` and `corp.md` once code work has mostly stopped (2027-01-02)
-- **Agent:** 5
+- **Status:** hold (author, 2027-01-02); S1 to S3 done on `write/529w-outline-rebuilt-papers`; the author reviews `papers/rebuilt/mech.md` and `corp.md` once code work has mostly stopped
+- **Agent:** none
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none

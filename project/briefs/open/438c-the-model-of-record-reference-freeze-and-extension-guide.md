@@ -1,7 +1,7 @@
 # 438: The model of record: reference, freeze and extension guide
 
-- **Status:** hold; agent 6 (author, 2026-12-28); last: after 530c and 531c; to be reworked first
-- **Agent:** 6
+- **Status:** hold (author, 2027-01-02); last: after 530c and 531c; to be reworked first
+- **Agent:** none
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none
