@@ -19,6 +19,7 @@ How to use it: fill the **selected value** column (a number in the lever's own u
 | spending-growth scalar e | effect_spend_elast | the growth of the replaced spending against GDP | 0.5 to 1.5 | 1 | | | | S1 |
 | R1 erosion, % of base at a 1% rate | effect_erosion_pct | tax, refunds and death receipts, rising with the rate (496c) | -50 to 50 | 0 | | | | B1 (both change what is taxed) |
 | R2 top-band migration, % a point of rate | effect_migration_pct | the same receipts, top band only (496c) | -5 to 5 | 0 | | | | R1 |
+| R3 departures at launch, % of launch payers | effect_exit_pct | holders gone from year 1 (564c); needs `effect_erosion_household` on, and a non-zero value is selected with it | 0 to 100 | 0 | | | | R1, R2 |
 
 Constants (`model/model_v3/levers.json`, judgement; they act only when an effect is non-zero): `effect_asset_pass` 0.5, `effect_capital_share` 0.4, `effect_ramp_years` 20, `effect_inflow_years` 10. Changing one is a separate decision, not part of this sheet.
 

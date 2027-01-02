@@ -2,13 +2,8 @@
 effects.py -- economic effect levers, stage one (model v3, brief 311c; `model-specs/effects.md`)
 ================================================================================================
 Layer L1 (numpy only, no project import). Every lever is an ASSUMED effect, zero by default: the model measures the fiscal consequence of a stated size, it never estimates the effect. `setting(levers)` is None when every size
-is 0, and `runner.core_run` then calls nothing here, so a run is byte for byte what it was. Four channels: GDP growth, the market return paths, the households' own return, and two fund lines (`fund_kw`, `levy`).
-A rise in output is not revenue one for one: only the share `effect_asset_pass` of an output gain shows in asset values (E3: times `effect_capital_share`). Level gains: E1 `effect_level_pct` once in year 1; E2 `effect_growth_pts` a
-year, compounding; E3 `effect_productivity_pct` and E4 `effect_efficiency_pct` phased in linearly over `effect_ramp_years`. Households only: B1 `effect_base_pts` a year, M1 `effect_inflow_pct` for `effect_inflow_years` (either sign),
-T1 `effect_shock_absorb` (a share of a household's negative real return absorbed; below 0 the loss is amplified, 333c). Fund: S1 `effect_spend_share` (the replaced revenue the fund pays is smaller by this share; larger below 0) and `effect_debt_pct` (an inflow, percent of GDP, a borrowing cost below 0,
-phased in over `effect_ramp_years`, added to the levy line, so to M1b);
-496c: `effect_growth_start` (default 1) the year E2 starts. 496c, rate-dependent (`erosion` below, applied inside the walk by core/revenue.py): `effect_erosion_pct` and `effect_migration_pct`. 321c: `effect_spend_elast` (default 1) the growth of the replaced revenue as e times GDP's, the exponent
-building in over the ramp (replacement.factor). Years are 1-based; `L(0) = 0`.
+is 0, and `runner.core_run` then calls nothing here, so a run is byte for byte what it was. Four channels: GDP growth, the market return paths, the households' own return, and two fund lines (`fund_kw`, `levy`). A rise in output is not revenue one for one: only the share `effect_asset_pass` of an output gain shows in asset values (E3: times `effect_capital_share`). Level gains: E1 `effect_level_pct` once in year 1; E2 `effect_growth_pts` a
+year, compounding; E3 `effect_productivity_pct` and E4 `effect_efficiency_pct` phased in linearly over `effect_ramp_years`. Households only: B1 `effect_base_pts` a year, M1 `effect_inflow_pct` for `effect_inflow_years` (either sign), T1 `effect_shock_absorb` (a share of a household's negative real return absorbed; below 0 the loss is amplified, 333c). Fund: S1 `effect_spend_share` (the replaced revenue the fund pays is smaller by this share; larger below 0) and `effect_debt_pct` (an inflow, percent of GDP, a borrowing cost below 0, phased in over `effect_ramp_years`, added to the levy line, so to M1b); 496c: `effect_growth_start` (default 1) the year E2 starts. 496c, rate-dependent (`erosion` below, applied inside the walk by core/revenue.py): `effect_erosion_pct` and `effect_migration_pct`. 321c: `effect_spend_elast` (default 1) the growth of the replaced revenue as e times GDP's, the exponent building in over the ramp (replacement.factor). Years are 1-based; `L(0) = 0`.
 """
 
 from __future__ import annotations
@@ -40,33 +35,40 @@ def setting(levers):
 
 
 def erosion(levers):
-    """496c: None when both are 0 (the run is then today's), else the walk's settings. `effect_erosion_pct` v (-50 to 50): the change of the taxable base, percent of the launch base, at an effective rate of 1% a year, below 0 a loss
-    (avoidance, exit), above 0 a recovery. `effect_migration_pct` (-5 to 5): percent of top-band (RL) lines' base a point of the effective rate, + arriving. Constants: the phase-in and the years the rate is a mean of."""
-    v, m = levers.get('effect_erosion_pct', 0), levers.get('effect_migration_pct', 0)
-    if not (NUM(v) and -50 <= v <= 50 and NUM(m) and -5 <= m <= 5):
-        raise ValueError(f'effect_erosion_pct lies in [-50, 50], effect_migration_pct in [-5, 5]: {v!r} {m!r}')
-    if v == 0 and m == 0:
+    """496c: None when both are 0 (the run is then today's), else the walk's settings. `effect_erosion_pct` v (-50 to 50): the change of the taxable base, percent of the launch base, at an effective rate of 1% a year, below 0 a loss (avoidance, exit), above 0 a recovery. `effect_migration_pct` (-5 to 5): percent of top-band (RL) lines' base a point of the effective rate, + arriving. Constants: the phase-in and the years the rate is a mean of. 564c: `effect_erosion_household` on takes the lost share out of the households and the fund units too (`Erosion.units`), and widens the loss side to -100, so a total loss can be run; `effect_exit_pct` (0 to 100, needs it) is the share of each launch payer line gone from year 1."""
+    v, m, h, out = *(levers.get(k, 0) for k in ('effect_erosion_pct', 'effect_migration_pct')), levers.get('effect_erosion_household', 'off'), levers.get('effect_exit_pct', 0)
+    if h not in ('off', 'on'):
+        raise ValueError(f'effect_erosion_household is off or on: {h!r}')
+    lo_v, lo_m, hi_out = (-100, -100, 100) if h == 'on' else (-50, -5, 0)
+    if not (NUM(v) and lo_v <= v <= 50 and NUM(m) and lo_m <= m <= 5 and NUM(out) and 0 <= out <= hi_out):
+        raise ValueError(f'effect_erosion_pct lies in [{lo_v}, 50], effect_migration_pct in [{lo_m}, 5], effect_exit_pct in [0, {hi_out}]: {v!r} {m!r} {out!r}')
+    if v == 0 and m == 0 and out == 0:
         return None
     ramp, years = levers.get('effect_erosion_ramp_years', 5), levers.get('effect_erosion_mean_years', 5)
     if not all(NUM(c) and c == int(c) and c >= 1 for c in (ramp, years)):
         raise ValueError(f'effect_erosion_ramp_years and effect_erosion_mean_years are whole numbers from 1: {ramp!r} {years!r}')
-    return dict(pct=float(v), migration=float(m), ramp=int(ramp), years=int(years))
+    return dict(pct=float(v), migration=float(m), ramp=int(ramp), years=int(years), **({'household': True, 'exit': float(out)} if h == 'on' else {}))
 
 
 class Erosion:
-    """One block's factor on the tax, the refunds and the death receipts of each line and path (n,), never on the declared base. The rate tau of year t is the mean over the years before t (at most `years`) of the legislated
-    net tax in life over start-of-year wealth, percent, floored at 0; year 1 has none. The change is sign(v) (1 - (1 - |v| / 100) ^ tau), plus the top band's migration, phased in linearly; `d` is the launch loss (I-D5a), so the
-    factor 1 + change / (1 - d) moves the base relative to today's 1 - d. Floored at 0."""
+    """One block's factor on the tax, the refunds and the death receipts of each line and path (n,), never on the declared base. The rate tau of year t is the mean over the years before t (at most `years`) of the legislated net tax in life over start-of-year wealth, percent, floored at 0; year 1 has none. The change is sign(v) (1 - (1 - |v| / 100) ^ tau), plus the top band's migration, phased in linearly; `d` is the launch loss (I-D5a), so the factor 1 + change / (1 - d) moves the base relative to today's 1 - d. Floored at 0."""
 
-    def __init__(self, s, n, top):
+    def __init__(self, s, n, top, payer=False):
         self.s, self.top, self.hist = s, top, np.zeros((s['years'], n))
+        self.household, self.phi, self.stay = s.get('household', False), np.ones(n), 1.0 - s.get('exit', 0.0) / 100.0 * np.asarray(payer, float)
 
     def factor(self, t):
         """The factor (n,) of year t, 1-based."""
         s = self.s
         tau = np.maximum(self.hist.sum(axis=0) / max(min(t - 1, s['years']), 1), 0.0)
         x = np.sign(s['pct']) * (1.0 - (1.0 - abs(s['pct']) / 100.0) ** tau) + s['migration'] / 100.0 * tau * self.top
-        return np.maximum(1.0 + min(t / s['ramp'], 1.0) * x / (1.0 - s['d']), 0.0)
+        return self.stay * np.maximum(1.0 + min(t / s['ramp'], 1.0) * x / (1.0 - s['d']), 0.0)
+
+    def units(self, f, opening, issued):
+        """564c: each line's share (n,) of its walked units still there, after this year's issue at `f`; redemptions, bills and dividends are taken at it, so the claim never drifts. `opening`, `issued`: walked values."""
+        held = opening + issued
+        self.phi = np.where(held > 0, (self.phi * opening + f * issued) / np.where(held > 0, held, 1.0), self.phi)
+        return self.phi
 
     def record(self, t, net, W0):
         """Year t's legislated net tax in life (n,) over its start-of-year wealth (n,), percent."""
@@ -118,8 +120,7 @@ def _absorb(a, x):
 
 
 def household(e, g):
-    """The households' own real return paths (T, P): B1 and M1 compound their extra return, T1 then absorbs its share of a negative return; the fund's return is not this. The household arm reads these paths only with market
-    paths on (every `--fund` run, the council's); under fixed class gains (the feasibility map, `--fixed-gains`) its gains are constants and these three levers change nothing there (spec, Zero equals today)."""
+    """The households' own real return paths (T, P): B1 and M1 compound their extra return, T1 then absorbs its share of a negative return; the fund's return is not this. The household arm reads these paths only with market paths on (every `--fund` run, the council's); under fixed class gains (the feasibility map, `--fixed-gains`) its gains are constants and these three levers change nothing there (spec, Zero equals today)."""
     if not any(e[k] for k in HOUSEHOLD):
         return g
     t = np.arange(1, g.shape[0] + 1)

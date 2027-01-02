@@ -105,11 +105,13 @@ All effects are swept on both sides of zero (author ruling 2026-12-08). E1 to E4
 | Lever | Size tried | Built | Evidence |
 |---|---|---|---|
 | B1 base growth, points a year | 0.5 to 2 | 311c | none |
+| Departures at launch, % of launch payers (`effect_exit_pct`) | 0 to 100 | 564c | none |
 | E1 output level, % | 1 to 10 | 311c | none |
 | E2 extra growth, points a year | 0.1 to 1 | 311c | none |
 | E3 productivity, % | 1 to 10 | 311c | none |
 | E4 efficiency, % | 1 to 10 | 311c | none |
 | Erosion, % of base at a 1% rate (`effect_erosion_pct`) | -18 to 18 | 496c | none |
+| Household side of erosion and migration (`effect_erosion_household`) | off or on; on widens both to -100 | 564c | none |
 | M1 inbound investment, % a year | 0.5 to 2 (and negative: flight) | 311c | none |
 | S1 spending share | -0.5 to 0.5 | 311c | none |
 | S1d debt-service inflow, % of GDP | -1 to 1 | 311c | none |
