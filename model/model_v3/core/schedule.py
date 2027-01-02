@@ -108,6 +108,13 @@ def with_area(rate_fn, area, top):
     return f
 
 
+def with_peak(rate_fn):
+    """rate_fn marked for the peak rule (563c): the kernel charges a change at the rate of the higher of the old and new wealth."""
+    f = lambda W: rate_fn(W)
+    f.peak = True
+    return f
+
+
 def area_function(k, tau_0, tau_m, W_min, form='logistic'):
     """F(W), the integral of `tau` from W_min to W (0 below W_min), for a schedule `rate_function` accepts."""
     a = (tau_m - tau_0) / tau_0

@@ -1,0 +1,32 @@
+# 514c: what taxing inflation would do (results/514c-unit-takeup/). Written from project/github/study-caller.yml.template; sized as 508c's cells (126 cell-seeds, 19 jobs of two workers). A study run, not a check: a push starts it only with [r514] in the head commit message.
+name: 514c unit take-up study
+run-name: ${{ inputs.by || 'code' }} 514c unit take-up study
+on:
+  push:
+    branches: ['code/514*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      parallel: {description: 'Jobs at once', default: '19'}
+concurrency:
+  group: study-514c-${{ github.ref }}-${{ contains(github.event.head_commit.message, '[r514]') && github.event.head_commit.message || github.sha }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r514]')
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.parallel || '19') }}
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 514c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/514c-unit-takeup/run.py --groups 19 --group ${{ matrix.group }} --workers 2 --fresh --out out
+      tables: results/514c-unit-takeup/tables.py out
+      out_dir: out
+      artifact: ${{ format('514c-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 150
+      print: meta.json rows.csv
+      print_max_kb: 3000

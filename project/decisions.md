@@ -6,8 +6,56 @@ Entries to 2026-12-23: `archive/project/2026-12-26/decisions-to-2026-12-23.md`.
 
 Standing model conventions (author, on 036r; checked by `tests/model/model_v3/accept.sh --r6`): returns are arithmetic means in the generator and the identity check, geometric when quoted as the holder's return; a fall is refunded at tau x loss; the refund envelope resets at death.
 
+## 2027-01-02
+
+- **560c: full rerun on the switched defaults (PR 389).** Fast T2, band 40 to 80, holds under area, end-point and peak. Receipts years 1 to 30 unchanged (central a: 3.74, 4.14, 4.14% of GDP); worst-scenario tier 1 69.9, 39.0, 42.9%. Rating rule not ruled.
+- **566c: study tooling (PR 388).** Large printed files decode, the reusable workflow fetches every artifact or fails, and 508c cells run what they say.
+- **Liquidity loans (author; `WDT.md` 4.10):** for companies and individuals, in the one facility; not modelled; terms to be reasoned in the papers.
+- **Unit votes (author; 7.2):** all holders vote; unissued units have none until issued.
+- **Order (author):** the rating rule is ruled after 565c. Large runs one at a time: 565c, 539c, 564c.
+- **Who holds what (author, on 567g; `WDT.md` 8.1).** The council holds the rate-curve shape and steepness, auction margins and fees, and the threshold index; the constitution holds the five windows, pension-lien netting (replaces 2026-12-16) and that revenue retires taxes.
+- **The council comes first (author; 8.4)** and writes the constitution.
+- **One liquidity facility (author; 4.10)** for liens, closure bonds and liquidity loans; the corporate loan facility is not dropped yet. Details open.
+- **Units (author; 7.2).** The Custodian splits, with majority support of holders with voting rights.
+- **Also agreed (567g):** unaccepted shares pay the maximum rate; no attribution on-ramp; no privacy election; estate disputes under ordinary law.
+- **Near the threshold (author).** A zone below it is likely to be watched, with reporting enforced, to find anyone who could cross (`WDT.md` 3.6).
+- **Starting the fund (author).** A one-off levy is not ruled out; the governing council, not Parliament, chooses the source (1.3, 6.3).
+- **Council powers (author).** The split in `WDT.md` 8.1 stands for now; an exhaustive list is briefed as 567g.
+- **A fund out of units or cash is a management failure** is now in `WDT.md` 9.3.
+- **565c S1 released (author),** ahead of 560c.
+- **The rating rule waits for 560c's results (author).** The rebuilt drafts wait until code work has mostly stopped.
+- **Declare once and hold is studied** (562c, and under peak in 563c); no further declaration brief.
+- **Giving may earn a refund (author).** No cap on the giver's refund; giving is judged on lives improved as well as receipts. A real gift is covered by `WDT-attribution.md`. Study: 565c, after 560c.
+- **560c's full run released (author).** Agent 6, after 563c merges (PR 387). The guru added `peak` as a third arm, run last; `WDT.md` 3.4 is not ruled.
+
+## 2027-01-01
+
+- **560c runs without declaration cells (author).**
+- **A breaking-point sweep of behavioural loss after 560c (author, 564c).** The policy fails at a point if more than 5% of paths are short by over 0.5% of GDP, or more than 10% never retire all nine taxes.
+- **Transfers are recorded privately in a ledger (author; `WDT.md` 2.2).** Both sides, as they happen.
+- **561c's one-step gift is an accepted approximation (author).** In the rules the gift is each side's own assessment; the heir is assessed as normal afterwards.
+- **Peak rate to be studied (author, 563c).** End-point is favoured; a third value rates a fall at the rate fallen from, to remove end-point's loss on a round trip. Not ruled.
+- **Noise drag is wanted (author, on 562c).** A noisy yearly declarer pays more, mostly through timing: declare on real events, and promptly. This replaces no rule and is not a levy.
+- **Lenders' valuations are public record (author).** Valuation bodies use them in a routine investigation; borrowing still sets no price (`WDT.md` 4.7).
+- **Estates and gifts (author, on 562c).** Estate scrutiny is worth demonstrating; how much gets checked is for the council and the valuation bodies' capacity. No special look for gifts: they would be too frequent.
+- **Rulings on 562c's results (author, to agent 6).** A new figure is looked at as if 1 year old (`WDT.md` 4.7; the model still gives it no look). The gain from declaring high and holding is accepted. No time charge is wanted.
+- **Yearly redeclaring is behaviour to encourage (author).** A holder who volunteers a figure every year has the best information on the asset, even where the figure leans low.
+- **560c keeps the old design as its control (author).** The final model is then updated from the findings; 438c freezes it after that.
+- **562c rulings, given to agent 6 (author).** A gift is one assessment for each side, each at its own window. Refunds count in lifetime tax paid. Giving is the baseline for death cases. No true value exists: only a flag and an auction test a declaration. Units should follow the fund's return. Reset only when a refund is paid. A yearly figure is never looked at in the headline, as modelled; "1 year old" and "looked at" shown beside (`results/562c-claim-ratios/design.md` section 0, on its branch).
+- **560c's I1 fix accepted, both changes (author, PR 379).** A lien cancelled by a unit refund on a line with no units comes off the pension's part first.
+- **562c widened, to agent 6 (author, on OA-20270101-01).** Adds redeclaring only when it helps. Only an auction counts as caught. Hiding below the threshold is an unmodelled residual (`WDT.md` 11.4).
+- **Declaration study briefed as 562c (author).** Neutral band as a share of tax paid; both discount rates; a soft reset before death stays enough, with entry-level scrutiny of the estate tested beside it; a time charge is tested (missed tax with interest from the last proven value is the guru's proposal).
+- **A bookkeeping correction never pays a lien (author, on 554c).** Only a real refund does. Fixed in 560c S1.
+- **514c's unit levers stay sensitivities (author).** Off by default; the sizes used are illustrative, not proposals.
+- **The declaration study stays open (author, on 543c).** To be discussed separately before any further declaration study; declare once and hold is not yet run.
+
 ## 2026-12-31
 
+- **The legacy digest is re-pinned for the retired outputs (author).** O7 and OD1, pull request 373, captured after 369 merges. 530c.
+- **The basis falls by the whole fall (author, on 555c).** Also where the cap or floor limits the refund. `WDT.md` 5.1.
+- **The shared-walk tolerance is 1e-4 (author, on 554c).** Was 1e-6 (152c): lien interest at the fund return compounds an existing difference in years 97 to 99.
+- **The default switch waits for its causes (author).** The settings behind the headline moves are found before pull request 369 merges. 554c.
+- **Studies keep full runs (author, on 538c).** No coarse-to-fine driver.
 - **Entry declared high stays accepted (author, on 543c S1d).** At about 1.5% to 8% of opening value by asset type, with the state losing about as much. `WDT.md` 10.2.
 - **A negative price binds a keeper (author, on 553r).** The owner who keeps pays the bidder. `WDT-auctions.md` 3.5.
 - **A move from Route B to D starts the grace period (author, on 536c).** A soft reset with the self-declaration at the window, or a hard reset by an owner-directed auction. `WDT.md` 4.8; the model is fixed by 557c.

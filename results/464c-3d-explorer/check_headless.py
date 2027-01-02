@@ -1,6 +1,6 @@
 """525c: headless check of the 3D explorer: python -I results/464c-3d-explorer/check_headless.py [--shots DIR]
 Opens the committed page in Chromium, desktop and phone, light and dark, every study and arm. Fails on a console or page error, a point count that is not the
-page's own selection, a point whose values are not the mean of its export rows, a missing lien mark or rule on 508c, or sideways scroll."""
+page's own selection, a point whose values are not the mean of its export rows, a left-over lien mark or a missing rule on 560c, or sideways scroll."""
 import csv, gzip, json, os, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -32,7 +32,7 @@ with sync_playwright() as pw:
             pg.on('pageerror', lambda e: errs.append(str(e)))
             pg.goto('file://' + str(HERE / 'explorer.html'))
             studies = pg.eval_on_selector_all('#study option', 'os=>os.map(o=>o.textContent)')
-            check(studies == ['442c-run11', '508c-new-design'], f'{tag}: both studies are offered ({studies})')
+            check(studies == ['442c-run11', '560c-baseline'], f'{tag}: both studies are offered ({studies})')
             for i, label in enumerate(studies):
                 pg.select_option('#study', str(i))
                 for arm in pg.eval_on_selector_all('#arm option', 'os=>os.map(o=>o.value)'):
@@ -47,8 +47,8 @@ with sync_playwright() as pw:
                     (r[k] == v if isinstance(v, str) else float(r[k]) == v) for k, v in p['lv'].items() if k in r and k != 'seed')]
                 bad += len(vals) != len(p['seeds']) or abs(sum(vals) / len(vals) - p['v']) > 1e-9
             check(pts and not bad, f'{tag}: {len(pts)} points equal their export rows ({bad} bad)')
-            check({p['lv']['rule'] for p in pts} >= {'area rule', 'end-point rule'}, f'{tag}: both assessment rules are on the opening view')
-            check("before 554c's lien fix" in pg.inner_text('#note') and 'before lien fix' in pg.text_content('#s3'), f'{tag}: the lien mark is shown')
+            check({p['lv']['rule'] for p in pts} >= {'area rule', 'end-point rule', 'peak rule (studied)'}, f'{tag}: both assessment rules are on the opening view')
+            check('lien fix' not in pg.inner_text('#note') + pg.text_content('#s3'), f'{tag}: no lien mark is left')
             check(not errs, f'{tag}: no console error {errs[:2]}')
             check(pg.evaluate('document.documentElement.scrollWidth<=window.innerWidth+1'), f'{tag}: no sideways scroll')
             if SHOTS:

@@ -1,0 +1,33 @@
+# 560c S1: the I1 fix at the point that failed (results/560c-baseline/i1_check.py). A push starts it only with [r560i] in the head commit message. Retire with the brief.
+name: 560c I1 check
+run-name: ${{ inputs.by || 'code' }} 560c I1 check
+on:
+  push:
+    branches: ['code/560*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+permissions:
+  contents: read
+env:
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'
+jobs:
+  run:
+    name: ${{ matrix.variant }}
+    if: contains(github.event.head_commit.message, '[r560i]') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [without-death_waiver, without-route_d_resets, without-route_d_timing, only-lien_refunds, only-lien_refunds_routes, all, 'off']
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "PYTHON_VERSION=$(sed -n 's/^# python: //p' requirements.txt)" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with: {python-version: '${{ env.PYTHON_VERSION }}'}
+      - run: |
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          pip install -r requirements.txt
+      - run: python -I results/560c-baseline/i1_check.py ${{ matrix.variant }}

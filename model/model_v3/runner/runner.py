@@ -175,6 +175,8 @@ def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
     """317c: ctx.thr 'triggered' is a fixed point: pass 0 walks the staircase calendar, each next pass sets every path's levels from the last pass's share of the six replaced and fund over liabilities (ths.levels) and walks again, until no
     level moves or `max_passes` (raw.thr: k, wait, passes, unsettled). Anything else is one pass, exactly as before."""
     s = ctx.thr
+    if ctx.rate and s and s.get('path') != 'controlled':                        # 530c: the council's walk sets the threshold itself and would drop any other setting
+        raise ValueError(f"rate_control walks the threshold as fixed or controlled: a threshold_path {s.get('path')!r} (index {s.get('index', 'gdp_pc')!r}) would be dropped")
     if ctx.rate or (s and s.get('path') == 'controlled'):
         return _controlled(ctx, theta, spec, g, gdp_g, full, tweak, s)
     if not s or s.get('path') != 'triggered':
@@ -257,6 +259,8 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None, ste
     rate = sc.knots_function(spec['knots'], b.w_min) if spec.get('knots') else sc.rate_function(spec['k_ln'], spec['tau_0'], spec['tau_m'], b.w_min, 'logistic_ln')      # 397c: a curve by knots
     if ctx.area:                                                                                                     # 505c
         rate = sc.with_area(rate, sc.knots_area(spec['knots'], b.w_min), spec['knots'][-1][1]) if spec.get('knots') else sc.with_area(rate, sc.area_function(spec['k_ln'], spec['tau_0'], spec['tau_m'], b.w_min, 'logistic_ln'), spec['tau_m'])
+    if ctx.peak:                                                                                                     # 563c
+        rate = sc.with_peak(rate)
     lam, ar = {**env_of(ctx, theta).lam, **sw.phase_kw(ctx.arm), **({'threshold_path': thr} if thr else {})}, ab.build(ctx.arm, ctx, theta, b, g, gdp_g)
     ar = tx.hooked(ar, b, plan)
     if thr and thr.get('mu') is not None and ar.name == 'legacy':
@@ -439,7 +443,7 @@ def level1(ctx, specs, rng, n=N1, chunk=CHUNK, theta=None, workers=1, cap=None):
             g, sp, key = gs[j[0]], specs[j[1]], (j[0],); gd = np.full(g.shape, ctx.gdp_g)
             if not (one_path_ok(getattr(ctx, 'arm', None)) and not getattr(ctx, 'fund', None) and not getattr(ctx, 'scen', None)): return evaluate(ctx, th, sp, g, gd, seq=seq, key=key), rec    # a fund switch reads the market paths (216c)ec
             rest = evaluate(ctx, th, sp, g[:, :1], gd[:, :1], seq=seq, key=key, only=tuple(m.NAME for m in GROUPS if m.NAME != 'support'))   # 193c: a scenario constant on every path, so one path
-            return {**tile(rest, g.shape[1]), 'support': evaluate(ctx, th, sp, g, gd, seq=seq, key=key, only=('support',))['support']}, rec   # the return-path outputs (O7, OD1, OW2) keep the n paths
+            return {**tile(rest, g.shape[1]), 'support': evaluate(ctx, th, sp, g, gd, seq=seq, key=key, only=('support',))['support']}, rec   # the return-path output (OW2) keeps the n paths
     outs = pmap(unit, jobs, workers)
     for _, rec in outs:
         for k, v in (rec or {}).items(): cap.setdefault(k, v)

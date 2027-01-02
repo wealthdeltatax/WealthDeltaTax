@@ -36,7 +36,7 @@ def test_the_committed_page_is_the_one_the_builder_makes():
 
 def test_the_page_embeds_exactly_the_committed_rows_of_each_study():
     assert D["order"] == ["grid", "schedule", "new"]
-    for sid, want_n, want_listed in (("grid", 228, 0), ("schedule", 182, 1), ("new", 1301, 0)):
+    for sid, want_n, want_listed in (("grid", 228, 0), ("schedule", 182, 1), ("new", 1626, 0)):
         d, src = D["studies"][sid], rows_of(sid)
         keep = [r for r in src if not STUDY[sid]["where"] or r[STUDY[sid]["where"][0]] == STUDY[sid]["where"][1]]
         assert len(d["cells"]) == len(keep) == want_n and len(d["listed"]) == want_listed and len(src) == want_n + want_listed
@@ -105,12 +105,12 @@ def test_a_lever_value_is_offered_only_if_a_drawn_cell_carries_it():
     assert "ST.cells.some(c=>match(c,k)&&c[k]===v)" in PAGE                            # a button is enabled only if a remaining cell carries its value
 
 
-def test_508c_shows_both_rules_tier_labels_and_the_lien_mark():
+def test_560c_shows_every_rule_and_tier_labels():
     d, rows = D["studies"]["new"], rows_of("new")
-    assert {c["arm"] for c in d["cells"]} == {"area", "endpoint", "control"} and d["values"]["arm"] == {"area": "area", "endpoint": "end-point", "control": "control"}
+    assert {c["arm"] for c in d["cells"]} == {"area", "endpoint", "control", "peak"} and d["values"]["arm"] == {"area": "area", "endpoint": "end-point", "control": "control", "peak": "peak (studied)"}
     assert all(c["breach_pct"] == rows[int(c["_i"])]["breach_any_year_pct"] for c in d["cells"])
-    assert [s[1] for s in d["single"]] == ["tier 1 (lower is better)", "tier 2 (lower is better)"] and d["prefix"] == " (before lien fix)"
-    assert all(label.endswith("(before lien fix)") for k, label in d["readout"] if k != "paths")
-    assert "lien fix" in d["note"] and "lower is better" in d["note"]
+    assert [s[1] for s in d["single"]] == ["tier 1 (lower is better)", "tier 2 (lower is better)"]
+    assert not any("lien fix" in label for k, label in d["readout"])
+    assert "lien fix" not in d["note"] and "lower is better" in d["note"]
     ref = [c for c in d["cells"] if all(c[k] == v for k, v in d["reference"].items())]
-    assert sorted(c["arm"] for c in ref) == ["area"] * 2 + ["control"] * 2 + ["endpoint"] * 2
+    assert sorted(c["arm"] for c in ref) == ["area"] * 2 + ["control"] * 2 + ["endpoint"] * 2 + ["peak"] * 2

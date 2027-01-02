@@ -82,14 +82,14 @@ Entry format, newest at the bottom:
 - Where: `core/kernel.py` (`step_year` accrues `LB` before `assess`)
 - Problem: with a lien rate above 0 the year's interest is a fall and is partly refunded. Whether it should be is question A3 of `model-specs/route-moves.md`; no effect at the central rate 0.
 - Suggested lane: c
-- Status: open
+- Status: briefed as 563c (added notes)
 
 ### 508c's auction cells hold a lower bid's value high
 - Found by: guru / 527g, 2026-12-27
 - Where: `core/kernel.py` (`declare`, 518c "up only"), brief 508c
 - Problem: the author ruled that a corrective auction's lower bid moves the basis down with no refund. The model never moves a high value down with auctions on, so 508c's high-declarer cells differ from the design. Label them; the fix is in 534c.
 - Suggested lane: g (label when 508c is read)
-- Status: open
+- Status: dropped (2027-01-02: fixed by 534c, off by default)
 
 ### Does a giver gain from a high agreed figure on a Route D gift?
 - Found by: author and guru / 527g, 2026-12-27 (author: investigate)
@@ -97,7 +97,7 @@ Entry format, newest at the bottom:
 - Question: the author expects a giver of a Route D item of unknown value to want it valued high, to lower their marginal rate. The hand case says not: with 10 of other wealth and basis 10, giving at 10 or at 14 nets a refund of 7.366 under the area rule (the reset bill cancels the larger fall) and 6.805 against 6.354 under end-point; net worth after is 10 either way. Study schedule, cap not binding, one assessment each for reset and gift; hand figures, not a run.
 - To check: reset and gift netted in one window; cap or floor binding; other wealth below the threshold or very large; the recipient taking it on another route or later resetting it down (refunds, cap); giver and recipient as one family choosing the figure together.
 - Suggested lane: g (hand cases; c if a study is wanted)
-- Status: open
+- Status: briefed 565c (hand cases in S1)
 
 
 ### 508c: I1 check trips on rounding, and lien and units grow without bound on an extreme path
@@ -105,17 +105,18 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/runner/arm.py` `_check`; unit ledger under the 508c new-design arms
 - Problem: "I1 fails: the book's family value is not the class total, or its pension is not the pension balance" at 1,000 paths; the family tolerance ignores rounding in PL - PK. On the failing path PL is 1e10 to 1e13, unit price 1e11 to 2e12 and route values up to 1e31, which is worth a ruling apart from the check.
 - Suggested lane: c
-- Status: open (fixed on code/508-new-design, 2026-12-28: rounding repair and the lien cap of WDT 3.6; effect on earlier studies not checked)
+- Status: dropped (2027-01-02: fixed by 508c, merged; earlier studies are replaced by 560c)
 
 ### 508c: the class floor's restart revalues a wiped line's stale verified-tranche units
 - Found by: code / 508c, 2026-12-27
 - Where: `model/model_v3/runner/arm.py` `_restart` (137c), the `Cv` route
 - Problem: a dead line can hold up to 1e28 `Cv` units at a price of about 0. The restart restores the price, so they are revalued and offset by equal negative units on routes A to D; lien and positions reach 1e22. Trips I1 in some 508c cells and changes cells that pass. In one 250-path chunk (X3-a area, seed 20261125, paths 500 to 749), dropping the stale units (diagnosis only) removes the trip and moves paths with a shortfall from 3.6% to 2.8%. A res3-b chunk also stops tripping. Whether control arms or earlier studies are affected is not checked.
 - Suggested lane: c
-- Status: open (fixed on code/508-new-design, 2026-12-27; effect on earlier studies not checked)
+- Status: dropped (2027-01-02: fixed by 508c, merged; earlier studies are replaced by 560c)
 ### 533r: `source_check_453.py` recipe text still says the share is I-T5d
 - Where: `project/tools/source_check_453.py`, the I-T5f recipe string ("share to income over 125,140, I-T5d; not held").
 - Problem: since 533r, I-T5d holds only the top-5,000 share; the 52% is HMRC 2024-25 (ST6). Text only; no number changes.
+- Status: briefed 568c
 
 ### The council's T2 target reads the other paths of its run
 - Found by: code / 538c S1, 2026-12-28
@@ -123,7 +124,7 @@ Entry format, newest at the bottom:
 - Problem: one path's council acts on what happens in the other simulated paths, which no council could see. A path's record therefore depends on the number and choice of paths in its run (8 paths against 4 and 4: 14 and 15 of 30 per-path columns differ; 0 with the medians held, `results/538c-coarse-to-fine/additive.py`), so runs below a seed's 1,000 paths cannot be added up. The effect at 1,000 paths was not measured.
 - To check: what the council should read (the path's own history, or a fixed reference), and how far published T2 figures move.
 - Suggested lane: c
-- Status: open
+- Status: briefed 539c
 - 2026-12-28, code (537c), for the guru: the batched walk (`revenue._walk_batched`, default up to 150 paths when the fund does not step the walk) drops every change to the share tranches: `_putv` returns a 2-D array unchanged. So under `refund_cap_shares=lower` it gives other numbers than the phase-by-phase walk (20 paths, the 510c smoke entry, main `db0bd8d`: `WDT_PHASE_BATCH=0` and `1` outputs differ; with `received` they are identical). 537c leaves it as it is. The 508c study cell walks unbatched. A fix: write per-line 2-D arrays back, with a batched-equals-unbatched test.
 
 ### 508c: Route B and D liens are capped at the threshold only when collected
@@ -138,7 +139,7 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/runner/arm.py` `redeem` (507c)
 - Problem: when redeemed cash joins a line whose family value is next to nothing (4e-6 against 1.7e6), the route prices are multiplied by about 4e11; 60 years later the line is assessed 5e28 and the run stops. Studies with unit refunds before 508c are not checked.
 - Suggested lane: c
-- Status: open (fixed on code/508-new-design, 2026-12-29, approved; effect on earlier studies not checked)
+- Status: dropped (2027-01-02: fixed by 508c, merged; earlier studies are replaced by 560c)
 
 ### 546c: unit refunds with lien refunds and Route D reset timing stop on identity I1
 - Found by: code / 546c, 2026-12-29
@@ -151,7 +152,7 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/core/kernel.py` `_refund_units`; `core/units.py`
 - Problem: with the fund nearly empty the unit price was about 1e-6 of its usual level and refunds in units issued about 12,000 supplies; a recovery then valued them at many times GDP, taxed as gains. 507c's and earlier 508c rows with `fund_units` carry this on the paths that passed the supply.
 - Suggested lane: c
-- Status: open (fixed on code/508-new-design, 2026-12-30, author's ruling: no more than the state holds, the rest cash; WDT 7.2). Author also: a fund out of units or out of cash is a management failure (column `management_failure_paths_pct`); for the guru to record in WDT and the criteria.
+- Status: dropped (2027-01-02: fixed by 508c; the management-failure ruling is in `project/decisions.md`)
 
 
 ### 551g: legacy auction text conflicts with the ruled auction rules
@@ -159,14 +160,14 @@ Entry format, newest at the bottom:
 - Where: `papers/legacy/11_Position_Closure.md` (1.4, 4.2: declared value as bid floor, third parties only), 5 §11, 7b §G; for the paper rewrite.
 - Problem: `project/WDT-auctions.md` has no floor (bids may be negative), one notice for all auctions and one lien for the liquidity facility (`WDT.md` 4.10). Author: rewrite (2026-12-30).
 - Suggested lane: w
-- Status: open
+- Status: briefed 529w (legacy papers are not edited)
 
 ### 508c: the unit-issued columns are named GDP-years but hold percent of GDP summed
 - Found by: code / 508c, 2026-12-30
 - Where: `results/508c-new-design/run.py` `unit_issued_gdpyears_p50`, `_y1_30_p50` (from 505c's pattern of `pct` sums)
 - Problem: the values sum 100 x issued / GDP, so they are 100 times GDP-years. `tables.md` labels them as percent; 525c and any reader of the rows should too.
 - Suggested lane: c
-- Status: open
+- Status: briefed 566c
 
 ### 552c: the pension lien is not reduced as WDT 5.1 says
 - Found by: code / 552c, 2026-12-30
@@ -180,7 +181,7 @@ Entry format, newest at the bottom:
 - Where: `core/kernel.py` `_route_tax`
 - Problem: `project/WDT.md` 4.10 repays a lien on a change of owner, death included. Affects 508c's `forced-lien` cell.
 - Suggested lane: c
-- Status: open
+- Status: briefed as 563c (added notes)
 
 ### 550c: Route D balance left unpaid on market paths
 - Found by: code / 550c, 2026-12-29
@@ -188,3 +189,24 @@ Entry format, newest at the bottom:
 - Problem: the representative ends years 31 to 100 with about GBP 2,000bn unpaid; see `results/550c-spread/tables.md`.
 - Suggested lane: c
 - Status: briefed as 559c
+
+### The household step's account check is tighter than rounding at a large balance
+- Found by: code / 556c, 2027-01-01
+- Where: `model/model_v3/core/household.py` (`household_step`)
+- Problem: a 300-year walk with households inside a line stopped with gap 1.8e-8 against net worth 7.8e7 and a year's change of 1.7 (run 53133448018). The limit is 1e-8 of the change; one rounding step of the balance exceeds it. 556c widens it in its driver only.
+- Suggested lane: c
+- Status: briefed 568c
+
+### 561c: 508c's engine drops a lever set back to its first value
+- Found by: code / 561c, 2027-01-01
+- Where: `results/508c-new-design/run.py` (`core`), `runner/switches.py` (`settlement`)
+- Problem: since 554c switched the defaults, cells such as `waiver-none`, `floor-off` and `d-annual` run as the default, with no error. 560c reruns these cells: check before its S2.
+- Suggested lane: c
+- Status: briefed as 560c (added notes)
+
+### Other workflows still download artifacts by pattern with download-artifact@v4
+- Found by: code / 566c, 2027-01-02
+- Where: `.github/workflows/` headline*.yml, council-*.yml, model-checks.yml, robustness.yml, pace-map-tranche.yml, 554c-*.yml
+- Problem: `@v4` stops at 100 artifacts with no error (run 53268759182: 100 of 134, token passed); any of these that fetches by pattern from a run with more would take a part of it. Not checked which can exceed 100.
+- Suggested lane: w
+- Status: briefed 568c

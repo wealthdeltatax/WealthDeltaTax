@@ -1,5 +1,6 @@
 parameter,tier,move_pp,measure,read,cheapest_run
 levers.auction_fall,unranked,,"534c: a model completion (WDT.md 4.7, 5.1, 7.6), off by default; not evidenced",,"534c: the rerun of the affected 508c cells runs it on; that would rank it (the author decides)"
+levers.death_gift_share,unranked,,"561c: a behaviour input, 0 (off) by default; not evidenced",,"561c: the sweep results/561c-gifting/ (the author decides)"
 levers.estate_refund,unranked,,"518c: a model completion, off by default for byte-neutrality; 508c runs it on; not evidenced",,"518c: the 508c runs would rank it (the author decides)"
 levers.inflation_tax,unranked,,"549c: a sensitivity, 0 (off) by default, a council decision; not evidenced",,"549c: the runs at 2% and 4% would rank it"
 levers.lien_falls_pension,unranked,,"554c: a model completion (WDT.md 5.1), off by default; not evidenced",,"554c: results/554c-lien-as-ruled/ reruns 508c's central cells with it on; the author decides whether that ranks it"
@@ -17,6 +18,7 @@ levers.effect_spend_elast,ranked,-39.1,"S1 0.5 (spending response): political fa
 levers.effect_base_pts,ranked,-24.0,"B1 2.0: political failure a 50.3 to 26.3%, six median 40 to 34, nine never 19.5 to 0.0%. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran",results/311c-effects-stage-one/report.md,
 levers.death_waiver,unranked,,"500c: a council option or labelled behaviour case, off by default; not evidenced",,"500c: results/500c-deferred-bills/; a run of the council design with the lever would rank it (the author decides)"
 levers.declaration,unranked,,"428c: a labelled behaviour arm, off by default (every adult declares true value); run in 428c as fixed strategies, not ranked on the two political axes; not evidenced",,"428c: results/428c-declaration-thorough/; a run 10 stress arm would rank it (the author decides)"
+levers.declaration_check,unranked,,"543c: off by default; a study arm whose sigma is judgement from proxies and whose look rate has no source; not evidenced",,"543c: results/543c-declaration-envelope/model-tables.md"
 levers.forced_reset_lien,unranked,,"500c: a council option or labelled behaviour case, off by default; not evidenced",,"500c: results/500c-deferred-bills/; a run of the council design with the lever would rank it (the author decides)"
 levers.gate_basis,unranked,,"456c: a labelled switch, off by default; to be run in 456c S3",,model-specs/refund-architecture.md
 levers.gate_commitment,unranked,,"431c: a labelled architecture switch, off by default; to be run in 431c S3",,model-specs/refund-architecture.md

@@ -1,0 +1,22 @@
+diff --git a/model/model_v3/core/kernel.py b/model/model_v3/core/kernel.py
+index 8211f30d..bb0f1e05 100644
+--- a/model/model_v3/core/kernel.py
++++ b/model/model_v3/core/kernel.py
+@@ -836,12 +836,12 @@ def settle_D(book, in_kind_declared=False):
+     x = book.R['D']
+     price = x['dd'] if in_kind_declared else x['V']
+     due = _floored(book, book.A_D)
+-    units = np.minimum(_div(due, price), x['f'])
+-    units = np.where(book.A_D > 0.0, units, 0.0)
+-    val = _move(book, fl, 'D', units)
++    units = np.where(book.A_D > 0.0, np.minimum(_div(due, price), x['f']), 0.0)
+     cred = units * price
+-    book.E_cash = book.E_cash + val
+-    book.unpaid_D = book.unpaid_D + np.where(book.A_D > 0.0, due - cred, 0.0)
++    book.E_cash = book.E_cash + _move(book, fl, 'D', units)
++    over = np.where((book.cap_cb is not None) & (due - cred > 1e-9), due - cred, 0.0)     # 559c, WDT 3.10, 4.9: what the units cannot cover is a lien, as a route's excess is (_cap)
++    if np.any(over): book.cap_cb(book, over)
++    book.unpaid_D = book.unpaid_D + np.where(book.A_D > 0.0, due - cred - over, 0.0)
+     book.A_D = np.zeros(book.n)
+     _credit(book, fl, 'D', cred)
+     return fl

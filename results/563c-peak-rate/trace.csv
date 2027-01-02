@@ -1,0 +1,7 @@
+type,rule,holder,tax,refunds,fees,pv474,refunded_in_units,refused_by_cap_or_floor,not_collected,end_wealth
+private company,area,honest,15.921,2.7139,0,6.7299,2.7139,0.69949,0,14.075
+private company,area,random,24.654,10.814,0.002945,8.3261,10.814,1.2907,0.030983,7.4398
+private company,end-point,honest,15.791,2.3534,0,6.8522,2.3534,0.96939,0,13.557
+private company,end-point,random,21.884,7.6893,0.002945,8.7683,7.6893,1.2427,0.05193,5.5783
+private company,peak,honest,15.808,2.3781,0,6.8461,2.3781,1.0129,0,13.582
+private company,peak,random,24.391,10.541,0.002945,8.4323,10.541,1.4259,0.05139,6.9696

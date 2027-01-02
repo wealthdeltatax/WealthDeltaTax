@@ -1,0 +1,43 @@
+# 563c: area, end-point and peak side by side (results/563c-peak-rate/). Written from project/github/study-caller.yml.template. Two drivers: the policy model (51 cells, 153 cell-seeds, two workers, twelve jobs) and the single holders (one job).
+# A study run, not a check: a push starts it only with [r563] in the head commit message.
+name: 563c peak rate study
+run-name: ${{ inputs.by || 'code' }} 563c peak rate study
+on:
+  push:
+    branches: ['code/563*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-563c-${{ github.ref }}-${{ contains(github.event.head_commit.message, '[r563]') && github.event.head_commit.message || github.sha }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    if: contains(github.event.head_commit.message, '[r563]') || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      max-parallel: 18      # 544c: 18 and the holders job leave one runner free for checks
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 563c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/563c-peak-rate/run.py --groups 12 --group ${{ matrix.group }} --workers 2 --fresh --out out
+      out_dir: out
+      artifact: ${{ format('563c-model-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 240
+      print: meta.json rows.csv series.csv
+      print_max_kb: 3000
+  holders:
+    if: contains(github.event.head_commit.message, '[r563]') || github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 563c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/563c-peak-rate/holders.py --workers {nproc} --out out
+      out_dir: out
+      artifact: ${{ format('563c-holders-{0}', github.run_id) }}
+      timeout: 120
+      print: roundtrips.csv climb.csv matched.csv cheats.csv trace.csv trace_line.csv
+      print_max_kb: 3000

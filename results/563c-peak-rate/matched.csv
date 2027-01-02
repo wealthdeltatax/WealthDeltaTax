@@ -1,0 +1,55 @@
+asset,path,rule,holder,window,tax,refunds,pv474,pv175,end_wealth
+Route D,steady,area,yearly,1,5.5701,0,4.4312,5.1023,12.362
+Route D,steady,area,every 5,1,6.3277,0,4.5674,5.5918,12.483
+Route D,steady,area,held,1,7.3655,0,4.6353,6.1924,12.634
+Route A,steady,area,assessed,1,5.5701,0,4.4312,5.1023,12.362
+Route A,steady,area,assessed,3,5.9181,0,4.5075,5.3351,12.419
+Route A,steady,area,assessed,7,6.5847,0,4.6192,5.7635,12.521
+Route D,steady,end-point,yearly,1,5.5997,0,4.4566,5.1301,12.317
+Route D,steady,end-point,every 5,1,6.4949,0,4.6947,5.7426,12.27
+Route D,steady,end-point,held,1,7.7503,0,4.8774,6.5159,12.25
+Route A,steady,end-point,assessed,1,5.5997,0,4.4566,5.1301,12.317
+Route A,steady,end-point,assessed,3,6.0076,0,4.5811,5.4183,12.292
+Route A,steady,end-point,assessed,7,6.8016,0,4.7771,5.9562,12.264
+Route D,steady,peak,yearly,1,5.5997,0,4.4566,5.1301,12.317
+Route D,steady,peak,every 5,1,6.4949,0,4.6947,5.7426,12.27
+Route D,steady,peak,held,1,7.7503,0,4.8774,6.5159,12.25
+Route A,steady,peak,assessed,1,5.5997,0,4.4566,5.1301,12.317
+Route A,steady,peak,assessed,3,6.0076,0,4.5811,5.4183,12.292
+Route A,steady,peak,assessed,7,6.8016,0,4.7771,5.9562,12.264
+Route D,one jump,area,yearly,1,7.3655,0,5.8431,6.7536,12.634
+Route D,one jump,area,every 5,1,7.3655,0,5.8431,6.7536,12.634
+Route D,one jump,area,held,1,7.3655,0,4.6353,6.1924,12.634
+Route A,one jump,area,assessed,1,7.3655,0,5.8431,6.7536,12.634
+Route A,one jump,area,assessed,3,7.3655,0,5.5787,6.6374,12.634
+Route A,one jump,area,assessed,7,7.3655,0,5.3262,6.5232,12.634
+Route D,one jump,end-point,yearly,1,7.7503,0,6.1483,7.1063,12.25
+Route D,one jump,end-point,every 5,1,7.7503,0,6.1483,7.1063,12.25
+Route D,one jump,end-point,held,1,7.7503,0,4.8774,6.5159,12.25
+Route A,one jump,end-point,assessed,1,7.7503,0,6.1483,7.1063,12.25
+Route A,one jump,end-point,assessed,3,7.7503,0,5.87,6.9841,12.25
+Route A,one jump,end-point,assessed,7,7.7503,0,5.6044,6.864,12.25
+Route D,one jump,peak,yearly,1,7.7503,0,6.1483,7.1063,12.25
+Route D,one jump,peak,every 5,1,7.7503,0,6.1483,7.1063,12.25
+Route D,one jump,peak,held,1,7.7503,0,4.8774,6.5159,12.25
+Route A,one jump,peak,assessed,1,7.7503,0,6.1483,7.1063,12.25
+Route A,one jump,peak,assessed,3,7.7503,0,5.87,6.9841,12.25
+Route A,one jump,peak,assessed,7,7.7503,0,5.6044,6.864,12.25
+Route D,jump then fall,area,yearly,1,15.567,3.4756,9.9136,11.231,13.349
+Route D,jump then fall,area,every 5,1,15.326,3.4756,9.971,11.131,13.258
+Route D,jump then fall,area,held,1,7.3655,0,4.6353,6.1924,12.634
+Route A,jump then fall,area,assessed,1,15.326,3.4756,9.7587,11.028,13.258
+Route A,jump then fall,area,assessed,3,15.326,3.4756,9.3171,10.838,13.258
+Route A,jump then fall,area,assessed,7,15.326,3.4756,8.8954,10.652,13.258
+Route D,jump then fall,end-point,yearly,1,16.461,3.0507,10.921,12.423,12.299
+Route D,jump then fall,end-point,every 5,1,16.253,3.0507,10.974,12.338,12.215
+Route D,jump then fall,end-point,held,1,7.7503,0,4.8774,6.5159,12.25
+Route A,jump then fall,end-point,assessed,1,16.253,3.0507,10.787,12.247,12.215
+Route A,jump then fall,end-point,assessed,3,16.253,3.0507,10.299,12.036,12.215
+Route A,jump then fall,end-point,assessed,7,16.253,3.0507,9.8329,11.829,12.215
+Route D,jump then fall,peak,yearly,1,16.482,3.3405,10.734,12.189,12.595
+Route D,jump then fall,peak,every 5,1,16.253,3.3405,10.791,12.094,12.505
+Route D,jump then fall,peak,held,1,7.7503,0,4.8774,6.5159,12.25
+Route A,jump then fall,peak,assessed,1,16.253,3.3405,10.587,11.995,12.505
+Route A,jump then fall,peak,assessed,3,16.253,3.3405,10.108,11.789,12.505
+Route A,jump then fall,peak,assessed,7,16.253,3.3405,9.6505,11.586,12.505

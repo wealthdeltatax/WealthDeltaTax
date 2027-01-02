@@ -286,3 +286,16 @@ def test_the_i1_check_accepts_the_kernel_caps_residual_and_rejects_a_larger_one(
     h.q = {**h.q, 'net_financial': h.q['net_financial'] + 1e-6}
     with pytest.raises(ValueError):
         h._check(book)
+
+
+def test_530c_a_dead_line_that_restarts_has_its_written_off_lien_in_the_account_residual():
+    h, book = arm.HouseholdHook(ST, GAIN, 0.0157), book_for(ST)
+    K.step_year(book, RATE, 1.0, np.zeros(14), 0.0, hook=h, t=1)
+    for k in arm.CLASSES[:3]:
+        h.q[k] = h.q[k] * 0.0
+    for x in book.R.values():
+        x['sold'], x['f'], x['Wp'] = x['sold'] + x['f'], x['f'] * 0.0, x['Wp'] * 0.0
+    h.q['net_financial'], h.PL, h.PK = np.full(14, 1e-3), np.full(14, 1e-3), np.zeros(14)     # the classes only cover the lien: dead, and the lien cannot stay
+    K.step_year(book, RATE, 1.0, np.zeros(14), 0.0, hook=h, t=2)
+    a = h.account()
+    assert (h.wo > 0).all() and (a['floor'] == 0).all() and np.abs(a['residual']).max() < 1e-9

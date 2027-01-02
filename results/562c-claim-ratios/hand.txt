@@ -1,0 +1,5 @@
+1 hold: ['4.6353 against 4.6356', '0.0000 against 0.0000', '6.5998 against 6.5997']
+2 high then low: ['3.0795 against 3.0793', '3.0795 against 3.0793', '2.2462 against 2.2461']
+3 last word: ['14.1103 against 14.1110', '10.1542 against 10.1540', '0.9414 against 0.9410']
+4 gift: ['12.2666 against 12.2670', '10.1542 against 10.1540', '7.7196 against 7.7200', '5.1649 against 5.1650']
+5 reset after paying: ['0.1839 against 0.1840']

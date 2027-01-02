@@ -1,8 +1,8 @@
 # 539: What the council's target does by reading the other paths
 
-- **Status:** ready; agent 2; S1 now; S2 once 554c's default switch is merged
-- **Agent:** 2
-- **Needs:** none
+- **Status:** ready; S1 done on `code/539-council-reads`; S2 released (560c merged)
+- **Agent:** 4
+- **Needs:** 568c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-28
@@ -47,3 +47,15 @@ Merge `main` with 508c first. The "as now" arm expects merged cells to reproduce
 
 ## Added (guru, 2026-12-30)
 Baseline for runs: 508c's new arms plus 554c's two lien levers, once 554c is merged. Refunds do not yet reduce the pension lien in every case (`results/552c-rules-against-code/report.md`), which moves long-run receipts. If the author has not switched the defaults by then, set the levers in the driver.
+
+## Added (guru, 2026-12-31): from the results in since
+S2 runs on 560c's baseline (author, 2026-12-31). 538c was not built: run the cells in full.
+
+## Added (guru, 2027-01-02)
+- 560c is reported (pull request 389). S2 may start once it has merged; its baseline is 560c's rows.
+- Agent 4 takes this after 568c (author, 2027-01-02).
+
+## Added (guru, 2027-01-02): what S2 runs (read this last)
+- 560c is merged. Run on the current defaults, which include 554c's levers; set none of them in the driver. Move the driver's cells from 488c to 560c's recommended policy (Fast T2, band 40 to 80), control included; "as now" must reproduce 560c's rows.
+- Run area and end-point; add peak if the rating rule has been ruled for it. This replaces the earlier notes on 508c as the baseline.
+- Large runs go one at a time: dispatch only after 565c's runs are done.

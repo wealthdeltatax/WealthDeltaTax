@@ -159,3 +159,12 @@ def test_a_byte_order_mark_anywhere_in_a_line_is_dropped(tmp_path):
     log.write_bytes(b"\n".join(out))
     assert decode(log, tmp_path / "out") == 0
     assert (tmp_path / "out" / "small.csv").read_bytes() == CSV
+
+
+def test_530c_a_read_run_of_a_file_in_a_folder_is_checked_and_written_under_it(tmp_path):
+    files = {"legs/a.csv": b"x\n1\n", "other/a.csv": b"x\n2\n"}            # one base name, two folders: each takes its own sha256
+    log = tmp_path / "read.log"
+    log.write_text("".join(f"{hashlib.sha256(d).hexdigest()}  art/{n}\n" for n, d in files.items())
+                   + "".join(f"=====FILE-BEGIN {n} =====\n{base64.b64encode(gzip.compress(d)).decode()}\n=====FILE-END {n} =====\n" for n, d in files.items()), encoding="utf-8")
+    assert decode(log, tmp_path / "out") == 0
+    assert all((tmp_path / "out" / n).read_bytes() == d for n, d in files.items())

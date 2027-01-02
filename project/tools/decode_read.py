@@ -37,15 +37,14 @@ MAX_BYTES = 64 * 1024 * 1024                              # decompressed size li
 
 def job_of(raw: bytes) -> str:
     """The job name in the first tab column of a `gh run view --log` line ('' when the line has none)."""
-    line = raw.rstrip(b"\r").lstrip(BOM)
+    line = raw.rstrip(b"\r").replace(BOM, b"")
     return line.split(b"\t", 1)[0].decode("utf-8", "replace") if PREFIX.match(line) and b"\t" in line.split(b"Z", 1)[0] else ""
 
 
 def content(raw: bytes) -> bytes:
-    line = raw.rstrip(b"\r").lstrip(BOM)                  # a byte-order mark before the timestamp (473c friction)
+    line = raw.rstrip(b"\r").replace(BOM, b"")            # a byte-order mark can sit anywhere: before the job column (473c), between the step column and the timestamp (566c), inside a chunk
     m = PREFIX.match(line)
-    line = line[m.end():] if m else line
-    return line.replace(BOM, b"")                         # and one after it, or inside a log chunk
+    return line[m.end():] if m else line
 
 
 def parse(log: bytes):
@@ -66,7 +65,7 @@ def parse(log: bytes):
             else:
                 s = SHA.match(line)
                 if s:
-                    shas[(job, Path(s.group(2).decode("utf-8", "replace")).name)] = s.group(1).decode()
+                    shas[(job, s.group(2).decode("utf-8", "replace").removeprefix("./"))] = s.group(1).decode()
                 elif line.startswith(b"print: ") and b" skipped" in line:
                     notes.append(line.decode("utf-8", "replace"))
             continue
@@ -113,6 +112,16 @@ def decode(name: str, kind: str, payload, sha: str | None) -> bytes:
     return data
 
 
+def sha_of(shas: dict, job: str, name: str) -> str | None:
+    """The printed sha256 of a file (530c): its own path, else under one folder (a read run hashes `art/<path>`), else the one file of that base name."""
+    mine = {p: v for (j, p), v in shas.items() if j == job}
+    for path in (name, f"art/{name}"):
+        if path in mine:
+            return mine[path]
+    same = [v for p, v in mine.items() if p.rsplit("/", 1)[-1] == name]
+    return same[0] if len(same) == 1 else None
+
+
 def run(log: bytes, outdir: Path) -> int:
     blocks, shas, notes, errors = parse(log)
     bad = len(errors)
@@ -129,15 +138,15 @@ def run(log: bytes, outdir: Path) -> int:
         sub = outdir / re.sub(r"[^A-Za-z0-9._-]+", "_", job).strip("_.") if per_job and job else outdir
         label = f"{sub.name}/{name}" if sub != outdir else name
         try:
-            if not NAME.match(name) or ".." in name:
-                raise ValueError("not a plain file name")
-            sha = shas.get((job, name))
+            if not all(NAME.match(part) and ".." not in part for part in name.split("/")):
+                raise ValueError("not a relative path of plain names")
+            sha = sha_of(shas, job, name)
             data = decode(name, kind, payload, sha)
         except (ValueError, zlib.error) as e:             # binascii.Error is a ValueError
             print(f"FAIL {label}: {e}", file=sys.stderr)
             bad += 1
             continue
-        sub.mkdir(parents=True, exist_ok=True)
+        (sub / name).parent.mkdir(parents=True, exist_ok=True)
         (sub / name).write_bytes(data)
         status = "OK        " if sha else "UNVERIFIED"
         print(f"{status} {label}  {len(data)} bytes  sha256 {hashlib.sha256(data).hexdigest()}")

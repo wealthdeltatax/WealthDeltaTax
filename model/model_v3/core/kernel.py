@@ -22,6 +22,7 @@ Refund = tau x loss (C1 item 9): a fall in declared wealth is refunded at the ma
 gain, L = rate x delta for either sign. (v2 multiplied a loss by W_new / W_prev; v3 does not.) The rate is
 read at the new declared wealth, as in v2.
 Area rule (505c): a rate_fn that carries `area` (schedule.with_area, F(x) the area under the rate up to x) is charged L = idx x (F(W_new / idx) - F(W_prev / idx)) instead: a loss is refunded by the same area, under the same caps.
+Peak rule (563c): a rate_fn that carries `peak` (schedule.with_peak) charges the end-point form at the rate of the higher of the old and new wealth; the refund floor keeps the end-point form.
 Refunds in fund units (499c, `refund_units`; either rate rule, 510c): a refund passes units to the holder at the unit price instead of moving value back. Routes C and D always; A and B take the share `unit_share` as units, the
 rest in cash. The cap is what the fund received from the holder (E_cash + EC, pooled; shares at their true value when received), not the value of the state's units, and the fund keeps at least F(W_new + held) - F(start) (held: paid and not refunded), start being the
 opening total declared wealth (`unit_start` entry) or the lowest assessed since (low); an heir's start is zero. Units count in net worth at the price, which moves with the path's return g; they pay the holder's later tax before
@@ -144,7 +145,7 @@ class Book:
 
     def __init__(self, n, V0, alpha0=None, has_cv=False, b_mode='sale', c_cap='units', verify_down='allow',
                  r_def=0.0, inc_allow=0.0, d_timing='annual', d_resets='death', death_waiver='none', waiver_years=5, forced_lien=False, floor=False,
-                 lien_refunds=False, estate_refund=False, auctions=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None, lien_refunds_routes=False, auction_fall=False, units_in_base=False, b_to_d=0.0, d_sale=0.0, inflation=0.0, pg_falls=False, lien_fund=False):
+                 lien_refunds=False, estate_refund=False, auctions=False, refund_units=False, unit_share=0.0, unit_start='entry', holders=None, cap_shares='received', share_sale=None, lien_refunds_routes=False, auction_fall=False, units_in_base=False, b_to_d=0.0, d_sale=0.0, inflation=0.0, pg_falls=False, lien_fund=False, check=None, death_gift=0.0):
         if not 0.0 <= inflation < 1.0:
             raise ValueError(f'inflation must lie in [0, 1), not {inflation!r}')
         if refund_units and b_mode == 'income':
@@ -162,6 +163,7 @@ class Book:
         if d_timing not in D_TIMINGS or d_resets not in D_RESETS or death_waiver not in D_WAIVERS:
             raise ValueError(f'd_timing {d_timing!r}, d_resets {d_resets!r} or death_waiver {death_waiver!r} is not one of {D_TIMINGS}, {D_RESETS}, {D_WAIVERS}')
         self.n = n
+        self.death_gift = float(death_gift)                              # 561c: lever death_gift_share
         self.inflation = float(inflation)                               # 549c: lever inflation_tax
         self.d_timing, self.d_resets, self.death_waiver, self.waiver_years = d_timing, d_resets, death_waiver, waiver_years
         self.forced_lien, self.floor, self.lien_refunds = bool(forced_lien), bool(floor), bool(lien_refunds)
@@ -204,14 +206,15 @@ class Book:
         k = int(self.waiver_years) + 1 if self.b_to_d and death_waiver == 'any' else 0      # 557c: the B to D moves within grace, lines by year (arrays, so a phase batch cuts them):
         self.moved_t, self.moved_q, self.moved_b = (np.full((n, k), -np.inf), np.zeros((n, k)), np.zeros((n, k))) if k else (None,) * 3     # year, share of the D holding, basis per unit
         if 'D' in self.R:
-            self.R['D']['bp'] = self.R['D']['dd'].copy()   # 500c: the basis per unit
+            self.R['D']['bp'], self.R['D']['v0'] = self.R['D']['dd'].copy(), self.R['D']['V'].copy()   # 500c: the basis per unit
         self.inc_left, self.inc_paid, self.inc_total = z(), z(), z()
         self.state_cash = z()
         self.lost_refund, self.unpaid_D, self.unpaid_B = z(), z(), z()
         self.paid, self.refunded = z(), z()
         self.ledger = None                 # household arm (120c): per line, the state's stake by class, kept by revenue.run_lines; None (the legacy arm) leaves the stake as units
+        self.owed_u, self.owed_p = z(), z()          # 563c: this year's interest on the pension lien (set by the household hook): the part netted from the units, the part netted from the pension
         self.pen, self.penp = z(), z()     # the pension: a class balance in the assessed base, never a unit (it is not sold), and its value at the last assessment
-        self.vD = z()                      # share of Route D already auctioned at the true price (hazard lam_D)
+        self.vD, self.t_fig, self.looks = z(), z(), check   # 543c: the year the Route D figure was declared (0: at entry), the check (core/check.py). share of Route D already auctioned at the true price (hazard lam_D)
         self.refund_units, self.unit_share, self.unit_start = bool(refund_units), float(unit_share), unit_start
         if cap_shares not in ('received', 'lower'):
             raise ValueError(f'cap_shares must be received or lower, not {cap_shares!r}')
@@ -386,7 +389,7 @@ def refund_claim(book, rate_fn, idx, W, phi):
     fall = max(phi - p / (1.0 + p), 0.0) if p else phi
     due = area_tax(rate_fn, idx, W * (1.0 - phi + fall) if p else W, W * (1.0 - phi))   # 505c: under the area rule, the area of the fall
     if due is None:
-        due = np.asarray(rate_fn(W * (1.0 - phi) / idx), dtype=float) * fall * W
+        due = np.asarray(rate_fn(rated_at(rate_fn, W * (1.0 - phi), W) / idx), dtype=float) * fall * W   # 563c, peak: the rate at the wealth before the fall
     return np.minimum(due, refund_cap(book))
 
 
@@ -577,6 +580,11 @@ def _route_tax(book, fl, r, Lr):
         _refund_cash(book, fl, r, Ln - red)
 
 
+def rated_at(rate_fn, W_new, W_prev):
+    """563c: the wealth whose marginal rate a change is charged at: the new, or, when rate_fn carries `peak`, the higher of old and new (a fall is refunded at the rate it fell from)."""
+    return np.maximum(W_new, W_prev) if getattr(rate_fn, 'peak', False) else W_new
+
+
 def area_tax(rate_fn, idx, W_new, W_prev):
     """505c: the area under the rate between W_prev and W_new at index idx (signed, credited pounds); None when rate_fn carries no area (end-point rule)."""
     F = getattr(rate_fn, 'area', None)
@@ -609,7 +617,7 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
     W_prev = np.maximum(sum(Wp[r] for r in book.routes) + book.penp - adj_p, 0.0)
     if book.refund_units:                                                          # 499c: units are part of net worth
         W_new, W_prev = W_new + unit_value(book), W_prev + book.Up
-    rate = np.asarray(rate_fn(W_new / idx), dtype=float)
+    rate = np.asarray(rate_fn(rated_at(rate_fn, W_new, W_prev) / idx), dtype=float)
     delta = W_new - W_prev
     d = {r: Wn[r] - Wp[r] for r in book.routes}
     if lien:
@@ -719,14 +727,14 @@ def declare(book, alpha_C, alpha_D, lam_D=0.0, reset_D=False):
         x = book.R[r]
         if r == 'D':
             continue
-        a = _arr(alpha_C, n) if r == 'C' else 1.0
-        x['dd'] = a * x['V']
+        x['dd'] = (_arr(alpha_C, n) if r == 'C' else 1.0) * x['V']
     D_excl = np.zeros(n)
     if 'D' in book.R:
         x = book.R['D']
         if book.d_timing == 'reset':                       # 500c: D is carried at its basis until a reset (518c: declared at alpha_D x V)
             m = _reset_mask(book, x)
             x['bp'] = np.where(m, _arr(alpha_D, n) * x['V'], x['bp'])
+            if book.looks is not None: lam_D = book.looks(book, x, m)          # 543c: the chance of a call follows the figure's ratio, not I-D14b
             if book.auctions:                              # 518c: the auctioned share of the holding is re-priced, up only
                 x['bp'] = x['bp'] + lam_D * np.maximum(x['V'] - x['bp'], 0.0)
                 if book.moved_b is not None:
@@ -760,9 +768,7 @@ def _reset_mask(book, x):
     """500c: the lines that reset Route D this year (the lever `route_d_resets`)."""
     if book.d_resets in ('soft5', 'hard5'):
         return np.full(book.n, book.t % 5 == 0)
-    if book.d_resets == 'fall':
-        return x['V'] < x['bp']
-    return np.zeros(book.n, bool)
+    return x['V'] < x['bp'] if book.d_resets == 'fall' else np.zeros(book.n, bool)
 
 
 def _waived(book):
@@ -772,7 +778,7 @@ def _waived(book):
 
 
 def settle_forced(book):
-    """500c: settle the lien on a forced Route D reset by selling Route D units (the next death, the horizon). The payment is left out of the change in wealth."""
+    """500c: settle the lien on a forced Route D reset by selling Route D units (at the death that billed it, the horizon). The payment is left out of the change in wealth."""
     fl = Flows(book.n)
     if 'D' not in book.R or not np.any(book.LD):
         return fl
@@ -836,12 +842,12 @@ def settle_D(book, in_kind_declared=False):
     x = book.R['D']
     price = x['dd'] if in_kind_declared else x['V']
     due = _floored(book, book.A_D)
-    units = np.minimum(_div(due, price), x['f'])
-    units = np.where(book.A_D > 0.0, units, 0.0)
-    val = _move(book, fl, 'D', units)
+    units = np.where(book.A_D > 0.0, np.minimum(_div(due, price), x['f']), 0.0)
     cred = units * price
-    book.E_cash = book.E_cash + val
-    book.unpaid_D = book.unpaid_D + np.where(book.A_D > 0.0, due - cred, 0.0)
+    book.E_cash = book.E_cash + _move(book, fl, 'D', units)
+    over = np.where((book.cap_cb is not None) & (due - cred > 1e-9), due - cred, 0.0)     # 559c, WDT 3.10, 4.9: what the units cannot cover is a lien, as a route's excess is (_cap)
+    if np.any(over): book.cap_cb(book, over)
+    book.unpaid_D = book.unpaid_D + np.where(book.A_D > 0.0, due - cred - over, 0.0)
     book.A_D = np.zeros(book.n)
     _credit(book, fl, 'D', cred)
     return fl
@@ -915,8 +921,10 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
     if hook is not None:
         g, share = hook.pre(book, t, g)
     deflate(book)                                              # 549c: after `pre`, which sets a new book's opening pension basis
-    book.LB = book.LB * (1.0 + book.r_def)                     # deferred balance accrues (lien)
-    book.LD = book.LD * (1.0 + book.r_def)
+    for a, b in (('LB', 'LBp'), ('LD', 'LDp')):                # deferred balance accrues (lien); its interest joins the last record too, so it is part of the bill and no fall (563c, A3)
+        owed = getattr(book, a) * book.r_def
+        setattr(book, a, getattr(book, a) + owed)
+        setattr(book, b, getattr(book, b) + owed)
     book.t = t
     _set_floor(book, idx if thr is None else thr)
     book.inc_left = book.inc_allow * idx                       # this year's income available to the WDT (income)
@@ -931,6 +939,10 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
     if book.verify_down == 'reset' and 'D' in book.R and not book.auction_fall:
         m = (D_excl < 0.0) & (Wn['D'] < Wp['D'])
         Wp['D'] = np.where(m, Wp['D'] + np.maximum(D_excl, Wn['D'] - Wp['D']), Wp['D'])
+    if np.any(book.owed_u) or np.any(book.owed_p):             # 563c, A3: the pension lien's interest is part of the bill: it leaves the last record, so it is no fall
+        F, was = book.family_true(), sum(Wp.values())
+        Wp = {r: v - book.owed_u * np.where(F > 0.0, _div(Wn[r], F), _div(v, was)) for r, v in Wp.items()}
+        book.penp = book.penp - book.owed_p
     fl = assess(book, rate_fn, idx if thr is None else thr, Wn, Wp)
     ops.append(('tax', fl))
     if np.any(proceeds):
@@ -956,6 +968,23 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
     return ops
 
 
+def _gift(book, rate_fn, thr):
+    """561c, WDT 3.2, 4.6: the share `death_gift` of the estate is given just before the death. The giver is assessed once on the fall of what is declared, so a Route D gain on the part given is billed (true value, no waiver, no auction) and netted in
+    the same year's refund: tau x (gain - value) = -tau x record. Liens first, cap, floor and refund form are the usual ones; the refund stays in the line and passes at death. Nothing leaves the line: the recipient and the heir are one, taxed by the
+    heir's assessment. Returns (flows, the units given by route, pension given, fund units given)."""
+    s = book.death_gift
+    gave = {r: s * book.R[r]['f'] for r in book.routes}
+    gpen, gU = s * book.pen, s * book.U
+    Wn = {r: (1.0 - s) * v for r, v in book.declared().items()}
+    book.pen, book.U = book.pen - gpen, book.U - gU
+    book.forcing = book.d_timing == 'reset'                    # an agreed figure is a realised price: Route D may choose its refund form, as after a death auction
+    fl = assess(book, rate_fn, thr, Wn)
+    book.forcing = False
+    book.pen, book.U = book.pen + gpen, book.U + gU
+    rebase(book)
+    return fl, gave, gpen, gU
+
+
 def step_death(book, rate_fn, idx, death_verify=False, thr=None):
     """
     Death of the holder, after the year's assessment. Death verifies Route C with certainty (D6) and holds a
@@ -967,13 +996,14 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
     ops = []
     n = book.n
     _set_floor(book, thr)
-    first = book.lien_refunds_routes                                               # 534c, WDT 5.1: the death's refund reduces the forced lien before it is collected
-    if book.forced_lien and not first:
-        ops.append(('death_forced', settle_forced(book)))
     if death_verify and 'Cv' in book.R:
         ops.append(('verify_death', verify_C(book, 1.0)))
         ops.append(('tax_death_C', assess(book, rate_fn, thr)))
         rebase(book)
+    gave = None
+    if book.death_gift:
+        fl, gave, gpen, gU = _gift(book, rate_fn, thr)
+        ops.append(('tax_death', fl))                          # counted with what a death triggers (O2d, not O2)
     if 'D' in book.R:
         x = book.R['D']
         dd_old = x['dd'].copy()
@@ -986,16 +1016,27 @@ def step_death(book, rate_fn, idx, death_verify=False, thr=None):
                 keep = keep + np.where(book.t - book.moved_t <= book.waiver_years, part, 0.0).sum(axis=1)
             x['dd'] = np.where(w, x['bp'], keep)
             x['bp'] = x['dd'].copy()
+            if book.looks is not None: book.t_fig = np.where(w, book.t_fig, book.t)    # 543c: the death's figure is new
             book.forcing = True
         Wn2 = book.declared()
         Wp2 = {r: book.R[r]['Wp'].copy() for r in book.routes}
         if book.verify_down == 'reset':
             m = Wn2['D'] < Wp2['D']
             Wp2['D'] = np.where(m, Wp2['D'] + np.maximum(x['f'] * (x['dd'] - dd_old), Wn2['D'] - Wp2['D']), Wp2['D'])
+        if gave is not None:                                   # 561c: the death assesses what the giver kept
+            kept = {r: 1.0 - np.clip(_div(gave[r], book.R[r]['f']), 0.0, 1.0) for r in book.routes}
+            Wn2, Wp2 = ({r: kept[r] * W[r] for r in book.routes} for W in (Wn2, Wp2))
+            held = gU * book.price
+            book.pen, book.penp, book.U, book.Up = book.pen - gpen, book.penp - gpen, book.U - gU, book.Up - held
         ops.append(('tax_death', assess(book, rate_fn, thr, Wn2, Wp2)))
         book.forcing = False
+        if gave is not None:                                   # the part given is held at the agreed figure: the recipient's value and basis
+            book.pen, book.U = book.pen + gpen, book.U + gU
+            x['dd'] = kept['D'] * x['dd'] + (1.0 - kept['D']) * x['V']
+            if book.d_timing == 'reset':
+                x['bp'] = x['dd'].copy()
         rebase(book)
-    if book.forced_lien and first:
+    if book.forced_lien:                                                          # 563c, WDT 4.10: the death's own bill is repaid at this death
         ops.append(('death_forced', settle_forced(book)))
     if 'D' in book.R:
         ops.append(('death_D', settle_D(book)))

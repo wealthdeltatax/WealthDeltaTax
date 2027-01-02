@@ -12,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (376).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (150); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (152); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/292c-headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -32,15 +32,15 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 376 | 133 | 75 | 156 | 12 |
-| levers | 150 | 0 | 0 | 53 | 97 |
+| levers | 152 | 0 | 0 | 53 | 99 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 537 | 143 | 75 | 209 | 110 |
+| all | 539 | 143 | 75 | 209 | 112 |
 
 Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 19 register rows have no single central value (text or list rows); their value cell is empty.
 
 ## The rows with no source (394c)
 
-163 rows cite no source. Each has a tag from the register's own text: **J** (judgement, with the register's stated reason), **refers to** (the row cites another row's sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.
+165 rows cite no source. Each has a tag from the register's own text: **J** (judgement, with the register's stated reason), **refers to** (the row cites another row's sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.
 
 | Row | Kind | Status | Tag | Research question |
 |---|---|---|---|---|
@@ -140,12 +140,14 @@ Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 | levers.auction_fall | lever | not evidenced | lever with no register row |  |
 | levers.commit_basis | lever | not evidenced | lever with no register row |  |
 | levers.commit_share | lever | not evidenced | lever with no register row |  |
+| levers.death_gift_share | lever | not evidenced | lever with no register row |  |
 | levers.death_waiver | lever | not evidenced | lever with no register row |  |
 | levers.debt_paydown_fund | lever | not evidenced | lever with no register row |  |
 | levers.debt_paydown_share | lever | not evidenced | lever with no register row |  |
 | levers.debt_real_rate_pct | lever | not evidenced | lever with no register row |  |
 | levers.debt_stock_gdp_pct | lever | not evidenced | lever with no register row |  |
 | levers.declaration | lever | not evidenced | lever with no register row |  |
+| levers.declaration_check | lever | not evidenced | lever with no register row |  |
 | levers.estate_refund | lever | not evidenced | lever with no register row |  |
 | levers.forced_reset_lien | lever | not evidenced | lever with no register row |  |
 | levers.fund_base_elasticity | lever | not evidenced | lever with no register row |  |
@@ -212,7 +214,7 @@ Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 
 Ranked by how far the failure axes move across the row's own range, **from the reads that already exist**; no run was made for this section. A ranking within one read is an order, not a value: the reads sit on different bases (311c on the pre-389c pack at the old pace, run 8 on the 31.46% pack, 385c on 3,000 paths), and the rerun of run 8 on the rebased pack (389c) moves its numbers by about a point. Effect levers have no range of their own (assumed, default 0), so their move is read at the largest size 311c ran. The summary counts above are regenerated with the table; OA-20261212-14 found the old hand-kept counts stale.
 
-110 not-evidenced rows: 26 ranked from an existing read, 8 read as not moving the axes, 76 unranked with the cheapest run that would rank them.
+112 not-evidenced rows: 26 ranked from an existing read, 8 read as not moving the axes, 78 unranked with the cheapest run that would rank them.
 
 ### Ranked (largest move of political failure first; moves not in percentage points come after the ones that are)
 
@@ -271,11 +273,13 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.auction_fall | 534c: a model completion (WDT.md 4.7, 5.1, 7.6), off by default; not evidenced | 534c: the rerun of the affected 508c cells runs it on; that would rank it (the author decides) |
 | levers.commit_basis | 426c: a scenario value for the fund-size rule (full, incremental or as_built), off by default; to be swept in 426c S3 | model-specs/fund-size-rule.md |
 | levers.commit_share | 426c: a scenario value for the fund-size rule, off by default; to be swept in 426c S3 | model-specs/fund-size-rule.md |
+| levers.death_gift_share | 561c: a behaviour input, 0 (off) by default; not evidenced | 561c: the sweep results/561c-gifting/ (the author decides) |
 | levers.death_waiver | 500c: a council option or labelled behaviour case, off by default; not evidenced | 500c: results/500c-deferred-bills/; a run of the council design with the lever would rank it (the author decides) |
 | levers.debt_paydown_fund | 410c: moved or held, both reported in the same study, not ranked | results/410c-required-tax-sweep/report.md |
 | levers.debt_real_rate_pct | 410c: JST R6 GBR bond return less CPI, 1.75% fixed, not swept | results/410c-required-tax-sweep/report.md |
 | levers.debt_stock_gdp_pct | 410c: JST R6 GBR debtgdp 2019, 85.2% fixed, not swept | results/410c-required-tax-sweep/report.md |
 | levers.declaration | 428c: a labelled behaviour arm, off by default (every adult declares true value); run in 428c as fixed strategies, not ranked on the two political axes; not evidenced | 428c: results/428c-declaration-thorough/; a run 10 stress arm would rank it (the author decides) |
+| levers.declaration_check | 543c: off by default; a study arm whose sigma is judgement from proxies and whose look rate has no source; not evidenced | 543c: results/543c-declaration-envelope/model-tables.md |
 | levers.effect_asset_pass | 311c held it at 0.5; no read varies it | 311c cells E1 10 and B1 2 at 0.25 and 0.75, a and b: 8 cells of 600 paths, about 8 weight |
 | levers.effect_capital_share | 311c held it at 0.4; no read varies it | the same cells at 0.2 and 0.6: about 8 weight |
 | levers.effect_erosion_mean_years | 496c: new; run 13 varies or holds it | run 13 (496c) stage 1 |
@@ -863,10 +867,10 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.promise_k | Refund promise floor `promise_cover` (with `promise_fall`, `promise_k`) | 1 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund promise floor `promise_cover` (with `promise_fall`,… |
 | levers.promise_q | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | 1 |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
 | levers.promise_regime | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | rule |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
-| levers.refund_cap_shares | Refund cap on shares `refund_cap_shares` | received |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund cap on shares `refund_cap_shares` |
-| levers.refund_form | Refund form `refund_form` | today |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund form `refund_form` |
+| levers.refund_cap_shares | Refund cap on shares `refund_cap_shares` | lower |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund cap on shares `refund_cap_shares` |
+| levers.refund_form | Refund form `refund_form` | units |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund form `refund_form` |
 | levers.refund_share_sale | Refund cap on shares `refund_share_sale` | never |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund cap on shares `refund_share_sale` |
-| levers.refund_start | Refund form `refund_form` | entry |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund form `refund_form` |
+| levers.refund_start | Refund form `refund_form` | low |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund form `refund_form` |
 | levers.refund_unit_share | Refund form `refund_form` | 0.5 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund form `refund_form` |
 | levers.reserve_unit_gdp | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
 | levers.retirement_order | Retirement order `retirement_order` (and `retirement_pace`), scope, horizon | parallel |  |  |  | model-specs/lever-register.md |  | assumption |  | Retirement order `retirement_order` (and `retirement_pace`)… |
@@ -885,13 +889,15 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.auction_fall |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.commit_basis |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.commit_share |  | off |  |  |  |  |  | not evidenced |  |  |
-| levers.death_waiver |  | none |  |  |  |  |  | not evidenced |  |  |
+| levers.death_gift_share |  | 0 |  |  |  |  |  | not evidenced |  |  |
+| levers.death_waiver |  | any |  |  |  |  |  | not evidenced |  |  |
 | levers.debt_paydown_fund |  | moved |  |  |  |  |  | not evidenced |  |  |
 | levers.debt_paydown_share |  | 0 |  |  |  |  |  | not evidenced |  |  |
 | levers.debt_real_rate_pct |  | 1.75 |  |  |  |  |  | not evidenced |  |  |
 | levers.debt_stock_gdp_pct |  | 85.2 |  |  |  |  |  | not evidenced |  |  |
 | levers.declaration |  | off |  |  |  |  |  | not evidenced |  |  |
-| levers.estate_refund |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.declaration_check |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.estate_refund |  | on |  |  |  |  |  | not evidenced |  |  |
 | levers.forced_reset_lien |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.fund_base_elasticity |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.fund_base_gdp |  | off |  |  |  |  |  | not evidenced |  |  |
@@ -918,11 +924,11 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.inflation_tax |  | 0 |  |  |  |  |  | not evidenced |  |  |
 | levers.levy_phase_lines |  | ["corporation_tax", "business_rates"] |  |  |  |  |  | not evidenced |  |  |
 | levers.levy_top_up |  | off |  |  |  |  |  | not evidenced |  |  |
-| levers.lien_falls_pension |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.lien_falls_pension |  | on |  |  |  |  |  | not evidenced |  |  |
 | levers.lien_netting |  | net |  |  |  |  |  | not evidenced |  |  |
-| levers.lien_rate_fund |  | off |  |  |  |  |  | not evidenced |  |  |
-| levers.lien_refunds |  | off |  |  |  |  |  | not evidenced |  |  |
-| levers.lien_refunds_routes |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.lien_rate_fund |  | on |  |  |  |  |  | not evidenced |  |  |
+| levers.lien_refunds |  | on |  |  |  |  |  | not evidenced |  |  |
+| levers.lien_refunds_routes |  | on |  |  |  |  |  | not evidenced |  |  |
 | levers.pension_gain_lien |  | on |  |  |  |  |  | not evidenced |  |  |
 | levers.rate_control |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.repay_rate_pct |  | off |  |  |  |  |  | not evidenced |  |  |
@@ -938,10 +944,10 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.route_b_payment |  | sale |  |  |  |  |  | not evidenced |  |  |
 | levers.route_b_to_d_share |  | 0 |  |  |  |  |  | not evidenced |  |  |
 | levers.route_d_auctions |  | off |  |  |  |  |  | not evidenced |  |  |
-| levers.route_d_resets |  | death |  |  |  |  |  | not evidenced |  |  |
+| levers.route_d_resets |  | soft5 |  |  |  |  |  | not evidenced |  |  |
 | levers.route_d_sale_share |  | 0 |  |  |  |  |  | not evidenced |  |  |
-| levers.route_d_timing |  | annual |  |  |  |  |  | not evidenced |  |  |
-| levers.settlement_floor |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.route_d_timing |  | reset |  |  |  |  |  | not evidenced |  |  |
+| levers.settlement_floor |  | on |  |  |  |  |  | not evidenced |  |  |
 | levers.sustain_gate |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.threshold_path.index |  | gdp_pc |  |  |  |  |  | not evidenced |  |  |
 | levers.unit_bill_premium |  | 0 |  |  |  |  |  | not evidenced |  |  |

@@ -11,7 +11,7 @@ The housing gain is read from I-D1o (central) in `arm.household_inputs`. `scenar
 """
 import numpy as np
 
-from model_v3.core import units as un
+from model_v3.core import check as ck, units as un
 
 FUND = ('safe', 'market')
 MARKET_LABEL = "the path's market return, like the legacy arm (a labelled scenario value: the fund_return axis, the high case)"
@@ -190,6 +190,8 @@ def settlement(levers):
             out[kw] = True if values == ('off', 'on') else v
     if out.get('auction_fall') and not out.get('auctions'):
         raise ValueError('auction_fall needs route_d_auctions on: without it no corrective auction acts')
+    if check := ck.setting(levers.get('declaration_check', 'off')):                                   # 543c
+        out['check'] = check if out.get('d_timing') == 'reset' and out.get('auctions') and out.get('auction_fall') else ck.refuse()
     for key, kw in (('route_b_to_d_share', 'b_to_d'), ('route_d_sale_share', 'd_sale')):          # 536c
         v = levers.get(key, 0)
         if isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 <= v <= 1:
@@ -198,6 +200,11 @@ def settlement(levers):
             if out.get('d_timing') != 'reset':
                 raise ValueError(f'{key} needs route_d_timing reset')
             out[kw] = float(v)
+    gift = levers.get('death_gift_share', 0)                                                          # 561c
+    if isinstance(gift, bool) or not isinstance(gift, (int, float)) or not 0 <= gift <= 1:
+        raise ValueError(f'death_gift_share is a share in [0, 1], not {gift!r}')
+    if gift:
+        out['death_gift'] = float(gift)
     form, share, start = levers.get('refund_form', 'today'), levers.get('refund_unit_share', 0.5), levers.get('refund_start', 'entry')
     if form not in ('today', 'units') or start not in ('entry', 'low') or isinstance(share, bool) or not isinstance(share, (int, float)) or not 0 <= share <= 1:
         raise ValueError(f'refund_form is today or units, refund_start entry or low, refund_unit_share in [0, 1]: {form!r}, {start!r}, {share!r}')

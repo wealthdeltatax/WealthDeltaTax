@@ -1,0 +1,30 @@
+# 543c S2: the check in the household model (results/543c-declaration-envelope/model.py). 144 cell-seeds, 9 jobs, two workers. A push starts the run only with [r543] in the head commit message.
+name: 543c declaration check study
+run-name: ${{ inputs.by || 'code' }} 543c declaration check study
+on:
+  push:
+    branches: ['code/543*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-543c-${{ github.ref }}-${{ contains(github.event.head_commit.message, '[r543]') && github.event.head_commit.message || github.sha }}
+  cancel-in-progress: false
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r543]')
+    strategy:
+      fail-fast: false
+      max-parallel: 19
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 543c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/543c-declaration-envelope/model.py --groups 9 --group ${{ matrix.group }} --workers 2 --fresh --out out
+      out_dir: out
+      artifact: ${{ format('543c-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 210
+      print: meta.json rows.csv
+      print_max_kb: 3000

@@ -1,0 +1,45 @@
+# 560c: 508c's full run on the switched defaults (results/560c-baseline/). A study run, not a check. Dispatch only. `set`: main (core, central, tails), peak (peak, peak-tails; stoppable on its own), or one block name
+# (tails-new and peak-tails-new after core's rows-core.csv is committed). `only`: group numbers of a single block, to rerun the lost ones. The two full sets together use at most 19 runners (15 + 4).
+name: 560c rerun study
+run-name: ${{ inputs.by || 'code' }} 560c rerun study ${{ inputs.set }} ${{ inputs.only }}
+on:
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      set: {description: 'main, peak or a block name', default: 'main'}
+      only: {description: 'comma separated groups of a single block (rerun)', default: ''}
+      parallel: {description: 'max jobs at once', default: '15'}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - id: p
+        env: {SET: '${{ inputs.set }}', ONLY: '${{ inputs.only }}'}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'EOF'
+          import json, os
+          groups = {'core': 42, 'central': 6, 'tails': 7, 'tails-new': 7, 'peak': 14, 'peak-tails': 4, 'peak-tails-new': 4}
+          blocks = {'main': ['core', 'central', 'tails'], 'peak': ['peak', 'peak-tails']}.get(os.environ['SET'], [os.environ['SET']])
+          only = [int(x) for x in os.environ['ONLY'].split(',') if x]
+          assert not only or len(blocks) == 1, 'only needs one block'
+          print('jobs=' + json.dumps([dict(block=b, group=g, groups=groups[b]) for b in blocks for g in (only or range(groups[b]))]))
+          EOF
+  study:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.parallel) }}
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 560c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/560c-baseline/run.py --block ${{ matrix.block }} --groups ${{ matrix.groups }} --group ${{ matrix.group }} --workers 2 --fresh --out out
+      out_dir: out
+      artifact: ${{ format('560c-{0}-{1}-{2}', matrix.block, matrix.group, github.run_id) }}
+      timeout: 240
+      print: meta.json rows.csv series.csv
+      print_max_kb: 3000

@@ -10,7 +10,7 @@ spoke: FISC
 question: ""            # blank: the writer and author set it
 status: draft
 budget: {cap: 6000}
-outputs: [O1, O1a, O1b, O1c, O1d, O1e, O1f, O2, O2d, O3, O5, O6, O7, OP1, OP4, O8, OB1, OR1, OF1, OT1]   # the set of outputs.yml entries that list FISC
+outputs: [O1, O1a, O1b, O1c, O1d, O1e, O1f, O2, O2d, O3, O5, O6, OP1, OP4, O8, OB1, OR1, OF1, OT1]   # the set of outputs.yml entries that list FISC
 inputs: []             # fixed at drafting from the families below (hooks.md Q7: ids)
 depends: [MECH, VAL]
 ---
@@ -41,7 +41,6 @@ depends: [MECH, VAL]
 | O3 | M3 | Taxpayer burden, gain-weighted lifetime rate | headline | H3, FISC, PAY |
 | O5 | M5 | Burden against suggested wealth taxes | comparison | FISC, PAY, FALS |
 | O6 | M6 | Burden against today's income tax, CGT and IHT | comparison | FISC, PAY, FALS |
-| O7 | M7 | Tolerant zone (C.1 over TW(1)) | supporting | H5, DECL, FISC |
 | OP1 | P1 | Reserve fill years | path | FISC, FUND, POL |
 | OP4 | P4 | Sustainability: long-term over short-term revenue | path | FISC, FUND |
 | O8 | M8 | Reform-in-place benchmark (same revenue, same people) | comparison | H5, FISC |

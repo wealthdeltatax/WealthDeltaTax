@@ -44,14 +44,25 @@ def test_death_waiver(waiver, resets, waived):
     assert (v(ops['tax_death'].L) == 0.0) is waived
 
 
-def test_forced_reset_lien_accrues_and_is_settled():
-    book = walk(K.Book(1, {'D': 10.0}, forced_lien=True, r_def=0.02, **RESET), [10, 100])
+@pytest.mark.parametrize('first', (False, True))
+def test_forced_reset_lien_is_repaid_at_the_death_that_bills_it(first):
+    """563c, WDT 4.10: repaid when the asset changes owner, death included, whichever way `lien_refunds_routes` is set."""
+    book = walk(K.Book(1, {'D': 10.0}, forced_lien=True, r_def=0.02, lien_refunds_routes=first, **RESET), [10, 100])
     ops = dict(K.step_death(book, AREA, 1.0))
-    due, heir = v(book.LD), v(ops['tax_heir'].L)
-    assert due == pytest.approx(v(F(100.0) - F(10.0)))
-    assert v(book.paid) == pytest.approx(heir)                      # the death bill is a lien; only the heir's tax was paid, at once
-    K.settle_terminal(book)
-    assert v(book.paid) == pytest.approx(heir + due) and v(book.LD) == 0.0
+    due, heir = v(F(100.0) - F(10.0)), v(ops['tax_heir'].L)
+    assert v(book.LD) == 0.0 and v(book.LDp) == 0.0
+    assert v(book.paid) == pytest.approx(heir + due)
+
+
+@pytest.mark.parametrize('kw,route,lien', [(dict(b_mode='lien'), 'B', 'LB'), (dict(forced_lien=True, **RESET), 'D', 'LD')])
+def test_lien_interest_is_part_of_the_bill_and_no_fall(kw, route, lien):
+    """563c, route-moves.md A3: a lien of 1 at 3% is 1.03 a year later; the 0.03 is neither a fall nor refunded."""
+    book = K.Book(1, {route: 10.0}, r_def=0.03, **kw)
+    setattr(book, lien, np.array([1.0]))
+    setattr(book, lien + 'p', np.array([1.0]))
+    fl = K.step_year(book, AREA, 1.0, np.zeros(1), 0.0, t=1)[-1][1]
+    assert v(getattr(book, lien)) == pytest.approx(1.03)
+    assert v(fl.delta) == pytest.approx(0.0, abs=1e-12) and v(book.refunded) == 0.0
 
 
 @pytest.mark.parametrize('kw,path', [(dict(b_mode='sale'), [10, 100, 100]), (dict(b_mode='lien'), [10, 100, 100])])
