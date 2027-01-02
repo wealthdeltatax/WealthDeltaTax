@@ -21,7 +21,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 Six agents only. Agents change skill with the brief. Modes: Manual (default) or Automated, named in the session prompt (`AGENTS.md`).
 
 ## Runs started (not waited for; author reads them)
-- 560c S2 (agent 6, `code/560-run`): `main` 53209584113 and `peak` 53209595304 finished green 2027-01-02, results not read. `tails-new` and `peak-tails-new` still to dispatch.
+- 560c S2 (agent 6, `code/560-run`): `main` 53209584113 and `peak` 53209595304 passed and read 2027-01-02. `tails-new` 53267154590 and `peak-tails-new` 53267163875 started, not read.
 
 ## Order of merges and runs (2027-01-01)
 - **Model code:** 560c's I1 fix goes in first; 438c last, after its rework.
