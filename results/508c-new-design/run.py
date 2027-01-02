@@ -3,6 +3,7 @@ behaviour extremes, one lever at a time, tau_0 5.5%, declaration cells (auction_
   NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/508c-new-design/run.py --block core|central|tails|time --groups N --group K --workers 2 --fresh --out out      (--plan; --paths, --horizon, --only: smoke)"""
 import csv
 import importlib.util
+import json
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -19,8 +20,11 @@ HOLD = dict(bill_share=0.5, vesting_years=5, redeem_share=0.5, crash_share=0.5, 
 NEW = dict(route_d_timing='reset', route_d_resets='soft5', death_waiver='any', settlement_floor='on', lien_refunds='on', estate_refund='on',
            refund_form='units', refund_unit_share=0.5, refund_start='low', refund_cap_shares='lower', fund_units=LOAN, unit_holders=HOLD,
            lien_refunds_routes='on', units_in_base='on')                            # 534c, folded in (author, 2026-12-30)
-TODAY = ('refund_form', 'refund_unit_share', 'refund_start', 'refund_cap_shares', 'fund_units', 'unit_holders')
-ARMS = {'control': ('endpoint', {}), 'area': ('area', NEW), 'endpoint': ('endpoint', NEW)}
+# 566c: 508c ran when every lever's default was its first value. levers.json has since switched them, so the old design is named lever by lever (as 560c does).
+DEFAULTS = {k: v for k, v in json.loads((HERE.parents[1] / 'model' / 'model_v3' / 'levers.json').read_text()).items() if not k.endswith('_note')}
+OLD = dict(route_d_timing='annual', route_d_resets='death', death_waiver='none', settlement_floor='off', lien_refunds='off', lien_refunds_routes='off', estate_refund='off', refund_form='today',
+           refund_start='entry', refund_cap_shares='received', lien_falls_pension='off', lien_rate_fund='off')
+ARMS = {'control': ('endpoint', dict(OLD)), 'area': ('area', NEW), 'endpoint': ('endpoint', NEW)}
 hold = lambda **k: dict(unit_holders=dict(HOLD, **k))
 # central one-offs on new-area: name: (lever changes, levers dropped, other)
 ONE = {
@@ -32,7 +36,7 @@ ONE = {
     'redeem-all': (hold(redeem_share=1.0, crash_share=1.0), (), {}), 'redeem-rush': (hold(redeem_share=0.1, crash_share=1.0), (), {}), 'forced-lien': (dict(forced_reset_lien='on'), (), {}),
     # one lever at a time
     'd-annual': (dict(route_d_timing='annual'), (), {}), 'waiver-none': (dict(death_waiver='none'), (), {}), 'floor-off': (dict(settlement_floor='off'), (), {}),
-    'refunds-today': ({}, TODAY, {}), 'cap-received': (dict(refund_cap_shares='received'), (), {}), 'units-off': ({}, ('fund_units', 'unit_holders'), {}),
+    'refunds-today': (dict(refund_form='today', refund_start='entry', refund_cap_shares='received', refund_unit_share=0.5), ('fund_units', 'unit_holders'), {}), 'cap-received': (dict(refund_cap_shares='received'), (), {}), 'units-off': ({}, ('fund_units', 'unit_holders'), {}),
     'tau0-5p5': ({}, (), dict(sched=dict(tau_0=0.055))),
     **{f'decl{a:g}-h{h}'.replace('.', 'p'): (dict(route_d_auctions='on', auction_fall='on', declaration=dict(alpha=[a], share=[1.0])), (), dict(lam_d=h / 100)) for a in (0.5, 1.0, 2.0) for h in (5, 20)},
     'levy-coupled': ({}, (), dict(couple=True)), 'levy-quarter': ({}, (), dict(quarter=True)),
@@ -111,6 +115,30 @@ SEV_NAMES, PER_NAMES = ('S1_under5', 'S2_5to10', 'S3_10to20', 'S4_20plus'), ('P1
 RUN_NAMES = ('R0_30plus', 'R1_20to30', 'R2_10to20', 'R3_5to10', 'R4_under5')
 
 
+def settle_of(lv):
+    """566c: the book keywords a cell with the levers `lv` runs under: the cell's levers over levers.json, so a value set back to a lever's first value counts."""
+    from model_v3.runner import switches as sw
+    return sw.settlement({**DEFAULTS, **lv})
+
+
+def changes(ctx, lv):
+    """The context fields a cell with the levers `lv` replaces (none when it names no route_d_timing). The context's settlement is rebuilt, never merged onto."""
+    from model_v3.core import declare as dc, units as un
+    if not lv.get('route_d_timing'):
+        return {}
+    return dict(settle=settle_of(lv), funits=un.setting(lv) if lv.get('refund_form') == 'units' else None, declare=dc.setting(lv))
+
+
+def check_cells(cells):
+    """Refuses (566c) a one-lever area cell that runs under the same settings as the area arm's central case. Forced lien is a settlement key, so it counts."""
+    from model_v3.core import units as un
+    effect = lambda c: (settle_of(c['new']), un.setting({**DEFAULTS, **c['new']}), c.get('sched'), c.get('lam_d'), c.get('couple'), c.get('quarter'), c['new'].get('route_b_payment'))
+    central = effect(dict(new=ARMS['area'][1]))
+    same = sorted({c['one'] for c in cells if c['arm508'] == 'area' and c['one'] != 'central' and effect(c) == central})
+    if same:
+        raise SystemExit(f'508c: these cells run as the central case: {same}')
+
+
 def setup(*a, **k):
     R = ENGINE_SETUP(*a, **k)
     run_job, extract = R.run_job, R.hl.extract
@@ -125,14 +153,14 @@ def setup(*a, **k):
     R.run_job, R.hl.extract = keep_job, keep_extract
     watch_kernel()
     import json
-    from model_v3.core import declare as dc, levy as lvm, units as un
-    from model_v3.runner import runner as rn, switches as sw
+    from model_v3.core import levy as lvm
+    from model_v3.runner import runner as rn
     assert json.load(open('model/model_v3/levers.json'))['debt_real_rate_pct'] == LOAN['loan_rate_pct']
     inner, env_of, net, got_lv = R.hl.cs.ct.core, rn.env_of, lvm.net, lambda: E.ENV['NOW']['lv'] or {}
 
     def core(ctx, *x, **y):
         lv = got_lv()
-        more = dict(settle={**(ctx.settle or {}), **(sw.settlement(lv) or {})} or None, funits=un.setting(lv) if lv.get('refund_form') == 'units' else None, declare=dc.setting(lv)) if lv.get('route_d_timing') else {}
+        more = changes(ctx, lv)
         if lv.get('_couple'):
             assert isinstance(ctx.levy, dict), ctx.levy
             more['levy'] = {**{q: v for q, v in ctx.levy.items() if q != 'phase_years'}, 'couple': ('corporation_tax', 'business_rates')}
@@ -331,6 +359,9 @@ E.OWN.update(breach_by_year_100_pct=_own('% of paths', 'paths with a shortfall o
              unpaid_refund_paths_pct=_own('% of paths', 'paths with an unpaid refund in any year'), backstop_paths_pct=_own('% of paths', 'paths with a government draw in any year'),
              kept_by_success_filter_pct=_own('% of paths', "442c's filter: nine replaced, combined funding met in every window, no unpaid refund"),
              **{f'combined_funding_met_pct_w{lo}_{hi}': _own('% of paths', 'combined funding (p1) met over the window') for lo, hi in ((1, 20), (21, 50), (51, 100), (101, 200), (201, 300))})
+# 566c: these hold 100 x issued / GDP summed over years, not GDP-years; without an entry 488c's meta() reads 'years' off the name. The names stay, as the stored rows have them.
+E.OWN.update(unit_issued_gdpyears_p50=_own('% GDP, summed over years', 'units issued, percent of GDP summed over all years; median over paths'),
+             unit_issued_gdpyears_y1_30_p50=_own('% GDP, summed over years', 'units issued, percent of GDP summed over years 1 to 30; median over paths'))
 E.OWN.update(management_failure_paths_pct=_own('% of paths', 'paths where the state runs out of fund units or the fund out of cash (no price, a redemption deferred, a refund unpaid) in any year'))
 _text = dict(corr_up='basis raised by corrective auctions', corr_tax='tax assessed on that rise (before the floor write-off and caps)', corr_down='basis lowered by corrective auctions, nothing refunded',
              unpaid_D='Route D bills the units held could not cover')
@@ -340,10 +371,12 @@ E.KEYS.update(auction_case=('str', 'key', '-', 'the declaration cells are a wors
 
 if __name__ == '__main__':
     C.M.selftest()
+    sys.path.insert(0, str(HERE.parents[1] / 'model'))
     block = sys.argv[sys.argv.index('--block') + 1]
     a = E.args_parser().parse_args([x for n, x in enumerate(sys.argv[1:], 1) if x != '--block' and sys.argv[n - 1] != '--block'])
     cells = {'core': core_cells, 'central': central_cells, 'tails': tail_cells, 'time': time_cells}[block]()
     assert len({c['cell'] for c in cells}) == len(cells)
+    check_cells(cells)
     if block == 'tails':
         print('508c tail scenarios:', ' '.join(chosen()), flush=True)
     E.main('508c', cells, a, lambda j: 870.0 if j['new'] else 141.0)
