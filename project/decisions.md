@@ -8,6 +8,10 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2027-01-02
 
+- **Near the threshold (author).** A zone below it is likely to be watched, with reporting enforced, to find anyone who could cross (`WDT.md` 3.6).
+- **Starting the fund (author).** A one-off levy is not ruled out; the governing council, not Parliament, chooses the source (1.3, 6.3).
+- **Council powers (author).** The split in `WDT.md` 8.1 stands for now; an exhaustive list is briefed as 567g.
+- **A fund out of units or cash is a management failure** is now in `WDT.md` 9.3.
 - **565c S1 released (author),** ahead of 560c.
 - **The rating rule waits for 560c's results (author).** The rebuilt drafts wait until code work has mostly stopped.
 - **Declare once and hold is studied** (562c, and under peak in 563c); no further declaration brief.
