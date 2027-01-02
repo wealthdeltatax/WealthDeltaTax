@@ -292,3 +292,4 @@ One row per note from the OpenAI agent. Written by the guru. Outcomes: `promoted
 | OA-20270102-01-563c-peak-rate-read | repo-question | What does 563c's completed peak-rate study tell us? | noted | read; its reading of gifts as a weakness is replaced by -02; figures not rechecked against 563c |
 | OA-20270102-02-gifting-as-intended-redistribution | discussion | How should 563c's lifetime-gifting results be interpreted given that voluntary redistribution and lower recipient marginal rates are intended WDT behaviour? | promoted | `project/decisions.md` 2027-01-02; 565c |
 | OA-20270102-03-review-565c-giving | brief-review |  | promoted | 565c (added section) |
+| OA-20270102-04-private-wealth-to-gdp-trajectory | discussion | Can 560c's paths give private, fund and combined wealth to GDP against a no-WDT counterfactual? | answered | `project/inbox/to-openai/20270102-01-private-wealth-series.md`: private wealth, with and without, is already in 560c's series |
