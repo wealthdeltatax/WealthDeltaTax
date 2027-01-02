@@ -114,3 +114,22 @@ def test_the_closure_check_tolerates_rounding_at_1e_8_relative_and_still_raises_
     monkeypatch.setattr(hh, 'apply_payment', off_by(1e-6))
     with pytest.raises(ValueError, match='does not close'):
         STEP('A')
+
+
+def test_the_closure_check_allows_one_rounding_step_of_a_large_balance(monkeypatch):   # 568c: 556c's slice, net worth 7.8e7, change 1.7, gap 1.8e-8
+    real, u = hh.apply_payment, np.spacing(7.8e7)
+    pos, flows = dict(equity=np.array([7.8e7]), cash=np.array([0.0])), dict(Y_L=1.7)
+
+    def off_by(gap):
+        def f(q, T, w):
+            q, share, unpaid = real(q, T, w)
+            return dict(q, equity=q['equity'] + gap), share, unpaid
+        return f
+    step = lambda: hh.household_step('x', pos, flows, dict(g={}), DEFL, 'A', sink='cash')
+    monkeypatch.setattr(hh, 'apply_payment', off_by(u))
+    a = step()[1]
+    gap = float(np.ravel(a['dNW'] - a['S'])[0])
+    assert gap > 1e-8 * 1.7 or gap > 1e-8 * abs(float(np.ravel(a['dNW'])[0]))                         # over the old limit
+    monkeypatch.setattr(hh, 'apply_payment', off_by(1e-6))
+    with pytest.raises(ValueError, match='does not close'):
+        step()
