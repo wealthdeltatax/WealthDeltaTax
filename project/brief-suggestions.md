@@ -202,3 +202,10 @@ Entry format, newest at the bottom:
 - Problem: since 554c switched the defaults, cells such as `waiver-none`, `floor-off` and `d-annual` run as the default, with no error. 560c reruns these cells: check before its S2.
 - Suggested lane: c
 - Status: briefed as 560c (added notes)
+
+### Other workflows still download artifacts by pattern with download-artifact@v4
+- Found by: code / 566c, 2027-01-02
+- Where: `.github/workflows/` headline*.yml, council-*.yml, model-checks.yml, robustness.yml, pace-map-tranche.yml, 554c-*.yml
+- Problem: `@v4` stops at 100 artifacts with no error (run 53268759182: 100 of 134, token passed); any of these that fetches by pattern from a run with more would take a part of it. Not checked which can exceed 100.
+- Suggested lane: w
+- Status: open
