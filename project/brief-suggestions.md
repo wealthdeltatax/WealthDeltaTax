@@ -209,4 +209,4 @@ Entry format, newest at the bottom:
 - Where: `.github/workflows/` headline*.yml, council-*.yml, model-checks.yml, robustness.yml, pace-map-tranche.yml, 554c-*.yml
 - Problem: `@v4` stops at 100 artifacts with no error (run 53268759182: 100 of 134, token passed); any of these that fetches by pattern from a run with more would take a part of it. Not checked which can exceed 100.
 - Suggested lane: w
-- Status: open
+- Status: briefed 568c

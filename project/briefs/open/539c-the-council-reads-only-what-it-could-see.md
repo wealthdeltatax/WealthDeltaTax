@@ -1,6 +1,6 @@
 # 539: What the council's target does by reading the other paths
 
-- **Status:** ready; S1 done on `code/539-council-reads`; S2 once pull request 389 has merged
+- **Status:** ready; S1 done on `code/539-council-reads`; S2 released (560c merged)
 - **Agent:** 4
 - **Needs:** 568c
 - **Length:** 2
@@ -54,3 +54,8 @@ S2 runs on 560c's baseline (author, 2026-12-31). 538c was not built: run the cel
 ## Added (guru, 2027-01-02)
 - 560c is reported (pull request 389). S2 may start once it has merged; its baseline is 560c's rows.
 - Agent 4 takes this after 568c (author, 2027-01-02).
+
+## Added (guru, 2027-01-02): what S2 runs (read this last)
+- 560c is merged. Run on the current defaults, which include 554c's levers; set none of them in the driver. Move the driver's cells from 488c to 560c's recommended policy (Fast T2, band 40 to 80), control included; "as now" must reproduce 560c's rows.
+- Run area and end-point; add peak if the rating rule has been ruled for it. This replaces the earlier notes on 508c as the baseline.
+- Large runs go one at a time: dispatch only after 565c's runs are done.

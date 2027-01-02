@@ -1,6 +1,6 @@
 # 565: What giving does: follow the refund and the recipients
 
-- **Status:** ready; S1 done and accepted; S2 once pull request 389 has merged
+- **Status:** ready; S2 released (560c merged)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2

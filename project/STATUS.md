@@ -21,13 +21,13 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 Six agents only. Agents change skill with the brief. Modes: Manual (default) or Automated, named in the session prompt (`AGENTS.md`).
 
 ## Runs started (not waited for; author reads them)
-- 560c S2 (agent 6, `code/560-run`): `main` 53209584113 and `peak` 53209595304 passed and read 2027-01-02. `tails-new` 53267154590 and `peak-tails-new` 53267163875 started, not read.
+- None outstanding.
 
 ## Order of merges and runs (2027-01-02)
-- **Merges:** 390 (567g), 388 (566c), 389 (560c), with ops.
-- **Then, large runs one at a time (author):** 565c S2, 539c S2, 564c. 568c any time. 438c waits for its rework.
+- **Large runs one at a time (author):** 565c S2, 539c S2, 564c. 568c any time. 438c waits for its rework.
 
 ## Recently done
+- 2027-01-02: 560c (PR 389), 566c (PR 388) and 567g (PR 390) merged and retired; 568c briefed; 529w and 438c held.
 - 2026-12-27: 524c (PR 342): the two views cannot read 508c unchanged; plan for 525c in results/524c-explorer-inputs/.
 - 2026-12-27: 520r retired (OpenAI notes: equal company burden not supported at current levy rates); 522r moved to agent 2.
 - 2026-12-27: 518c (PR 339, estate refunds, declared values, Route D auctions) merged and retired; 508c S2 is clear to start.

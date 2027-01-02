@@ -1,6 +1,6 @@
 # 564: How large a behavioural loss before the policy fails
 
-- **Status:** ready; S1 once pull request 389 has merged
+- **Status:** ready; S1 released (560c merged)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
@@ -40,3 +40,7 @@ Estimating which loss is realistic; changing rules or defaults.
 
 ## Open questions
 None.
+
+## Added (guru, 2027-01-02)
+- 560c is merged and its recommendation holds under area, end-point and peak. The rating rule is ruled after 565c: S1 builds the driver for all three and stops; S2 runs the ruled rule.
+- S2's runs come after 565c's and 539c's (large runs one at a time).
