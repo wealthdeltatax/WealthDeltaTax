@@ -1,6 +1,6 @@
 """539c: tables.md from the run's rows. ANALYSIS ONLY, standard library.
   python -I results/539c-council-reads/tables.py [DIR]      DIR holds rows.csv, or one folder a job with its rows.csv (decode_read.py's output); default: this folder's rows.csv.
-`now` must equal 560c's rows (results/560c-baseline/rows-core.csv) in every shared column but the machine's; every difference between ways is paired on cell and seed."""
+`now` must equal 560c's rows (results/560c-baseline/rows-core.csv, rows-peak.csv) in every shared column but the machine's; every difference between ways is paired on cell and seed."""
 import csv
 import importlib.util
 import sys
@@ -10,7 +10,7 @@ HERE = Path(__file__).parent
 spec = importlib.util.spec_from_file_location('t560', HERE.parent / '560c-baseline' / 'tables.py')
 T = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(T)
-WAYS, ARMS = ('now', 'own', 'fixed'), ('control', 'area', 'endpoint')
+WAYS, ARMS = ('now', 'own', 'fixed'), ('control', 'area', 'endpoint', 'peak')
 COST = ('cell', 'seconds', 'block_seconds', 'peak_rss_gb')
 COLS = T.COLS + [('six retired, median year', 'six_median', max, 1), ('receipts y1-30, % GDP', 'receipts_pct_gdp_y1_30', min, 3), ('combined funding met y21-50 %', 'combined_funding_met_pct_w21_50', min, 1),
                  ('p at floor, % path-years', 'p_floor_pct', max, 1)]
@@ -25,7 +25,7 @@ def read(folder):
 
 
 def reproduction(rows):
-    have = {(r['cell'], r['seed']): r for r in csv.DictReader(open(HERE.parent / '560c-baseline' / 'rows-core.csv'))}
+    have = {(r['cell'], r['seed']): r for b in ('core', 'peak') for r in csv.DictReader(open(HERE.parent / '560c-baseline' / f'rows-{b}.csv'))}
     mine = [r for r in rows if r['way'] == 'now']
     bad, shared = {}, 0
     for r in mine:

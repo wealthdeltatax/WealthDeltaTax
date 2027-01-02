@@ -1,6 +1,6 @@
 """539c: what the council's target does by reading the other paths. ANALYSIS ONLY, no change under model/: the patch is in memory.
 Target T2 divides by p, the mean over the last k years of r - g (less the running cost, floor RG_MIN), with r and g the medians over the paths of the run (core/council_policy.py `see`).
-Cells: 560c's recommended policy (fast-T2-band40-80), its control, area and end-point arms on 37 scenarios x 3 seeds of 1,000 paths, on the current defaults (loaded from results/560c-baseline/run.py), three ways:
+Cells: 560c's recommended policy (fast-T2-band40-80), its control, area, end-point and peak arms on 37 scenarios x 3 seeds of 1,000 paths, on the current defaults (loaded from results/560c-baseline/run.py), three ways:
   now    as it is (the patch changes nothing);
   own    r and g of the path's own years, the same window;
   fixed  one long-run figure for every path, year and scenario: the register's mean return (E.MEAN) less the run's central GDP growth (ctx.gdp_g).
@@ -14,6 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
 WAYS = ('now', 'own', 'fixed')
+ARMS = ('control', 'area', 'endpoint', 'peak')
 spec = importlib.util.spec_from_file_location('b560', HERE.parent / '560c-baseline' / 'run.py')
 B = importlib.util.module_from_spec(spec)
 sys.modules['b560'] = B
@@ -86,7 +87,12 @@ E.OWN['p_floor_pct'] = ('float64', 'chart', '% of path-years', 'path-years whose
 
 
 def cells():
-    return [dict(c, cell=f'{w}|{c["cell"]}', way=w) for w in WAYS for c in B.core_cells() if c['cell'].split('|')[1] == POLICY]
+    return [dict(c, cell=f'{w}|{c["cell"]}', way=w) for w in WAYS for c in B.core_cells(ARMS) if c['cell'].split('|')[1] == POLICY]
+
+
+def repro_cells():
+    """The `now` cells of two scenarios in every arm, full size: checked against 560c's rows before the study is dispatched."""
+    return [c for c in cells() if c['way'] == 'now' and c['cell'].split('|')[3] in ('W0-a-r3.5-l3', 'W0-a-r4.74-l1')]
 
 
 def check(out):
@@ -131,4 +137,7 @@ if __name__ == '__main__':
     else:
         every = cells()
         B.check_cells(every)                                                        # 560c's: the control is the old design, the levers the brief keeps off are off
+        if '--repro' in sys.argv:
+            sys.argv.remove('--repro')
+            every = repro_cells()
         E.main('539c', every, E.args_parser().parse_args(), lambda j: 258.0)       # 560c: mean seconds of a cell-seed of this policy
