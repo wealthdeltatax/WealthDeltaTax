@@ -93,7 +93,7 @@ STUDIES = {
                  chain=(('x', '5'), ('levy', 'N2'), ('situation', 'b'), ('end_gbp', '150000'), ('start_gbp', '10000000'))),
     'schedule': dict(name='Schedule authority', file='results/397c-schedule-authority/cells.csv', key='sch', lev=('situation', 'kind', 'target_M2', 'family', 'tau_0', 'tau_m', 'k_ln', 'end_gbp'), n=182, refs=2, where=('status', 'ok'),
                      chain=(('kind', 'matched'), ('situation', 'a'), ('family', 'logistic_ln'), ('end_gbp', '150000'), ('k_ln', '1'))),
-    'new': dict(name='New design', file='results/508c-new-design/export/cells.csv.gz', key='new', lev=('arm', 'sit', 'policy', 'fund_return', 'levy', 'variant', 'scenario', 'window', 'stress', 'lag', 'res_block', 'seed'), n=1301, refs=6, where=None,
+    'new': dict(name='New design', file='results/508c-new-design/export/cells.csv.gz', key='new', lev=('arm', 'sit', 'policy', 'fund_return', 'levy', 'variant', 'scenario', 'window', 'stress', 'lag', 'res_block', 'seed'), n=1626, refs=8, where=None,
                 axes=11, chain=(('arm', 'endpoint'), ('sit', 'a'), ('policy', 'fast-T2-band40-80'), ('variant', 'central'), ('stress', 'off'))),
 }
 
@@ -137,7 +137,7 @@ def explorer():
                         check(len(all_rows) - len(rows) == 1 and 'did not converge' in pg.inner_text('#count'), f'{tag}: the one unconverged cell is named, not drawn')
                     if sid == 'new':
                         text = pg.inner_text('#note') + pg.text_content('#pc').lower()
-                        check('lower is better' in text and 'before lien fix' in text and pg.evaluate('document.querySelectorAll("#pc [data-prefix]").length') == 5, f'{tag}: the tiers read lower is better and every outcome axis is marked before the lien fix')
+                        check('lower is better' in text and 'lien fix' not in text and pg.evaluate('document.querySelectorAll("#pc [data-prefix]").length') == 0, f'{tag}: the tiers read lower is better and no lien mark is left')
                         check({'area', 'end-point'} <= set(pg.eval_on_selector_all('#levers button', 'bs=>bs.map(b=>b.textContent)')), f'{tag}: both assessment rules are offered')
                     # reachability: after each choice, a lever button is enabled exactly when some remaining computed cell carries its value
                     f = {}

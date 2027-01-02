@@ -108,10 +108,10 @@ def test_508c_cells_equal_export_rows_under_both_rules():
     assert {c['lv']['rule'] for c in d['cells']} == set(values.values())
 
 
-def test_508c_marks_and_labels():
+def test_560c_labels_and_no_lien_mark():
     o = {x['name']: x for x in ex.build_data(E508)['outcomes']}
-    assert o['tier1_paths_pct']['label'].endswith('[lower is better]') and o['tier1_paths_pct']['mark'] == 'before lien fix'
-    assert o['combined_funding_met_pct_w1_20']['mark'] == '' and o['fund_pct_gdp_p50_y100']['mark'] == 'before lien fix'
+    assert o['tier1_paths_pct']['label'].endswith('[lower is better]') and not o['tier1_paths_pct'].get('mark')
+    assert not any(x.get('mark') for x in o.values())
 
 
 def test_the_committed_page_is_the_one_the_builder_makes():
