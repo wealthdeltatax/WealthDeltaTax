@@ -2,6 +2,7 @@
 Cells are 560c's (results/560c-baseline/run.py): the recommended policy under one rating rule, two centrals, the low-return and the 1929 scenario, 3 seeds of 1,000 paths. The control arm is 560c's cell untouched. Every other arm
 is the control with one loss (`--pair`: two) set to a size on a fixed ladder (538c: no coarse-to-fine driver):
   launch     I-D5a: the share of each payer holder's wealth gone at launch (control 12%). It removes the wealth itself, so households, fund and council agree. Top size 99: at 100 the household arm cannot start.
+  exit       effect_exit_pct: the share of the holders who pay at launch gone from year 1, on top of the control's 12%; each who stays is unchanged.
   rate       effect_erosion_pct: the base lost at a 1% effective rate, on top of the control's 12%; effect_erosion_household on.
   migration  effect_migration_pct: the percent of the top band gone a point of effective rate; effect_erosion_household on.
   rate-off, migration-off: one size each as 496c ran them (household off), to show what the household side does.
@@ -22,7 +23,8 @@ N, C, E, S = B.N, B.C, B.E, B.S
 
 RULES = ('area', 'endpoint', 'peak')
 SCENARIOS = ('W0-a-r4.74-l1', 'W0-b-r4.74-l1', 'W0-a-r3.5-l3', 'X1-1929-y30-a')
-LADDER = {'launch': (30, 40, 50, 60, 70, 80, 90, 99), 'rate': (10, 20, 30, 40, 50, 60, 70, 80, 90, 99, 100), 'migration': (5, 10, 20, 30, 40, 60, 80, 100),
+LADDER = {'launch': (30, 40, 50, 60, 70, 80, 90, 99), 'exit': (10, 20, 30, 40, 50, 60, 70, 80, 90, 99, 100),
+          'rate': (10, 20, 30, 40, 50, 60, 70, 80, 90, 99, 100), 'migration': (5, 10, 20, 30, 40, 60, 80, 100),
           'rate-off': (40,), 'migration-off': (5,)}
 SHORT = 0.5                                                                         # % of GDP (brief 564c): a path is short when a year's unpaid amount is above this
 FAIL_SHORT, FAIL_UNFINISHED = 5.0, 10.0                                             # % of paths (author, 2027-01-01)
@@ -32,6 +34,8 @@ def loss(line, size):
     """What one arm sets: dict(d5a=) or dict(levers=)."""
     if line == 'launch':
         return dict(d5a=float(size))
+    if line == 'exit':
+        return dict(levers={'effect_exit_pct': size, 'effect_erosion_household': 'on'})
     key = 'effect_erosion_pct' if line.startswith('rate') else 'effect_migration_pct'
     return dict(levers={key: -size, **({} if line.endswith('-off') else {'effect_erosion_household': 'on'})})
 
@@ -44,7 +48,7 @@ def merge(parts):
         out['d5a'] = k.get('d5a', out['d5a'])
         out['levers'].update(k.get('levers', {}))
     if out['levers'] and out['d5a'] is not None and out['d5a'] >= 100:
-        sys.exit('564c: a rate or migration loss on a base wholly gone at launch is not defined')
+        sys.exit('564c: an exit, rate or migration loss on a base wholly gone at launch is not defined')
     return out
 
 
@@ -112,7 +116,7 @@ def work(item):
 
 
 E.setup, E.work = setup, work
-E.KEYS.update(line564=('str', 'key', '-', '564c: which loss (control, launch, rate, migration, rate-off, migration-off, pair)'), size564=('str', 'key', '-', '564c: line:size of each loss in the arm'))
+E.KEYS.update(line564=('str', 'key', '-', '564c: which loss (control, launch, exit, rate, migration, rate-off, migration-off, pair)'), size564=('str', 'key', '-', '564c: line:size of each loss in the arm'))
 E.OWN.update(short_fail_year=('float64', 'shortfall', 'year', 'first year by which over 5% of paths have been short by over 0.5% of GDP; 9999 never'),
              **{f'taxed_base_pct_gdp_y{lo}_{hi}': ('float64', 'path', '% GDP', f'taxed wealth, mean over paths and years {lo} to {hi}') for lo, hi in ((1, 30), (31, 100), (101, 300))})
 E.SERIES_OWN.update(short_gt_0p5_cum_pct=('float64', 'shortfall', '% of paths', 'paths short by over 0.5% of GDP in any year so far'))

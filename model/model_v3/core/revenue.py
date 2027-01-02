@@ -366,7 +366,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         prev = np.ones(n, bool) & (np.tile(base.wealth, P) >= wmin * TH.row(ph_t, 0, L))
         units = (0.0, 0.0)
         a1 = {}
-        ero = ef.Erosion(erosion, n, np.tile([str(x).startswith('RL') for x in base.labels], P)) if erosion else None
+        ero = ef.Erosion(erosion, n, np.tile([str(x).startswith('RL') for x in base.labels], P), np.tile(base.wealth >= base.w_min, P)) if erosion else None
         wo = np.zeros(n)
         for t in range(1, T + 1):
             f = ero.factor(t) if ero else None                                             # 496c

@@ -24,12 +24,18 @@ The nearest threshold is completion in the low-return scenario: about 6 points a
 |---|---|---|---|
 | control | nothing | 12% lost at launch (`I-D5a`) | |
 | launch | `I-D5a` | % of each payer holder's wealth gone at launch (replaces the 12) | 30 to 90 by 10, 99 |
+| exit | `effect_exit_pct` | % of the holders paying at launch gone from year 1, on top of the 12; those who stay unchanged | 10 to 90 by 10, 99, 100 |
 | rate | `effect_erosion_pct` | % of the base lost at a 1% effective rate, on top of the 12 | 10 to 90 by 10, 99, 100 |
 | migration | `effect_migration_pct` | % of the top band (Rich List lines) gone a point of effective rate | 5, 10, 20, 30, 40, 60, 80, 100 |
 | rate-off, migration-off | the same without the household side | 496c's form | 40; 5 |
-| pair | any two, `--pair` | | chosen from S2's results |
+| pair | any two, `--pair` | | see below |
+
+## The pair (guru, 2027-01-02)
+The two lines that cross a threshold with the least base actually lost (`taxed_base_pct_gdp_*` against the control), since ladder sizes of different lines are not comparable; if fewer than two cross, fill with the line that moves the nearer threshold most. Run them together at a quarter, half and three quarters of each crossing size: one dispatch, `--pair "a:s1,b:s2;..."`.
 
 ## The household side
+**Departures at launch** (`exit`, guru 2027-01-02) use the same switch: a fixed share of each launch payer line is gone from year 1. It is the launch loss that can be set beside the other lines; `launch` shrinks each holder, which also lowers their rate.
+
 **Launch needs no change.** `I-D5a` scales the holder's wealth itself, so the lost part is absent from households, fund and council alike. It shrinks each holder, which also lowers their rate and can take them under the threshold; its size is therefore not the same unit as a share of holders leaving.
 
 **Rate and migration did not.** 496c's factor cut tax, cash refunds, death receipts, the state's ledger and the lien, but not the fund units. Under today's defaults refunds are paid in units and bills can be paid with them, so the fund would still have issued units to a base that had gone. The new lever `effect_erosion_household` (off by default) reads the lost share as holders who are no longer there. Each remaining holder is walked as before (same wealth, same rate), and the line counts for less:
@@ -53,8 +59,7 @@ It also widens the two loss levers to -100 (off: -50 and -5, as 496c).
 Per line, scenario and rule: the first ladder size that crosses, which threshold, and the year (`short_fail_year`: first year by which over 5% of paths have been short; for completion, year 300, with the median retirement year beside it). A line that never crosses is "not reached", with the largest size run. `taxed_base_pct_gdp_*` gives how much base was really left, since a rate line's size is not the loss realised.
 
 ## Cost (S2, one rule)
-30 arms x 4 scenarios x 3 seeds = 360 cell-seeds. 560c's cells took 210 to 385 s each, two to a runner: about 18 runner-hours, 24 jobs of about 45 minutes, 19 at once, about 1.5 hours of clock. The loss arms' time at full size is not measured. A pair adds 12 cell-seeds, and 12 for the control beside it.
+41 arms x 4 scenarios x 3 seeds = 492 cell-seeds. 560c's cells took 210 to 385 s each, two to a runner: about 24 runner-hours, 32 jobs of about 45 minutes, 19 at once, about 1.5 to 2 hours of clock. The loss arms' time at full size is not measured. The pair dispatch (three sizes and the control) adds 48.
 
-## For the guru
-1. **"The two largest" (brief).** Proposed: the two lines that cross at the smallest size; if none cross, the two that move the nearer threshold most. Run them together at a short ladder (each at a quarter, half and three quarters of its size) in one dispatch.
-2. **Launch as departures.** The launch line shrinks holders, as 496c did. A second form (a share of holders leaving at launch) is possible with the new lever and a small change; not built.
+## Ruled
+The guru answered S1's two questions (brief 564c, last section): the pair as above; departures at launch built.

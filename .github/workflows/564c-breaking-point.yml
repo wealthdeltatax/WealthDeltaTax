@@ -6,8 +6,8 @@ on:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
       rule: {description: 'the ruled rating rule: area, endpoint or peak', required: true, type: choice, options: [area, endpoint, peak]}
-      pair: {description: 'empty (the three lines), or two losses together, several split by ; e.g. rate:40,migration:20;rate:60,migration:30', default: ''}
-      groups: {description: 'matrix jobs (24 for the lines, 2 for a pair)', default: '24'}
+      pair: {description: 'empty (the ladders), or two losses together, several split by ; e.g. rate:40,migration:20;rate:60,migration:30', default: ''}
+      groups: {description: 'matrix jobs (32 for the lines, 2 for a pair)', default: '32'}
       only: {description: 'comma separated group numbers to rerun (empty: all)', default: ''}
       parallel: {description: 'max jobs at once', default: '19'}
 jobs:

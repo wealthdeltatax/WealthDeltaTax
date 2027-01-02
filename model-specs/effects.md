@@ -91,3 +91,12 @@ This lever is not stacked with the exogenous channel (a): they are two readings 
 - Size-dependent fund return (401c): off and on (its smoke entry's base 2 x GDP, floor 1%, q 1) across the R grid at N 20.
 
 **Cells.** The 321c base: the constant levy 2.82% of GDP, x 23.7 (a) and 49.4 (b), `fund_cost: government`, 200 paths x 3 seeds, 300 years; the unreactive 268c council and the proactive council (364c, `council_control`, 5 levels, lag 1). Breach share means political failure, fund failure, each reported, and either.
+
+## Loss of base inside the walk and departures (briefs 496c, 564c)
+**Assumed, not estimated.** All are 0 or off by default. `effect_erosion_pct` is the change of the base, as a percent of the launch base, at an effective rate of 1% a year (`-50` to `50`), compounding with the rate; `effect_migration_pct` is the percent of the top-band (Rich List) lines gone or arriving a point of effective rate (`-5` to `5`). Each line's rate is its legislated net tax over wealth, a mean of the last `effect_erosion_mean_years` years; the change phases in over `effect_erosion_ramp_years`. As 496c built them they scale tax, cash refunds, death receipts, the state's ledger and the lien; the households' records and the fund units are as if nothing had gone.
+
+**`effect_erosion_household`** (564c; `off` or `on`) reads the lost share as holders who are no longer there. Each holder who stays is unchanged (same wealth, same rate). The year's share also applies to assessed tax, taxed wealth, payer and entry counts and units issued; redemptions, bills paid in units, dividends and units held take the share of the line's units that was ever there. `on` widens both losses to -100.
+
+**`effect_exit_pct`** (564c; 0 to 100; needs the above) takes that share of every line paying at launch out from year 1, with no ramp and whatever the rate. Lines that cross the threshold later are not touched.
+
+Per-holder figures (concentration, burden) do not show any of this. The corporate levy and the replaced revenue do not shrink with the base.

@@ -36,3 +36,14 @@ def test_a_constant_share_by_hand(monkeypatch):
     for k in ('tax', 'refund'):
         assert np.array_equal(on.run[k], cut.run[k]), k                               # the receipts are 496c's
     assert np.array_equal(cut.run['wbase'], off.run['wbase'])                          # and 496c left the households as they were
+
+
+def test_departures_at_launch():
+    """A share of the launch payer lines gone from year 1: those lines count for the rest, the others whole, and no rate or ramp moves it."""
+    with pytest.raises(ValueError, match='effect_exit_pct'):
+        ef.erosion(dict(effect_exit_pct=10))
+    s = dict(ef.erosion(dict(effect_exit_pct=40, effect_erosion_household='on')), d=0.12)
+    e = ef.Erosion(s, 2, np.array([False, False]), np.array([True, False]))
+    assert np.allclose(e.factor(1), [0.6, 1.0]) and np.allclose(e.factor(50), [0.6, 1.0])
+    off, gone = run(), run(effect_exit_pct=100, effect_erosion_household='on')
+    assert gone.run['tax'][0].sum() < 0.01 * off.run['tax'][0].sum() and gone.run['wbase'][0].sum() < 0.01 * off.run['wbase'][0].sum()

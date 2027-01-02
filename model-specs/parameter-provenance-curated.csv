@@ -396,6 +396,7 @@ levers.effect_erosion_household,,,prose in 4. Judgement constants,lever-register
 levers.effect_erosion_mean_years,,,prose in 4. Judgement constants,lever-register 4. Judgement constants,prose in 4. Judgement constants,model-specs/lever-register.md,lever-register: ,not evidenced,,
 levers.effect_erosion_pct,,,prose in 4. Judgement constants,lever-register 4. Judgement constants,prose in 4. Judgement constants,model-specs/lever-register.md,lever-register: ,not evidenced,,
 levers.effect_erosion_ramp_years,,,prose in 4. Judgement constants,lever-register 4. Judgement constants,prose in 4. Judgement constants,model-specs/lever-register.md,lever-register: ,not evidenced,,
+levers.effect_exit_pct,,,prose in 4. Judgement constants,lever-register 4. Judgement constants,prose in 4. Judgement constants,model-specs/lever-register.md,lever-register: ,not evidenced,,
 levers.effect_growth_pts,,,,no row in lever-register.md names it,,,,not evidenced,,
 levers.effect_growth_start,,,prose in 4. Judgement constants,lever-register 4. Judgement constants,prose in 4. Judgement constants,model-specs/lever-register.md,lever-register: ,not evidenced,,
 levers.effect_inflow_pct,,,,no row in lever-register.md names it,,,,not evidenced,,

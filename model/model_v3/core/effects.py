@@ -35,34 +35,34 @@ def setting(levers):
 
 
 def erosion(levers):
-    """496c: None when both are 0 (the run is then today's), else the walk's settings. `effect_erosion_pct` v (-50 to 50): the change of the taxable base, percent of the launch base, at an effective rate of 1% a year, below 0 a loss (avoidance, exit), above 0 a recovery. `effect_migration_pct` (-5 to 5): percent of top-band (RL) lines' base a point of the effective rate, + arriving. Constants: the phase-in and the years the rate is a mean of. 564c: `effect_erosion_household` on takes the lost share out of the households and the fund units too (`Erosion.units`), and widens the loss side to -100, so a total loss can be run."""
-    v, m, h = levers.get('effect_erosion_pct', 0), levers.get('effect_migration_pct', 0), levers.get('effect_erosion_household', 'off')
+    """496c: None when both are 0 (the run is then today's), else the walk's settings. `effect_erosion_pct` v (-50 to 50): the change of the taxable base, percent of the launch base, at an effective rate of 1% a year, below 0 a loss (avoidance, exit), above 0 a recovery. `effect_migration_pct` (-5 to 5): percent of top-band (RL) lines' base a point of the effective rate, + arriving. Constants: the phase-in and the years the rate is a mean of. 564c: `effect_erosion_household` on takes the lost share out of the households and the fund units too (`Erosion.units`), and widens the loss side to -100, so a total loss can be run; `effect_exit_pct` (0 to 100, needs it) is the share of each launch payer line gone from year 1."""
+    v, m, h, out = *(levers.get(k, 0) for k in ('effect_erosion_pct', 'effect_migration_pct')), levers.get('effect_erosion_household', 'off'), levers.get('effect_exit_pct', 0)
     if h not in ('off', 'on'):
         raise ValueError(f'effect_erosion_household is off or on: {h!r}')
-    lo_v, lo_m = (-100, -100) if h == 'on' else (-50, -5)
-    if not (NUM(v) and lo_v <= v <= 50 and NUM(m) and lo_m <= m <= 5):
-        raise ValueError(f'effect_erosion_pct lies in [{lo_v}, 50], effect_migration_pct in [{lo_m}, 5]: {v!r} {m!r}')
-    if v == 0 and m == 0:
+    lo_v, lo_m, hi_out = (-100, -100, 100) if h == 'on' else (-50, -5, 0)
+    if not (NUM(v) and lo_v <= v <= 50 and NUM(m) and lo_m <= m <= 5 and NUM(out) and 0 <= out <= hi_out):
+        raise ValueError(f'effect_erosion_pct lies in [{lo_v}, 50], effect_migration_pct in [{lo_m}, 5], effect_exit_pct in [0, {hi_out}]: {v!r} {m!r} {out!r}')
+    if v == 0 and m == 0 and out == 0:
         return None
     ramp, years = levers.get('effect_erosion_ramp_years', 5), levers.get('effect_erosion_mean_years', 5)
     if not all(NUM(c) and c == int(c) and c >= 1 for c in (ramp, years)):
         raise ValueError(f'effect_erosion_ramp_years and effect_erosion_mean_years are whole numbers from 1: {ramp!r} {years!r}')
-    return dict(pct=float(v), migration=float(m), ramp=int(ramp), years=int(years), **({'household': True} if h == 'on' else {}))
+    return dict(pct=float(v), migration=float(m), ramp=int(ramp), years=int(years), **({'household': True, 'exit': float(out)} if h == 'on' else {}))
 
 
 class Erosion:
     """One block's factor on the tax, the refunds and the death receipts of each line and path (n,), never on the declared base. The rate tau of year t is the mean over the years before t (at most `years`) of the legislated net tax in life over start-of-year wealth, percent, floored at 0; year 1 has none. The change is sign(v) (1 - (1 - |v| / 100) ^ tau), plus the top band's migration, phased in linearly; `d` is the launch loss (I-D5a), so the factor 1 + change / (1 - d) moves the base relative to today's 1 - d. Floored at 0."""
 
-    def __init__(self, s, n, top):
+    def __init__(self, s, n, top, payer=False):
         self.s, self.top, self.hist = s, top, np.zeros((s['years'], n))
-        self.household, self.phi = s.get('household', False), np.ones(n)
+        self.household, self.phi, self.stay = s.get('household', False), np.ones(n), 1.0 - s.get('exit', 0.0) / 100.0 * np.asarray(payer, float)
 
     def factor(self, t):
         """The factor (n,) of year t, 1-based."""
         s = self.s
         tau = np.maximum(self.hist.sum(axis=0) / max(min(t - 1, s['years']), 1), 0.0)
         x = np.sign(s['pct']) * (1.0 - (1.0 - abs(s['pct']) / 100.0) ** tau) + s['migration'] / 100.0 * tau * self.top
-        return np.maximum(1.0 + min(t / s['ramp'], 1.0) * x / (1.0 - s['d']), 0.0)
+        return self.stay * np.maximum(1.0 + min(t / s['ramp'], 1.0) * x / (1.0 - s['d']), 0.0)
 
     def units(self, f, opening, issued):
         """564c: each line's share (n,) of its walked units still there, after this year's issue at `f`; redemptions, bills and dividends are taken at it, so the claim never drifts. `opening`, `issued`: walked values."""
