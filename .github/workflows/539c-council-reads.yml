@@ -1,4 +1,4 @@
-# 539c: what the council's target does by reading the other paths (results/539c-council-reads/). Written from project/github/study-caller.yml.template. A study run: a push starts it only with [r539] in the head commit message. S2 only, after 508c's runs.
+# 539c: what the council's target does by reading the other paths (results/539c-council-reads/). A study run: a push starts it only with the run tag of brief 539 (see the `if`) in the head commit message. S2, after 565c's runs.
 name: 539c council reads study
 run-name: 539c ${{ inputs.by || 'code' }} council reads
 on:
@@ -15,15 +15,16 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r539]')
     strategy:
       fail-fast: false
+      max-parallel: 15
       matrix:
-        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41]
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 539c
       role: ${{ inputs.by || 'code' }}
-      driver: results/539c-council-reads/run.py --groups 48 --group ${{ matrix.group }} --workers 1 --fresh --out out
+      driver: results/539c-council-reads/run.py --groups 42 --group ${{ matrix.group }} --workers 2 --fresh --out out
       out_dir: out
       artifact: ${{ format('539c-cells-{0}-{1}', matrix.group, github.run_id) }}
-      timeout: 355
+      timeout: 240
       print: meta.json manifest.json rows.csv series.csv
       print_max_kb: 3000

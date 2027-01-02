@@ -1,26 +1,27 @@
 """539c: what the council's target does by reading the other paths. ANALYSIS ONLY, no change under model/: the patch is in memory.
 Target T2 divides by p, the mean over the last k years of r - g (less the running cost, floor RG_MIN), with r and g the medians over the paths of the run (core/council_policy.py `see`).
-Cells: 488c's, the recommended policy on 37 scenarios x 3 seeds of 1,000 paths, loaded unchanged, three ways:
-  now    as it is (the patch does nothing);
+Cells: 560c's recommended policy (fast-T2-band40-80), its control, area and end-point arms on 37 scenarios x 3 seeds of 1,000 paths, on the current defaults (loaded from results/560c-baseline/run.py), three ways:
+  now    as it is (the patch changes nothing);
   own    r and g of the path's own years, the same window;
   fixed  one long-run figure for every path, year and scenario: the register's mean return (E.MEAN) less the run's central GDP growth (ctx.gdp_g).
-  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/539c-council-reads/run.py --groups 48 --group K --workers 1 --fresh --out out     (--plan: counts and hours; --paths, --horizon, --only: smoke)
+Every row also has p_floor_pct: the share of path-years whose p sits at the floor RG_MIN.
+  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/539c-council-reads/run.py --groups 42 --group K --workers 2 --fresh --out out     (--plan: counts and hours; --paths, --horizon, --only: smoke)
   NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/539c-council-reads/run.py --check --out OUTDIR      (the small case, 8 paths, 100 years, about 2 minutes)"""
 import importlib.util
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-CONF = HERE.parent / '488c-confirmation'
-POLICY = 'fast-T2-band40-80'
+ROOT = HERE.parents[1]
 WAYS = ('now', 'own', 'fixed')
-spec = importlib.util.spec_from_file_location('c488', CONF / 'run.py')
-C = importlib.util.module_from_spec(spec)
-sys.modules['c488'] = C                                                             # --fresh sends C's work function to a new process by module name
-spec.loader.exec_module(C)                                                          # sets the engine's setup, work and write_csv
-E = C.E
+spec = importlib.util.spec_from_file_location('b560', HERE.parent / '560c-baseline' / 'run.py')
+B = importlib.util.module_from_spec(spec)
+sys.modules['b560'] = B
+spec.loader.exec_module(B)                                                          # sets the engine's setup, work and write_csv: 560c's
+C, E, POLICY = B.C, B.E, B.S.T.POLICY
 SETUP, WORK = E.setup, E.work
 WAY = dict(v='now')
+FLOOR = []                                                                          # per call of `see`, the share of paths whose p is at the floor
 
 
 def gap(way, self, t, r, gdp, o):
@@ -46,10 +47,14 @@ def patch():
     def see(self, t, S, L, D, delta, full, A, St, net, r, gdp, o, failed):
         model_see(self, t, S, L, D, delta, full, A, St, net, r, gdp, o, failed)
         c = self.target
-        if WAY['v'] == 'now' or not c or c['form'] != 'T2':
+        if not c or c['form'] != 'T2':
+            return
+        p = gap('recompute' if WAY['v'] == 'now' else WAY['v'], self, t, r, gdp, o)
+        FLOOR.append(float(np.mean(np.asarray(p) <= cpo.RG_MIN)))
+        if WAY['v'] == 'now':
             return
         cover = np.maximum(10 * (D + delta), St if c['s'] is None else c['s'] * A)
-        goal = np.maximum(c['k'] * np.maximum(full - sum(self.flow) / len(self.flow), 0.0) / gap(WAY['v'], self, t, r, gdp, o), cover)
+        goal = np.maximum(c['k'] * np.maximum(full - sum(self.flow) / len(self.flow), 0.0) / p, cover)
         self.GOAL[t] = goal
         lo = max(0, t - c['mean'] + 1)
         mean = self.F[lo].copy()
@@ -67,18 +72,21 @@ def setup(*a, **k):
 
 def work(item):
     WAY['v'] = item[1]['way']
+    FLOOR.clear()
     i, row, ser, err = WORK(item)
     if row is not None:
         row['way'] = WAY['v']
+        row['p_floor_pct'] = round(100.0 * sum(FLOOR) / len(FLOOR), 4) if FLOOR else float('nan')
     return i, row, ser, err
 
 
 E.setup, E.work = setup, work
 E.KEYS['way'] = ('str', 'key', '-', "539c: how the council's p is read: now, own or fixed")
+E.OWN['p_floor_pct'] = ('float64', 'chart', '% of path-years', 'path-years whose T2 p is at the floor RG_MIN')
 
 
 def cells():
-    return [dict(c, cell=f'{w}|{c["cell"]}', way=w) for w in WAYS for c in C.cells() if c['cell'].split('|')[0] == POLICY]
+    return [dict(c, cell=f'{w}|{c["cell"]}', way=w) for w in WAYS for c in B.core_cells() if c['cell'].split('|')[1] == POLICY]
 
 
 def check(out):
@@ -94,7 +102,7 @@ def check(out):
         got['cols'] = o[0]
         return o
     rec.read = keep
-    have = {c['cell'].split('|', 1)[1]: c for c in cells() if c['way'] == 'now'}
+    have = {c['cell'].split('|', 1)[1]: c for c in cells() if c['way'] == 'now' and c['cell'].split('|')[1] == 'area'}
 
     def per_path(name, way, a, n):
         first[0] = a
@@ -104,7 +112,7 @@ def check(out):
 
     differ = lambda x, y: [k for k in x if not np.array_equal(x[k], y[k])]
     for scen in ('W0-a-r3.5-l3', 'res10-a-r4.74'):
-        name = f'{POLICY}|{scen}'
+        name = f'area|{POLICY}|{scen}'
         whole = {w: per_path(name, w, 0, 8) for w in WAYS}
         bad = differ(whole['now'], per_path(name, 'recompute', 0, 8))
         assert not bad, f'the patch with the model\'s own p differs from the model: {bad}'
@@ -117,7 +125,10 @@ def check(out):
 
 if __name__ == '__main__':
     C.M.selftest()
+    sys.path.insert(0, str(ROOT / 'model'))
     if '--check' in sys.argv:
         check(sys.argv[sys.argv.index('--out') + 1])
     else:
-        E.main('539c', cells(), E.args_parser().parse_args(), lambda j: 141.0)      # 488c: median seconds of a cell-seed
+        every = cells()
+        B.check_cells(every)                                                        # 560c's: the control is the old design, the levers the brief keeps off are off
+        E.main('539c', every, E.args_parser().parse_args(), lambda j: 258.0)       # 560c: mean seconds of a cell-seed of this policy
