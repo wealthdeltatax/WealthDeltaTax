@@ -24,7 +24,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - None outstanding.
 
 ## Order of merges and runs (2027-01-02)
-- **Large runs one at a time (author):** 565c S2, 539c S2, 564c. 568c any time. 438c waits for its rework.
+- **Large runs one at a time (author):** 565c's are done; next 539c S2 (after 568c merges), then 564c (after the rating rule is ruled). 438c waits for its rework.
 
 ## Recently done
 - 2027-01-02: 560c (PR 389), 566c (PR 388) and 567g (PR 390) merged and retired; 568c briefed; 529w and 438c held.

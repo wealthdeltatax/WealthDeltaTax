@@ -1,6 +1,6 @@
 # 564: How large a behavioural loss before the policy fails
 
-- **Status:** ready; S1 released (560c merged)
+- **Status:** ready; S1 done (pull request 392); S2 waits for the rating rule and 539c's run
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
