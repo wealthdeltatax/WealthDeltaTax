@@ -19,3 +19,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 ## Entries
 
 (Triaged 2026-12-31: every earlier entry is in the archive; new entries go below.)
+
+### 2027-01-02 · 565c · code
+- Instruction: none: missing (reading a large run's logs)
+- Happened: `gh run view --log` on run 53297816045 (56 jobs) failed: "too many API requests". Fetched each job's log by `gh api .../actions/jobs/<id>/logs`.
+- Cost: a few minutes.
