@@ -1,6 +1,6 @@
 # Every power and setting, and who holds it
 
-**Draft 1, 2 January 2027 (brief 567g).** A list for the author to rule on. It changes no rule. Holders: constitution, council, another body, taxpayer, model assumption only, undecided. Rulings (`WDT.md` and its companions) hold over the legacy papers. Where a row's only source is a legacy paper, its holder is the legacy one and stands until ruled.
+**Draft 2, 2 January 2027 (brief 567g).** With the author's rulings of that day. Holders: constitution, council, another body, taxpayer, model assumption only, undecided. Rulings (`WDT.md` and its companions) hold over the legacy papers. Where a row's only source is a legacy paper, its holder is the legacy one and stands until ruled.
 
 Paper short names: WP 1, VAL 5, CORP 6, CORP.A 6a, GOV 7, GOV.B 7b, RATES 8, SWEEPS 9, CLOSE 11, POL 12, PHASE1 13, ENV 14, SCOPE 17, ADD 18 (`papers/legacy/`). "Register" is `model-specs/lever-register.md`.
 
@@ -12,16 +12,16 @@ Paper short names: WP 1, VAL 5, CORP 6, CORP.A 6a, GOV 7, GOV.B 7b, RATES 8, SWE
 | 2 | Unit of taxation: the individual | constitution | GOV 5.2(7); WDT 3.9 | — | — |
 | 3 | Gifts and inheritance are the recipient's rise; a giver in life is refunded | constitution | WDT 3.2, 3.10 | — | — |
 | 4 | Rating rule: area, end-point or peak | undecided | WDT 3.4, 8.1 (constitution once ruled) | WP and RATES use end-point | `assessment_rule` |
-| 5 | Rate function: a bounded logistic in wealth | undecided | SWEEPS 10; SCOPE 5 | Treated as design; not in WDT 8.1 | — |
+| 5 | Rate function: a bounded logistic in wealth | council | SWEEPS 10; SCOPE 5 | Author, 2 January 2027 | — |
 | 6 | Entry rate τ0 | council | WDT 3.3, 8.1; SCOPE 5 #17 | Legacy τ0 is also the corporate withholding floor | `tau_0` |
 | 7 | Rate ceiling τm | council | WDT 3.3, 8.1; SWEEPS 10 | Legacy reference 70%; model illustration 90% | `tau_m` |
-| 8 | Steepness k of the rate curve | undecided | SWEEPS 10 | Legacy lists it with the Council's rate parameters; not in WDT 8.1 | `k_ln` |
+| 8 | Steepness k of the rate curve | council | SWEEPS 10 | Author, 2 January 2027 | `k_ln` |
 | 9 | Rate changes in response to strain, or after the fund fills | council | WDT 8.3; RATES 9.5 | — | `rate_control` |
 | 10 | Threshold level, and whether to start higher and bring it down | council | WDT 3.5, 8.1; SCOPE 5 #17; ADD 2 | Legacy canonical £2m; ruling half median house price per adult | threshold ratio; `threshold_path` `descending`, `controlled` (386c, 482c) |
-| 11 | Threshold index (what it moves with) | undecided | ADD 3; register 424c | ADD: composite asset index, council review yearly; author (424c): council decides, not yet in WDT | `threshold_path` `index` |
+| 11 | Threshold index (what it moves with) | council | ADD 3; register 424c | Author, 2 January 2027 | `threshold_path` `index` |
 | 12 | Nothing taken or assessed below the threshold; the rest written off | constitution | WDT 3.6 | — | `settlement_floor` |
 | 13 | Watched zone below the threshold: width and what is reported | undecided | WDT 3.6, 11.4 | — | — |
-| 14 | Which window lengths are offered (1, 2, 3, 5, 7 years) | undecided | WDT 3.7; WP 4; VAL 3.2 | WP: a council parameter; WDT states the five | `assessment_window` |
+| 14 | Which window lengths are offered (1, 2, 3, 5, 7 years) | constitution | WDT 3.7; WP 4; VAL 3.2 | Author, 2 January 2027 | `assessment_window` |
 | 15 | Which window a household takes | taxpayer | WDT 3.7 | — | `window_shares` |
 | 16 | Charge on a longer window | constitution | WDT 3.7 | VAL 14.5, SCOPE 5 #24: council sets a deferral charge and flexibility levy. Ruling: the fund's return, no extra levy | `window_deferral`, `window_levy` |
 | 17 | Tax the cash change or the change after inflation | council | WDT 8.1, 11.6 | — | `inflation_tax` |
@@ -36,23 +36,23 @@ Paper short names: WP 1, VAL 5, CORP 6, CORP.A 6a, GOV 7, GOV.B 7b, RATES 8, SWE
 | 21 | Number of Valuation Bodies and how checks rotate | undecided | WDT 4.7; GOV 5.2(8), 6.1 | Legacy: exactly three required at least, constitutional; ruling: as many as practical, rotation to be detailed | — |
 | 22 | Appointment and removal of Valuation Bodies | another body | GOV.B B.1 (tender, chamber confirmation) | — | — |
 | 23 | Auction only when all bodies consulted agree, in the same direction | constitution | WDT 4.7; GOV 5.2(8) | — | — |
-| 24 | Margin that calls an auction (1σ at entry, 2σ later) | undecided | WDT 4.7; GOV 7.5 | GOV 7.5: council sets it; WDT states figures without a holder | — |
+| 24 | Margin that calls an auction (1σ at entry, 2σ later) | council | WDT 4.7; GOV 7.5 | Author, 2 January 2027 | — |
 | 25 | How often an old declaration is looked at | another body | WDT 4.7 | — | — |
 | 26 | Auction time charge (zero now) | council | WDT 4.7, 8.1 | — | — |
-| 27 | Auction and administrative fee schedule | undecided | GOV 7.5; GOV.B G.6 | Legacy: council sets a cost-recovery schedule; WDT 4.7 says only who pays | — |
+| 27 | Auction and administrative fee schedule | council | GOV 7.5; GOV.B G.6 | Author, 2 January 2027 | — |
 | 28 | Auction conduct: open bids, no reserve, no forced sale, one-year ban | constitution | `WDT-auctions.md` 2, 3, 4 | — | — |
 | 29 | Form of the financial check on a positive bid | undecided | `WDT-auctions.md` 2.8 | — | — |
 | 30 | Death auction grace period | council | WDT 4.8; CLOSE 9.5; GOV 7.5 | VAL 6.4 and CLOSE: hard reset only; ruling: soft or hard | `death_waiver`, `waiver_years` |
 | 31 | When an estate is valued, and heirs bringing the cycle forward | constitution | WDT 3.10 | — | — |
-| 32 | Delaying an assessment while an estate is in dispute | undecided | WDT 3.10 | Who grants it is not said | — |
+| 32 | Delaying an assessment while an estate is in dispute | another body | WDT 3.10 | Author, 2 January 2027 | — |
 | 33 | Checking effort on estates and gifts | undecided | decisions.md (562c): council and Valuation Body capacity | Ruled as both; not in WDT 8.1 | — |
 | 34 | Lien rate: the fund's return | constitution | WDT 4.10 | — | `lien_rate_fund` |
 | 35 | Who may have a lien, and its terms (no term, no margin call, no limit) | constitution | WDT 4.10 | — | — |
 | 36 | Design of the ring-fenced lien and bond fund | undecided | WDT 4.10 (experts) | — | — |
-| 37 | Closure bond sizing ratios (three variants) | council | CLOSE 9.5; GOV 7.5 | WDT 3.8, 4.10 keep the bonds, name no holder | — |
-| 38 | Forfeiture resolution award to enforcement staff | council | CLOSE 9.5 | Not in any ruling | — |
+| 37 | Closure bond sizing ratios (three variants) | council | CLOSE 9.5; GOV 7.5 | Author, 2 January 2027 | — |
+| 38 | Forfeiture resolution award to enforcement staff | council | CLOSE 9.5 | Author, 2 January 2027 | — |
 | 39 | Whether records are disclosed | another body | WDT 2.2 (a body with jurisdiction) | — | — |
-| 40 | Privacy election: rate differential | council | GOV 7.5; GOV.B B.4.7 | WDT 2.2 keeps history with the taxpayer and does not mention an election | — |
+| 40 | Privacy election: rate differential | undecided | GOV 7.5; GOV.B B.4.7 | Author, 2 January 2027: dropped | — |
 
 ## C. Attribution, companies and the corporate levy
 
@@ -60,19 +60,19 @@ Paper short names: WP 1, VAL 5, CORP 6, CORP.A 6a, GOV 7, GOV.B 7b, RATES 8, SWE
 |---|---|---|---|---|---|
 | 41 | Who carries an asset or body, and shares of it | taxpayer | `WDT-attribution.md` 2.3, 3 | — | — |
 | 42 | A share nobody accepts: maximum rate, no refunds | constitution | WDT 3.9; attribution 4.2 | CORP.A B.2: council sets τh between a deterrence floor and τm. Ruling: the maximum rate | — |
-| 43 | τh ramp: window and the steps that fire it | undecided | CORP.A B.2.8; CORP 9.5 | Council in legacy; apparently superseded by WDT 3.9 | — |
+| 43 | τh ramp: window and the steps that fire it | undecided | CORP.A B.2.8; CORP 9.5 | Author, 2 January 2027: gone; the maximum rate applies (WDT 3.9) | — |
 | 44 | Whether to collect through a corporate levy, and its form | undecided | WDT 9.4 (under development) | Legacy: the delta levy, settled | `corporate_levy` |
 | 45 | Corporate levy rate | council | WDT 8.1, 9.4; CORP.A B.1 | Legacy τprov is withholding floored at τ0 | `levy_top_up` |
 | 46 | Foreign holder rate (listed and unlisted) | council | WDT 9.4, 9.6; CORP.A B.2 | Legacy τc/τh range; ruling: a flat council rate | — |
 | 47 | Corporate levy pace and phase-in | council | WDT 9.4; decisions.md | — | `levy_phase`, `levy_phase_years`, `levy_phase_lines` |
 | 48 | Intermediary provisioning floor | council | CORP 9.5; CORP.A B.3 | Not in any ruling | — |
-| 49 | Attribution on-ramp in the pilot | council | CORP 9.5; CORP.A | Not in any ruling | — |
+| 49 | Attribution on-ramp in the pilot | undecided | CORP 9.5; CORP.A | Author, 2 January 2027: dropped | — |
 | 50 | Liquidity threshold: thinly traded company goes to Route B | council | CORP 9.5; SCOPE 5 #19 | WDT 4.1 asks only whether the asset is fungible | — |
-| 51 | Corporate loan facility: price averaging window | council | CORP 6.4; GOV.B H.5 | WDT 4.10: the lien is the one state credit instrument | — |
-| 52 | Corporate loan facility: interest rate | council | CORP 6.4; GOV.B H.5 | as above | — |
-| 53 | Corporate loan facility: minimum repayment | council | CORP 6.4; GOV.B H.5 | as above | — |
-| 54 | Corporate loan facility: margin call threshold | council | CORP 6.4; GOV.B H.5 | as above | — |
-| 55 | Corporate loan facility: maximum holding period | council | CORP 6.4; GOV.B H.5 | as above | — |
+| 51 | Corporate loan facility: price averaging window | council | CORP 6.4; GOV.B H.5 | Author, 2 January 2027: kept, folded into the liquidity facility (WDT 4.10) | — |
+| 52 | Corporate loan facility: interest rate | council | CORP 6.4; GOV.B H.5 | Author, 2 January 2027: kept, folded into the liquidity facility (WDT 4.10) | — |
+| 53 | Corporate loan facility: minimum repayment | council | CORP 6.4; GOV.B H.5 | Author, 2 January 2027: kept, folded into the liquidity facility (WDT 4.10) | — |
+| 54 | Corporate loan facility: margin call threshold | council | CORP 6.4; GOV.B H.5 | Author, 2 January 2027: kept, folded into the liquidity facility (WDT 4.10) | — |
+| 55 | Corporate loan facility: maximum holding period | council | CORP 6.4; GOV.B H.5 | Author, 2 January 2027: kept, folded into the liquidity facility (WDT 4.10) | — |
 
 ## D. Refunds and fund units
 
@@ -87,7 +87,7 @@ Paper short names: WP 1, VAL 5, CORP 6, CORP.A 6a, GOV 7, GOV.B 7b, RATES 8, SWE
 | 62 | What may fail: the refund promise, and government borrowing to cover it | undecided | WDT 9.3; register 339c | GOV 5.2(4): refunds take precedence; ruling: an unpaid refund is an outcome to keep small | `promise_regime` |
 | 63 | Units pay WDT at once at the official price | constitution | WDT 7.3 | — | — |
 | 64 | Unit vesting period before cash redemption | council | WDT 7.4, 8.1 | — | `unit_holders` |
-| 65 | New issue or split of units | another body | WDT 7.2 (vote of holders) | Split: who decides is not said | — |
+| 65 | New issue or split of units | another body | WDT 7.2 (vote of holders) | Author, 2 January 2027 | — |
 | 66 | Unit-holder rights on a solvency breach | another body | GOV.B E.4 (fund's own documents) | Not in any ruling | — |
 | 67 | Encouraging take-up: bill premium | undecided | WDT 7.7 (testing) | — | `unit_bill_premium` |
 | 68 | Encouraging take-up: dividend | undecided | WDT 7.7 (testing) | — | `unit_dividend` |
@@ -104,24 +104,24 @@ Paper short names: WP 1, VAL 5, CORP 6, CORP.A 6a, GOV 7, GOV.B 7b, RATES 8, SWE
 | 74 | Reserve multiple for S | council | WDT 6.2, 8.1; SWEEPS 10 | Legacy 3×; ruling six times A | reserves s |
 | 75 | Reserve unit A: five-year average of net receipts | model assumption only | WDT 6.2 | — | `reserve_unit_gdp` |
 | 76 | SRR and LRR fill criteria, and start of relief | council | RATES 9.5 | WDT 8.2 selects a model policy instead | — |
-| 77 | Solvency floor ratio and what follows a breach | council | GOV.B E.1 | Not in any ruling | — |
-| 78 | Drawdown conditions, stress scenarios, stewardship cycle and snapshot dates | another body | GOV 6.3, 7.5; GOV.B E.2, E.9 | GOV 7.5 lists both as council parameters; GOV.B E.2 gives the content to the Custodian | — |
-| 79 | Investment mandate; when to sell what is received | another body | WDT 6.4; GOV 6.3 | Council sets and reviews the remit (GOV 6.3) | — |
-| 80 | Inflationary rotation: trigger and faster holding period | council | GOV 7.5; ENV 9.5; GOV.B E.7 | Not in any ruling | — |
-| 81 | Asset composition baseline and review trigger | council | ADD 8 | Not in any ruling | — |
+| 77 | Solvency floor ratio and what follows a breach | council | GOV.B E.1 | Author, 2 January 2027 | — |
+| 78 | Drawdown conditions, stress scenarios, stewardship cycle and snapshot dates | another body | GOV 6.3, 7.5; GOV.B E.2, E.9 | Author, 2 January 2027 | — |
+| 79 | Investment mandate; when to sell what is received | council | WDT 6.4; GOV 6.3 | Author, 2 January 2027 | — |
+| 80 | Inflationary rotation: trigger and faster holding period | another body | GOV 7.5; ENV 9.5; GOV.B E.7 | Author, 2 January 2027 | — |
+| 81 | Asset composition baseline and review trigger | another body | ADD 8 | Author, 2 January 2027 | — |
 | 82 | Custodian's institutional form and leadership pay terms | undecided | GOV 6.3, 7.5; SCOPE 5 #10 | Legacy: pilot decision | — |
 | 83 | Fund cap and release of surplus | council | register 336c to 450c; RATES 6.3 | RATES: growth past the floor breaches clauses 4 and 6; WDT 6.5: size may be needed | `fund_cap`, `cap_release`, `fund_cap_gdp`, `fund_cap_gap` (+margin, p, k, from, ahead), `fund_size_rule` (+confidence, horizon, `commit_share`, `commit_basis`) |
 | 84 | Draw ceiling on L in a year | council | register 396c | Not in any ruling | `flow_cap`, `flow_cap_level`, `flow_cap_k` |
 | 85 | Floor on L held against refunds | council | register 431c | Not in any ruling | `ringfence`, `ringfence_confidence`, `ringfence_horizon` |
 | 86 | Repaying a government backstop | undecided | register 431c | Terms would be the lender's and council's | `repay_share`, `repay_rate_pct` |
-| 87 | Using opening reserves to retire public debt | undecided | register 410c | Conflicts with the fund's sole purpose (GOV 5.2(4)); not ruled | `debt_paydown_share`, `debt_paydown_fund` |
+| 87 | Using opening reserves to retire public debt | constitution | register 410c | Author, 2 January 2027: not allowed | `debt_paydown_share`, `debt_paydown_fund` |
 | 88 | Who pays the fund's running cost | undecided | register 304c | Not in any ruling | `fund_cost` |
 
 ## F. Retiring taxes and managing strain
 
 | # | Power or setting | Holder | Source | Legacy against rulings | Model lever |
 |---|---|---|---|---|---|
-| 89 | Net revenue goes to cutting taxes on labour and consumption | constitution | GOV 5.2(6) | WDT 1.2 states the use; 8.1 does not list it | — |
+| 89 | Net revenue goes to cutting taxes on labour and consumption | constitution | GOV 5.2(6) | Author, 2 January 2027 | — |
 | 90 | Which taxes, and the order | constitution | WDT 8.1, 9.1, 9.2 | Register and stage-c notes: a council decision; ruling: constitution | `retirement_order`, `retirement_pace`, `incidence_scope` |
 | 91 | How much of the last three taxes to retire | undecided | register 443c | WDT 9.2: if the fund allows | `retired_share` |
 | 92 | Pace of retiring taxes | council | WDT 8.1, 8.2; CORP.A B.2.9 | Legacy ties it to the τh ramp | pace x; `council_control`, `council_policy`, `fund_release` |
@@ -149,7 +149,7 @@ Paper short names: WP 1, VAL 5, CORP 6, CORP.A 6a, GOV 7, GOV.B 7b, RATES 8, SWE
 | 109 | Disclosure of interest in Allocator publications | council | ADD 4 | Not in any ruling | — |
 | 110 | Information statement to DR members | council | ADD 5 | Not in any ruling | — |
 | 111 | DR eligible-pool monitoring trigger | council | ADD 6 | Not in any ruling | — |
-| 112 | Pilot cohort, starting threshold and rate, launch figures | council | POL 5; PHASE1 6; WDT 9.5 | Before a council exists, who sets them is not said | — |
+| 112 | Pilot cohort, starting threshold and rate, launch figures | council | POL 5; PHASE1 6; WDT 9.5 | Author, 2 January 2027: the council is formed first and writes the constitution | — |
 
 ## Model levers that are study switches, not choices
 
@@ -169,24 +169,13 @@ Paper short names: WP 1, VAL 5, CORP 6, CORP.A 6a, GOV 7, GOV.B 7b, RATES 8, SWE
 | `route_b_to_d_share`, `route_d_sale_share`, `death_gift_share` | assumed behaviour |
 | `top_gift`, `top_spending` | assumed behaviour of the very rich |
 | `refund_share_sale`, `refund_start` | when shares are sold; where the floor is measured from |
-| `lien_netting`, `pension_gain_lien` | how the model books the pension lien (`lien_netting`: author, 2026-12-16, a council decision; see Q12) |
+| `lien_netting`, `pension_gain_lien` | how the model books the pension lien (`lien_netting`: author, 2026-12-16, a council decision; netting ruled constitutional, 2 January 2027) |
 
-## Questions for the author
+## The author's rulings (2 January 2027)
 
-1. **Is the list in `WDT.md` 8.1 complete for the council?** Proposal: No. Add: threshold index, start level and path; foreign holder rate; solvency floor and its consequences; fund cap and release; closure bond sizing; grace period; conditions for opening or reversing a step. Leave mechanical detail to the bodies.
-2. **Who holds the steepness k and the shape of the rate curve?** Proposal: Shape: constitution. k: council, with τ0 and τm.
-3. **Who holds the auction margins and the fee schedule?** Proposal: Council, cost recovery only for fees. Changes apply to later declarations, never to one already made.
-4. **Who chooses the window lengths on offer?** Proposal: Constitution (the five). The charge stays the fund's return; drop the legacy premium and levy.
-5. **Is τh, with its ramp, gone?** Proposal: Yes: an unaccepted share pays the maximum rate (WDT 3.9). The foreign rate is the only council rate there.
-6. **Does the corporate equity loan facility survive (five parameters)?** Proposal: No. WDT 4.10 makes the lien the one state credit.
-7. **Do the intermediary floor, attribution on-ramp and thin-trading threshold survive?** Proposal: Drop the on-ramp. Leave the other two to the levy design (WDT 9.4), as council settings if the levy keeps them.
-8. **Which of the Custodian items are the council's?** Proposal: Council: remit, solvency floor, consequences of a breach. Custodian: drawdown conditions, stress scenarios, sales, composition, rotation within the remit.
-9. **Do the forfeiture award and privacy election remain?** Proposal: Forfeiture award: council, until CLOSE is rewritten. Privacy election: drop, as WDT 2.2 now protects history for everyone.
-10. **Is "net revenue goes to retiring taxes" constitutional, and may reserves retire public debt?** Proposal: Yes to the first, and add it to 8.1. No to the second unless you want it as a council choice; then the clause must say so.
-11. **Who sets figures before a council exists (pilot and launch)?** Proposal: The founding statute sets them once; the council holds them afterwards.
-12. **Do pension-lien netting and the threshold index, which you have called council decisions, go into 8.1?** Proposal: Index: yes. Netting: no, treat it as a design rule (net pension) for the constitution, since it changes what the base is.
-13. **Who may delay an assessment in an estate dispute?** Proposal: The court hearing the dispute; the Administrator applies it. No council discretion over single cases.
-14. **Who may split units?** Proposal: The Custodian, since a split changes no claim; new issue stays with holders.
+All 14 questions of draft 1 are answered; the rulings are in `WDT.md` and `decisions.md`, and in the rows above.
+
+Still open: how liquidity loans work beside the lien (WDT 4.10); which unit holders have voting rights (7.2).
 
 ## Searched
 
