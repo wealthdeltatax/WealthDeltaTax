@@ -266,12 +266,12 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "567g (Every power and setting, and who holds it), then 539c" },
     { id: "3", name: "Agent 3", note: "565c (What giving does)" },
-    { id: "4", name: "Agent 4", note: "566c (Three faults in the study tooling)" },
+    { id: "4", name: "Agent 4", note: "566c (Three faults in the study tooling), then 568c" },
     { id: "5", name: "Agent 5", note: "529w (Outline the rebuilt papers and draft what…)" },
-    { id: "6", name: "Agent 6", note: "560c (508c's full run again, on the new defaults), then 438c" },
+    { id: "6", name: "Agent 6", note: "560c (508c's full run again, on the new defaults), then 564c, 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 457r" },
-    { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 464c, 564c" }
+    { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 464c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
@@ -282,12 +282,13 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "457r", lane: "E", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },
     { id: "464c", lane: "G", at: 0, len: 3, st: "hold", t: "The 3D explorer: the extent of the WDT", needs: [], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
     { id: "529w", lane: "5", at: 0, len: 3, st: "author", t: "Outline the rebuilt papers and draft what the rerun cannot change", needs: [], why: "A plan for the new set of papers, with draft text for the parts that rest on rulings, so that after 508c only the results need writing.", files: "papers/rebuilt/, project/progress/529w.md, project/brief-sug…" },
-    { id: "539c", lane: "2", at: 0, len: 2, st: "hold", t: "What the council's target does by reading the other paths", needs: [{ id: "560c", soft: true }], why: "Know how far published figures rest on the council seeing what no council could.", files: "results/539c-council-reads/, a workflow named 539c-*, projec…" },
+    { id: "539c", lane: "2", at: 0, len: 2, st: "ready", t: "What the council's target does by reading the other paths", needs: [{ id: "560c", soft: true }], why: "Know how far published figures rest on the council seeing what no council could.", files: "results/539c-council-reads/, a workflow named 539c-*, projec…" },
     { id: "560c", lane: "6", at: 0, len: 3, st: "under", t: "508c's full run again, on the new defaults", needs: [], why: "554c reran the two central cases only.", files: "results/560c-baseline/, a workflow named 560c-*; results/508…" },
-    { id: "564c", lane: "G", at: 0, len: 3, st: "hold", t: "How large a behavioural loss before the policy fails", needs: [{ id: "560c" }], why: "496c swept behavioural responses and none broke the policy, so it does not say how much loss the policy can take.", files: "results/564c-breaking-point/, a workflow named 564c-*; model…" },
+    { id: "564c", lane: "6", at: 0, len: 3, st: "ready", t: "How large a behavioural loss before the policy fails", needs: [{ id: "560c" }], why: "496c swept behavioural responses and none broke the policy, so it does not say how much loss the policy can take.", files: "results/564c-breaking-point/, a workflow named 564c-*; model…" },
     { id: "565c", lane: "3", at: 0, len: 3, st: "ready", t: "What giving does: follow the refund and the recipients", needs: [], why: "561c and 563c read giving as a cost: tier 1 rises sharply.", files: "results/565c-giving/, a workflow named 565c-*; model/ only i…" },
     { id: "566c", lane: "4", at: 0, len: 1, st: "ready", t: "Three faults in the study tooling", needs: [], why: "A study cannot fail silently or lose a result to its tooling.", files: "project/tools/decode_read.py, tests/project/tools/, .github/…" },
-    { id: "567g", lane: "2", at: 0, len: 1, st: "ready", t: "Every power and setting, and who holds it", needs: [], why: "One list of every choice the design leaves to somebody, so the author can say who holds each.", files: "project/council-powers.md, project/progress/567g.md." }
+    { id: "567g", lane: "2", at: 0, len: 1, st: "ready", t: "Every power and setting, and who holds it", needs: [], why: "One list of every choice the design leaves to somebody, so the author can say who holds each.", files: "project/council-powers.md, project/progress/567g.md." },
+    { id: "568c", lane: "4", at: 0, len: 1, st: "ready", t: "Two checks that can stop or pass wrongly", needs: [], why: "A long run does not stop on rounding, and no workflow takes part of a run's artifacts unnoticed.", files: "model/model_v3/core/household.py, its test, .github/workflow…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
