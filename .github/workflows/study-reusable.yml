@@ -50,6 +50,28 @@ jobs:
         with:
           pattern: ${{ inputs.fetch_pattern }}
           path: ${{ inputs.fetch_dir }}
+          # 566c: without a token the action lists the run's artifacts once and stops at 100, with no error; with one it pages (up to 1,000)
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+      - name: Every matching artifact was fetched (566c)
+        if: ${{ inputs.fetch_pattern != '' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PATTERN: ${{ inputs.fetch_pattern }}
+          DIR: ${{ inputs.fetch_dir }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[] | select(.expired | not) | .name' > "$RUNNER_TEMP/artifacts.txt"
+          want=0; missing=0
+          while read -r name; do
+            case "$name" in
+              $PATTERN) want=$((want+1)); [ -d "$DIR/$name" ] || missing=$((missing+1)) ;;
+            esac
+          done < <(sort -u "$RUNNER_TEMP/artifacts.txt")
+          # a single match is unpacked into DIR itself, not into a folder of its name
+          if [ "$want" = 1 ] && [ -n "$(ls -A "$DIR" 2>/dev/null)" ]; then missing=0; fi
+          echo "fetch: $((want - missing)) of $want artifacts matching $PATTERN"
+          if [ "$missing" -gt 0 ]; then echo "::error::fetch: $missing of $want artifacts matching $PATTERN are missing"; exit 1; fi
       - name: The study
         shell: bash          # sets pipefail: a crashed driver fails the step (291c; friction 280c, 281c)
         run: |
