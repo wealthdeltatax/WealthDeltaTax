@@ -2,7 +2,7 @@
 
 - **Status:** ready; S1 done on `code/539-council-reads`; S2 released (560c merged)
 - **Agent:** 4
-- **Needs:** 568c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-28

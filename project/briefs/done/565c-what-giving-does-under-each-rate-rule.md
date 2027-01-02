@@ -1,6 +1,6 @@
 # 565: What giving does: follow the refund and the recipients
 
-- **Status:** ready; S2 released (560c merged)
+- **Status:** done; PR 393 merged and retired 2027-01-02
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2

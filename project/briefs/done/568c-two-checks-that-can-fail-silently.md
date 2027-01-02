@@ -1,6 +1,6 @@
 # 568: Two checks that can stop or pass wrongly
 
-- **Status:** ready
+- **Status:** done; PR 391 merged and retired 2027-01-02
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1

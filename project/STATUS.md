@@ -27,6 +27,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - **Large runs one at a time (author):** 565c's are done; next 539c S2 (after 568c merges), then 564c (after the rating rule is ruled). 438c waits for its rework.
 
 ## Recently done
+- 2027-01-02: 565c (PR 393, what giving does) and 568c (PR 391) merged and retired; 564c S1 (PR 392) merged, S2 waits.
 - 2027-01-02: 560c (PR 389), 566c (PR 388) and 567g (PR 390) merged and retired; 568c briefed; 529w and 438c held.
 - 2026-12-27: 524c (PR 342): the two views cannot read 508c unchanged; plan for 525c in results/524c-explorer-inputs/.
 - 2026-12-27: 520r retired (OpenAI notes: equal company burden not supported at current levy rates); 522r moved to agent 2.
