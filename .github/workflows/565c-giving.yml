@@ -1,0 +1,32 @@
+# 565c S2: what giving does (results/565c-giving/). A study run: starts by dispatch or a push whose head commit message holds [run]. 1,044 cell-seeds in 56 jobs of about 50 minutes.
+name: 565c giving study
+run-name: ${{ inputs.by || 'code' }} 565c giving study
+on:
+  push:
+    branches: ['code/565c*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      parallel: {description: 'Most study jobs at once (a push start: 19)', default: '19'}
+      groups: {description: 'JSON list of groups to rerun (empty: all)', default: ''}
+concurrency:
+  group: study-565c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') }}
+  cancel-in-progress: false
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.parallel || '19') }}
+      matrix:
+        group: ${{ fromJSON(inputs.groups || '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55]') }}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 565c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/565c-giving/run.py --groups 56 --group ${{ matrix.group }} --workers 2 --fresh --out out
+      out_dir: out
+      artifact: 565c-${{ matrix.group }}-${{ github.run_id }}
+      timeout: 240
+      print: meta.json rows.csv
+      print_max_kb: 3000
