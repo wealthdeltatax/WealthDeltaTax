@@ -1,0 +1,16 @@
+{
+ "brief": "564c",
+ "name": "S1 rate-dependent loss with the household side",
+ "args": [
+  "--lever",
+  "effect_erosion_pct=-60",
+  "--lever",
+  "effect_erosion_household=on",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

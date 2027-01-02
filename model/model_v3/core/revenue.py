@@ -20,8 +20,7 @@ S_pre reaches the total target (the fill year f). After: upkeep = max(0, total -
 ml post-fill years); R = min(R*, max(0, S_pre - ms A)); S = S_pre - R. Relief R = M1a + M1b + M1c, so M1c = S(-1) r - (S - S(-1)): fund
 income less the growth the reserves keep. A path with no fill by year `unfilled_after` is unfilled (P1 = T, left out of short-window statistics).
 
-M1d, P3, P5: the retired taxes. Taxes are retired in ascending order of receipts; one is retired in the first year after the fill in which relief
-net of the receipts already retired covers its receipts (several may be, in one year). P3 sums, over years, the excess of retired receipts over
+M1d, P3, P5: the retired taxes. Taxes are retired in ascending order of receipts; one is retired in the first year after the fill in which relief net of the receipts already retired covers its receipts (several may be, in one year). P3 sums, over years, the excess of retired receipts over
 relief: staged retirement keeps it zero at each retirement, and a later fall in relief shows as a positive P3, reported, not hidden.
 Retired taxes that follow household wealth (209c, swf-redesign.md 8; off by default): a tax with an `eta` has receipts b(t) = b(0) (w_t / w_0)^eta percent of GDP, w_t the wealth of all
 the base's lines (death phases weighted) at the start of year t over the GDP of the year before (year 1: opening wealth over base-year GDP, so b(1) = b(0)). A tax without one stays at b(0).
@@ -67,14 +66,14 @@ _CLASSES = ('property', 'net_financial', 'physical')                            
 _UNITS = ('unit_issued', 'unit_paid', 'unit_held', 'unit_redeemed', 'unit_dividend', 'unit_short')                       # 499c: units passed to holders and paid back in the year, and held at its end (value, billions)
 
 
-def _units(out, tt, agg, book, prev):
+def _units(out, tt, agg, book, prev, k=1.0, h=1.0):
     """499c: the year's unit record from the book's cumulative arrays; returns them for the next year."""
-    out['unit_issued'][tt] += agg(book.u_issued - prev[0])
-    out['unit_paid'][tt] += agg(book.u_paid - prev[1])
-    out['unit_held'][tt] += agg(K.unit_value(book))
-    out['unit_redeemed'][tt] += agg(book.u_redeemed - (prev[2] if len(prev) > 2 else 0))
-    out['unit_dividend'][tt] += agg(book.u_dividend - (prev[3] if len(prev) > 3 else 0))     # 514c
-    out['unit_short'][tt] += agg(book.u_short - (prev[4] if len(prev) > 4 else 0))
+    out['unit_issued'][tt] += agg(k * (book.u_issued - prev[0]))
+    out['unit_paid'][tt] += agg(h * (book.u_paid - prev[1]))
+    out['unit_held'][tt] += agg(h * K.unit_value(book))
+    out['unit_redeemed'][tt] += agg(h * (book.u_redeemed - (prev[2] if len(prev) > 2 else 0)))
+    out['unit_dividend'][tt] += agg(h * (book.u_dividend - (prev[3] if len(prev) > 3 else 0)))     # 514c
+    out['unit_short'][tt] += agg(k * (book.u_short - (prev[4] if len(prev) > 4 else 0)))
     return book.u_issued, book.u_paid, book.u_redeemed, book.u_dividend, book.u_short
 
 
@@ -371,10 +370,11 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         wo = np.zeros(n)
         for t in range(1, T + 1):
             f = ero.factor(t) if ero else None                                             # 496c
+            gone = ero is not None and ero.household; left = (lambda x: f * x) if gone else (lambda x: x)   # 564c: the lost share leaves the households' records and units
             il = np.repeat(idx[t - 1], L)
             if strike:                                                                 # 507c: the fund's price of the year
                 book.price, book.price_given = np.repeat(strike[t - 1], L), True
-                book.unit_limit = un.limit(out, t - 1, agg, units, free[t - 1], L)
+                book.unit_limit = un.limit(out, t - 1, (lambda x: agg(left(x))), units, free[t - 1], L)
             W0, u0 = book.family_true() + book.pen, K.unit_value(book)                 # the assessed base: units plus the pension balance (zero in the legacy arm)
             Wi = W0 + u0 if book.units_in_base else W0                                  # 534c
             th = _threshold(il, Wi, w, 1, P, L, a1, asset) * TH.row(ph_t, t - 1, L)
@@ -437,25 +437,25 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
                 ero.record(t, pt, W0)
                 pt, xv, hv, lv, dv = (f * v for v in (pt, xv, hv, lv, dv))
             if 'floor_wo' in out:
-                out['floor_wo'][tt] += agg(book.written_off - wo)
+                out['floor_wo'][tt] += agg(left(book.written_off - wo))
                 wo = book.written_off.copy()
-            out['assessed'][tt] += agg(ass)
+            out['assessed'][tt] += agg(left(ass))
             out['tax'][tt] += agg(np.where(pt > 0, pt, 0.0))
             out['refund'][tt] += agg(np.where(pt < 0, pt, 0.0))
             out['death_tax'][tt] += agg(xv)
             out['heir'][tt] += agg(hv)
             out['death_B'][tt] += agg(lv)
             out['death_D'][tt] += agg(dv)
-            if book.refund_units: units = _units(out, tt, agg, book, units)
-            out['payers'][tt] += cnt(pay)
-            out['entries'][tt] += cnt(pay & ~prev)
+            if book.refund_units: units = _units(out, tt, agg, book, units, *((f, ero.units(f, u1, book.u_issued - units[0])) if gone else ()))
+            out['payers'][tt] += cnt(left(pay))
+            out['entries'][tt] += cnt(left(pay & ~prev))
             if 'tax_entrants' in out: out['tax_entrants'][tt] += agg(np.where(pay & ~prev & (pt > 0), pt, 0.0))
-            out['exits'][tt] += cnt(prev & ~pay)
+            out['exits'][tt] += cnt(left(prev & ~pay))
             out['fall_through'][tt] += agg(np.where((pt < 0) & prev & ~pay, -pt, 0.0))
-            out['wbase'][tt] += agg(np.where(payu, W0 + u0, 0.0))
-            out['wtau'][tt] += agg(np.where(payu, (W0 + u0) * np.asarray(rf((W1 + u1) / th), float), 0.0))
+            out['wbase'][tt] += agg(left(np.where(payu, W0 + u0, 0.0)))
+            out['wtau'][tt] += agg(left(np.where(payu, (W0 + u0) * np.asarray(rf((W1 + u1) / th), float), 0.0)))
             if hook is not None:                                                           # the pre-tax gain the rate applies to, by line (the identity's I3 reads it under the household hook)
-                out['wgain'][tt] += agg(np.where(pay1 & (W0 > 0), rate1 * np.maximum(W1 - W0, 0.0), 0.0))
+                out['wgain'][tt] += agg(left(np.where(pay1 & (W0 > 0), rate1 * np.maximum(W1 - W0, 0.0), 0.0)))
             if hh:
                 rc, rk = hook.receipts(), hook.class_returns()
                 for k in _CLASSES:

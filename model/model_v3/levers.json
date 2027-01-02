@@ -44,6 +44,8 @@
   "effect_capital_share": 0.4,
   "effect_debt_pct": 0,
   "effect_efficiency_pct": 0,
+  "effect_erosion_household": "off",
+  "effect_erosion_household_note": "Brief 564c, core/effects.py (`Erosion`), core/revenue.py. off (default): 496c's rate-dependent loss cuts tax, refunds, death receipts, the ledger and the lien only. on: the lost share also leaves the assessed tax, the taxed wealth and payer records and the fund units (issued, paid, redeemed, held), and effect_erosion_pct and effect_migration_pct may go to -100. No effect while both are 0.",
   "effect_erosion_mean_years": 5,
   "effect_erosion_pct": 0,
   "effect_erosion_ramp_years": 5,

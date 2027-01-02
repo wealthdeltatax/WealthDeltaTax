@@ -1,0 +1,39 @@
+# 564c: how large a behavioural loss before the policy fails (results/564c-breaking-point/). A study run, not a check. Dispatch only, and only after the rating rule is ruled and 565c's and 539c's runs have finished.
+name: 564c breaking point study
+run-name: ${{ inputs.by || 'code' }} 564c breaking point ${{ inputs.rule }} ${{ inputs.pair }} ${{ inputs.only }}
+on:
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      rule: {description: 'the ruled rating rule: area, endpoint or peak', required: true, type: choice, options: [area, endpoint, peak]}
+      pair: {description: 'empty (the three lines), or two losses together, several split by ; e.g. rate:40,migration:20;rate:60,migration:30', default: ''}
+      groups: {description: 'matrix jobs (24 for the lines, 2 for a pair)', default: '24'}
+      only: {description: 'comma separated group numbers to rerun (empty: all)', default: ''}
+      parallel: {description: 'max jobs at once', default: '19'}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - id: p
+        env: {GROUPS_N: '${{ inputs.groups }}', ONLY: '${{ inputs.only }}'}
+        run: |
+          python3 -c "import json, os; only = [int(x) for x in os.environ['ONLY'].split(',') if x]; print('jobs=' + json.dumps(only or list(range(int(os.environ['GROUPS_N'])))))" >> "$GITHUB_OUTPUT"
+  study:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.parallel) }}
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 564c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/564c-breaking-point/run.py --rule ${{ inputs.rule }} ${{ inputs.pair && format('--pair {0}', inputs.pair) || '' }} --groups ${{ inputs.groups }} --group ${{ matrix.group }} --workers 2 --fresh --out out
+      out_dir: out
+      artifact: ${{ format('564c-{0}-{1}-{2}', inputs.rule, matrix.group, github.run_id) }}
+      timeout: 150
+      print: meta.json rows.csv series.csv
+      print_max_kb: 3000
