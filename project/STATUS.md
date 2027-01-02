@@ -1,9 +1,9 @@
 # Status board
 
-Maintained by the guru. Last updated 2027-01-01 (current work is in Recently done, the order below and the lane plan). Plan view: `project/lane-plan.html`. Results dashboard: `results/230c-dashboard/index.html`.
+Maintained by the guru. Last updated 2027-01-02 (current work is in Recently done, the order below and the lane plan). Plan view: `project/lane-plan.html`. Results dashboard: `results/230c-dashboard/index.html`.
 
 ## Where the project is
-Model v3 is a range model (government revenue, taxpayer burden and non-payer savings, reported across labelled scenario axes, never a central forecast; the household arm is built). The new design is run (508c) and the rules as ruled are now the defaults (554c). Next is the full rerun on those defaults (560c), which first fixes an accounting fault at some long-run points. Open with the author: area or end-point assessment, and declarations. The model-of-record freeze (438c) is held. Old papers are not updated; the papers are being rebuilt (529w).
+Model v3 is a range model (government revenue, taxpayer burden and non-payer savings, reported across labelled scenario axes, never a central forecast; the household arm is built). The new design is run (508c) and the rules as ruled are now the defaults (554c). Next is the full rerun on those defaults (560c), which first fixes an accounting fault at some long-run points. Open with the author: area, end-point or peak assessment, after reading 560c. The model-of-record freeze (438c) is held. Old papers are not updated; the papers are being rebuilt (529w).
 
 ## Agents
 <!-- agents:start -->
@@ -21,6 +21,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 Six agents only. Agents change skill with the brief. Modes: Manual (default) or Automated, named in the session prompt (`AGENTS.md`).
 
 ## Runs started (not waited for; author reads them)
+- 560c S2 (agent 6, `code/560-run`): `main` 53209584113 and `peak` 53209595304 finished green 2027-01-02, results not read. `tails-new` and `peak-tails-new` still to dispatch.
 
 ## Order of merges and runs (2027-01-01)
 - **Model code:** 560c's I1 fix goes in first; 438c last, after its rework.

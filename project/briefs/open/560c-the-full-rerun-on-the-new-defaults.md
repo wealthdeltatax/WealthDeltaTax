@@ -1,6 +1,6 @@
 # 560: 508c's full run again, on the new defaults
 
-- **Status:** ready; S2 released by the author 2027-01-02: start once pull request 387 (563c) is merged
+- **Status:** underway; S2 main and peak runs finished 2027-01-02 on `code/560-run`; tails-new and peak-tails-new next
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2

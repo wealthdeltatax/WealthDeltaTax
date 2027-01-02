@@ -1,8 +1,8 @@
 # 565: What giving does: follow the refund and the recipients
 
-- **Status:** hold; after 560c's full run
-- **Agent:** none
-- **Needs:** 560c
+- **Status:** ready; S1 released by the author 2027-01-02; S2 after 560c
+- **Agent:** 3
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2027-01-02
@@ -56,3 +56,7 @@ None.
 - The corporate levy is not a second charge: a UK holder's levy on listed companies' gains is credited against their own WDT (`WDT.md` 9.4; `model-specs/corporate-levy.md`). It applies to a charity only through listed shares it holds, or as the collector where no one accepts (1.3, 4.2). A gift of cash does not meet the levy.
 - A donor who still controls the charity carries the gift themselves, so has no fall on it (3.1, 5.1).
 - Study cases: spends within the year; accumulates with one unrelated controller; accumulates then spends down; no one accepts.
+
+## Added (guru, 2027-01-02): S1 released
+- Run S1 now, without waiting for 560c, and stop for the guru. S2 waits for 560c and reads its cells.
+- Also in S1, hand cases only (527g's open question, `project/brief-suggestions.md`): does a giver gain from a high agreed figure on a Route D gift? Check reset and gift netted in one window; cap or floor binding; other wealth below the threshold or very large; the recipient later resetting the figure down; giver and recipient choosing the figure together.
