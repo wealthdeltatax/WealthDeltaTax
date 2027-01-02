@@ -45,12 +45,12 @@ jobs:
           sudo apt-get install -y --no-install-recommends poppler-utils
           if [ -n "${{ inputs.pins }}" ]; then pip install ${{ inputs.pins }}; else pip install -r requirements.txt; fi
           python --version; git rev-parse HEAD; nproc
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         if: ${{ inputs.fetch_pattern != '' }}
         with:
           pattern: ${{ inputs.fetch_pattern }}
           path: ${{ inputs.fetch_dir }}
-          # 566c: without a token the action lists the run's artifacts once and stops at 100, with no error; with one it pages (up to 1,000)
+          # 566c: @v4 stops at 100 artifacts with no error, with or without a token; @v8 with a token pages (up to 1,000)
           github-token: ${{ github.token }}
           run-id: ${{ github.run_id }}
       - name: Every matching artifact was fetched (566c)

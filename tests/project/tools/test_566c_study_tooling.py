@@ -45,6 +45,7 @@ def fetch_steps():
 
 
 def test_the_download_passes_a_token_so_the_action_pages():
+    assert fetch_steps()[0]["uses"] == "actions/download-artifact@v8"          # @v4 stopped at 100 even with a token (run 53268759182)
     with_ = fetch_steps()[0]["with"]
     assert with_["github-token"] == "${{ github.token }}" and with_["run-id"] == "${{ github.run_id }}"
 
