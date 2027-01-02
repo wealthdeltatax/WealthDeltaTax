@@ -18,6 +18,8 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 - **One liquidity facility (author; 4.10)** for liens, closure bonds and liquidity loans; the corporate loan facility is not dropped yet. Details open.
 - **Units (author; 7.2).** The Custodian splits, with majority support of holders with voting rights.
 - **Also agreed (567g):** unaccepted shares pay the maximum rate; no attribution on-ramp; no privacy election; estate disputes under ordinary law.
+- **Threshold has no floor (author; `WDT.md` 3.5).** Half a median house per adult is his judgement for today's spread of wealth, not a limit.
+- **A flat economy (author).** If wealth evened out, all would bear the same burden, which he does not expect to be resented; he does not think it likely, as the WDT still encourages and preserves accumulation. By the time it reached all households valuation would be mature and most people born under it.
 - **Near the threshold (author).** A zone below it is likely to be watched, with reporting enforced, to find anyone who could cross (`WDT.md` 3.6).
 - **Starting the fund (author).** A one-off levy is not ruled out; the governing council, not Parliament, chooses the source (1.3, 6.3).
 - **Council powers (author).** The split in `WDT.md` 8.1 stands for now; an exhaustive list is briefed as 567g.
