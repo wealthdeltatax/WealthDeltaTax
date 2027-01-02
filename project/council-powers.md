@@ -175,7 +175,7 @@ Paper short names: WP 1, VAL 5, CORP 6, CORP.A 6a, GOV 7, GOV.B 7b, RATES 8, SWE
 
 All 14 questions of draft 1 are answered; the rulings are in `WDT.md` and `decisions.md`, and in the rows above.
 
-Still open: how liquidity loans work beside the lien (WDT 4.10); which unit holders have voting rights (7.2).
+Later the same day: liquidity loans are for companies and individuals, terms to be reasoned in the papers (WDT 4.10); every issued unit votes, unissued ones do not (7.2).
 
 ## Searched
 

@@ -8,6 +8,9 @@ Standing model conventions (author, on 036r; checked by `tests/model/model_v3/ac
 
 ## 2027-01-02
 
+- **Liquidity loans (author; `WDT.md` 4.10):** for companies and individuals, in the one facility; not modelled; terms to be reasoned in the papers.
+- **Unit votes (author; 7.2):** all holders vote; unissued units have none until issued.
+- **Order (author):** the rating rule is ruled after 565c. Large runs one at a time: 565c, 539c, 564c.
 - **Who holds what (author, on 567g; `WDT.md` 8.1).** The council holds the rate-curve shape and steepness, auction margins and fees, and the threshold index; the constitution holds the five windows, pension-lien netting (replaces 2026-12-16) and that revenue retires taxes.
 - **The council comes first (author; 8.4)** and writes the constitution.
 - **One liquidity facility (author; 4.10)** for liens, closure bonds and liquidity loans; the corporate loan facility is not dropped yet. Details open.
