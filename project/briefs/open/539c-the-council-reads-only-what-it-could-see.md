@@ -1,6 +1,6 @@
 # 539: What the council's target does by reading the other paths
 
-- **Status:** hold; S1 done on `code/539-council-reads`; S2 after the default switch and 560c
+- **Status:** ready; S1 done on `code/539-council-reads`; S2 once pull request 389 has merged
 - **Agent:** 2
 - **Needs:** ~560c
 - **Length:** 2
@@ -50,3 +50,6 @@ Baseline for runs: 508c's new arms plus 554c's two lien levers, once 554c is mer
 
 ## Added (guru, 2026-12-31): from the results in since
 S2 runs on 560c's baseline (author, 2026-12-31). 538c was not built: run the cells in full.
+
+## Added (guru, 2027-01-02)
+- 560c is reported (pull request 389). S2 may start once it has merged; its baseline is 560c's rows.

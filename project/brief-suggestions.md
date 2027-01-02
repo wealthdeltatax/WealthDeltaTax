@@ -116,6 +116,7 @@ Entry format, newest at the bottom:
 ### 533r: `source_check_453.py` recipe text still says the share is I-T5d
 - Where: `project/tools/source_check_453.py`, the I-T5f recipe string ("share to income over 125,140, I-T5d; not held").
 - Problem: since 533r, I-T5d holds only the top-5,000 share; the 52% is HMRC 2024-25 (ST6). Text only; no number changes.
+- Status: briefed 568c
 
 ### The council's T2 target reads the other paths of its run
 - Found by: code / 538c S1, 2026-12-28
@@ -194,7 +195,7 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/core/household.py` (`household_step`)
 - Problem: a 300-year walk with households inside a line stopped with gap 1.8e-8 against net worth 7.8e7 and a year's change of 1.7 (run 53133448018). The limit is 1e-8 of the change; one rounding step of the balance exceeds it. 556c widens it in its driver only.
 - Suggested lane: c
-- Status: open
+- Status: briefed 568c
 
 ### 561c: 508c's engine drops a lever set back to its first value
 - Found by: code / 561c, 2027-01-01

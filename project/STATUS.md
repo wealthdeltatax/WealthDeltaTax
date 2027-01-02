@@ -3,7 +3,7 @@
 Maintained by the guru. Last updated 2027-01-02 (current work is in Recently done, the order below and the lane plan). Plan view: `project/lane-plan.html`. Results dashboard: `results/230c-dashboard/index.html`.
 
 ## Where the project is
-Model v3 is a range model (government revenue, taxpayer burden and non-payer savings, reported across labelled scenario axes, never a central forecast; the household arm is built). The new design is run (508c) and the rules as ruled are now the defaults (554c). Next is the full rerun on those defaults (560c), which first fixes an accounting fault at some long-run points. Open with the author: area, end-point or peak assessment, after reading 560c. The model-of-record freeze (438c) is held. Old papers are not updated; the papers are being rebuilt (529w).
+Model v3 is a range model (government revenue, taxpayer burden and non-payer savings, reported across labelled scenario axes, never a central forecast; the household arm is built). The new design is run (508c) and the rules as ruled are now the defaults (554c). The full rerun on those defaults is reported (560c): the recommended policy (Fast T2, band 40 to 80) holds under area, end-point and peak. Open with the author: which of the three rating rules. The model-of-record freeze (438c) is held. Old papers are not updated; the papers are being rebuilt (529w).
 
 ## Agents
 <!-- agents:start -->
@@ -23,9 +23,9 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 ## Runs started (not waited for; author reads them)
 - 560c S2 (agent 6, `code/560-run`): `main` 53209584113 and `peak` 53209595304 passed and read 2027-01-02. `tails-new` 53267154590 and `peak-tails-new` 53267163875 started, not read.
 
-## Order of merges and runs (2027-01-01)
-- **Model code:** 560c's I1 fix goes in first; 438c last, after its rework.
-- **Large runs, one at a time:** 560c, 539c S2 (after 560c).
+## Order of merges and runs (2027-01-02)
+- **Merges:** 390 (567g), 388 (566c), 389 (560c), with ops.
+- **Then:** 565c S2, 539c S2, 564c S1; 568c any time. 438c waits for its rework.
 
 ## Recently done
 - 2026-12-27: 524c (PR 342): the two views cannot read 508c unchanged; plan for 525c in results/524c-explorer-inputs/.
