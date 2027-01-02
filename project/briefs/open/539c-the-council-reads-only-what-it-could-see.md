@@ -1,8 +1,8 @@
 # 539: What the council's target does by reading the other paths
 
 - **Status:** ready; S1 done on `code/539-council-reads`; S2 once pull request 389 has merged
-- **Agent:** 2
-- **Needs:** ~560c
+- **Agent:** 4
+- **Needs:** ~560c, 568c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-28
@@ -53,3 +53,4 @@ S2 runs on 560c's baseline (author, 2026-12-31). 538c was not built: run the cel
 
 ## Added (guru, 2027-01-02)
 - 560c is reported (pull request 389). S2 may start once it has merged; its baseline is 560c's rows.
+- Agent 4 takes this after 568c (author, 2027-01-02).

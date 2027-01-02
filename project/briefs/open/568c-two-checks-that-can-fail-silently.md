@@ -34,3 +34,6 @@ Rerunning studies.
 
 ## Open questions
 None.
+
+## Added (guru, 2027-01-02)
+- Agent 4: this first, then 539c.

@@ -1,7 +1,7 @@
 # 564: How large a behavioural loss before the policy fails
 
 - **Status:** ready; S1 once pull request 389 has merged
-- **Agent:** 6
+- **Agent:** 5
 - **Needs:** 560c
 - **Length:** 2
 - **Asks:** none
