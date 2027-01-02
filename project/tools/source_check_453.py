@@ -154,7 +154,7 @@ def recipes_wealth():
     out.append(("I-T2c", 100 * (71.8 + 18.3) / (w22sum("financial", range(1, 11)) / 1000), 1, "(71.8 + 18.3) (register note; not held) over Table 2.2 aggregate net financial wealth 1,915", ["ST10"], False, "operands 71.8 and 18.3 are not in a held file"))
     out.append(("I-T2e", 0.70 * 90.1 / fin10 * 40, 2, "I-T2d central 70% x 90.1 (GBP bn, note; not held) / Table 2.2 D10 net financial wealth 1,067.1 x 40% rate", ["ST10"], False, "operand 90.1 is not in a held file; 70% and 40% are the register's judgement values"))
     out.append(("I-T5e", 100 * 127 / allgb, 1, "127 (realised gains 2024-25; inputs-real.csv row realised_gains_2425) over Table 2.2 net property + net financial 7,376", ["ST10"], True, ""))
-    out.append(("I-T5f", 127 * 0.52 / d10gb * 100, 1, "127 (inputs-real.csv) x 52% (share to income over 125,140, I-T5d; not held) over Table 2.2 D10 gain-bearing wealth 3,181", ["ST10"], False, "operand 52% is not in a held file"))
+    out.append(("I-T5f", 127 * 0.52 / d10gb * 100, 1, "127 (inputs-real.csv) x 52% (share to income over 125,140, HMRC 2024-25, ST6; not held) over Table 2.2 D10 gain-bearing wealth 3,181", ["ST10"], False, "operand 52% is not in a held file"))
     out.append(("I-H4a", 100 * 103.0 / (w22("total", 10) / 1000), 2, "103.0 (HMRC additional-rate income tax 2023-24, register note; not held) over Table 2.2 D10 wealth 5,523", ["ST10"], False, "operand 103.0 is not in a held file"))
     # I-D4a: pack wealth_total over pack gdp
     import csv

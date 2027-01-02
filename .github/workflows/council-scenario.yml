@@ -117,8 +117,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '${{ env.PYTHON_VERSION }}'}
       - run: sudo apt-get install -y --no-install-recommends poppler-utils && pip install $PIP_PINS
-      - uses: actions/download-artifact@v4
-        with: {pattern: 'part-*', path: out, merge-multiple: true}
+      - name: All artifacts can be listed (568c; download-artifact@v8 with a token pages up to 1,000)
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=1" --jq .total_count)" -le 1000
+      - uses: actions/download-artifact@v8
+        with: {pattern: 'part-*', path: out, merge-multiple: true, github-token: '${{ github.token }}', run-id: '${{ github.run_id }}'}
       - run: python -I results/268c-council-scenario/merge.py out
       - name: Job summary (brief, commit, seeds, artifact sha256)
         run: |
